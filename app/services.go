@@ -134,10 +134,7 @@ type SystemInfo struct {
 }
 
 func (s *SystemService) Info() SystemInfo {
-	var osName, osVersion string
-	if env := s.u.app.Env.Info(); env.OSInfo != nil {
-		osName, osVersion = env.OSInfo.Name, env.OSInfo.Version
-	}
+	osName, osVersion := osInfo(s.u.app.Env.Info())
 	return SystemInfo{OS: runtime.GOOS, OSName: osName, OSVersion: osVersion, Shell: shellVersion()}
 }
 
