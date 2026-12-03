@@ -84,14 +84,18 @@ func TestServerLifecycleAndGuard(t *testing.T) {
 		}
 	}
 
+	// The server restarts below. A connection kept from before the restart would fail the next
+	// request, so each request gets a new one.
+	probe := &http.Client{Transport: &http.Transport{DisableKeepAlives: true}}
 	post := func(header, value string) int {
+		t.Helper()
 		req, _ := http.NewRequest(http.MethodPost, st.URL, strings.NewReader(`{"jsonrpc":"2.0","id":1,"method":"ping"}`))
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("Accept", "application/json, text/event-stream")
 		if header != "" {
 			req.Header.Set(header, value)
 		}
-		res, err := http.DefaultClient.Do(req)
+		res, err := probe.Do(req)
 		if err != nil {
 			t.Fatal(err)
 		}
