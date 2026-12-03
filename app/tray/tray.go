@@ -8,7 +8,9 @@ import (
 	"image/draw"
 	"image/png"
 	"math"
+	"net/url"
 	"runtime"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -51,17 +53,30 @@ type Tray struct {
 
 	icon sync.Mutex
 
-	rebuild    sync.Mutex
-	cur        *application.Menu
-	curHistory *application.MenuItem
+	rebuild sync.Mutex
+	cur     shown
+}
+
+// The menu on screen, its History submenu (nil while no transfer runs), and the state that it
+// shows, with the labels changed in place since it was built.
+type shown struct {
+	menu    *application.Menu
+	history *application.MenuItem
+	state   state
+}
+
+type Transfer struct {
+	ID    string
+	Label string
 }
 
 type state struct {
-	transfers string
+	history   string
+	transfers []Transfer
 	running   []Item
 }
 
-func (s state) dot() bool { return s.transfers != "" }
+func (s state) dot() bool { return len(s.transfers) > 0 }
 
 func layout(s state, a Actions) (items []Item, history int) {
 	open := Item{Label: i18n.T("Open"), OnClick: func() {
@@ -74,9 +89,15 @@ func layout(s state, a Actions) (items []Item, history int) {
 	items = []Item{open, {Separator: true}}
 	section := len(items)
 	history = -1
-	if s.transfers != "" {
+	if len(s.transfers) > 0 {
 		history = len(items)
-		items = append(items, Item{Label: s.transfers, OnClick: func() { a.OpenWindow("/history") }})
+		var rows []Item
+		for _, tr := range s.transfers {
+			route := "/history?id=" + url.QueryEscape(tr.ID)
+			rows = append(rows, Item{Label: tr.Label, OnClick: func() { a.OpenWindow(route) }})
+		}
+		rows = append(rows, Item{Separator: true}, Item{Label: i18n.T("Open History"), OnClick: func() { a.OpenWindow("/history") }})
+		items = append(items, Item{Label: s.history, Children: rows})
 	}
 	items = append(items, s.running...)
 	if len(items) > section {
@@ -109,8 +130,8 @@ func New(app *application.App, actions Actions, linuxMint bool) *Tray {
 		t.st.SetTooltip("Rclone UI")
 	}
 	t.applyIcon()
-	t.cur, t.curHistory = t.menu()
-	t.st.SetMenu(t.cur)
+	t.cur = t.menu()
+	t.st.SetMenu(t.cur.menu)
 	switch runtime.GOOS {
 	case "darwin":
 		// Both clicks open the menu, which is Wails' default on macOS when there is no click
@@ -139,33 +160,48 @@ const destroyGrace = time.Minute
 func (t *Tray) setMenu() {
 	t.rebuild.Lock()
 	defer t.rebuild.Unlock()
-	m, history := t.menu()
-	t.st.SetMenu(m)
-	old := t.cur
-	t.cur, t.curHistory = m, history
+	old := t.cur.menu
+	t.cur = t.menu()
+	t.st.SetMenu(t.cur.menu)
 	if old != nil {
 		time.AfterFunc(destroyGrace, func() { application.InvokeAsync(old.Destroy) })
 	}
 }
 
+// The menu is built again only when a transfer starts or ends. Progress changes the labels in
+// place, because on macOS and Windows an open menu keeps its old items until it is opened again.
 // The menu and the icon wait for the main thread, and the caller may hold a lock that the main
-// thread needs. While transfers keep running, the label changes in place, because Windows
-// destroys a replaced menu, which would close it under the pointer every second.
-func (t *Tray) SetTransfers(label string) {
+// thread needs.
+func (t *Tray) SetTransfers(history string, rows []Transfer) {
 	t.rebuild.Lock()
 	defer t.rebuild.Unlock()
 	t.mu.Lock()
-	prev := t.state.transfers
-	t.state.transfers = label
+	dot := t.state.dot()
+	t.state.history, t.state.transfers = history, rows
 	t.mu.Unlock()
-	switch {
-	case label == prev:
-	case (label == "") != (prev == ""):
-		go t.setMenu()
+	if dot != (len(rows) > 0) {
 		go t.applyIcon()
-	case t.curHistory != nil:
-		item := t.curHistory
-		application.InvokeAsync(func() { item.SetLabel(escapeMnemonics(label, runtime.GOOS)) })
+	}
+	cur := t.cur
+	switch {
+	case !slices.EqualFunc(cur.state.transfers, rows, func(a, b Transfer) bool { return a.ID == b.ID }):
+		go t.setMenu()
+	case cur.history != nil:
+		t.cur.state.history, t.cur.state.transfers = history, rows
+		application.InvokeAsync(func() { relabel(cur, history, rows) })
+	}
+}
+
+// Only the labels that changed are set, because on Linux each one sends the whole menu again.
+func relabel(cur shown, history string, rows []Transfer) {
+	if history != cur.state.history {
+		cur.history.SetLabel(escapeMnemonics(history, runtime.GOOS))
+	}
+	sub := cur.history.GetSubmenu()
+	for i, row := range rows {
+		if row.Label != cur.state.transfers[i].Label {
+			sub.ItemAt(i).SetLabel(escapeMnemonics(row.Label, runtime.GOOS))
+		}
 	}
 }
 
@@ -284,22 +320,20 @@ func mustIcon(name string) []byte {
 	return b
 }
 
-func (t *Tray) menu() (*application.Menu, *application.MenuItem) {
+func (t *Tray) menu() shown {
 	t.mu.Lock()
 	s := t.state
 	t.mu.Unlock()
 	items, history := layout(s, t.actions)
 	m := application.NewMenu()
-	var historyItem *application.MenuItem
-	for i, it := range items {
-		if added := addItem(m, it); i == history {
-			historyItem = added
-		}
+	for _, it := range items {
+		addItem(m, it)
 	}
-	return m, historyItem
+	// Each item adds one entry to the menu, so History's index in items is its index in m.
+	return shown{menu: m, history: m.ItemAt(history), state: s}
 }
 
-func addItem(m *application.Menu, it Item) *application.MenuItem {
+func addItem(m *application.Menu, it Item) {
 	label := escapeMnemonics(it.Label, runtime.GOOS)
 	switch {
 	case it.Separator:
@@ -311,13 +345,12 @@ func addItem(m *application.Menu, it Item) *application.MenuItem {
 		}
 	default:
 		click := it.OnClick
-		return m.Add(label).SetEnabled(!it.Disabled).OnClick(func(*application.Context) {
+		m.Add(label).SetEnabled(!it.Disabled).OnClick(func(*application.Context) {
 			if click != nil {
 				click()
 			}
 		})
 	}
-	return nil
 }
 
 // Menus on Linux read "_" as an access key, and menus on Windows read "&", and they hide it.

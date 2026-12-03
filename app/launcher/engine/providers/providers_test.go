@@ -264,7 +264,7 @@ func TestProgressLine(t *testing.T) {
 		{corestate.Sum{Pct: -1, Speed: 3 << 30, Left: 125 * time.Minute}, "3 GB/s · 2 h 5 min left"},
 		{corestate.Sum{Pct: 5, Left: 2 * time.Hour}, "5% · 2 h left"},
 	} {
-		if got := progressLine(c.p); got != c.want {
+		if got := ProgressLine(c.p); got != c.want {
 			t.Errorf("%+v: %q, want %q", c.p, got, c.want)
 		}
 	}

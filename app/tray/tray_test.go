@@ -9,8 +9,12 @@ import (
 )
 
 var (
-	mounts = Item{Label: "Mounts (1)", Children: []Item{{Label: "gdrive: → /Volumes/gdrive", Children: []Item{{Label: "Open"}, {Label: "Unmount"}}}}}
-	serves = Item{Label: "Serves (2)", Children: []Item{{Label: "WEBDAV :8080"}, {Label: "HTTP :8081"}, {Separator: true}, {Label: "Stop All"}}}
+	mounts    = Item{Label: "Mounts (1)", Children: []Item{{Label: "gdrive: → /Volumes/gdrive", Children: []Item{{Label: "Open"}, {Label: "Unmount"}}}}}
+	serves    = Item{Label: "Serves (2)", Children: []Item{{Label: "WEBDAV :8080"}, {Label: "HTTP :8081"}, {Separator: true}, {Label: "Stop All"}}}
+	transfers = state{history: "History (2 running · 27%)", transfers: []Transfer{
+		{ID: "1764000000000-a1b2c3", Label: "Copy gdrive:Photos → /Users/me/Photos · 27%"},
+		{ID: "1764000000001-d4e5f6", Label: "Sync /Users/me/Documents → s3:backup"},
+	}}
 )
 
 func render(items []Item) string {
@@ -29,7 +33,8 @@ func render(items []Item) string {
 }
 
 func TestLayout(t *testing.T) {
-	const history = "History (2 running · 27%)"
+	all := transfers
+	all.running = []Item{mounts, serves}
 	for _, c := range []struct {
 		name  string
 		state state
@@ -38,16 +43,16 @@ func TestLayout(t *testing.T) {
 	}{
 		{"nothing active", state{},
 			"Open | - | Guide | GitHub | Quit", -1},
-		{"only transfers", state{transfers: history},
-			"Open | - | History (2 running · 27%) | - | Guide | GitHub | Quit", 2},
+		{"only transfers", transfers,
+			"Open | - | History (2 running · 27%) ▸ | - | Guide | GitHub | Quit", 2},
 		{"only mounts", state{running: []Item{mounts}},
 			"Open | - | Mounts (1) ▸ | - | Guide | GitHub | Quit", -1},
 		{"only serves", state{running: []Item{serves}},
 			"Open | - | Serves (2) ▸ | - | Guide | GitHub | Quit", -1},
 		{"mounts and serves", state{running: []Item{mounts, serves}},
 			"Open | - | Mounts (1) ▸ | Serves (2) ▸ | - | Guide | GitHub | Quit", -1},
-		{"all three", state{transfers: history, running: []Item{mounts, serves}},
-			"Open | - | History (2 running · 27%) | Mounts (1) ▸ | Serves (2) ▸ | - | Guide | GitHub | Quit", 2},
+		{"all three", all,
+			"Open | - | History (2 running · 27%) ▸ | Mounts (1) ▸ | Serves (2) ▸ | - | Guide | GitHub | Quit", 2},
 	} {
 		items, at := layout(c.state, Actions{})
 		got := render(items)
@@ -61,7 +66,8 @@ func TestLayout(t *testing.T) {
 				t.Errorf("%s: %q is disabled", c.name, it.Label)
 			}
 			if it.Label == mounts.Label && render(it.Children) != render(mounts.Children) ||
-				it.Label == serves.Label && render(it.Children) != render(serves.Children) {
+				it.Label == serves.Label && render(it.Children) != render(serves.Children) ||
+				it.Label == transfers.history && render(it.Children) != "Copy gdrive:Photos → /Users/me/Photos · 27% | Sync /Users/me/Documents → s3:backup | - | Open History" {
 				t.Errorf("%s: %q has %s", c.name, it.Label, render(it.Children))
 			}
 		}
@@ -77,17 +83,22 @@ func TestLayoutActions(t *testing.T) {
 		GitHub:       func() { ran = append(ran, "github") },
 		Quit:         func() { ran = append(ran, "quit") },
 	}
-	click := func(items []Item) string {
-		ran = nil
+	var press func(items []Item)
+	press = func(items []Item) {
 		for _, it := range items {
 			if it.OnClick != nil {
 				it.OnClick()
 			}
+			press(it.Children)
 		}
+	}
+	click := func(items []Item) string {
+		ran = nil
+		press(items)
 		return strings.Join(ran, ",")
 	}
-	items, _ := layout(state{transfers: "History (1 running)"}, a)
-	if got := click(items); got != "open,/history,/guides,github,quit" {
+	items, _ := layout(transfers, a)
+	if got := click(items); got != "open,/history?id=1764000000000-a1b2c3,/history?id=1764000000001-d4e5f6,/history,/guides,github,quit" {
 		t.Errorf("the items ran %s", got)
 	}
 	a.Open = nil
@@ -105,11 +116,11 @@ func TestDot(t *testing.T) {
 		{state{}, false},
 		{state{running: []Item{mounts}}, false},
 		{state{running: []Item{mounts, serves}}, false},
-		{state{transfers: "History (1 running)"}, true},
-		{state{transfers: "History (2 running · 27%)", running: []Item{mounts, serves}}, true},
+		{state{transfers: []Transfer{{ID: "1764000000000-a1b2c3"}}}, true},
+		{state{transfers: transfers.transfers, running: []Item{mounts, serves}}, true},
 	} {
 		if got := c.state.dot(); got != c.want {
-			t.Errorf("transfers %q, %d running items: dot %v, want %v", c.state.transfers, len(c.state.running), got, c.want)
+			t.Errorf("%d transfers, %d running items: dot %v, want %v", len(c.state.transfers), len(c.state.running), got, c.want)
 		}
 	}
 }

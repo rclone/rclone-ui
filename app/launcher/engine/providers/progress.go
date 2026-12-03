@@ -10,7 +10,7 @@ import (
 	"github.com/rclone/rclone-ui/core/i18n"
 )
 
-func progressLine(p corestate.Sum) string {
+func ProgressLine(p corestate.Sum) string {
 	var parts []string
 	if p.Pct >= 0 {
 		parts = append(parts, fmt.Sprintf("%d%%", p.Pct))

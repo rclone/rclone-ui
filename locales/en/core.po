@@ -1931,6 +1931,7 @@ msgid "Open Guides"
 msgstr ""
 
 #: app/launcher/engine/providers/common.go
+#: app/tray/tray.go
 msgid "Open History"
 msgstr ""
 

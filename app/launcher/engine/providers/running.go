@@ -159,13 +159,13 @@ func transferRunResults(q engine.Query, d *engine.Data) []engine.Result {
 			live = append(live, t.Live)
 		}
 	}
-	progress := progressLine(corestate.SumProgress(live))
+	progress := ProgressLine(corestate.SumProgress(live))
 	queued := len(ts) - running
 	title := i18n.MN("%d Transfer", "%d Transfers", len(ts), len(ts))
 	var subtitle string
 	switch {
 	case len(ts) == 1:
-		title = transferTitle(ts[0])
+		title = TransferTitle(ts[0])
 		// i18n: The state of a transfer that waits for its turn.
 		subtitle = i18n.T("Queued")
 		if running == 1 {
@@ -203,7 +203,7 @@ func transferRunResults(q engine.Query, d *engine.Data) []engine.Result {
 	}
 }
 
-func transferTitle(t transfers.Transfer) i18n.Text {
+func TransferTitle(t transfers.Transfer) i18n.Text {
 	paths := transferPaths(t)
 	if paths == "" {
 		return operationName(t.Operation)
@@ -270,7 +270,7 @@ func stopTransfers(ts []transfers.Transfer) stopAction {
 	if n == 1 {
 		name = i18n.M("Stop Transfer")
 		// i18n: %s is a transfer, such as "Copy gdrive:Photos → /Users/me/Photos".
-		question = i18n.T("Stop %s?", transferTitle(ts[0]))
+		question = i18n.T("Stop %s?", TransferTitle(ts[0]))
 	}
 	return stopAction{title: name, Action: engine.Action{ID: "stop", Name: name.Local(), Icon: icons.Stop, Stay: true, Confirm: question,
 		Run: func(ctx context.Context, env engine.Env) error {
