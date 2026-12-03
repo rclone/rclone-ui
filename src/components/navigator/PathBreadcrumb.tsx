@@ -23,9 +23,11 @@ import {
     type KeyboardEvent as ReactKeyboardEvent,
     useCallback,
     useEffect,
+    useLayoutEffect,
     useRef,
     useState,
 } from 'react'
+import { flushSync } from 'react-dom'
 import {
     configNameOf,
     currentHost,
@@ -47,6 +49,34 @@ const CRUMB = cn(
     'transition-colors duration-100 hover:bg-default-100 dark:hover:bg-default-100/70',
     'focus-visible:ring-2 focus-visible:ring-primary'
 )
+
+/**
+ * How many of the first folders go into the menu. The rest of the path then fits in the room:
+ * the last folder, and before it as many folders as fit in full.
+ */
+function foldedCount({
+    room,
+    root,
+    menu,
+    folders,
+}: {
+    room: number
+    root: number
+    menu: number
+    folders: number[]
+}): number {
+    const whole = folders.reduce((sum, width) => sum + width, root)
+    if (folders.length < 2 || whole <= room) return 0
+    let shown = 1
+    let used = root + menu + folders[folders.length - 1]
+    while (shown < folders.length - 1) {
+        const next = folders[folders.length - 1 - shown]
+        if (used + next > room) break
+        used += next
+        shown += 1
+    }
+    return folders.length - shown
+}
 
 function Chevron() {
     return (
@@ -78,24 +108,31 @@ export default function PathBreadcrumb({
     const inputRef = useRef<HTMLInputElement>(null)
 
     const crumbs = useRef<HTMLDivElement>(null)
-    const peek = usePeek()
-    const [fullPathRoom, setFullPathRoom] = useState<number | null>(null)
-    useEffect(() => {
-        const cut = (el: Element) =>
-            el.getClientRects().length === 0 || el.scrollWidth > el.clientWidth
-        const all = [
-            ...(crumbs.current?.querySelectorAll('[data-crumb], [data-crumb] .truncate') ?? []),
-        ]
-        let right = window.innerWidth
-        for (let el = crumbs.current?.parentElement; el; el = el.parentElement) {
-            if (getComputedStyle(el).overflowX !== 'visible') {
-                right = Math.min(right, el.getBoundingClientRect().right)
-                break
-            }
-        }
-        const left = crumbs.current?.getBoundingClientRect().left ?? 0
-        setFullPathRoom(peek && !isInputMode && all.some(cut) ? right - left - 8 : null)
-    }, [peek, isInputMode])
+    const trail = useRef<HTMLElement>(null)
+    const ruler = useRef<HTMLDivElement>(null)
+    const [folded, setFolded] = useState(0)
+    // The ruler holds the root, the menu button and each folder at its natural width.
+    const fit = useCallback(() => {
+        const room = trail.current
+        const full = ruler.current
+        if (!room || !full) return
+        const [root, menu, ...folders] = [...full.children].map(
+            (el) => el.getBoundingClientRect().width
+        )
+        setFolded(foldedCount({ room: room.getBoundingClientRect().width, root, menu, folders }))
+    }, [])
+    // After every render, because a new path can change the folders but not the ruler's width.
+    useLayoutEffect(fit)
+    // flushSync applies the new fit before the browser paints, so folders never look squeezed.
+    useLayoutEffect(() => {
+        const room = trail.current
+        const full = ruler.current
+        if (isInputMode || !room || !full) return
+        const observer = new ResizeObserver(() => flushSync(fit))
+        observer.observe(room)
+        observer.observe(full)
+        return () => observer.disconnect()
+    }, [isInputMode, fit])
 
     const configName = remote ? configNameOf(remote) : null
     const remoteType = useRemotes().remotes.find((candidate) => candidate.name === configName)?.type
@@ -108,6 +145,24 @@ export default function PathBreadcrumb({
             : absolute
               ? ['/', ...getPathSegments(path)]
               : getPathSegments(path)
+    const fold = segments.length > 1 ? Math.min(folded, segments.length - 1) : 0
+
+    const peek = usePeek()
+    const [fullPathRoom, setFullPathRoom] = useState<number | null>(null)
+    useEffect(() => {
+        const cut = [...(trail.current?.querySelectorAll('[data-crumb] .truncate') ?? [])].some(
+            (el) => el.scrollWidth > el.clientWidth
+        )
+        let right = window.innerWidth
+        for (let el = crumbs.current?.parentElement; el; el = el.parentElement) {
+            if (getComputedStyle(el).overflowX !== 'visible') {
+                right = Math.min(right, el.getBoundingClientRect().right)
+                break
+            }
+        }
+        const left = crumbs.current?.getBoundingClientRect().left ?? 0
+        setFullPathRoom(peek && !isInputMode && (fold > 0 || cut) ? right - left - 8 : null)
+    }, [peek, isInputMode, fold])
 
     const handleSegmentClick = useCallback(
         (index: number) => {
@@ -195,6 +250,67 @@ export default function PathBreadcrumb({
               : remote
     const atRoot = segments.length === 0
 
+    const root = isReadOnly ? (
+        <span className="flex items-center h-7 gap-1.5 px-2 font-semibold text-[13px] shrink-0">
+            {renderRemoteIcon()}
+            {remoteLabel}
+        </span>
+    ) : (
+        <button
+            type="button"
+            title={remoteLabel ?? undefined}
+            className={cn(
+                CRUMB,
+                'shrink-0',
+                atRoot ? 'font-semibold' : 'font-medium text-default-600'
+            )}
+            onClick={() => handleSegmentClick(-1)}
+            aria-current={atRoot ? 'location' : undefined}
+        >
+            {renderRemoteIcon()}
+            <span className={cn('truncate max-w-40', !atRoot && '@max-lg:hidden')}>
+                {remoteLabel}
+            </span>
+        </button>
+    )
+
+    const more = (
+        <button
+            type="button"
+            aria-label={t`Folders above`}
+            className={cn(CRUMB, 'text-default-500 px-1.5')}
+        >
+            <MoreHorizontalCircleIcon className="size-4" />
+        </button>
+    )
+
+    const crumb = (segment: string, index: number) => {
+        const isLast = index === segments.length - 1
+        return (
+            <span
+                key={`${segment}-${index}`}
+                data-crumb={true}
+                className="flex items-center min-w-0"
+            >
+                <Chevron />
+                <button
+                    type="button"
+                    title={segment}
+                    className={cn(
+                        CRUMB,
+                        isLast
+                            ? 'font-semibold text-foreground'
+                            : 'text-default-500 hover:text-foreground'
+                    )}
+                    onClick={() => handleSegmentClick(index)}
+                    aria-current={isLast ? 'location' : undefined}
+                >
+                    <span className="truncate">{segment}</span>
+                </button>
+            </span>
+        )
+    }
+
     return (
         <div
             ref={crumbs}
@@ -232,110 +348,60 @@ export default function PathBreadcrumb({
                     spellCheck="false"
                 />
             ) : (
-                <nav aria-label={t`Path`} className="flex items-center flex-1 min-w-0">
-                    {isReadOnly ? (
-                        <span className="flex items-center h-7 gap-1.5 px-2 font-semibold text-[13px] shrink-0">
-                            {renderRemoteIcon()}
-                            {remoteLabel}
-                        </span>
-                    ) : (
-                        <button
-                            type="button"
-                            title={remoteLabel ?? undefined}
-                            className={cn(
-                                CRUMB,
-                                'shrink-0',
-                                atRoot ? 'font-semibold' : 'font-medium text-default-600'
-                            )}
-                            onClick={() => handleSegmentClick(-1)}
-                            aria-current={atRoot ? 'location' : undefined}
-                        >
-                            {renderRemoteIcon()}
-                            <span className={cn('truncate max-w-40', !atRoot && '@max-lg:hidden')}>
-                                {remoteLabel}
-                            </span>
-                        </button>
-                    )}
-
-                    {segments.length > 1 && (
-                        <span
-                            className={cn(
-                                'items-center hidden shrink-0',
-                                segments.length > 2 ? '@max-2xl:flex' : '@max-lg:flex'
-                            )}
-                        >
-                            <Chevron />
-                            <Dropdown placement="bottom-start">
-                                <DropdownTrigger>
-                                    <button
-                                        type="button"
-                                        aria-label={t`Folders above`}
-                                        className={cn(CRUMB, 'text-default-500 px-1.5')}
-                                    >
-                                        <MoreHorizontalCircleIcon className="size-4" />
-                                    </button>
-                                </DropdownTrigger>
-                                <DropdownMenu
-                                    aria-label={t`Folders above`}
-                                    onAction={(key) => handleSegmentClick(Number(key))}
-                                    items={segments
-                                        .slice(0, -1)
-                                        .map((segment, index) => ({ key: index, segment }))}
-                                >
-                                    {({ key, segment }) => (
-                                        <DropdownItem
-                                            key={key}
-                                            textValue={segment}
-                                            startContent={
-                                                <FolderIcon
-                                                    variant="filled"
-                                                    className="size-4 text-sky-500"
-                                                    style={{ marginLeft: Math.min(key, 6) * 8 }}
-                                                />
-                                            }
-                                        >
-                                            {segment}
-                                        </DropdownItem>
-                                    )}
-                                </DropdownMenu>
-                            </Dropdown>
-                        </span>
-                    )}
-
-                    {segments.map((segment, index) => {
-                        const isLast = index === segments.length - 1
-                        return (
-                            <span
-                                key={`${segment}-${index}`}
-                                data-crumb={true}
-                                className={cn(
-                                    'flex items-center',
-                                    isLast
-                                        ? 'min-w-0 shrink-[0.2]'
-                                        : index === segments.length - 2
-                                          ? 'min-w-9 @max-lg:hidden'
-                                          : 'min-w-9 @max-2xl:hidden'
-                                )}
-                            >
+                <>
+                    <nav
+                        ref={trail}
+                        aria-label={t`Path`}
+                        className="flex items-center flex-1 min-w-0"
+                    >
+                        {root}
+                        {fold > 0 && (
+                            <span className="flex items-center shrink-0">
                                 <Chevron />
-                                <button
-                                    type="button"
-                                    title={segment}
-                                    className={cn(
-                                        CRUMB,
-                                        isLast
-                                            ? 'font-semibold text-foreground'
-                                            : 'text-default-500 hover:text-foreground'
-                                    )}
-                                    onClick={() => handleSegmentClick(index)}
-                                    aria-current={isLast ? 'location' : undefined}
-                                >
-                                    <span className="truncate">{segment}</span>
-                                </button>
+                                <Dropdown placement="bottom-start">
+                                    <DropdownTrigger>{more}</DropdownTrigger>
+                                    <DropdownMenu
+                                        aria-label={t`Folders above`}
+                                        onAction={(key) => handleSegmentClick(Number(key))}
+                                        items={segments
+                                            .slice(0, fold)
+                                            .map((segment, index) => ({ key: index, segment }))}
+                                    >
+                                        {({ key, segment }) => (
+                                            <DropdownItem
+                                                key={key}
+                                                textValue={segment}
+                                                startContent={
+                                                    <FolderIcon
+                                                        variant="filled"
+                                                        className="size-4 text-sky-500"
+                                                        style={{ marginLeft: Math.min(key, 6) * 8 }}
+                                                    />
+                                                }
+                                            >
+                                                {segment}
+                                            </DropdownItem>
+                                        )}
+                                    </DropdownMenu>
+                                </Dropdown>
                             </span>
-                        )
-                    })}
-                </nav>
+                        )}
+                        {segments.map(crumb).slice(fold)}
+                    </nav>
+                    <div
+                        aria-hidden={true}
+                        className="absolute inset-0 invisible overflow-hidden pointer-events-none"
+                    >
+                        <div ref={ruler} className="flex items-center w-max">
+                            {root}
+                            <span className="flex items-center shrink-0">
+                                <Chevron />
+                                {more}
+                            </span>
+                            {segments.map(crumb)}
+                        </div>
+                    </div>
+                </>
             )}
 
             {!isReadOnly && (
