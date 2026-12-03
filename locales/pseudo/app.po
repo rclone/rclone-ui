@@ -3656,6 +3656,12 @@ msgstr ""
 msgid "Full"
 msgstr ""
 
+#. A remote with no space left.
+#: src/pages/Remotes/RemoteCard.tsx
+msgctxt "storage"
+msgid "Full"
+msgstr ""
+
 #: src/pages/Guides/guides.ts
 msgid "gallery"
 msgstr ""

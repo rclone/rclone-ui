@@ -363,12 +363,18 @@ function StorageMeter({
                 label={t`Storage used on ${remote}`}
             />
             <span className={cn(full ? 'text-danger' : 'text-default-500')}>
-                {full
+                {usage.free === 0
                     ? t({
-                          message: `Almost full, ${free} free`,
-                          comment: 'The space left on a remote that is nearly full.',
+                          message: 'Full',
+                          context: 'storage',
+                          comment: 'A remote with no space left.',
                       })
-                    : spaceFree(free)}
+                    : full
+                      ? t({
+                            message: `Almost full, ${free} free`,
+                            comment: 'The space left on a remote that is nearly full.',
+                        })
+                      : spaceFree(free)}
             </span>
         </div>
     )

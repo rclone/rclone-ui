@@ -240,7 +240,7 @@ func ask(ctx context.Context, name string) (health HealthResult, answered bool) 
 		health = HealthResult{State: HealthOK}
 		if about := f.Features().About; about != nil {
 			if u, err := about(ctx); err == nil {
-				health.About = u
+				health.About = clampFree(u)
 			}
 		}
 		return nil
@@ -253,4 +253,24 @@ func ask(ctx context.Context, name string) (health HealthResult, answered bool) 
 		return faulty(listErr, errs.Errorf("Cannot list: %s", rclone.ErrorOf(listErr)))
 	}
 	return health, true
+}
+
+// clampFree fixes the free space that some backends report for an account over its quota. A free
+// space below 0 becomes 0. One above the total comes from unsigned math (Dropbox, Mega) and becomes
+// total - used. Free isn't worked out as total - used otherwise: on Google Drive, used counts only
+// Drive files, while the quota also counts Gmail and Photos.
+func clampFree(u *Quota) *Quota {
+	if u == nil || u.Free == nil {
+		return u
+	}
+	free := max(*u.Free, 0)
+	if u.Total != nil && *u.Total > 0 && free > *u.Total {
+		var used int64
+		if u.Used != nil {
+			used = *u.Used
+		}
+		free = max(0, *u.Total-used)
+	}
+	u.Free = &free
+	return u
 }
