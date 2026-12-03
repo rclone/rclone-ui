@@ -299,7 +299,7 @@ function UsageRowView({
             onClick={() => (item.isDir ? onOpen(item) : onPick(item))}
             className={cn(
                 COLUMNS,
-                'group/row h-10 px-3 rounded-lg text-[13px] select-none',
+                'group/row h-10 px-3 rounded-lg text-[13px] select-none no-window-drag',
                 item.isDir && 'cursor-pointer',
                 highlighted ? 'bg-primary/10' : 'hover:bg-default-100/70'
             )}

@@ -249,7 +249,7 @@ export default function TransfersBar({
             className={cn('mx-2 mb-2 overflow-hidden shrink-0', SURFACE)}
         >
             <div
-                className="flex items-center h-12 gap-2 pl-2 pr-2 cursor-pointer select-none"
+                className="flex items-center h-12 gap-2 pl-2 pr-2 cursor-pointer select-none no-window-drag"
                 onClick={toggleExpanded}
             >
                 <div className="flex items-center gap-0.5 shrink-0">

@@ -99,7 +99,7 @@ function ThemeProvider({ children }: { children: React.ReactNode }) {
             {titleStrip && (
                 <div
                     aria-hidden={true}
-                    className={`fixed inset-x-0 top-0 z-40 h-7 pointer-events-none bg-background dark:bg-[#121212] ${wash}`}
+                    className={`fixed inset-x-0 top-0 z-40 h-7 bg-background dark:bg-[#121212] ${wash}`}
                 />
             )}
             {children}
@@ -110,6 +110,11 @@ function ThemeProvider({ children }: { children: React.ReactNode }) {
 const title = routeOf(window.location.pathname).def?.look?.title
 if (title && title !== currentWindow.name()) {
     currentWindow.setTitle(title).catch(() => undefined)
+}
+
+// Not in bare windows: the Launcher sets its own drag areas, and Startup stays where it opens.
+if (platform() === 'macos' && routeOf(window.location.pathname).def?.frame !== 'bare') {
+    document.documentElement.classList.add('window-drag')
 }
 
 function FollowsLanguage() {

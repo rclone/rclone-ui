@@ -134,6 +134,47 @@ html {
     overscroll-behavior: none;
 }
 
+/* On macOS, a press on anything that is not a control moves the window (main.tsx adds
+   window-drag). Wails reads --wails-draggable, which inherits, so the content of a control does not
+   move the window either. Add no-window-drag to a clickable element that has no control tag or role. */
+.window-drag {
+    --wails-draggable: drag;
+}
+
+.window-drag
+    :is(
+        a,
+        button,
+        input,
+        select,
+        textarea,
+        label,
+        summary,
+        [contenteditable]:not([contenteditable="false"]),
+        [tabindex]:not([tabindex="-1"]),
+        [draggable="true"],
+        [role="button"],
+        [role="link"],
+        [role="menuitem"],
+        [role="menuitemcheckbox"],
+        [role="menuitemradio"],
+        [role="tab"],
+        [role="checkbox"],
+        [role="radio"],
+        [role="switch"],
+        [role="option"],
+        [role="slider"],
+        [role="spinbutton"],
+        [role="separator"],
+        [role="listbox"],
+        [role="tablist"],
+        [data-slot="input-wrapper"],
+        .select-text,
+        .no-window-drag
+    ) {
+    --wails-draggable: no-drag;
+}
+
 /* A window's tone (--tone, as RGB channels) washing down from its top left, behind its content.
    main.tsx sets it from the window's look (WINDOWS in src/routes.ts). */
 .tone-wash {
