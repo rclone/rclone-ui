@@ -1538,7 +1538,6 @@ msgid "Hide Others"
 msgstr "Ocultar otros"
 
 #: app/launcher/engine/providers/navigation.go
-#: app/tray/details.go
 #: app/windows/titles.go
 msgid "History"
 msgstr "Historial"
@@ -3239,8 +3238,6 @@ msgid "Transfer started"
 msgstr "Transferencia iniciada"
 
 #. A group of notification events, in the Notifications window.
-#: app/tray/tray.go
-#: app/traydetails.go
 #: core/notifications/catalog.go
 msgid "Transfers"
 msgstr "Transferencias"
