@@ -88,6 +88,11 @@ export function isProduction(): boolean {
     return flag('production', false)
 }
 
+/** The major version of macOS, such as 26. It is 0 on other systems. */
+export function macosMajor(): number {
+    return flag('macosMajor', 0)
+}
+
 /**
  * The app's language for this system: the first of the user's languages that the app has, or
  * English (core/i18n's System). It applies while the language setting is empty.

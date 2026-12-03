@@ -32,6 +32,7 @@ import { reportError } from '../../../lib/errors'
 import { formatBytes } from '../../../lib/format'
 import { baseName, configNameOf } from '../../../lib/paths'
 import { hasFeature, useFsInfo, useRemoteHealth } from '../../../lib/remotes'
+import { macosMajor } from '../../../lib/shell'
 import { IconTile } from '../look/IconTile'
 import { SURFACE } from '../look/Panel'
 import { StatusDot } from '../look/Status'
@@ -40,6 +41,7 @@ import { TIP } from '../look/tip'
 import { landsOnItself } from './drops'
 import FileList, { type EmptyListing, ROW_GRID, ROWS_MIN_WIDTH } from './FileList'
 import { useToggleFavorite } from './favorites'
+import { NOTCH } from './notch'
 import PanelToolbar, {
     BackButton,
     RefreshButton,
@@ -490,6 +492,8 @@ const FilePanel = forwardRef<
             ? baseName(nav.cwd) || nav.cwd
             : baseName(nav.cwd) || configNameOf(nav.selectedRemote ?? '')
 
+    const notched = sidebarPosition === 'left' && macosMajor() >= 26
+
     const sidebar = (
         <RemoteSidebar
             position={sidebarPosition}
@@ -503,7 +507,7 @@ const FilePanel = forwardRef<
 
     return (
         <div
-            className={cn('flex flex-row w-full h-full gap-2 p-2', className)}
+            className={cn('relative flex flex-row w-full h-full gap-2 p-2', className)}
             onDrop={handleDrop}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
@@ -519,6 +523,7 @@ const FilePanel = forwardRef<
                         '--file-columns-compact': columns.compactTemplate,
                         '--rows-min': columns.rowMinWidth,
                         '--rows-min-compact': columns.compactMinWidth,
+                        clipPath: notched ? NOTCH.clip : undefined,
                     } as CSSProperties
                 }
                 className={cn(
@@ -526,10 +531,16 @@ const FilePanel = forwardRef<
                     SURFACE,
                     'transition-[box-shadow] duration-150',
                     isFocused &&
-                        'shadow-[0_0_0_1px_rgb(0_111_238/0.45),0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-6px_rgb(0_111_238/0.18)] dark:shadow-[0_0_0_1px_rgb(56_189_248/0.4),0_8px_24px_-6px_rgb(0_0_0/0.6)]'
+                        'shadow-[0_0_0_1px_rgb(0_111_238/0.45),0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-6px_rgb(0_111_238/0.18)] dark:shadow-[0_0_0_1px_rgb(56_189_248/0.4),0_8px_24px_-6px_rgb(0_0_0/0.6)]',
+                    notched && 'rounded-tl-none'
                 )}
             >
-                <header className="flex items-center gap-1 px-2 border-b h-11 shrink-0 border-divider">
+                <header
+                    className={cn(
+                        'flex items-center gap-1 px-2 border-b h-11 shrink-0 border-divider',
+                        notched && 'pl-3'
+                    )}
+                >
                     {inHeader && showControls && (
                         <>
                             <BackButton
@@ -732,6 +743,26 @@ const FilePanel = forwardRef<
 
                 {dropState !== 'none' && <DropHint state={dropState} folder={folderName} />}
             </section>
+
+            {notched && (
+                <svg
+                    aria-hidden={true}
+                    style={NOTCH.corner}
+                    className="absolute overflow-visible pointer-events-none size-px"
+                >
+                    <path
+                        d={NOTCH.ring}
+                        fill="none"
+                        strokeWidth={1}
+                        className={cn(
+                            'transition-[stroke] duration-150',
+                            isFocused
+                                ? 'stroke-[rgb(0_111_238/0.45)] dark:stroke-[rgb(56_189_248/0.4)]'
+                                : 'stroke-black/6 dark:stroke-white/7'
+                        )}
+                    />
+                </svg>
+            )}
 
             {sidebarPosition === 'right' && sidebar}
 

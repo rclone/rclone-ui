@@ -544,6 +544,7 @@ func (u *ui) flags() map[string]any {
 		"defaultShortcut": launcher.DefaultShortcut,
 		"systemLanguage":  i18n.System(),
 		"languages":       i18n.Languages(),
+		"macosMajor":      macOSMajor(),
 	}
 }
 
