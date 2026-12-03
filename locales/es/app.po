@@ -3662,7 +3662,7 @@ msgstr "Completa"
 #: src/pages/Remotes/RemoteCard.tsx
 msgctxt "storage"
 msgid "Full"
-msgstr "Llena"
+msgstr "Lleno"
 
 #: src/pages/Guides/guides.ts
 msgid "gallery"
