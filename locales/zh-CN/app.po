@@ -3658,6 +3658,12 @@ msgstr "来自模板库"
 msgid "Full"
 msgstr "完整"
 
+#. A remote with no space left.
+#: src/pages/Remotes/RemoteCard.tsx
+msgctxt "storage"
+msgid "Full"
+msgstr "已满"
+
 #: src/pages/Guides/guides.ts
 msgid "gallery"
 msgstr "模板库"

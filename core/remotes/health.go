@@ -240,7 +240,7 @@ func ask(ctx context.Context, name string) (health HealthResult, answered bool) 
 		health = HealthResult{State: HealthOK}
 		if about := f.Features().About; about != nil {
 			if u, err := about(ctx); err == nil {
-				health.About = u
+				health.About = correctQuota(u)
 			}
 		}
 		return nil
@@ -253,4 +253,35 @@ func ask(ctx context.Context, name string) (health HealthResult, answered bool) 
 		return faulty(listErr, errs.Errorf("Cannot list: %s", rclone.ErrorOf(listErr)))
 	}
 	return health, true
+}
+
+// correctQuota corrects the quota that some backends report:
+//   - Google Drive reports Gmail and Photos as other usage. They take space from the same quota,
+//     so they count as used.
+//   - Free space below 0 becomes 0.
+//   - Free space above the total comes from unsigned math (Dropbox, Mega). It becomes
+//     total - used.
+//
+// Free space isn't total - used in general, because a local disk keeps some space for root.
+func correctQuota(u *Quota) *Quota {
+	if u == nil {
+		return nil
+	}
+	if u.Used != nil && u.Other != nil {
+		used := *u.Used + *u.Other
+		u.Used = &used
+	}
+	if u.Free == nil {
+		return u
+	}
+	free := max(*u.Free, 0)
+	if u.Total != nil && *u.Total > 0 && free > *u.Total {
+		var used int64
+		if u.Used != nil {
+			used = *u.Used
+		}
+		free = max(0, *u.Total-used)
+	}
+	u.Free = &free
+	return u
 }
