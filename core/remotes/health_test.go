@@ -39,7 +39,7 @@ func init() {
 				return nil, err
 			}
 			q := &quotaFs{Fs: f}
-			for key, field := range map[string]**int64{"total": &q.usage.Total, "used": &q.usage.Used, "free": &q.usage.Free} {
+			for key, field := range map[string]**int64{"total": &q.usage.Total, "used": &q.usage.Used, "other": &q.usage.Other, "free": &q.usage.Free} {
 				if v, ok := m.Get(key); ok {
 					n, err := strconv.ParseInt(v, 10, 64)
 					if err != nil {
@@ -62,6 +62,9 @@ func TestHealthQuota(t *testing.T) {
 		// Dropbox and Mega subtract unsigned numbers, and rclone caps the result at the int64 maximum.
 		"dropbox": {"total = 200\nused = 400\nfree = 9223372036854775807", 400, 0},
 		"box":     {"total = 200\nused = 400\nfree = -200", 400, 0},
+		// Google Drive reports Gmail and Photos as other usage, which takes space from the same quota.
+		"drive":     {"total = 150\nused = 30\nother = 100\nfree = 20", 130, 20},
+		"drivefull": {"total = 150\nused = 30\nother = 130\nfree = -10", 160, 0},
 		// A local disk keeps some space for root, so its free space is less than total - used.
 		"local": {"total = 100\nused = 40\nfree = 50", 40, 50},
 	}

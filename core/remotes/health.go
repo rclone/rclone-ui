@@ -240,7 +240,7 @@ func ask(ctx context.Context, name string) (health HealthResult, answered bool) 
 		health = HealthResult{State: HealthOK}
 		if about := f.Features().About; about != nil {
 			if u, err := about(ctx); err == nil {
-				health.About = clampFree(u)
+				health.About = correctQuota(u)
 			}
 		}
 		return nil
@@ -255,12 +255,23 @@ func ask(ctx context.Context, name string) (health HealthResult, answered bool) 
 	return health, true
 }
 
-// clampFree fixes the free space that some backends report for an account over its quota. A free
-// space below 0 becomes 0. One above the total comes from unsigned math (Dropbox, Mega) and becomes
-// total - used. Free isn't worked out as total - used otherwise: on Google Drive, used counts only
-// Drive files, while the quota also counts Gmail and Photos.
-func clampFree(u *Quota) *Quota {
-	if u == nil || u.Free == nil {
+// correctQuota corrects the quota that some backends report:
+//   - Google Drive reports Gmail and Photos as other usage. They take space from the same quota,
+//     so they count as used.
+//   - Free space below 0 becomes 0.
+//   - Free space above the total comes from unsigned math (Dropbox, Mega). It becomes
+//     total - used.
+//
+// Free space isn't total - used in general, because a local disk keeps some space for root.
+func correctQuota(u *Quota) *Quota {
+	if u == nil {
+		return nil
+	}
+	if u.Used != nil && u.Other != nil {
+		used := *u.Used + *u.Other
+		u.Used = &used
+	}
+	if u.Free == nil {
 		return u
 	}
 	free := max(*u.Free, 0)
