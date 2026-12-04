@@ -206,6 +206,9 @@ func (u *ui) setup() error {
 	slog.SetDefault(slog.New(telemetry.TapPanics(l.Handler(), u.apis.Panic)))
 	u.log = logs.Logger(logs.CompUI, "")
 	u.log.Info("starting", "version", version.App, "os", runtime.GOOS, "arch", runtime.GOARCH, "production", u.production)
+	if x11ForOldGTK() {
+		u.log.Info("GTK is too old for this Wayland compositor, so the app uses X11")
+	}
 
 	exe, err := platform.Executable()
 	if err != nil {
