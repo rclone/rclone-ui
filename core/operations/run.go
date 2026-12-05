@@ -8,6 +8,7 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"sync"
 	"time"
 
@@ -216,6 +217,44 @@ func open(ctx context.Context, path string, set func(name string)) (fs.Fs, error
 	return f, nil
 }
 
+// An operating system keeps these folders at the top of a drive: the Spotlight index, trash, file
+// events, document versions and temporary items of macOS, the trash and restore points of Windows,
+// and the folder that fsck fills on Linux. They aren't the user's files. rclone can't read most of
+// them, and counts an error for each one, so a sync to or from the drive deletes nothing. A sync to
+// the drive deletes the ones that it can read.
+var systemFolders = []string{
+	".Spotlight-V100", ".Trashes", ".fseventsd", ".DocumentRevisions-V100", ".TemporaryItems",
+	"$RECYCLE.BIN", "System Volume Information", "lost+found",
+}
+
+// A filter makes rclone move a folder file by file, so a step gets rules only for the system
+// folders that are there.
+func leaveOutSystemFolders(ctx context.Context, fses ...fs.Fs) (context.Context, error) {
+	var rules []string
+	for _, f := range fses {
+		if f == nil || !f.Features().IsLocal {
+			continue
+		}
+		for _, name := range systemFolders {
+			rule := "- /" + name + "/**"
+			if _, err := f.NewObject(ctx, name); errors.Is(err, fs.ErrorIsDir) && !slices.Contains(rules, rule) {
+				rules = append(rules, rule)
+			}
+		}
+	}
+	if len(rules) == 0 {
+		return ctx, nil
+	}
+	// bisync makes its filter again from these options.
+	opt := filter.GetConfig(ctx).Opt
+	opt.FilterRule = append(rules, opt.FilterRule...)
+	fi, err := filter.NewFilter(&opt)
+	if err != nil {
+		return nil, err
+	}
+	return filter.ReplaceConfig(ctx, fi), nil
+}
+
 func (p Plan) runStep(ctx context.Context, i int, s Step, rec *Record) error {
 	var src, dst fs.Fs
 	if s.Src != "" {
@@ -232,6 +271,12 @@ func (p Plan) runStep(ctx context.Context, i int, s Step, rec *Record) error {
 		}
 		dst = f
 	}
+	if s.Folder() {
+		var err error
+		if ctx, err = leaveOutSystemFolders(ctx, src, dst); err != nil {
+			return err
+		}
+	}
 	switch s.Op {
 	case OpCopy:
 		return rcsync.CopyDir(ctx, dst, src, s.CreateEmptySrcDirs)
@@ -247,7 +292,13 @@ func (p Plan) runStep(ctx context.Context, i int, s Step, rec *Record) error {
 		removeEmptied(ctx, src)
 		return nil
 	case OpSync:
-		return rcsync.Sync(rcops.WithLogger(ctx, rec.syncLogger(i)), dst, src, s.CreateEmptySrcDirs)
+		err := rcsync.Sync(rcops.WithLogger(ctx, rec.syncLogger(i)), dst, src, s.CreateEmptySrcDirs)
+		// rclone only logs the errors that made it skip the deletes. The last one is added as text
+		// only, because errs.Of reads a canceled error anywhere in the chain as a cancel.
+		if last := accounting.Stats(ctx).GetLastError(); errors.Is(err, fs.ErrorNotDeleting) && last != nil {
+			err = fmt.Errorf("%w: %v", err, last)
+		}
+		return err
 	case OpBisync:
 		// sync/bisync is where rclone turns these parameters into bisync's options. It checks
 		// them, fills in defaults, and sets the dry run in both places that bisync reads it.
