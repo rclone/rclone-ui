@@ -41,12 +41,11 @@ export function toOptionValue(value: OptionValue, kind: Kind): FlagValue {
     return value
 }
 
+// An empty list is [], not "", so that its elements are typed as a list and not into one string.
 export function defaultValue(option: AvailableOption): OptionValue {
+    if (option.kind !== Kind.KindList) return option.defaultText
     const list: unknown = option.default
-    if (option.kind === Kind.KindList && Array.isArray(list) && list.length > 0) {
-        return list.map(String)
-    }
-    return option.defaultText
+    return Array.isArray(list) ? list.map(String) : []
 }
 
 export function buildSelectorPresets(option: AvailableOption): SelectorPreset[] {

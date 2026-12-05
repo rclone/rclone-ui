@@ -53,7 +53,7 @@ describe('defaultValue', () => {
         })
         expect(defaultValue(addr)).toEqual(['127.0.0.1:8080'])
         const exclude = Option.createFrom({ kind: Kind.KindList, default: null })
-        expect(defaultValue(exclude)).toBe('')
+        expect(defaultValue(exclude)).toEqual([])
         const size = Option.createFrom({ kind: Kind.KindSize, defaultText: '16Mi' })
         expect(defaultValue(size)).toBe('16Mi')
     })
