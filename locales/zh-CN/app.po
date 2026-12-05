@@ -610,8 +610,8 @@ msgstr "{unknown, plural, other {# 个文件大小未知，按空文件计算。
 msgid "{unread, plural, one {# folder couldn't be read, so its content isn't counted.} other {# folders couldn't be read, so their content isn't counted.}}"
 msgstr "{unread, plural, other {有 # 个文件夹无法读取，里面的内容没有计入。}}"
 
-#. A value in an option's menu, which is rclone's default.
-#: src/components/OptionGroupEditor.tsx
+#. A value of an option: the one that applies while the option is not set.
+#: src/components/optionWidgets.tsx
 msgid "{value} (default)"
 msgstr "{value}（默认）"
 
@@ -792,6 +792,14 @@ msgstr "面向 Unix 系统的网络文件系统。"
 msgid "A network folder is the easiest choice: it opens in Finder or Explorer and allows changes. The others suit particular clients, players and tools."
 msgstr "网络文件夹最简单：可以在访达或文件资源管理器中打开，也能修改文件。其他方式适合特定的客户端、播放器和工具。"
 
+#: src/components/optionWidgets.tsx
+msgid "A number without a unit is in KiB."
+msgstr "不带单位的数字按 KiB 计算。"
+
+#: src/components/optionWidgets.tsx
+msgid "A number without a unit is in seconds."
+msgstr "不带单位的数字按秒计算。"
+
 #: src/pages/Automounts/AutomountDrawer.tsx
 msgid "A path on a remote, and where it appears locally on your computer."
 msgstr "远程存储中的一个路径，以及它在你电脑上显示的位置。"
@@ -911,6 +919,10 @@ msgstr "监视中"
 msgid "add"
 msgstr "添加"
 
+#: src/components/optionWidgets.tsx
+msgid "Add"
+msgstr "添加"
+
 #: src/components/navigator/FileList.tsx
 msgid "Add {label} to favorites"
 msgstr "将“{label}”添加到收藏"
@@ -934,6 +946,10 @@ msgstr "请先在“远程存储”窗口中添加一个远程存储。"
 #: src/components/navigator/BatchRenameDrawer.tsx
 msgid "Add a sequential number: each name gets the next one, after the suffix."
 msgstr "添加序号：每个名称依次编号，序号放在后缀之后。"
+
+#: src/components/optionWidgets.tsx
+msgid "Add a value"
+msgstr "添加一个值"
 
 #: src/pages/Guides/guides.ts
 msgid "Add an automount"
@@ -5096,7 +5112,9 @@ msgstr "没有匹配的传输"
 
 #. An empty choice in a list of an option's values.
 #. An empty choice in a list of an option's values.
+#. An empty choice in a list of an option's values.
 #: src/components/DialogHost.tsx
+#: src/components/optionWidgets.tsx
 #: src/pages/Remotes/RemoteField.tsx
 msgid "No Value"
 msgstr "无"
@@ -5245,6 +5263,12 @@ msgstr "编号"
 msgid "of {all}"
 msgstr "共 {all} 个"
 
+#. After the name of an option that is turned off.
+#: src/components/OptionChip.tsx
+msgctxt "option value"
+msgid "off"
+msgstr "关闭"
+
 #. A cache mode of a mount: no cache.
 #: src/pages/Mount/CacheMode.tsx
 msgid "Off"
@@ -5280,6 +5304,12 @@ msgstr "确定"
 #: src/components/navigator/DiskUsageDrawer.tsx
 msgid "Old versions and the trash aren’t counted, so this can be less than what the provider reports."
 msgstr "旧版本和回收站不计入，所以结果可能比服务商显示的用量少。"
+
+#. After the name of an option that is turned on.
+#: src/components/OptionChip.tsx
+msgctxt "option value"
+msgid "on"
+msgstr "开启"
 
 #. Label of the field for the day of the week a schedule runs on.
 #: src/components/schedule/WhenField.tsx
@@ -6081,6 +6111,10 @@ msgstr "点击**启动服务**，然后点击**复制地址**分享出去。"
 msgid "Press **Templates** at the top right of the page, then **Save as template**, and name it."
 msgstr "点击页面右上角的**模板**，再点击**存为模板**，然后为它命名。"
 
+#: src/components/optionWidgets.tsx
+msgid "Press Enter to add it. Paste several lines to add each one."
+msgstr "按 Enter 添加。粘贴多行时，每行都会添加为一个值。"
+
 #: src/pages/Settings/LauncherGroup.tsx
 msgid "Press it in any app to open the launcher. To change it, select Record shortcut, then press the new keys with Command, Control or Option. Escape cancels."
 msgstr "在任意应用中按下此快捷键即可打开启动器。要更改它，请选择“录制快捷键”，然后配合 Command、Control 或 Option 按下新的按键。按 Escape 取消。"
@@ -6488,8 +6522,8 @@ msgid "Remotes are saved in rclone’s own config file, which the rclone command
 msgstr "远程存储保存在 rclone 自己的配置文件中，终端里的 rclone 命令也使用这个文件。窗口顶部的**配置文件**可以用密码给它加密。"
 
 #. Button: forgets the config's saved password.
-#. Menu item: takes the option out of the group.
-#: src/components/OptionGroupEditor.tsx
+#. Button: takes the option out of the group.
+#: src/components/OptionChip.tsx
 #: src/pages/Remotes/Config/ConfigPanel.tsx
 msgid "Remove"
 msgstr "移除"
@@ -6497,6 +6531,10 @@ msgstr "移除"
 #: src/pages/Settings/ProxyRows.tsx
 msgid "Remove {host}"
 msgstr "移除 {host}"
+
+#: src/components/optionWidgets.tsx
+msgid "Remove {item}"
+msgstr "移除 {item}"
 
 #: src/components/navigator/FileList.tsx
 msgid "Remove {label} from favorites"
@@ -8404,6 +8442,10 @@ msgstr "文件夹会保留，但会被清空。"
 msgid "The gallery has ready-made templates. You can also paste an rclone command under **Start from a command** when you add a template."
 msgstr "模板库里有现成的模板。添加模板时，也可以在**从命令开始**中粘贴一条 rclone 命令。"
 
+#: src/components/OptionChip.tsx
+msgid "The JSON has a value that can’t be shown here. A change replaces it."
+msgstr "JSON 中有一个无法在此显示的值。修改后会将其替换。"
+
 #: src/pages/Settings/AppearanceGroup.tsx
 msgid "The language for the app and notifications."
 msgstr "应用和通知所用的语言。"
@@ -9268,10 +9310,6 @@ msgstr "用户名"
 #: src/components/MetadataMapper.tsx
 msgid "Value"
 msgstr "值"
-
-#: src/components/OptionGroupEditor.tsx
-msgid "Values of {name}"
-msgstr "{name} 的取值"
 
 #: src/pages/Settings/AboutHeader.tsx
 msgid "Version"

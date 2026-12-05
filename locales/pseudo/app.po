@@ -608,8 +608,8 @@ msgstr ""
 msgid "{unread, plural, one {# folder couldn't be read, so its content isn't counted.} other {# folders couldn't be read, so their content isn't counted.}}"
 msgstr ""
 
-#. A value in an option's menu, which is rclone's default.
-#: src/components/OptionGroupEditor.tsx
+#. A value of an option: the one that applies while the option is not set.
+#: src/components/optionWidgets.tsx
 msgid "{value} (default)"
 msgstr ""
 
@@ -790,6 +790,14 @@ msgstr ""
 msgid "A network folder is the easiest choice: it opens in Finder or Explorer and allows changes. The others suit particular clients, players and tools."
 msgstr ""
 
+#: src/components/optionWidgets.tsx
+msgid "A number without a unit is in KiB."
+msgstr ""
+
+#: src/components/optionWidgets.tsx
+msgid "A number without a unit is in seconds."
+msgstr ""
+
 #: src/pages/Automounts/AutomountDrawer.tsx
 msgid "A path on a remote, and where it appears locally on your computer."
 msgstr ""
@@ -909,6 +917,10 @@ msgstr ""
 msgid "add"
 msgstr ""
 
+#: src/components/optionWidgets.tsx
+msgid "Add"
+msgstr ""
+
 #: src/components/navigator/FileList.tsx
 msgid "Add {label} to favorites"
 msgstr ""
@@ -931,6 +943,10 @@ msgstr ""
 
 #: src/components/navigator/BatchRenameDrawer.tsx
 msgid "Add a sequential number: each name gets the next one, after the suffix."
+msgstr ""
+
+#: src/components/optionWidgets.tsx
+msgid "Add a value"
 msgstr ""
 
 #: src/pages/Guides/guides.ts
@@ -5094,7 +5110,9 @@ msgstr ""
 
 #. An empty choice in a list of an option's values.
 #. An empty choice in a list of an option's values.
+#. An empty choice in a list of an option's values.
 #: src/components/DialogHost.tsx
+#: src/components/optionWidgets.tsx
 #: src/pages/Remotes/RemoteField.tsx
 msgid "No Value"
 msgstr ""
@@ -5243,6 +5261,12 @@ msgstr ""
 msgid "of {all}"
 msgstr ""
 
+#. After the name of an option that is turned off.
+#: src/components/OptionChip.tsx
+msgctxt "option value"
+msgid "off"
+msgstr ""
+
 #. A cache mode of a mount: no cache.
 #: src/pages/Mount/CacheMode.tsx
 msgid "Off"
@@ -5277,6 +5301,12 @@ msgstr ""
 
 #: src/components/navigator/DiskUsageDrawer.tsx
 msgid "Old versions and the trash aren’t counted, so this can be less than what the provider reports."
+msgstr ""
+
+#. After the name of an option that is turned on.
+#: src/components/OptionChip.tsx
+msgctxt "option value"
+msgid "on"
 msgstr ""
 
 #. Label of the field for the day of the week a schedule runs on.
@@ -6079,6 +6109,10 @@ msgstr ""
 msgid "Press **Templates** at the top right of the page, then **Save as template**, and name it."
 msgstr ""
 
+#: src/components/optionWidgets.tsx
+msgid "Press Enter to add it. Paste several lines to add each one."
+msgstr ""
+
 #: src/pages/Settings/LauncherGroup.tsx
 msgid "Press it in any app to open the launcher. To change it, select Record shortcut, then press the new keys with Command, Control or Option. Escape cancels."
 msgstr ""
@@ -6484,14 +6518,18 @@ msgid "Remotes are saved in rclone’s own config file, which the rclone command
 msgstr ""
 
 #. Button: forgets the config's saved password.
-#. Menu item: takes the option out of the group.
-#: src/components/OptionGroupEditor.tsx
+#. Button: takes the option out of the group.
+#: src/components/OptionChip.tsx
 #: src/pages/Remotes/Config/ConfigPanel.tsx
 msgid "Remove"
 msgstr ""
 
 #: src/pages/Settings/ProxyRows.tsx
 msgid "Remove {host}"
+msgstr ""
+
+#: src/components/optionWidgets.tsx
+msgid "Remove {item}"
 msgstr ""
 
 #: src/components/navigator/FileList.tsx
@@ -8398,6 +8436,10 @@ msgstr ""
 msgid "The gallery has ready-made templates. You can also paste an rclone command under **Start from a command** when you add a template."
 msgstr ""
 
+#: src/components/OptionChip.tsx
+msgid "The JSON has a value that can’t be shown here. A change replaces it."
+msgstr ""
+
 #: src/pages/Settings/AppearanceGroup.tsx
 msgid "The language for the app and notifications."
 msgstr ""
@@ -9259,10 +9301,6 @@ msgstr ""
 #. The value that a metadata rule sets.
 #: src/components/MetadataMapper.tsx
 msgid "Value"
-msgstr ""
-
-#: src/components/OptionGroupEditor.tsx
-msgid "Values of {name}"
 msgstr ""
 
 #: src/pages/Settings/AboutHeader.tsx

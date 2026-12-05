@@ -1,30 +1,13 @@
-import {
-    Chip,
-    cn,
-    Dropdown,
-    DropdownItem,
-    DropdownMenu,
-    DropdownTrigger,
-    Textarea,
-    Tooltip,
-} from '@heroui/react'
+import { Textarea } from '@heroui/react'
 import { t } from '@lingui/core/macro'
-import { AngleDownSmall as AngleDownSmallIcon } from '@zappicon/react'
 import { startTransition, useMemo, useRef } from 'react'
 import type { OptionValue } from '../../lib/catalog'
 import { replaceSmartQuotes } from '../../lib/format'
 import type { FlagValue } from '../../types/rclone'
 import MetadataMapper from './MetadataMapper'
+import { OptionChip, ToggleChip } from './OptionChip'
 import { typeEnter, typeQuote } from './optionsTyping'
-import {
-    type AvailableOption,
-    buildSelectorPresets,
-    defaultValue,
-    parseOptions,
-    toOptionValue,
-} from './optionValues'
-
-const REMOVE = 'remove'
+import { type AvailableOption, defaultValue, parseOptions, toOptionValue } from './optionValues'
 
 export default function OptionGroupEditor({
     label,
@@ -56,27 +39,22 @@ export default function OptionGroupEditor({
     const mapper = current?.metadata_mapper
     const optionsProblem = current ? refusal : undefined
 
-    const presetsByName = useMemo(
-        () =>
-            Object.fromEntries(
-                availableOptions.map((option) => [option.name, buildSelectorPresets(option)])
-            ),
-        [availableOptions]
-    )
-
     const write = (next: Record<string, unknown>) =>
         startTransition(() => setOptionsJson(JSON.stringify(next, null, 2)))
 
-    const toggle = (option: AvailableOption) => {
-        if (options[option.name] !== undefined) {
-            write({ ...options, [option.name]: undefined })
+    const fallbackOf = (option: AvailableOption) =>
+        globalOptions[option.name] ?? defaultValue(option)
+
+    // The metadata mapper above edits the mapper's value, so its chip only adds or removes it.
+    const toggleMapper = (option: AvailableOption) => {
+        if (options.metadata_mapper !== undefined) {
+            write({ ...options, metadata_mapper: undefined })
             return
         }
-        const value = toOptionValue(globalOptions[option.name] ?? defaultValue(option), option.kind)
         write({
             ...options,
-            [option.name]: value,
-            ...(option.name === 'metadata_mapper' ? { metadata: true } : {}),
+            metadata_mapper: toOptionValue(fallbackOf(option), option.kind),
+            metadata: true,
         })
     }
 
@@ -179,122 +157,26 @@ export default function OptionGroupEditor({
                 </div>
 
                 <div className="flex flex-row flex-wrap items-start content-start justify-start w-1/2 p-0.5 overflow-y-auto gap-x-2 gap-y-2 rounded-medium">
-                    {availableOptions.map((option) => {
-                        const name = option.name
-                        const added = options[option.name] !== undefined
-                        const presets = presetsByName[option.name] ?? []
-                        const chip = (
-                            <Chip
+                    {availableOptions.map((option) =>
+                        option.name === 'metadata_mapper' ? (
+                            <ToggleChip
+                                key={option.name}
+                                option={option}
+                                isSet={options[option.name] !== undefined}
                                 isDisabled={!isJsonValid}
-                                variant="flat"
-                                color={added ? 'primary' : 'default'}
-                                onClick={presets.length > 0 ? undefined : () => toggle(option)}
-                                endContent={
-                                    presets.length > 0 ? (
-                                        <AngleDownSmallIcon className="size-3.5 opacity-70" />
-                                    ) : undefined
-                                }
-                                classNames={{
-                                    base: cn(
-                                        'transition-colors duration-150',
-                                        added
-                                            ? 'shadow-[inset_0_0_0_1px_hsl(var(--heroui-primary)/0.6)] text-primary-700 dark:text-primary-400'
-                                            : 'bg-default-100 text-default-700 hover:bg-default-200'
-                                    ),
-                                    content: 'cursor-pointer! font-mono text-tiny',
-                                }}
-                                size="sm"
-                                as="button"
-                            >
-                                {option.name}
-                            </Chip>
+                                onPress={() => toggleMapper(option)}
+                            />
+                        ) : (
+                            <OptionChip
+                                key={option.name}
+                                option={option}
+                                value={options[option.name]}
+                                fallback={fallbackOf(option)}
+                                isDisabled={!isJsonValid}
+                                set={(value) => write({ ...options, [option.name]: value })}
+                            />
                         )
-                        const tooltip = {
-                            content: (
-                                <div className="flex flex-col w-full gap-1 overflow-y-auto max-w-52 max-h-80 overscroll-y-none">
-                                    <p className="sticky top-0 font-mono font-bold truncate bg-foreground shrink-0">
-                                        {option.name}
-                                    </p>
-                                    <p>{option.help}</p>
-                                </div>
-                            ),
-                            delay: 500,
-                            closeDelay: 0,
-                            className: 'pt-1.5 max-w-52',
-                            color: 'foreground',
-                        } as const
-                        if (presets.length === 0) {
-                            return (
-                                <Tooltip key={option.name} {...tooltip}>
-                                    {chip}
-                                </Tooltip>
-                            )
-                        }
-                        const items = [
-                            ...presets.map((preset, index) => {
-                                const value = preset.label
-                                return {
-                                    key: String(index),
-                                    label: preset.isDefault
-                                        ? t({
-                                              message: `${value} (default)`,
-                                              comment:
-                                                  "A value in an option's menu, which is rclone's default.",
-                                          })
-                                        : value,
-                                }
-                            }),
-                            ...(added
-                                ? [
-                                      {
-                                          key: REMOVE,
-                                          label: t({
-                                              message: 'Remove',
-                                              comment:
-                                                  'Menu item: takes the option out of the group.',
-                                          }),
-                                      },
-                                  ]
-                                : []),
-                        ]
-                        return (
-                            <Dropdown key={option.name} shadow="none" isDisabled={!isJsonValid}>
-                                <Tooltip {...tooltip}>
-                                    <div tabIndex={-1}>
-                                        <DropdownTrigger>{chip}</DropdownTrigger>
-                                    </div>
-                                </Tooltip>
-                                <DropdownMenu
-                                    aria-label={t`Values of ${name}`}
-                                    items={items}
-                                    onAction={(key) => {
-                                        if (key === REMOVE) {
-                                            toggle(option)
-                                            return
-                                        }
-                                        const preset = presets[Number(key)]
-                                        if (!preset) return
-                                        write({
-                                            ...options,
-                                            [option.name]: JSON.parse(preset.token) as FlagValue,
-                                        })
-                                    }}
-                                >
-                                    {(item) => (
-                                        <DropdownItem
-                                            key={item.key}
-                                            className={
-                                                item.key === REMOVE ? 'text-danger' : undefined
-                                            }
-                                            color={item.key === REMOVE ? 'danger' : 'default'}
-                                        >
-                                            {item.label}
-                                        </DropdownItem>
-                                    )}
-                                </DropdownMenu>
-                            </Dropdown>
-                        )
-                    })}
+                    )}
                 </div>
             </div>
         </div>

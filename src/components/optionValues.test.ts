@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { Kind } from '../../lib/catalog'
 import { Option } from '../../lib/shell/bindings/github.com/rclone/rclone-ui/core/catalog/models'
-import { buildSelectorPresets, defaultValue, parseOptions, toOptionValue } from './optionValues'
+import { defaultValue, parseOptions, toOptionValue } from './optionValues'
 
 describe('parseOptions', () => {
     it('reads a plain object, and nothing else', () => {
@@ -56,50 +56,5 @@ describe('defaultValue', () => {
         expect(defaultValue(exclude)).toEqual([])
         const size = Option.createFrom({ kind: Kind.KindSize, defaultText: '16Mi' })
         expect(defaultValue(size)).toBe('16Mi')
-    })
-})
-
-describe('buildSelectorPresets', () => {
-    const tokens = (o: Record<string, unknown>) =>
-        buildSelectorPresets(Option.createFrom(o)).map((p) => [p.label, p.token, p.isDefault])
-
-    it("offers the default, then the choices, as the JSON they're written as", () => {
-        expect(tokens({ kind: Kind.KindBool, defaultText: 'false' })).toEqual([
-            ['false', 'false', true],
-            ['true', 'true', false],
-        ])
-        expect(
-            tokens({
-                kind: Kind.KindTristate,
-                defaultText: 'unset',
-                choices: [{ value: 'unset' }, { value: 'true' }, { value: 'false' }],
-            })
-        ).toEqual([
-            ['unset', '"unset"', true],
-            ['true', 'true', false],
-            ['false', 'false', false],
-        ])
-        expect(
-            tokens({
-                kind: Kind.KindSize,
-                defaultText: '0',
-                choices: [{ value: '0' }, { value: '8M' }],
-            })
-        ).toEqual([
-            ['0', '"0"', true],
-            ['8M', '"8M"', false],
-        ])
-        expect(
-            tokens({
-                kind: Kind.KindInt,
-                defaultText: '4',
-                choices: [{ value: '8' }, { value: '' }],
-            })
-        ).toEqual([
-            ['4', '4', true],
-            ['8', '8', false],
-            ['""', '""', false],
-        ])
-        expect(tokens({ kind: Kind.KindText, defaultText: 'x' })).toEqual([])
     })
 })

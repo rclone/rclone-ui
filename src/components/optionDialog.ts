@@ -1,6 +1,7 @@
 import { Kind, type Option } from '../../lib/catalog'
 
-function isClosed(option: Option): boolean {
+/** Whether the value must be one of the option's choices. */
+export function isClosed(option: Pick<Option, 'choices' | 'exclusive' | 'kind'>): boolean {
     return (
         option.choices.length > 0 &&
         (option.exclusive || option.kind === Kind.KindChoice || option.kind === Kind.KindTristate)
