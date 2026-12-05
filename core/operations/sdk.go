@@ -180,7 +180,7 @@ func apiParams(g blockGroup, exe string) (jsObject, error) {
 	var out jsObject
 	for _, name := range slices.Sorted(maps.Keys(g.options)) {
 		v := g.options[name]
-		if list, ok := v.([]any); isBlank(v) || ok && len(list) == 0 {
+		if isBlank(v) {
 			continue
 		}
 		option := firstOption(g.blocks, name)
@@ -212,7 +212,7 @@ func apiObject(block string, o options, exe string) (jsObject, error) {
 	var out jsObject
 	for _, name := range slices.Sorted(maps.Keys(o)) {
 		v := o[name]
-		if list, ok := v.([]any); isBlank(v) || ok && len(list) == 0 {
+		if isBlank(v) {
 			continue
 		}
 		option, ok := blockOption(block, name)

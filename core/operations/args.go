@@ -337,10 +337,21 @@ func (g Groups) remotes() (remoteOverrides, error) {
 	return out, nil
 }
 
+// A blank value is unset. A list is blank when none of its elements has text, as the frontend's
+// hasFilters reads it.
 func isBlank(v any) bool {
-	if v == nil {
+	switch v := v.(type) {
+	case nil:
+		return true
+	case string:
+		return strings.TrimSpace(v) == ""
+	case []any:
+		for _, e := range v {
+			if !isBlank(e) {
+				return false
+			}
+		}
 		return true
 	}
-	s, ok := v.(string)
-	return ok && strings.TrimSpace(s) == ""
+	return false
 }

@@ -62,7 +62,7 @@ func flagsOf(group string, o options, blocks []string, exe string) ([]string, er
 	var args []string
 	for _, name := range slices.Sorted(maps.Keys(o)) {
 		v := o[name]
-		if list, ok := v.([]any); isBlank(v) || ok && len(list) == 0 {
+		if isBlank(v) {
 			continue
 		}
 		if why, ok := childFlags[name]; ok {

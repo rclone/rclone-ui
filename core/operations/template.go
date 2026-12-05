@@ -190,7 +190,7 @@ func TemplateFlags(options catalog.Group, exe, goos string) (string, error) {
 		if err := decodeJSON(options[key], &v); err != nil {
 			return "", errs.Field("options", "The value of %s is not valid JSON.", key)
 		}
-		if list, ok := v.([]any); isBlank(v) || ok && len(list) == 0 {
+		if isBlank(v) {
 			continue
 		}
 		name := catalog.NormalizeOptionName(key)
