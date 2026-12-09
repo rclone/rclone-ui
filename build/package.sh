@@ -179,6 +179,20 @@ linux)
         appdir=$(echo "$work"/appimage/*.AppDir)
         linuxdeploy=$(echo "$work"/appimage/linuxdeploy-*.AppImage)
 
+        # WebKit's page process crashes when GStreamer has no plugins (#282). The AppImage's
+        # GStreamer finds them in usr/lib/gstreamer-1.0, and linuxdeploy bundles their libraries.
+        plugins=(
+            coreelements playback typefindfunctions app audioconvert audioresample volume audiofx
+            videoconvertscale opengl autodetect pulseaudio isomp4 matroska avi flv asf mpegpsdemux
+            ogg wavparse aiff id3demux audioparsers videoparsersbad vpx aom theora vorbis opus flac
+            mpg123 libav
+        )
+        mkdir -p "$appdir/usr/lib/gstreamer-1.0"
+        for plugin in "${plugins[@]}"; do
+            install -m644 "/usr/lib/$tool_arch-linux-gnu/gstreamer-1.0/libgst$plugin.so" \
+                "$appdir/usr/lib/gstreamer-1.0/"
+        done
+
         # linuxdeploy leaves libgpg-error to the host, but it carries libgcrypt, which needs the
         # libgpg-error that it was built with. With an older host's copy (Ubuntu 24.04), rcui
         # fails to start on a missing symbol.

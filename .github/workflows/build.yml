@@ -40,10 +40,14 @@ jobs:
     steps:
       - name: Linux build and packaging dependencies
         if: runner.os == 'Linux'
+        # The GStreamer plugins go into the AppImage (build/package.sh), and its check uses
+        # gst-inspect-1.0 (build/linux/check-appimage.sh).
         run: |
           apt-get update
           apt-get install -y --no-install-recommends git ca-certificates curl xz-utils file \
-            build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev libgtk4-layer-shell-dev
+            build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev libgtk4-layer-shell-dev \
+            gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad \
+            gstreamer1.0-plugins-ugly gstreamer1.0-libav gstreamer1.0-gl gstreamer1.0-tools
 
       - uses: actions/checkout@v5
         with:
