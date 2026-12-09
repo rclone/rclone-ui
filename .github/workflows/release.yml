@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   # Refuses a version that is released already, before anything is built. An existing tag would
   # take the release whatever its commit, and an existing release (even a draft) would make
