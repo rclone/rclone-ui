@@ -20,6 +20,7 @@ import { IconTile } from '../components/look/IconTile'
 import { Panel } from '../components/look/Panel'
 import { SectionTitle } from '../components/look/SectionTitle'
 import { TONE_RGB } from '../components/look/tones'
+import { canPlayHere } from '../components/navigator/preview/media'
 import OperationWindowContent, { OperationPage } from '../components/OperationWindowContent'
 import OperationWindowFooter from '../components/OperationWindowFooter'
 import { pageLook } from '../components/operation/look'
@@ -253,6 +254,7 @@ export default function Download() {
     const urlProblem = url && !isValidUrl(url) ? t`Invalid URL` : undefined
     const filenameError = filename?.trim() ? filenameProblem(filename) : undefined
     const found = isFetchingDownloadData ? undefined : downloadData
+    const canPlay = !!found && canPlayHere(found.extension)
 
     return (
         <OperationPage>
@@ -414,7 +416,7 @@ export default function Download() {
                                         </span>
                                     </div>
                                 </div>
-                                {found.type === 'video' && !isYoutubeUrl(url || '') && (
+                                {found.type === 'video' && canPlay && !isYoutubeUrl(url || '') && (
                                     <video
                                         autoPlay={true}
                                         muted={true}
@@ -434,7 +436,7 @@ export default function Download() {
                                         />
                                     </div>
                                 )}
-                                {found.type === 'audio' && (
+                                {found.type === 'audio' && canPlay && (
                                     <div className="px-4 pb-4">
                                         <audio src={found.url} controls={true} className="w-full">
                                             <track kind="captions" src="" srcLang="en" />

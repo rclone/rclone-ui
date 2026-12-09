@@ -23,7 +23,7 @@ import { TIP } from '../../look/tip'
 import FileIcon, { fileTypeName, getFileType, isPreviewable } from '../FileIcon'
 import type { Entry } from '../types'
 import { getFileExtension } from '../utils'
-import { mediaUrl, useMediaUrl } from './media'
+import { canPlayHere, mediaUrl, useMediaUrl } from './media'
 import {
     DOCUMENT_MAX,
     PreviewBoundary,
@@ -81,8 +81,11 @@ export default function PreviewDrawer({
 
     const fileType = item ? getFileType(item) : 'unknown'
     const typeName = fileTypeName(fileType)
-    const canPreview = item ? isPreviewable(item) : false
     const ext = item ? getFileExtension(item.name) : ''
+    const canPreview =
+        !!item &&
+        isPreviewable(item) &&
+        ((fileType !== 'video' && fileType !== 'audio') || canPlayHere(ext))
     const DocumentViewer: LazyExoticComponent<ComponentType<PreviewViewerProps>> | undefined =
         DOCUMENT_VIEWERS[ext]
     const isTooLarge = !!DocumentViewer && item?.size !== undefined && item.size > DOCUMENT_MAX
