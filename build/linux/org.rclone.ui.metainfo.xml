@@ -103,7 +103,7 @@
   </screenshots>
 
   <releases>
-    <release version="4.0.0" date="2026-11-07">
+    <release version="4.0.0" date="2026-12-10">
       <url type="details">https://github.com/rclone/rclone-ui/releases/tag/v4.0.0</url>
       <description>
         <p>The first release.</p>
