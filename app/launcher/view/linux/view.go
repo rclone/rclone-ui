@@ -194,6 +194,10 @@ func (v *View) Show(at *view.Placement) {
 }
 
 func (v *View) Hide() {
+	// GTK 4 doesn't report moves, so the view reads the position as the window hides.
+	if v.visible {
+		v.moved()
+	}
 	v.visible = false
 	v.setVisible(false)
 	v.dragging, v.dragOver, v.pressed = false, false, false
@@ -409,13 +413,16 @@ func (v *View) stopBlur() { v.blurGen++ }
 
 func (v *View) Moved() {
 	v.call("moved", func() {
-		if !v.visible {
-			return
-		}
-		if at, ok := v.plat.Moved(); ok && v.ev.Moved != nil {
-			v.ev.Moved(at)
+		if v.visible {
+			v.moved()
 		}
 	})
+}
+
+func (v *View) moved() {
+	if at, ok := v.plat.Moved(); ok && v.ev.Moved != nil {
+		v.ev.Moved(at)
+	}
 }
 
 func (v *View) Dropped(paths []string) {

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"sync"
+	"time"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -37,6 +38,12 @@ func (r rect) contains(x, y float64) bool {
 	return x >= float64(r.X) && x < float64(r.X+r.W) && y >= float64(r.Y) && y < float64(r.Y+r.H)
 }
 
+func (r rect) times(s int32) rect { return rect{r.X * s, r.Y * s, r.W * s, r.H * s} }
+
+// How long after BeforeShow the launcher sets its X11 position again, while the window manager may
+// still be placing the window. After that the window stays where the user puts it.
+const placeFor = 500 * time.Millisecond
+
 var (
 	gdkDisplayGetDefault       func() uintptr
 	gTypeNameFromInstance      func(instance uintptr) string
@@ -47,6 +54,7 @@ var (
 	gtkWidgetGetMapped         func(w uintptr) int32
 	gtkWidgetQueueDraw         func(w uintptr) // void gtk_widget_queue_draw (GtkWidget*); a commit applies layer changes
 	gtkNativeGetSurface        func(native uintptr) uintptr
+	gdkSurfaceGetScaleFactor   func(s uintptr) int32
 	gtkWindowPresent           func(w uintptr)
 	gtkWindowPresentWithTime   func(w uintptr, t uint32)
 	gtkWindowSetStartupID      func(w uintptr, id string)
@@ -133,6 +141,7 @@ func bindAll() (err error) {
 	bind(&gtkWidgetGetMapped, gtk, "gtk_widget_get_mapped")
 	bind(&gtkWidgetQueueDraw, gtk, "gtk_widget_queue_draw")
 	bind(&gtkNativeGetSurface, gtk, "gtk_native_get_surface")
+	bind(&gdkSurfaceGetScaleFactor, gtk, "gdk_surface_get_scale_factor")
 	bind(&gtkWindowPresent, gtk, "gtk_window_present")
 	bind(&gtkWindowPresentWithTime, gtk, "gtk_window_present_with_time")
 	bind(&gtkWindowSetStartupID, gtk, "gtk_window_set_startup_id")
@@ -189,6 +198,7 @@ type platform struct {
 	mode    Mode
 
 	left, top int
+	placedAt  time.Time
 
 	placed               uintptr
 	monitorH             int32
@@ -236,14 +246,16 @@ func (p *platform) Mode() Mode { return p.mode }
 func (p *platform) BeforeShow(at *view.Placement, token string) {
 	switch p.mode {
 	case ModeX11:
+		s := float64(p.scale())
 		px, py := p.pointer()
-		if at != nil && p.onScreen(at.Left+view.Width/2, at.Top+view.QueryH/2) {
+		if at != nil && p.onScreen(at.Left+view.Width*s/2, at.Top+view.QueryH*s/2) {
 			p.left, p.top = int(at.Left), int(at.Top)
 		} else {
 			wa := p.workArea(px, py)
-			dx, dy := view.Centred(float64(wa.W), float64(wa.H), 1)
+			dx, dy := view.Centred(float64(wa.W), float64(wa.H), s)
 			p.left, p.top = int(wa.X)+int(dx), int(wa.Y)+int(dy)
 		}
+		p.placedAt = time.Now()
 		p.hints()
 		p.win.SetPosition(p.left, p.top)
 	case ModeLayer:
@@ -264,7 +276,9 @@ func (p *platform) AfterShow() {
 		// present the window with the X server's current time. The shortcut arrives from outside
 		// GTK, so GTK has no event time to use, and a window manager refuses the keyboard to a
 		// request that is older than the user's last action.
-		p.win.SetPosition(p.left, p.top)
+		if p.placing() {
+			p.win.SetPosition(p.left, p.top)
+		}
 		if s := gtkNativeGetSurface(p.window); s != 0 {
 			gdkX11MoveToDesktop(s, allDesktops)
 			gtkWindowPresentWithTime(p.window, gdkX11GetServerTime(s))
@@ -277,10 +291,12 @@ func (p *platform) AfterShow() {
 }
 
 func (p *platform) Resized(visible bool) {
-	if visible && p.mode == ModeX11 {
+	if visible && p.mode == ModeX11 && p.placing() {
 		p.win.SetPosition(p.left, p.top)
 	}
 }
+
+func (p *platform) placing() bool { return time.Since(p.placedAt) < placeFor }
 
 // Focused switches a layer surface's keyboard mode to on-demand where the protocol allows it
 // (version 4), once the surface has the keyboard. A click on another window can then take the
@@ -308,6 +324,9 @@ func (p *platform) Held() bool {
 func (p *platform) Moved() (view.Placement, bool) {
 	if p.mode != ModeX11 {
 		return view.Placement{}, false // Wayland doesn't say where windows are
+	}
+	if p.placing() {
+		return view.Placement{}, false
 	}
 	x, y := p.win.Position()
 	if x == p.left && y == p.top {
@@ -457,14 +476,29 @@ func (p *platform) eachMonitor(fn func(m uintptr) bool) {
 	}
 }
 
+// The geometry and work area in X pixels, which the pointer and the window's position use. GDK
+// divides them by its scale (GDK_SCALE).
+func (p *platform) eachX11Monitor(fn func(g, workArea rect) bool) {
+	s := p.scale()
+	p.eachMonitor(func(m uintptr) bool {
+		var g, wa rect
+		gdkMonitorGetGeometry(m, &g)
+		gdkX11MonitorGetWorkarea(m, &wa)
+		return fn(g.times(s), wa.times(s))
+	})
+}
+
+func (p *platform) scale() int32 {
+	if s := gtkNativeGetSurface(p.window); s != 0 {
+		return max(gdkSurfaceGetScaleFactor(s), 1)
+	}
+	return 1
+}
+
 func (p *platform) workArea(x, y int32) rect {
 	var wa, first rect
 	found, haveFirst := false, false
-	p.eachMonitor(func(m uintptr) bool {
-		var g rect
-		gdkMonitorGetGeometry(m, &g)
-		var area rect
-		gdkX11MonitorGetWorkarea(m, &area)
+	p.eachX11Monitor(func(g, area rect) bool {
 		if !haveFirst {
 			first, haveFirst = area, true
 		}
@@ -482,9 +516,7 @@ func (p *platform) workArea(x, y int32) rect {
 
 func (p *platform) onScreen(x, y float64) bool {
 	on := false
-	p.eachMonitor(func(m uintptr) bool {
-		var wa rect
-		gdkX11MonitorGetWorkarea(m, &wa)
+	p.eachX11Monitor(func(_, wa rect) bool {
 		on = wa.contains(x, y)
 		return on
 	})
