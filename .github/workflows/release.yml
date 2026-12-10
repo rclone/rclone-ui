@@ -141,5 +141,6 @@ jobs:
           # A draft, which you publish and set as the latest release on the release page. The tag
           # goes on the commit built: without --target, gh would make it from the default
           # branch's head when the draft is published.
-          gh release create "v$VERSION" --draft --title "v$VERSION" --notes "Rclone UI v$VERSION" \
-            --target "$GITHUB_SHA" dist/*
+          sed "s|@VERSION@|$VERSION|g" build/release/body.md > "$RUNNER_TEMP/body.md"
+          gh release create "v$VERSION" --draft --title "v$VERSION" \
+            --notes-file "$RUNNER_TEMP/body.md" --target "$GITHUB_SHA" dist/*
