@@ -35,10 +35,10 @@
 <br />
 
 ## Descarcă
-- **Windows** (**[Arm](https://github.com/rclone/rclone-ui/releases/download/v4.0.0/Rclone-UI-4.0.0-windows-arm64-setup.exe)**, **[x64](https://github.com/rclone/rclone-ui/releases/download/v4.0.0/Rclone-UI-4.0.0-windows-x64-setup.exe)**)
-- **macOS** (**[Apple Silicon](https://github.com/rclone/rclone-ui/releases/download/v4.0.0/Rclone-UI-4.0.0-macos-arm64.dmg)**, **[Intel](https://github.com/rclone/rclone-ui/releases/download/v4.0.0/Rclone-UI-4.0.0-macos-x64.dmg)**)
-- **Linux** (**[AppImage](https://github.com/rclone/rclone-ui/releases/download/v4.0.0/Rclone-UI-4.0.0-linux-x86_64.AppImage)**, **[deb](https://github.com/rclone/rclone-ui/releases/download/v4.0.0/Rclone-UI-4.0.0-linux-amd64.deb)**, **[rpm](https://github.com/rclone/rclone-ui/releases/download/v4.0.0/Rclone-UI-4.0.0-linux-x86_64.rpm)**)
-- **Linux `Arm`** (**[AppImage](https://github.com/rclone/rclone-ui/releases/download/v4.0.0/Rclone-UI-4.0.0-linux-aarch64.AppImage)**, **[deb](https://github.com/rclone/rclone-ui/releases/download/v4.0.0/Rclone-UI-4.0.0-linux-arm64.deb)**, **[rpm](https://github.com/rclone/rclone-ui/releases/download/v4.0.0/Rclone-UI-4.0.0-linux-aarch64.rpm)**)
+- **Windows** (**[Arm](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-windows-arm64-setup.exe)**, **[x64](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-windows-x64-setup.exe)**)
+- **macOS** (**[Apple Silicon](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-macos-arm64.dmg)**, **[Intel](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-macos-x64.dmg)**)
+- **Linux** (**[AppImage](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-linux-x86_64.AppImage)**, **[deb](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-linux-amd64.deb)**, **[rpm](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-linux-x86_64.rpm)**)
+- **Linux `Arm`** (**[AppImage](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-linux-aarch64.AppImage)**, **[deb](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-linux-arm64.deb)**, **[rpm](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-linux-aarch64.rpm)**)
 
 ## Contribuții
 Te-așteptam...

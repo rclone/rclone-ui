@@ -27,5 +27,5 @@ jobs:
           fork-user: rclone
           version: ${{ inputs.version }}
           release-tag: v${{ inputs.version }}
-          installers-regex: '^Rclone-UI-.+-windows-(x64|arm64)-setup\.exe$'
+          installers-regex: '^Rclone-UI-windows-(x64|arm64)-setup\.exe$'
           token: ${{ secrets.WINGET_ACC_TOKEN }}

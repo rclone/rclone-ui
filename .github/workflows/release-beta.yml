@@ -86,7 +86,7 @@ jobs:
           npm run build
           go -C tools run ./zstdassets -src ../dist -dst ../app/assets/dist
           go mod vendor
-          vendor="Rclone-UI-$VERSION-vendor.tar.gz"
+          vendor="Rclone-UI-vendor.tar.gz"
           mkdir -p out
           tar -czf "out/$vendor" vendor app/assets/dist
           sed -e "s|@VERSION@|$VERSION|g" \
@@ -126,7 +126,7 @@ jobs:
             -base-url "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION" \
             -rclone "$(go list -m -f '{{.Version}}' github.com/rclone/rclone)" \
             -notes "See https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VERSION" dist
-          go run ./build/release check -version "$VERSION" dist
+          go run ./build/release check dist
 
       - name: The dry run's files
         if: ${{ inputs.dry-run }}

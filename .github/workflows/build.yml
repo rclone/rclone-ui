@@ -212,11 +212,11 @@ jobs:
         run: |
           arch=x64
           [ "$GOARCH" = arm64 ] && arch=arm64
-          zips=(build/dist/Rclone-UI-*-windows-"$arch"-portable.zip)
+          zip=build/dist/Rclone-UI-windows-"$arch"-portable.zip
           dir=$(cygpath -u "$RUNNER_TEMP")/portable
           rm -rf "$dir"
           mkdir -p "$dir"
-          "$(cygpath -S)/tar.exe" -xf "${zips[0]}" -C "$dir"
+          "$(cygpath -S)/tar.exe" -xf "$zip" -C "$dir"
           root="$dir/Rclone UI"
           for f in rcui.exe bin/rclone.exe winfsp.msi README.txt LICENSE.txt THIRD_PARTY_NOTICES.txt; do
             [ -f "$root/$f" ] || { echo "::error::the portable zip has no $f"; exit 1; }
@@ -239,7 +239,7 @@ jobs:
         run: |
           $bin = "build/bin/$env:GOOS-$env:GOARCH"
           $arch = if ($env:GOARCH -eq 'arm64') { 'arm64' } else { 'x64' }
-          $setup = (Get-ChildItem "build/dist/Rclone-UI-*-windows-$arch-setup.exe").FullName
+          $setup = (Get-Item "build/dist/Rclone-UI-windows-$arch-setup.exe").FullName
           foreach ($f in $setup, "$bin/rcui.exe", "$bin/bin/rclone.exe") {
             $sig = Get-AuthenticodeSignature $f
             if ($sig.Status -ne 'Valid') { throw "${f}: $($sig.Status): $($sig.StatusMessage)" }

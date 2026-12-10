@@ -20,30 +20,26 @@ type artifact struct {
 	kind         update.Kind
 }
 
-func prefix(version string) string { return "Rclone-UI-" + version + "-" }
-
-func updateFiles(version string) map[string]artifact {
-	p := prefix(version)
+func updateFiles() map[string]artifact {
 	return map[string]artifact{
-		p + "macos-arm64.app.tar.gz":  {"darwin", "arm64", update.KindApp},
-		p + "macos-x64.app.tar.gz":    {"darwin", "amd64", update.KindApp},
-		p + "windows-x64-setup.exe":   {"windows", "amd64", update.KindNSIS},
-		p + "windows-arm64-setup.exe": {"windows", "arm64", update.KindNSIS},
-		p + "linux-x86_64.AppImage":   {"linux", "amd64", update.KindAppImage},
-		p + "linux-aarch64.AppImage":  {"linux", "arm64", update.KindAppImage},
-		p + "linux-amd64.deb":         {"linux", "amd64", update.KindDeb},
-		p + "linux-arm64.deb":         {"linux", "arm64", update.KindDeb},
-		p + "linux-x86_64.rpm":        {"linux", "amd64", update.KindRPM},
-		p + "linux-aarch64.rpm":       {"linux", "arm64", update.KindRPM},
+		"Rclone-UI-macos-arm64.app.tar.gz":  {"darwin", "arm64", update.KindApp},
+		"Rclone-UI-macos-x64.app.tar.gz":    {"darwin", "amd64", update.KindApp},
+		"Rclone-UI-windows-x64-setup.exe":   {"windows", "amd64", update.KindNSIS},
+		"Rclone-UI-windows-arm64-setup.exe": {"windows", "arm64", update.KindNSIS},
+		"Rclone-UI-linux-x86_64.AppImage":   {"linux", "amd64", update.KindAppImage},
+		"Rclone-UI-linux-aarch64.AppImage":  {"linux", "arm64", update.KindAppImage},
+		"Rclone-UI-linux-amd64.deb":         {"linux", "amd64", update.KindDeb},
+		"Rclone-UI-linux-arm64.deb":         {"linux", "arm64", update.KindDeb},
+		"Rclone-UI-linux-x86_64.rpm":        {"linux", "amd64", update.KindRPM},
+		"Rclone-UI-linux-aarch64.rpm":       {"linux", "arm64", update.KindRPM},
 	}
 }
 
-func Published(version string) []string {
-	p := prefix(version)
-	names := []string{p + "macos-arm64.dmg", p + "macos-x64.dmg",
-		p + "windows-x64-portable.zip", p + "windows-arm64-portable.zip",
-		p + "vendor.tar.gz", "org.rclone.ui.yml", update.FeedName}
-	for name := range updateFiles(version) {
+func Published() []string {
+	names := []string{"Rclone-UI-macos-arm64.dmg", "Rclone-UI-macos-x64.dmg",
+		"Rclone-UI-windows-x64-portable.zip", "Rclone-UI-windows-arm64-portable.zip",
+		"Rclone-UI-vendor.tar.gz", "org.rclone.ui.yml", update.FeedName}
+	for name := range updateFiles() {
 		names = append(names, name)
 	}
 	slices.Sort(names)
@@ -70,7 +66,7 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: release manifest -version V -base-url URL DIR | check -version V DIR")
+	fmt.Fprintln(os.Stderr, "usage: release manifest -version V -base-url URL DIR | check DIR")
 	os.Exit(2)
 }
 
@@ -136,7 +132,7 @@ func manifest(args []string) error {
 		Rclone:  *rclone,
 		Policy:  policy,
 	}
-	files := updateFiles(version)
+	files := updateFiles()
 	names := make([]string, 0, len(files))
 	for name := range files {
 		names = append(names, name)
@@ -179,13 +175,8 @@ func manifest(args []string) error {
 
 func check(args []string) error {
 	fs := flag.NewFlagSet("check", flag.ContinueOnError)
-	versionArg := fs.String("version", "", "the release's version, without a v")
 	if err := fs.Parse(args); err != nil {
 		return err
-	}
-	version, err := versionFlag(*versionArg)
-	if err != nil {
-		return fmt.Errorf("check: %w", err)
 	}
 	if fs.NArg() != 1 {
 		return errors.New("check: DIR is required")
@@ -198,7 +189,7 @@ func check(args []string) error {
 	for _, e := range entries {
 		have = append(have, e.Name())
 	}
-	want := Published(version)
+	want := Published()
 	var missing, extra []string
 	for _, n := range want {
 		if !slices.Contains(have, n) {

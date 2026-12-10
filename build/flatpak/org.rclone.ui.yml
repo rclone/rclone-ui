@@ -61,6 +61,6 @@ modules:
         tag: v@VERSION@
         commit: '@COMMIT@'
       - type: archive
-        url: https://github.com/rclone/rclone-ui/releases/download/v@VERSION@/Rclone-UI-@VERSION@-vendor.tar.gz
+        url: https://github.com/rclone/rclone-ui/releases/download/v@VERSION@/Rclone-UI-vendor.tar.gz
         sha256: '@SHA256@'
         strip-components: 0

@@ -24,9 +24,9 @@ func writeFiles(t *testing.T, dir string, names []string) []string {
 	return paths
 }
 
-func updateNames(version string) []string {
+func updateNames() []string {
 	var names []string
-	for n := range updateFiles(version) {
+	for n := range updateFiles() {
 		names = append(names, n)
 	}
 	slices.Sort(names)
@@ -44,7 +44,7 @@ func policyFile(t *testing.T, text string) string {
 
 func TestManifest(t *testing.T) {
 	dir := t.TempDir()
-	if paths := writeFiles(t, dir, updateNames("4.0.0")); len(paths) != 10 {
+	if paths := writeFiles(t, dir, updateNames()); len(paths) != 10 {
 		t.Fatalf("%d files in the table, want 10", len(paths))
 	}
 
@@ -64,7 +64,7 @@ func TestManifest(t *testing.T) {
 	if len(f.Files) != 10 {
 		t.Fatalf("%d files in the feed, want 10: %v", len(f.Files), f.Files)
 	}
-	for name, a := range updateFiles("4.0.0") {
+	for name, a := range updateFiles() {
 		p, ok := f.Files[update.FileKey(a.goos, a.goarch, a.kind)]
 		if !ok || p.URL != "https://example.com/v4.0.0/"+name {
 			t.Fatalf("%s: %+v", name, p)
@@ -110,7 +110,7 @@ func TestTauriUpdaterRule(t *testing.T) {
 
 func TestManifestRefusesAMissingFile(t *testing.T) {
 	dir := t.TempDir()
-	names := updateNames("4.0.0")
+	names := updateNames()
 	left := names[len(names)-1]
 	writeFiles(t, dir, names[:len(names)-1])
 	err := manifest([]string{"-version", "4.0.0", "-base-url", "https://example.com/v4.0.0", "-policy", policyFile(t, `{}`), dir})
@@ -134,12 +134,12 @@ func TestPolicy(t *testing.T) {
 }
 
 func TestPublished(t *testing.T) {
-	names := Published("4.0.0-beta.1")
+	names := Published()
 	if len(names) != 17 {
 		t.Errorf("%d files: %v", len(names), names)
 	}
-	updates := updateFiles("4.0.0-beta.1")
-	for _, zip := range []string{"Rclone-UI-4.0.0-beta.1-windows-x64-portable.zip", "Rclone-UI-4.0.0-beta.1-windows-arm64-portable.zip"} {
+	updates := updateFiles()
+	for _, zip := range []string{"Rclone-UI-windows-x64-portable.zip", "Rclone-UI-windows-arm64-portable.zip"} {
 		if !slices.Contains(names, zip) {
 			t.Errorf("%s isn't published", zip)
 		}
@@ -151,17 +151,14 @@ func TestPublished(t *testing.T) {
 		if n == "latest.json" || strings.HasPrefix(n, "Rclone.UI_") {
 			t.Errorf("%s is published", n)
 		}
-		if !strings.HasPrefix(n, "Rclone-UI-4.0.0-beta.1-") && n != update.FeedName && n != "org.rclone.ui.yml" {
-			t.Errorf("%s doesn't name its release", n)
-		}
 	}
 	dir := t.TempDir()
 	writeFiles(t, dir, names)
-	if err := check([]string{"-version", "4.0.0-beta.1", dir}); err != nil {
+	if err := check([]string{dir}); err != nil {
 		t.Fatal(err)
 	}
 	writeFiles(t, dir, []string{"latest.json"})
-	if err := check([]string{"-version", "4.0.0-beta.1", dir}); err == nil || !strings.Contains(err.Error(), "latest.json") {
+	if err := check([]string{dir}); err == nil || !strings.Contains(err.Error(), "latest.json") {
 		t.Errorf("an extra latest.json: %v", err)
 	}
 	if err := os.Remove(filepath.Join(dir, "latest.json")); err != nil {
@@ -170,7 +167,7 @@ func TestPublished(t *testing.T) {
 	if err := os.Remove(filepath.Join(dir, names[0])); err != nil {
 		t.Fatal(err)
 	}
-	if err := check([]string{"-version", "4.0.0-beta.1", dir}); err == nil || !strings.Contains(err.Error(), names[0]) {
+	if err := check([]string{dir}); err == nil || !strings.Contains(err.Error(), names[0]) {
 		t.Errorf("a missing %s: %v", names[0], err)
 	}
 }

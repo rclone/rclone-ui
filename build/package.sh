@@ -9,7 +9,7 @@ bin=build/bin/$goos-$goarch
 dist=build/dist
 mkdir -p "$dist"
 work=$(mktemp -d)
-name="Rclone-UI-$version"
+name="Rclone-UI"
 trap 'rm -rf "$work"' EXIT
 
 wails3() { env -u GOOS -u GOARCH go tool -modfile=tools/go.mod wails3 "$@"; }
