@@ -1,7 +1,16 @@
-import { Button, cn, Drawer, DrawerBody, DrawerContent, Textarea } from '@heroui/react'
+import {
+    Button,
+    cn,
+    Drawer,
+    DrawerBody,
+    DrawerContent,
+    Textarea,
+    Select,
+    SelectItem,
+} from '@heroui/react'
 import { t } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { FileText as FileTextIcon } from '@zappicon/react'
 import { useEffect, useState } from 'react'
 import {
@@ -11,6 +20,7 @@ import {
     useConfigText,
     writeConfigText,
 } from '../../../../lib/configs'
+import { SystemService } from '../../../../lib/shell/bindings/github.com/rclone/rclone-ui/app'
 import { formatErrorMessage, onErrorDialog, refusedFields } from '../../../../lib/errors'
 import Alert from '../../../components/Alert'
 import { toneButton } from '../../../components/look/buttons'
@@ -102,6 +112,17 @@ function EditForm({
     }, [edited, onEdited])
     useEffect(() => () => onEdited(false), [onEdited])
 
+    const files = useQuery({
+        queryKey: ['local-config-files', config.path],
+        queryFn: () => SystemService.ConfigFiles(),
+        staleTime: 0,
+    })
+    const activeFile = config.path.split(/[\\/]/).pop() ?? ''
+    const switchProfile = useMutation({
+        mutationFn: (name: string) => SystemService.SwitchConfig(name),
+        onError: onErrorDialog('Could not switch config files'),
+    })
+
     const saveMutation = useMutation({
         mutationFn: async () => {
             if (!textQuery.isSuccess || text === null || text === base) return
@@ -134,6 +155,28 @@ function EditForm({
             <DrawerBody>
                 <div className={cn(SHEET_COLUMN, 'flex flex-col gap-6 py-2')}>
                     <ConfigPanel />
+                    <Select
+                        label="Config profile"
+                        placeholder={activeFile}
+                        selectedKeys={files.data?.includes(activeFile) ? [activeFile] : []}
+                        isDisabled={edited || saveMutation.isPending || switchProfile.isPending}
+                        isLoading={files.isFetching}
+                        isInvalid={files.isError}
+                        errorMessage="Could not list config files"
+                        onOpenChange={(open) => {
+                            if (open) void files.refetch()
+                        }}
+                        onSelectionChange={(keys) => {
+                            if (keys === 'all') return
+                            const name = Array.from(keys)[0]
+                            if (typeof name === 'string' && name !== activeFile)
+                                switchProfile.mutate(name)
+                        }}
+                    >
+                        {(files.data ?? []).map((name) => (
+                            <SelectItem key={name}>{name}</SelectItem>
+                        ))}
+                    </Select>
                     <section aria-labelledby="config-text" className="flex flex-col gap-3">
                         <SectionTitle
                             id="config-text"
