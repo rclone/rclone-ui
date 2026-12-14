@@ -10,6 +10,9 @@ const Scheme = "rclone"
 type Link struct {
 	URL    string
 	Update *Update
+	// Command is the rclone command line that an add-template link imports, or "". The app
+	// checks it before it opens the window, because a link can come from any web page.
+	Command string
 }
 
 type Update struct {
@@ -62,13 +65,14 @@ func Parse(raw string) (Link, bool) {
 	case "add-template":
 		search := url.Values{}
 		search.Set("action", "add")
-		if cmd := strings.TrimSpace(params.Get("cmd")); cmd != "" {
+		cmd := strings.TrimSpace(params.Get("cmd"))
+		if cmd != "" {
 			search.Set("cmd", cmd)
 		}
 		if name := strings.TrimSpace(params.Get("name")); name != "" {
 			search.Set("name", name)
 		}
-		return Link{URL: "/templates?" + search.Encode()}, true
+		return Link{URL: "/templates?" + search.Encode(), Command: cmd}, true
 	case "update":
 		return Link{Update: &Update{Version: params.Get("version"), Channel: params.Get("channel")}}, true
 	}

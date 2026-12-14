@@ -38,6 +38,10 @@ func TestParse(t *testing.T) {
 		if q.Get("action") != "add" || q.Get("cmd") != c.cmd || q.Get("name") != c.name {
 			t.Errorf("Parse(%q) query = %v, want cmd %q name %q", c.raw, q, c.cmd, c.name)
 		}
+		// The app checks the command before it opens the window (operations.CommandRunsProgram).
+		if l.Command != c.cmd {
+			t.Errorf("Parse(%q).Command = %q, want %q", c.raw, l.Command, c.cmd)
+		}
 		if _, has := q["name"]; has && c.name == "" {
 			t.Errorf("Parse(%q) kept an empty name", c.raw)
 		}

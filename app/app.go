@@ -42,6 +42,7 @@ import (
 	"github.com/rclone/rclone-ui/core/datadir"
 	"github.com/rclone/rclone-ui/core/i18n"
 	"github.com/rclone/rclone-ui/core/logs"
+	"github.com/rclone/rclone-ui/core/operations"
 	"github.com/rclone/rclone-ui/core/telemetry"
 	"github.com/rclone/rclone-ui/core/version"
 )
@@ -459,6 +460,16 @@ func (u *ui) handleLink(raw string) bool {
 		u.log.Info("update link", "version", up.Version, "channel", up.Channel)
 		go u.updates.requested(context.Background(), UpdateRequest{Version: up.Version, Channel: up.Channel})
 		return true
+	}
+	if p, found := operations.CommandRunsProgram(link.Command, u.exe); found {
+		u.log.Warn("refused a link whose template would run a program", "what", p.String())
+		// interaction blocks until the user answers, so it never runs on the caller's thread.
+		go interaction.Message(interaction.Warning, i18n.T("Link Refused"),
+			// i18n: %s is what makes rclone run the program: an rclone option, such as
+			// --metadata-mapper, or a path, such as :sftp,ssh=…:
+			i18n.T("This link would add a template that makes rclone run a program on this computer, so it was refused: %s\n\n"+
+				"If you want such a template, set it up in the Templates window yourself.", p.Name()))
+		return false
 	}
 	u.log.Info("deep link", "route", link.URL)
 	if err := u.windows.Open(link.URL); err != nil {

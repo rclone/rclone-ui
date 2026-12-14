@@ -3,10 +3,14 @@ package agents
 import (
 	"context"
 	"errors"
+	"os"
+	"sync"
 	"time"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
+	"github.com/rclone/rclone-ui/core/errs"
+	"github.com/rclone/rclone-ui/core/operations"
 	"github.com/rclone/rclone-ui/core/rclone"
 	"github.com/rclone/rclone-ui/core/transfers"
 )
@@ -45,9 +49,30 @@ func destroys(title string) *mcp.ToolAnnotations {
 
 func ptr[T any](v T) *T { return &v }
 
+// executable is this program's path, which the app's own metadata mapper may name.
+var executable = sync.OnceValue(func() string {
+	exe, err := os.Executable()
+	if err != nil {
+		return ""
+	}
+	return exe
+})
+
+// errRunsProgram refuses a tool call that would make rclone start a program on this computer.
+// An agent may manage files, but never run programs here: a file that it reads could tell it to.
+// The user can still set such an option in the app's own windows.
+func errRunsProgram(p operations.Program) error {
+	return errs.Errorf("This was refused, because %s would make rclone run a program on this computer, "+
+		"which agents may not do. The user can set it up in Rclone UI's own windows instead.", p)
+}
+
 func add[In, Out any](s *Server, tool *mcp.Tool, handle func(ctx context.Context, in In) (Out, error)) {
 	mcp.AddTool(s.mcp, tool, func(ctx context.Context, req *mcp.CallToolRequest, in In) (*mcp.CallToolResult, any, error) {
 		client := clientName(req)
+		if p, found := operations.FindProgram(in, executable()); found {
+			s.o.Log.Warn("refused an agent's tool call that would run a program", "tool", tool.Name, "client", orUnnamed(client), "what", p.String())
+			return nil, nil, errors.New(rclone.ErrorOf(errRunsProgram(p)).Message)
+		}
 		ctx = context.WithValue(ctx, ctxKey{}, client)
 		ctx = transfers.WithOrigin(ctx, transfers.Origin{Kind: transfers.OriginAgent, Name: client})
 		began := time.Now()
