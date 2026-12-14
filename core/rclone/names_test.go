@@ -4,11 +4,14 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 	"runtime"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/rclone/rclone-ui/core/errs"
+	"github.com/rclone/rclone-ui/core/location"
 )
 
 func TestCheckRemoteName(t *testing.T) {
@@ -97,11 +100,38 @@ func TestDisks(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	for _, d := range disks {
+		if p := location.Problem(d); !p.IsZero() {
+			t.Errorf("Disks returned %q: %s", d, p)
+		}
+	}
 	home, _ := os.UserHomeDir()
 	if home != "" && !slices.Contains(disks, home) {
 		t.Errorf("no home folder in %v", disks)
 	}
-	if runtime.GOOS != "windows" && !slices.Contains(disks, "/") {
+	if runtime.GOOS == "windows" {
+		if vol := filepath.VolumeName(home); len(vol) == 2 && !slices.ContainsFunc(disks, func(d string) bool {
+			return strings.EqualFold(d, vol+`\`)
+		}) {
+			t.Errorf("no %s\\ in %v", vol, disks)
+		}
+	} else if !slices.Contains(disks, "/") {
 		t.Errorf("no root in %v", disks)
+	}
+}
+
+func TestCleanDisks(t *testing.T) {
+	got := cleanDisks("windows", []string{
+		`C:\Users\me`, "C:", "G:", "D:", `D:\`, `d:/`, `C:\Mounts\Disk2\`, `C:\Users\me\Desktop`, "",
+	})
+	want := []string{
+		`C:\Users\me`, `C:\`, `G:\`, `D:\`, `C:\Mounts\Disk2`, `C:\Users\me\Desktop`,
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("windows: %q, want %q", got, want)
+	}
+	posix := cleanDisks("linux", []string{"/home/me", "/", "/mnt/usb", "/home/me", ""})
+	if want := []string{"/home/me", "/", "/mnt/usb"}; !slices.Equal(posix, want) {
+		t.Errorf("linux: %q, want %q", posix, want)
 	}
 }
