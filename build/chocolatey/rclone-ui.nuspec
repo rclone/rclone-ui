@@ -11,7 +11,7 @@
     <projectSourceUrl>https://github.com/rclone/rclone-ui</projectSourceUrl>
     <bugTrackerUrl>https://github.com/rclone/rclone-ui/issues</bugTrackerUrl>
     <licenseUrl>https://github.com/rclone/rclone-ui/blob/main/LICENSE</licenseUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/rclone/rclone-ui@main/build/linux/icons/256x256.png</iconUrl>
+    <iconUrl>https://rcloneui.com/icon-512.png</iconUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <copyright>© Rclone</copyright>
     <tags>rclone rclone-gui gui s3 sftp ftp webdav google-drive cloud-storage sync backup mount</tags>
