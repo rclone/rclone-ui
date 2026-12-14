@@ -19,12 +19,12 @@ jobs:
 
     steps:
       # It updates a package that exists in microsoft/winget-pkgs. Rclone.RcloneUI's first version
-      # is submitted by hand (komac or wingetcreate). The pull requests come from the org's fork,
-      # rclone/winget-pkgs, which WINGET_ACC_TOKEN must be able to push to.
+      # is submitted by hand (komac or wingetcreate). The pull requests come from the fork in the
+      # old org, rclone-ui/winget-pkgs, which WINGET_ACC_TOKEN must be able to push to.
       - uses: vedantmgoyal9/winget-releaser@4ffc7888bffd451b357355dc214d43bb9f23917e # v2
         with:
           identifier: Rclone.RcloneUI
-          fork-user: rclone
+          fork-user: rclone-ui
           version: ${{ inputs.version }}
           release-tag: v${{ inputs.version }}
           installers-regex: '^Rclone-UI-windows-(x64|arm64)-setup\.exe$'
