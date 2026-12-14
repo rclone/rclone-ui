@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>rclone-ui</id>
+    <version>@VERSION@</version>
+    <title>Rclone UI</title>
+    <authors>Rclone</authors>
+    <owners>rclone-ui</owners>
+    <projectUrl>https://rcloneui.com</projectUrl>
+    <packageSourceUrl>https://github.com/rclone/rclone-ui/tree/main/build/chocolatey</packageSourceUrl>
+    <projectSourceUrl>https://github.com/rclone/rclone-ui</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/rclone/rclone-ui/issues</bugTrackerUrl>
+    <licenseUrl>https://github.com/rclone/rclone-ui/blob/main/LICENSE</licenseUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/rclone/rclone-ui@main/build/linux/icons/256x256.png</iconUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <copyright>© Rclone</copyright>
+    <tags>rclone rclone-gui gui s3 sftp ftp webdav google-drive cloud-storage sync backup mount</tags>
+    <summary>The cross-platform GUI for rclone &amp; S3.</summary>
+    <description><![CDATA[Rclone UI is the official GUI from rclone. It manages your rclone remotes and tasks in a light and easy way. Free to use and open source.
+
+## Features
+
+- Cross platform: Windows, Linux and macOS (x64, Arm and Apple Silicon)
+- rclone built in, using rclone's own config file
+- A file browser for every remote, side by side
+- Copy, Sync, Move, Delete, Bisync, Mount, Serve, and more
+- Transfers and their history
+- Watchers that keep two folders in sync
+- Schedules that run an operation at set times
+- Templates for the operations you run often
+- Notifications by email, webhook and more
+- Encrypt your rclone config, with a password or a password command
+
+## Notes
+
+- The package installs Rclone UI for all users. It uninstalls Rclone UI 3 first, which a newer version doesn't replace.
+- Rclone UI updates itself. When the installed copy is newer than the package, the package leaves it as it is.
+]]></description>
+    <releaseNotes>https://github.com/rclone/rclone-ui/releases/tag/v@VERSION@</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

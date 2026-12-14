@@ -1,0 +1,54 @@
+name: release-chocolatey
+
+# Pushes rclone-ui to the Chocolatey Community Repository. Run it after you publish the release:
+# the package downloads the installers from the release page, which a draft doesn't serve.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version without leading v, e.g. 4.0.0'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: The package
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $release = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/v$env:VERSION" | ConvertFrom-Json
+          if (-not $release) { throw "v$env:VERSION isn't a published release" }
+          function Sha256($arch) {
+            $asset = $release.assets | Where-Object name -eq "Rclone-UI-windows-$arch-setup.exe"
+            if ($asset.digest -notmatch '^sha256:[0-9a-f]{64}$') { throw "v$env:VERSION has no $arch setup with a SHA-256 digest" }
+            $asset.digest.Substring(7)
+          }
+          $x64 = Sha256 x64
+          $arm64 = Sha256 arm64
+          $dir = Join-Path $env:RUNNER_TEMP chocolatey
+          Copy-Item build/chocolatey $dir -Recurse
+          Get-ChildItem $dir -Recurse -File | ForEach-Object {
+            $text = (Get-Content $_.FullName -Raw).Replace('@VERSION@', $env:VERSION).Replace('@SHA256_X64@', $x64).Replace('@SHA256_ARM64@', $arm64)
+            Set-Content $_.FullName $text -NoNewline
+          }
+          choco pack (Join-Path $dir rclone-ui.nuspec) --out $dir
+          "NUPKG=$(Join-Path $dir "rclone-ui.$env:VERSION.nupkg")" >> $env:GITHUB_ENV
+
+      - name: Push
+        shell: pwsh
+        env:
+          CHOCO_API_KEY: ${{ secrets.CHOCO_API_KEY }}
+        run: choco push $env:NUPKG --source https://push.chocolatey.org/ --api-key $env:CHOCO_API_KEY
