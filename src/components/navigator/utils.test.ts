@@ -5,6 +5,7 @@ import {
     favoriteRows,
     formatModTime,
     getDiskIcon,
+    getDiskLabel,
     isInLocalFolder,
     newFolderPath,
     panelFolder,
@@ -31,6 +32,15 @@ test('a path is the place a panel goes to', () => {
         cwd: 'dir',
     })
     expect(placeOf('/tmp/x', POSIX)).toEqual({ remote: 'UI_LOCAL_FS', cwd: '/tmp/x' })
+    expect(placeOf('/tmp/x/', POSIX)).toEqual({ remote: 'UI_LOCAL_FS', cwd: '/tmp/x' })
+    expect(placeOf('/', POSIX)).toEqual({ remote: 'UI_LOCAL_FS', cwd: '/' })
+    expect(placeOf('C:\\', WINDOWS)).toEqual({ remote: 'UI_LOCAL_FS', cwd: 'C:\\' })
+    expect(placeOf('C:/', WINDOWS)).toEqual({ remote: 'UI_LOCAL_FS', cwd: 'C:\\' })
+    expect(placeOf('C:', WINDOWS)).toEqual({ remote: 'UI_LOCAL_FS', cwd: 'C:\\' })
+    expect(placeOf('C:\\Users\\me\\', WINDOWS)).toEqual({
+        remote: 'UI_LOCAL_FS',
+        cwd: 'C:\\Users\\me',
+    })
 })
 
 test('a new folder goes in the folder shown, at a root too', () => {
@@ -56,6 +66,7 @@ test('a local path is in a folder only below a separator', () => {
     expect(isInLocalFolder('/Users/bob', '/', POSIX)).toBe(true)
     expect(isInLocalFolder('/Users/bob\\x', '/Users/bob', POSIX)).toBe(false)
     expect(isInLocalFolder('C:\\Users\\bob', 'C:\\', WINDOWS)).toBe(true)
+    expect(isInLocalFolder('c:\\users\\bob', 'C:\\', WINDOWS)).toBe(true)
     expect(isInLocalFolder('C:\\Users\\bob\\x', 'C:\\Users\\bob', WINDOWS)).toBe(true)
     expect(isInLocalFolder('C:\\Users\\bobby', 'C:\\Users\\bob', WINDOWS)).toBe(false)
     expect(isInLocalFolder('D:\\x', 'C:\\', WINDOWS)).toBe(false)
@@ -116,4 +127,11 @@ test('the standard folders are shortcuts with their own icons', () => {
         expect(getDiskIcon(disk).icon).not.toBe(home.icon)
     }
     expect(shouldShowDisk('/Users/me/Projects', ['LOCAL_FS', 'LOCAL_FS_EXTRA'])).toBe(false)
+    expect(shouldShowDisk('G:\\', ['LOCAL_FS'], WINDOWS)).toBe(true)
+    expect(getDiskLabel('G:\\', WINDOWS)).toBe('G:')
+    expect(getDiskIcon('G:\\', WINDOWS).icon).toBe(getDiskIcon('/', POSIX).icon)
+    expect(shouldShowDisk('C:\\Users\\me', ['LOCAL_FS', 'LOCAL_FS_EXTRA'], WINDOWS)).toBe(true)
+    expect(
+        shouldShowDisk('C:\\Users\\me\\Downloads', ['LOCAL_FS', 'LOCAL_FS_EXTRA'], WINDOWS)
+    ).toBe(true)
 })

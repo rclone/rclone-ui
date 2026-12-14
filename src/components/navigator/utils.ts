@@ -33,7 +33,7 @@ import type { AllowedKey, Entry, RemoteString, SelectItem, Sort } from './types'
 
 const TRAILING_SEPARATORS = /[\\/]+$/
 const MOUNTED_VOLUME = /[\\/](?:media|Volumes|mnt)[\\/]/i
-const HOME_FOLDER = /[\\/](?:Users|home)[\\/][^/\\]+\/?$/i
+const HOME_FOLDER = /[\\/](?:Users|home)[\\/][^/\\]+[\\/]?$/i
 
 export const dragStateRef = createRef<SelectItem[] | null>() as { current: SelectItem[] | null }
 dragStateRef.current = null
@@ -121,7 +121,7 @@ export function placeOf(
     if (parsed.kind === 'remote') {
         return { remote: parsed.name + parsed.params, cwd: normalizeListingDir(parsed.path, host) }
     }
-    return { remote: 'UI_LOCAL_FS', cwd: value }
+    return { remote: 'UI_LOCAL_FS', cwd: normalizeListingDir(value, host) }
 }
 
 export function newFolderPath(
@@ -152,8 +152,8 @@ export function getFileExtension(filename: string): string {
     return filename.slice(lastDot + 1).toLowerCase()
 }
 
-export function getDiskLabel(disk: string): string {
-    const last = disk.split(separatorOf(currentHost())).filter(Boolean).pop()
+export function getDiskLabel(disk: string, host: Host = currentHost()): string {
+    const last = disk.split(separatorOf(host)).filter(Boolean).pop()
     return last ?? disk
 }
 
@@ -167,21 +167,28 @@ const SHORTCUT_FOLDERS = new Set([
     'videos',
 ])
 
-export function shouldShowDisk(disk: string, allowedKeys: readonly AllowedKey[]): boolean {
-    if (disk === '/' || DRIVE_ROOT.test(disk)) return true
+export function shouldShowDisk(
+    disk: string,
+    allowedKeys: readonly AllowedKey[],
+    host: Host = currentHost()
+): boolean {
+    if (disk === '/' || (host.windows && DRIVE_ROOT.test(disk))) return true
     if (MOUNTED_VOLUME.test(disk)) return true
     if (!allowedKeys.includes('LOCAL_FS_EXTRA')) return false
-    const last = disk.split(separatorOf(currentHost())).filter(Boolean).pop()?.toLowerCase()
+    const last = disk.split(separatorOf(host)).filter(Boolean).pop()?.toLowerCase()
     if (last && SHORTCUT_FOLDERS.has(last)) return true
     return HOME_FOLDER.test(disk)
 }
 
-export function getDiskIcon(disk: string): {
+export function getDiskIcon(
+    disk: string,
+    host: Host = currentHost()
+): {
     icon: ComponentType<{ className?: string }>
     className: string
     tone: Tone
 } {
-    const last = disk.split(separatorOf(currentHost())).filter(Boolean).pop()?.toLowerCase()
+    const last = disk.split(separatorOf(host)).filter(Boolean).pop()?.toLowerCase()
     switch (last) {
         case 'desktop':
             return { icon: DesktopIcon, className: 'text-sky-400', tone: 'cyan' }
@@ -199,7 +206,7 @@ export function getDiskIcon(disk: string): {
         default:
             break
     }
-    if (disk === '/' || DRIVE_ROOT.test(disk))
+    if (disk === '/' || (host.windows && DRIVE_ROOT.test(disk)))
         return { icon: HardDriveIcon, className: 'text-zinc-400', tone: 'graphite' }
     if (MOUNTED_VOLUME.test(disk))
         return { icon: PlugSimpleIcon, className: 'text-orange-400', tone: 'orange' }
@@ -213,7 +220,10 @@ export function formatModTime(modTime: string | undefined): string {
 }
 
 export function isInLocalFolder(path: string, folder: string, host: Host = currentHost()): boolean {
-    if (!folder || !path.startsWith(folder)) return false
-    if (path.length === folder.length || trailingSeparatorsOf(host).test(folder)) return true
-    return separatorOf(host).test(path[folder.length])
+    if (!folder) return false
+    const p = host.windows ? path.toLowerCase() : path
+    const f = host.windows ? folder.toLowerCase() : folder
+    if (!p.startsWith(f)) return false
+    if (p.length === f.length || trailingSeparatorsOf(host).test(f)) return true
+    return separatorOf(host).test(p[f.length])
 }

@@ -430,6 +430,7 @@ export default function useFileNavigation({
             }
             const { remote: nextRemote, cwd: nextCwd } = placeOf(value)
             if (nextRemote === selectedRemote && nextCwd === cwd) {
+                updatePathInput(nextRemote, nextCwd)
                 refresh()
                 return
             }
@@ -439,7 +440,16 @@ export default function useFileNavigation({
                 setCwd(nextCwd)
             })
         },
-        [cleanupSelectionForRemote, selectedRemote, cwd, refresh, home, remotes, remotesKnown]
+        [
+            cleanupSelectionForRemote,
+            selectedRemote,
+            cwd,
+            updatePathInput,
+            refresh,
+            home,
+            remotes,
+            remotesKnown,
+        ]
     )
 
     const selectRemote = useCallback(
