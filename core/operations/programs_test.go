@@ -1,6 +1,7 @@
 package operations
 
 import (
+	"strings"
 	"testing"
 )
 
@@ -53,17 +54,35 @@ func TestPathRunsProgram(t *testing.T) {
 		{":sftp,host=h,ssh='ssh -x':", true},
 		{"store,ssh=/bin/sh:folder", true},
 		{":sftp,host=h,SSH=x:", true},
-		{":webdav,url=https://h,bearer_token_command=x:", true},
-		{":webdav,url=https://h,Bearer-Token-Command=x:", true},
+		{":webdav,url='https://h',Bearer_Token_Command=x:", true},
 		{":alias,remote=':sftp,ssh=x:':", true},
 		{":union,upstreams='a: :sftp,ssh=x:':", true},
-		{":combine,upstreams='one=:sftp,host=h, ssh = x:':", true},
+		// combine splits its upstreams on spaces, so " ssh = x" never reaches sftp.
+		{":combine,upstreams='one=:sftp,host=h, ssh = x:':", false},
 		{":sftp,host=h,key_file=~/.ssh/id_ed25519:", false},
 		{":sftp,host=h,user=ssh:", false},
 		{":s3,provider=AWS,endpoint='https://s3.example.com':bucket", false},
 		{"gdrive:Backups/ssh=keys", false},
 		{"/Users/me/.ssh", false},
 		{`C:\Users\me\ssh,ssh`, false},
+		// Folder names that look like parameters are only folder names.
+		{"gdrive:Backups/a,ssh=b", false},
+		{"/home/me/x,ssh=y", false},
+		{":local:/tmp/a,bearer_token_command=b", false},
+		{"*,ssh=*", false},
+		{":sftp,host=h:a,ssh=b", false},
+		// Paths inside a wrapping remote's values, in each of their forms.
+		{":crypt,remote='gdrive:a,ssh=b':", false},
+		{":union,upstreams='gdrive:x :sftp,ssh=y:dir:ro':", true},
+		{":union,upstreams='gdrive:a,ssh=b /tmp/c,ssh=d':", false},
+		{":combine,upstreams='docs=gdrive:Docs code=:sftp,ssh=x:src':", true},
+		{":combine,upstreams='docs=gdrive:a,ssh=b':", false},
+		{`:alias,remote=":crypt,remote=':sftp,ssh=x:':":`, true},
+		// A value that the webdav url swallows isn't a parameter: rclone reads the rest as the path.
+		{":webdav,url=https://h,bearer_token_command=x:", false},
+		{":webdav,url='https://h',bearer_token_command=x:", true},
+		// rclone can't read this one, so it can't run anything, but its text is still looked at.
+		{":sftp,ss h=x,ssh=y", true},
 	}
 	for _, c := range cases {
 		if got := PathRunsProgram(c.path); got != c.want {
@@ -116,5 +135,22 @@ func TestCommandRunsProgram(t *testing.T) {
 		if _, got := CommandRunsProgram(c.command, ""); got != c.want {
 			t.Errorf("CommandRunsProgram(%q) = %v, want %v", c.command, got, c.want)
 		}
+	}
+}
+
+func TestPathRunsProgramNesting(t *testing.T) {
+	path := ":sftp,ssh=x:"
+	for range maxNesting {
+		path = ":alias,remote='" + strings.ReplaceAll(path, "'", "''") + "':"
+	}
+	if !PathRunsProgram(path) {
+		t.Errorf("a program nested %d deep was missed", maxNesting)
+	}
+	safe := "gdrive:a"
+	for range maxNesting + 2 {
+		safe = ":alias,remote='" + strings.ReplaceAll(safe, "'", "''") + "':"
+	}
+	if !PathRunsProgram(safe) {
+		t.Error("a path nested deeper than maxNesting was taken")
 	}
 }

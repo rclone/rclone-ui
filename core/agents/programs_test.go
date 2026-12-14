@@ -102,4 +102,12 @@ func TestToolsTakeOptionsThatRunNoProgram(t *testing.T) {
 		"options": map[string]any{"name_transform": []string{"file,prefix=ssh=", "all,lowercase"}, "exclude": []string{"*.ssh"}},
 	})
 	must[folderSizeOut](t, cs, "folder_size", map[string]any{"path": src})
+
+	// A folder whose name looks like a connection string's parameter is only a folder.
+	odd := filepath.Join(src, "a,ssh=b")
+	writeTransferFiles(t, odd, map[string]string{"c.txt": "c"})
+	if got := must[listFilesOut](t, cs, "list_files", map[string]any{"path": odd}); len(got.Entries) != 1 {
+		t.Errorf("listed %+v", got.Entries)
+	}
+	must[transferStarted](t, cs, "copy", map[string]any{"sources": []string{odd}, "destination": dst, "dry_run": true})
 }
