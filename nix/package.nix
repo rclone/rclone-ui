@@ -59,7 +59,7 @@ buildGo127Module {
   inherit version;
   src = source;
 
-  vendorHash = "sha256-jblUxKsbQiQY7O+UEg9vk5xwtroRqMNk457gm8600Qk=";
+  vendorHash = "sha256-76FCbUTAkuy/vqsV5ya/x2HVIkKX7l2NXb+XVRWo9e4=";
   subPackages = [ "." ];
   tags = [
     "production"

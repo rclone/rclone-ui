@@ -23,15 +23,15 @@ Go modules linked into rcui
 
 ================================================================================
 The Go standard library (go1.27) (LICENSE)
-golang.org/x/crypto v0.59.0 (LICENSE)
+golang.org/x/crypto v0.62.0 (LICENSE)
 golang.org/x/exp v0.0.0-20260813180055-c1d0aacb2297 (LICENSE)
 golang.org/x/image v0.47.0 (LICENSE)
-golang.org/x/net v0.63.0 (LICENSE)
-golang.org/x/oauth2 v0.37.0 (LICENSE)
+golang.org/x/net v0.65.0 (LICENSE)
+golang.org/x/oauth2 v0.38.0 (LICENSE)
 golang.org/x/sync v0.25.0 (LICENSE)
-golang.org/x/sys v0.50.0 (LICENSE)
-golang.org/x/term v0.48.0 (LICENSE)
-golang.org/x/text v0.44.0 (LICENSE)
+golang.org/x/sys v0.51.0 (LICENSE)
+golang.org/x/term v0.49.0 (LICENSE)
+golang.org/x/text v0.45.0 (LICENSE)
 golang.org/x/time v0.16.0 (LICENSE)
 
 Copyright 2009 The Go Authors.
@@ -65,14 +65,14 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ================================================================================
 The Go standard library (go1.27) (PATENTS)
 github.com/ProtonMail/go-crypto v1.5.2 (PATENTS)
-golang.org/x/crypto v0.59.0 (PATENTS)
+golang.org/x/crypto v0.62.0 (PATENTS)
 golang.org/x/exp v0.0.0-20260813180055-c1d0aacb2297 (PATENTS)
 golang.org/x/image v0.47.0 (PATENTS)
-golang.org/x/net v0.63.0 (PATENTS)
+golang.org/x/net v0.65.0 (PATENTS)
 golang.org/x/sync v0.25.0 (PATENTS)
-golang.org/x/sys v0.50.0 (PATENTS)
-golang.org/x/term v0.48.0 (PATENTS)
-golang.org/x/text v0.44.0 (PATENTS)
+golang.org/x/sys v0.51.0 (PATENTS)
+golang.org/x/term v0.49.0 (PATENTS)
+golang.org/x/text v0.45.0 (PATENTS)
 golang.org/x/time v0.16.0 (PATENTS)
 google.golang.org/protobuf v1.36.12 (PATENTS)
 
@@ -219,7 +219,7 @@ github.com/aws/aws-sdk-go-v2/service/signin v1.10.4 (LICENSE.txt)
 github.com/aws/aws-sdk-go-v2/service/sso v1.38.4 (LICENSE.txt)
 github.com/aws/aws-sdk-go-v2/service/ssooidc v1.43.4 (LICENSE.txt)
 github.com/aws/aws-sdk-go-v2/service/sts v1.51.4 (LICENSE.txt)
-github.com/cloudflare/cloudflared v0.0.0-20261124140001-ead8b814f22d (LICENSE)
+github.com/cloudflare/cloudflared v0.0.0-20261216191746-95a2e917c062 (LICENSE)
 github.com/coreos/go-semver v0.3.1 (LICENSE)
 github.com/gdamore/encoding v1.0.1 (LICENSE)
 github.com/gdamore/tcell/v3 v3.6.0 (LICENSE)
@@ -2006,31 +2006,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-github.com/chungthuang/quic-go v0.45.1-0.20260529212404-a9fddf436fc4 (LICENSE)
-
-MIT License
-
-Copyright (c) 2016 the quic-go authors & Google, Inc.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-================================================================================
 github.com/clipperhouse/displaywidth v0.11.0 (LICENSE)
 
 MIT License
@@ -2168,6 +2143,31 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
 THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+================================================================================
+github.com/cloudflare/quic-go v0.0.0-20261201204347-3d60640f24e2 (LICENSE)
+
+MIT License
+
+Copyright (c) 2016 the quic-go authors & Google, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ================================================================================
 github.com/cloudinary/cloudinary-go/v2 v2.16.1 (LICENSE)
@@ -3236,7 +3236,7 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
-github.com/gabriel-vasile/mimetype v1.4.15 (LICENSE)
+github.com/gabriel-vasile/mimetype v1.4.16 (LICENSE)
 
 MIT License
 
@@ -3700,7 +3700,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-github.com/gobwas/ws v1.5.0 (LICENSE)
+github.com/gobwas/ws v1.6.0 (LICENSE)
 
 The MIT License (MIT)
 
@@ -5923,7 +5923,7 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
-github.com/klauspost/compress v1.20.5 (LICENSE)
+github.com/klauspost/compress v1.21.0 (LICENSE)
 
 Copyright (c) 2012 The Go Authors. All rights reserved.
 Copyright (c) 2019 Klaus Post. All rights reserved.
@@ -6735,7 +6735,7 @@ Apache License
 END OF TERMS AND CONDITIONS
 
 ================================================================================
-github.com/modelcontextprotocol/go-sdk v1.8.0 (LICENSE)
+github.com/modelcontextprotocol/go-sdk v1.9.1 (LICENSE)
 
 The MCP project is undergoing a licensing transition from the MIT License to the Apache License, Version 2.0 ("Apache-2.0"). All new code and specification contributions to the project are licensed under Apache-2.0. Documentation contributions (excluding specifications) are licensed under CC-BY-4.0.
 
@@ -7479,7 +7479,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-github.com/pierrec/lz4/v4 v4.1.28 (LICENSE)
+github.com/pierrec/lz4/v4 v4.1.35 (LICENSE)
 
 Copyright (c) 2015, Pierre Curto
 All rights reserved.
@@ -7508,6 +7508,34 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+================================================================================
+github.com/pierrec/lz4/v4 v4.1.35 (LICENSE-lz4)
+
+LZ4 Library
+Copyright (c) 2011-2020, Yann Collet
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice, this
+  list of conditions and the following disclaimer in the documentation and/or
+  other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c (LICENSE)
@@ -8887,7 +8915,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-github.com/zalando/go-keyring v0.2.8 (LICENSE)
+github.com/zalando/go-keyring v0.2.9 (LICENSE)
 
 The MIT License (MIT)
 
@@ -10036,7 +10064,7 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
-modernc.org/sqlite v1.63.0 (LICENSE)
+modernc.org/sqlite v1.64.0 (LICENSE)
 
 Copyright (c) 2017 The Sqlite Authors. All rights reserved.
 
@@ -10066,7 +10094,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
-modernc.org/sqlite v1.63.0 (LICENSE-3RD-PARTY.md)
+modernc.org/sqlite v1.64.0 (LICENSE-3RD-PARTY.md)
 
 # Third-Party Licenses
 
@@ -11684,7 +11712,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ---
 
 ================================================================================
-modernc.org/sqlite v1.63.0 (LICENSE-SQLITE)
+modernc.org/sqlite v1.64.0 (LICENSE-SQLITE)
 
 SQLite Is Public Domain
 
@@ -11713,7 +11741,7 @@ public domain dedications on file. So the SQLite code base is clean and is
 uncontaminated with licensed code from other projects.
 
 ================================================================================
-modernc.org/sqlite v1.63.0 (LICENSE-SQLITE_VEC)
+modernc.org/sqlite v1.64.0 (LICENSE-SQLITE_VEC)
 
 MIT License
 
