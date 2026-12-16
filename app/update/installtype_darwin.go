@@ -15,6 +15,9 @@ func detectInstall() (InstallType, string, i18n.Text) {
 	if err != nil {
 		return TypeUnmanaged, "", i18n.Text{}
 	}
+	if strings.HasPrefix(exe, nixStore) {
+		return TypeNix, exe, i18n.Text{}
+	}
 	i := strings.Index(exe, ".app/Contents/MacOS/")
 	if i < 0 {
 		return TypeUnmanaged, exe, i18n.Text{}

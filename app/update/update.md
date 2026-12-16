@@ -30,7 +30,8 @@ With `--output PATH` the release is downloaded to `PATH`, and nothing is
 installed.
 
 Rclone UI installed from Flathub is updated by the software manager, and
-this command says so.
+this command says so. The same goes for Rclone UI installed with Nix, which
+is updated through Nix.
 
 A portable copy of Rclone UI on Windows (from the portable zip, with a
 `data` folder next to `rcui.exe`) doesn't update itself either: this

@@ -23,6 +23,9 @@ func detectInstall() (InstallType, string, i18n.Text) {
 	if err != nil {
 		return TypeUnmanaged, "", i18n.Text{}
 	}
+	if strings.HasPrefix(exe, nixStore) {
+		return TypeNix, exe, i18n.Text{}
+	}
 	if img, dir := os.Getenv("APPIMAGE"), os.Getenv("APPDIR"); img != "" && dir != "" && strings.HasPrefix(exe, filepath.Clean(dir)+"/") {
 		if unix.Access(filepath.Dir(img), unix.W_OK) != nil {
 			return TypeAppImage, img, i18n.M("The folder %s isn't writable: move the AppImage to a folder you own to update it.", filepath.Dir(img))

@@ -11,9 +11,13 @@ const (
 	TypeDeb       InstallType = "deb"
 	TypeRPM       InstallType = "rpm"
 	TypeFlatpak   InstallType = "flatpak"
+	TypeNix       InstallType = "nix"
 	TypePortable  InstallType = "portable"
 	TypeUnmanaged InstallType = "unmanaged"
 )
+
+// Nix builds the app into its read-only store, and updates it there.
+const nixStore = "/nix/store/"
 
 const uninstallKey = `Software\Microsoft\Windows\CurrentVersion\Uninstall\org.rclone.ui`
 

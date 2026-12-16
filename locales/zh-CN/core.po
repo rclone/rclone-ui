@@ -2250,6 +2250,10 @@ msgstr "收到了更新到 %q 的请求，但这不是 Rclone UI 的版本号（
 msgid "Rclone UI was installed from Flathub: update it through your software manager (or `flatpak update %s`)."
 msgstr "Rclone UI 是从 Flathub 安装的：请通过软件管理器更新（或运行 `flatpak update %s`）。"
 
+#: app/update/update.go
+msgid "Rclone UI was installed with Nix. Use Nix to update to the latest version."
+msgstr "Rclone UI 是通过 Nix 安装的。请使用 Nix 更新到最新版本。"
+
 #. rclone's own reason follows, in English.
 #: core/location/location.go
 msgid "Rclone cannot read this path: %s."

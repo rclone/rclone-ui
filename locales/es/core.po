@@ -2286,6 +2286,10 @@ msgstr "Se pidió a Rclone UI que se actualizara a %q, pero no es una versión d
 msgid "Rclone UI was installed from Flathub: update it through your software manager (or `flatpak update %s`)."
 msgstr "Rclone UI se instaló desde Flathub: actualízalo desde tu gestor de software (o con `flatpak update %s`)."
 
+#: app/update/update.go
+msgid "Rclone UI was installed with Nix. Use Nix to update to the latest version."
+msgstr "Rclone UI se instaló con Nix. Usa Nix para actualizar a la última versión."
+
 #. rclone's own reason follows, in English.
 #: core/location/location.go
 msgid "Rclone cannot read this path: %s."

@@ -185,6 +185,8 @@ func (e *Engine) WhyNot() i18n.Text {
 	switch e.installed {
 	case TypeFlatpak:
 		return i18n.M("Rclone UI was installed from Flathub: update it through your software manager (or `flatpak update %s`).", platform.FlatpakAppID)
+	case TypeNix:
+		return i18n.M("Rclone UI was installed with Nix. Use Nix to update to the latest version.")
 	case TypeUnmanaged:
 		if e.location == "" {
 			return i18n.M("No installer put this copy there, so it can't update itself. Download the latest release from %s.", ReleasesList)
