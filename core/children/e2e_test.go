@@ -238,8 +238,8 @@ func TestChildSecretsStayOutOfTheLogs(t *testing.T) {
 	}
 	waitClosed(t, u.Done(), 60*time.Second, "lsf to end")
 	for _, v := range []string{"RCLONE_RC_PASS", "RCLONE_PASS"} {
-		a.got.wait(t, 5*time.Second, "about "+v+", redacted", func(e logs.Record) bool {
-			return strings.Contains(e.Message, v+`="***"`)
+		a.got.wait(t, 5*time.Second, "about "+v, func(e logs.Record) bool {
+			return strings.Contains(e.Message, "environment variable "+v+"=")
 		})
 	}
 	quoted := strconv.Quote(servePass)

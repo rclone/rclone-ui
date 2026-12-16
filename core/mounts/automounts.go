@@ -238,6 +238,8 @@ func listFirstPage(ctx context.Context, root, dir string) error {
 	return err
 }
 
+// The local backend hides a symlink unless it follows them (-L), but a mount opens one as its root
+// and follows it. So on a local disk, what opens as a root is a folder.
 func statEntry(ctx context.Context, root, remote string) (found, isDir bool, err error) {
 	_, err = rclone.Run(ctx, rclone.CallOpts{}, func(ctx context.Context) error {
 		f, err := cache.Get(ctx, root)
@@ -249,6 +251,11 @@ func statEntry(ctx context.Context, root, remote string) (found, isDir bool, err
 			return err
 		}
 		found, isDir = item != nil, item != nil && item.IsDir
+		if !found && f.Features().IsLocal {
+			if sub, err := cache.Get(ctx, root+remote); err == nil && rclone.FirstPage(ctx, sub, "") == nil {
+				found, isDir = true, true
+			}
+		}
 		return nil
 	})
 	return found, isDir, err

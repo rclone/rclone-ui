@@ -247,7 +247,7 @@ github.com/prometheus/procfs v0.22.0 (LICENSE)
 github.com/ryszard/goskiplist v0.0.0-20150312221310-2dfbae5fcf46 (LICENSE)
 github.com/sorairolake/lzip-go v0.3.8 (LICENSE-APACHE)
 github.com/tklauser/numcpus v0.12.0 (LICENSE)
-github.com/willscott/go-nfs v0.0.4 (LICENSE)
+github.com/willscott/go-nfs v0.1.0 (LICENSE)
 go.opentelemetry.io/auto/sdk v1.2.1 (LICENSE)
 go.opentelemetry.io/contrib/propagators v0.22.0 (LICENSE)
 go.opentelemetry.io/proto/otlp v1.11.0 (LICENSE)
@@ -652,7 +652,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
-github.com/FilenCloudDienste/filen-sdk-go v0.0.39 (LICENSE)
+github.com/FilenCloudDienste/filen-sdk-go v0.0.42 (LICENSE)
 
 Copyright (C) 2025 by Filen Cloud Dienste UG (haftungsbeschränkt)
 
@@ -5776,7 +5776,7 @@ Apache License
    limitations under the License.
 
 ================================================================================
-github.com/internxt/rclone-adapter v0.1.0 (LICENSE)
+github.com/internxt/rclone-adapter v0.2.0 (LICENSE)
 
 MIT License
 
@@ -5827,7 +5827,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-github.com/jlaffaye/ftp v0.2.4 (LICENSE)
+github.com/jlaffaye/ftp v0.2.5-0.20261123020948-2ec04ba41be0 (LICENSE)
 
 Copyright (c) 2011-2013, Julien Laffaye <jlaffaye@FreeBSD.org>
 
@@ -7041,7 +7041,7 @@ SOFTWARE.
 
 ================================================================================
 github.com/ncw/swift/v2 v2.0.5 (COPYING)
-github.com/rclone/rclone v1.76.0 (COPYING)
+github.com/rclone/rclone v1.76.1 (COPYING)
 
 Copyright (C) 2012 by Nick Craig-Wood http://www.craig-wood.com/nick/
 
@@ -7564,7 +7564,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
-github.com/pkg/sftp v1.13.11 (LICENSE)
+github.com/pkg/sftp v1.13.13 (LICENSE)
 
 Copyright (c) 2013, Dave Cheney
 All rights reserved.
@@ -8526,7 +8526,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-github.com/willscott/go-nfs-client v0.0.0-20251022144359-801f10d98886 (LICENSE_BSD-2.txt)
+github.com/willscott/go-nfs-client v0.0.0-20261119163802-435f28074572 (LICENSE_BSD-2.txt)
 
 Go-nfs-client version 0.1
 
@@ -8543,7 +8543,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
-github.com/willscott/go-nfs-client v0.0.0-20251022144359-801f10d98886 (NOTICE.txt)
+github.com/willscott/go-nfs-client v0.0.0-20261119163802-435f28074572 (NOTICE.txt)
 
 Go-nfs-client version 0.1
 
