@@ -16,7 +16,7 @@ permissions:
 jobs:
   api:
     name: API and generated code
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v5
         with:
@@ -53,7 +53,7 @@ jobs:
       fail-fast: false
       matrix:
         # Ubuntu 26.04, because older Ubuntu releases don't package gtk4-layer-shell.
-        os: [ubuntu-26.04, macos-15, windows-latest]
+        os: [ubuntu-26.04, macos-26, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5

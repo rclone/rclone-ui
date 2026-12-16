@@ -22,8 +22,11 @@ jobs:
       fail-fast: ${{ inputs.release }}
       matrix:
         include:
+          # macOS 15, because the macOS 26 SDK would give the app's windows the macOS 26 look.
+          # GitHub often can't start a job on the macos-15 Arm runners, so the Intel runner builds
+          # amd64 (actions/runner-images#15291).
           - { runner: macos-15, goos: darwin, goarch: arm64 }
-          - { runner: macos-15, goos: darwin, goarch: amd64 }
+          - { runner: macos-15-intel, goos: darwin, goarch: amd64 }
           - { runner: windows-latest, goos: windows, goarch: amd64 }
           - { runner: windows-11-arm, goos: windows, goarch: arm64 }
           # Linux builds in Debian 13, the oldest Linux that the app supports. A binary needs the
