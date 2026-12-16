@@ -6,9 +6,7 @@ import type { Operations } from '../../../lib/core/types'
 import { coreError } from '../../../lib/errors'
 
 export type CheckedForm =
-    | { form: Operations.Form }
-    | { mount: Operations.MountArgs }
-    | { serve: Operations.ServeArgs }
+    { form: Operations.Form } | { mount: Operations.MountArgs } | { serve: Operations.ServeArgs }
 
 export interface FormRefusal {
     message: string

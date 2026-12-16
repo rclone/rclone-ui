@@ -34,8 +34,7 @@ export interface RemoteOptionsGroupState {
 type Options = Record<string, FlagValue>
 
 export type ParsedTexts<K extends string> =
-    | { options: Record<K, Options>; invalid?: undefined }
-    | { options?: undefined; invalid: K }
+    { options: Record<K, Options>; invalid?: undefined } | { options?: undefined; invalid: K }
 
 export function parseGroups<K extends string>(
     keys: readonly K[],

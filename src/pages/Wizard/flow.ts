@@ -24,8 +24,7 @@ import { protocolIcon } from '../Serve/protocols'
 export type Goal = 'transfer' | 'match' | 'mount' | 'share' | 'download' | 'clear'
 type ServeType = 'http' | 'webdav' | 'sftp' | 'ftp' | 's3' | 'nfs' | 'dlna' | 'restic'
 export type Refine =
-    | OperationSubset<'copy' | 'move' | 'sync' | 'bisync' | 'delete' | 'purge'>
-    | ServeType
+    OperationSubset<'copy' | 'move' | 'sync' | 'bisync' | 'delete' | 'purge'> | ServeType
 export type Metadata = 'none' | 'keep' | 'map'
 export type When = 'once' | 'schedule'
 export type Keep = 'once' | 'template'
