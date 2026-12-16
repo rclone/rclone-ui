@@ -34,6 +34,20 @@
 
 <br />
 
+## Instalare
+
+**macOS și Linux**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rclone/rclone-ui/main/bin/install.sh | sh
+```
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://raw.githubusercontent.com/rclone/rclone-ui/main/bin/install.ps1 | iex
+```
+
 ## Descarcă
 - **Windows** (**[Arm](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-windows-arm64-setup.exe)**, **[x64](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-windows-x64-setup.exe)**)
 - **macOS** (**[Apple Silicon](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-macos-arm64.dmg)**, **[Intel](https://github.com/rclone/rclone-ui/releases/latest/download/Rclone-UI-macos-x64.dmg)**)
