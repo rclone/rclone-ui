@@ -1,3 +1,5 @@
+import GLib from 'gi://GLib';
+import Meta from 'gi://Meta';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
@@ -45,6 +47,9 @@ export default class RcloneUILauncher extends Extension {
     // placed at its first frame. By then the client has set its title and application id, which a
     // Wayland window may not have when it is created, and the window has its size. GNOME's
     // opening animation starts the window transparent, so its first position isn't visible.
+    // Mutter sends first-frame while it paints a frame, and it aborts when the stacking or the
+    // visibility of a window changes during a frame. So the window is placed just before the next
+    // frame, unless it was unmanaged in the meantime.
     _created(window) {
         const actor = window.get_compositor_private();
         if (!actor) {
@@ -52,23 +57,34 @@ export default class RcloneUILauncher extends Extension {
                 this._place(window);
             return;
         }
-        this._waiting.set(actor, [
+        const laters = global.compositor.get_laters();
+        let later = 0;
+        const ids = [
             actor.connect('first-frame', () => {
-                this._forget(actor);
-                if (this._ours(window))
-                    this._place(window);
+                later = laters.add(Meta.LaterType.BEFORE_REDRAW, () => {
+                    later = 0;
+                    this._forget(actor);
+                    if (window.get_compositor_private() && this._ours(window))
+                        this._place(window);
+                    return GLib.SOURCE_REMOVE;
+                });
             }),
             actor.connect('destroy', () => this._forget(actor)),
-        ]);
+        ];
+        this._waiting.set(actor, () => {
+            for (const id of ids)
+                actor.disconnect(id);
+            if (later)
+                laters.remove(later);
+        });
     }
 
     _forget(actor) {
-        const ids = this._waiting.get(actor);
-        if (!ids)
+        const forget = this._waiting.get(actor);
+        if (!forget)
             return;
         this._waiting.delete(actor);
-        for (const id of ids)
-            actor.disconnect(id);
+        forget();
     }
 
     _place(window) {
