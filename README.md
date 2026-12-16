@@ -67,7 +67,7 @@ You use `rclone` because you care about your data. This project puts great value
 
 We achieve this by offering a focused set of features instead of trying to be a jack of all trades. After just a few minutes of using the app, you'll know whether it's right for you.
 
-...and if it's not, check out [Rclone Cloud](https://github.com/rclone/rclone-cloud-beta), which is geared toward power users and organizations.
+...and if it's not, check out [**Rclone Cloud**](https://github.com/rclone/rclone-cloud-beta) (selfhosted), which is geared toward power users and organizations.
 
 ## 1 Star = 1 Bug Squashed
 <a href="https://www.star-history.com/#rclone/rclone-ui&Timeline">

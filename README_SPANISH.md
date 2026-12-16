@@ -67,7 +67,7 @@ Usas `rclone` porque te importan tus datos. Este proyecto le da mucho valor a es
 
 Lo conseguimos con un conjunto de funciones bien elegido, en lugar de intentar hacerlo todo. Tras unos minutos usando la app, sabrás si es para ti.
 
-...y si no lo es, echa un vistazo a [Rclone Cloud](https://github.com/rclone/rclone-cloud-beta), pensado para usuarios avanzados y organizaciones.
+...y si no lo es, echa un vistazo a [**Rclone Cloud**](https://github.com/rclone/rclone-cloud-beta) (autoalojado), pensado para usuarios avanzados y organizaciones.
 
 ## 1 estrella = 1 bug aplastado
 <a href="https://www.star-history.com/#rclone/rclone-ui&Timeline">

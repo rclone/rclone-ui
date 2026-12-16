@@ -67,7 +67,7 @@ irm https://raw.githubusercontent.com/rclone/rclone-ui/main/bin/install.ps1 | ie
 
 为此，我们专注于一组精选的功能，而不是什么都想做。只要用上几分钟，你就会知道它适不适合你。
 
-……如果不适合，可以看看 [Rclone Cloud](https://github.com/rclone/rclone-cloud-beta)，它面向高级用户和组织。
+……如果不适合，可以看看 [**Rclone Cloud**](https://github.com/rclone/rclone-cloud-beta)（自托管），它面向高级用户和组织。
 
 ## 1 Star = 消灭 1 个 Bug
 <a href="https://www.star-history.com/#rclone/rclone-ui&Timeline">

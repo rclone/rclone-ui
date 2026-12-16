@@ -67,7 +67,7 @@ Ye sail with `rclone` 'cause ye guard yer treasure. This ship holds that dear, a
 
 We manage it by stowin' a focused hold o' features, 'stead o' tryin' t' be a jack o' all trades. After but a few minutes aboard, ye'll know if she be th' ship fer ye.
 
-...an' if she ain't, train yer spyglass on [Rclone Cloud](https://github.com/rclone/rclone-cloud-beta), built fer power users an' whole fleets.
+...an' if she ain't, train yer spyglass on [**Rclone Cloud**](https://github.com/rclone/rclone-cloud-beta) (moored in yer own harbor), built fer power users an' whole fleets.
 
 ## 1 Star = 1 Bug Made t' Walk th' Plank
 <a href="https://www.star-history.com/#rclone/rclone-ui&Timeline">

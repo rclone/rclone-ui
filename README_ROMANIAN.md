@@ -67,7 +67,7 @@ Folosești `rclone` pentru că îți pasă de datele tale. Proiectul ăsta pune 
 
 Reușim asta printr-un set de funcții bine ales, în loc să încercăm să facem de toate. După doar câteva minute cu aplicația, o să știi dacă e potrivită pentru tine.
 
-...iar dacă nu e, aruncă o privire la [Rclone Cloud](https://github.com/rclone/rclone-cloud-beta), gândit pentru utilizatori avansați și organizații.
+...iar dacă nu e, aruncă o privire la [**Rclone Cloud**](https://github.com/rclone/rclone-cloud-beta) (găzduit pe serverul tău), gândit pentru utilizatori avansați și organizații.
 
 ## 1 Star = 1 Bug Eliminat
 <a href="https://www.star-history.com/#rclone/rclone-ui&Timeline">

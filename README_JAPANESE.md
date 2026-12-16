@@ -67,7 +67,7 @@ irm https://raw.githubusercontent.com/rclone/rclone-ui/main/bin/install.ps1 | ie
 
 そのために、何でもこなそうとするのではなく、機能を絞り込んでいます。数分使えば、自分に合うかどうかがわかるはずです。
 
-……合わなかったら、パワーユーザーや組織向けの [Rclone Cloud](https://github.com/rclone/rclone-cloud-beta) をチェックしてみてください。
+……合わなかったら、パワーユーザーや組織向けの [**Rclone Cloud**](https://github.com/rclone/rclone-cloud-beta)（セルフホスト）をチェックしてみてください。
 
 ## 1 Star = バグ 1 匹退治
 <a href="https://www.star-history.com/#rclone/rclone-ui&Timeline">
