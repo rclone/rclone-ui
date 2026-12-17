@@ -127,7 +127,7 @@ export default function ConfigPanel() {
                     return
                 }
                 case 'unlock': {
-                    await unlockConfig()
+                    await unlockConfig(config.path.split(/[\\/]/).pop() === 'rclone.conf')
                     return
                 }
                 default:
@@ -190,6 +190,18 @@ function ConfigCard({
     const saved = configFile.passwordSaved || !!configFile.passwordCommand
 
     const disabledKeys = useMemo(() => {
+        if (configFile.path.split(/[\\/]/).pop() !== 'rclone.conf') {
+            const disabled = [
+                'enable',
+                'disable',
+                'update',
+                'save-password',
+                'save-password-command',
+                'remove-password',
+            ]
+            if (!locked) disabled.push('unlock')
+            return disabled
+        }
         if (locked) return ['enable', 'disable', 'update', 'save-password']
         if (!configFile.encrypted) {
             return ['disable', 'update', 'save-password', 'remove-password', 'unlock']

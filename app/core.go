@@ -5,7 +5,10 @@ import (
 	"errors"
 	"os"
 	"os/exec"
+	"path/filepath"
+	"slices"
 	"strconv"
+	"strings"
 	"sync"
 
 	"github.com/rclone/rclone-ui/app/interaction"
@@ -14,6 +17,7 @@ import (
 	"github.com/rclone/rclone-ui/core/bus"
 	"github.com/rclone/rclone-ui/core/db"
 	"github.com/rclone/rclone-ui/core/i18n"
+	"github.com/rclone/rclone-ui/core/rclone"
 	"github.com/rclone/rclone-ui/core/version"
 )
 
@@ -26,17 +30,25 @@ type coreHost struct {
 }
 
 func (u *ui) startCore() {
+	if u.opts.vault {
+		// The vault must ask for its password even if the shell has a saved unlock command.
+		for _, key := range []string{"RCLONE_CONFIG_PASS", "RCLONE_PASSWORD_COMMAND", "_RCLONE_CONFIG_KEY_FILE"} {
+			_ = os.Unsetenv(key)
+		}
+	}
 	u.setCoreStatus(CoreStatus{State: CoreStarting})
 	var hostEnv []string
 	if platform.AppDir() != "" {
 		hostEnv = platform.HostEnv()
 	}
 	c, err := core.Start(core.Options{
-		DataDir: u.opts.dataDir,
-		RunDir:  os.Getenv("APP_RUN_DIR"),
-		Log:     u.logs,
-		HostEnv: hostEnv,
-		APIs:    u.apis,
+		DataDir:            u.dataDir,
+		ConfigPath:         u.opts.configPath,
+		ManualConfigUnlock: u.opts.vault,
+		RunDir:             os.Getenv("APP_RUN_DIR"),
+		Log:                u.logs,
+		HostEnv:            hostEnv,
+		APIs:               u.apis,
 	})
 	if err != nil {
 		u.coreFailed(err)
@@ -175,9 +187,72 @@ func (u *ui) coreEvent(ev bus.Event) {
 }
 
 func (u *ui) relaunch(open string) {
+	if u.startProfile(open, u.opts.configPath, u.opts.vault) == nil {
+		u.quit(true)
+	}
+}
+
+func (u *ui) configPath() (string, error) {
+	if u.opts.configPath != "" {
+		return u.opts.configPath, nil
+	}
+	return rclone.DefaultConfigPath()
+}
+
+func (u *ui) configFiles() ([]string, error) {
+	current, err := u.configPath()
+	if err != nil {
+		return nil, err
+	}
+	entries, err := os.ReadDir(filepath.Dir(current))
+	if err != nil {
+		return nil, err
+	}
+	files := make([]string, 0, len(entries))
+	for _, entry := range entries {
+		if entry.Type().IsRegular() && strings.EqualFold(filepath.Ext(entry.Name()), ".conf") {
+			files = append(files, entry.Name())
+		}
+	}
+	return files, nil
+}
+
+func (u *ui) switchConfig(ctx context.Context, name string) error {
+	c := u.theCore()
+	if c == nil || len(c.Busy(ctx).Items) != 0 {
+		return errors.New("finish active transfers, mounts and servers before switching config files")
+	}
+	current, err := u.configPath()
+	if err != nil {
+		return err
+	}
+	files, err := u.configFiles()
+	if err != nil {
+		return err
+	}
+	if !slices.Contains(files, name) {
+		return errors.New("select an existing .conf file from the list")
+	}
+	target := filepath.Join(filepath.Dir(current), name)
+	if target == current {
+		return nil
+	}
+	if err := u.startProfile("/remotes", target, name != "rclone.conf"); err != nil {
+		return err
+	}
+	go u.quit(true)
+	return nil
+}
+func (u *ui) startProfile(open, configPath string, vault bool) error {
 	args := []string{"ui", "--hidden", "--after", strconv.Itoa(os.Getpid())}
 	if u.opts.dataDir != "" {
 		args = append(args, "--data-dir", u.opts.dataDir)
+	}
+	if configPath != "" {
+		args = append(args, "--config-file", configPath)
+	}
+	if vault {
+		args = append(args, "--vault-config")
 	}
 	if open != "" {
 		args = append(args, "--open", open)
@@ -187,8 +262,8 @@ func (u *ui) relaunch(open string) {
 	if err := cmd.Start(); err != nil {
 		u.log.Error("could not start the app again", "error", err)
 		interaction.Message(interaction.Error, "Rclone UI", i18n.T("Rclone UI could not start again: %v. Start it yourself.", err))
-	} else {
-		_ = cmd.Process.Release()
+		return err
 	}
-	u.quit(true)
+	_ = cmd.Process.Release()
+	return nil
 }

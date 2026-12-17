@@ -82,11 +82,13 @@ func uniqueID(dataDir, sharedDir string) string {
 }
 
 type options struct {
-	dataDir string
-	hidden  bool
-	link    string
-	open    string
-	after   int
+	dataDir    string
+	configPath string
+	vault      bool
+	hidden     bool
+	link       string
+	open       string
+	after      int
 }
 
 func parseOptions(args []string) (options, error) {
@@ -94,6 +96,8 @@ func parseOptions(args []string) (options, error) {
 	fs := flag.NewFlagSet("rcui ui", flag.ContinueOnError)
 	fs.SetOutput(io.Discard)
 	fs.StringVar(&o.dataDir, "data-dir", "", "the data directory (default: the core's)")
+	fs.StringVar(&o.configPath, "config-file", "", "the config file for this instance")
+	fs.BoolVar(&o.vault, "vault-config", false, "use a separate vault profile")
 	fs.BoolVar(&o.hidden, "hidden", false, "start without the startup window")
 	fs.StringVar(&o.open, "open", "", "open a window at this route")
 	fs.IntVar(&o.after, "after", 0, "wait for this process to exit first")
@@ -182,6 +186,10 @@ func (u *ui) setup() error {
 			return err
 		}
 		u.dataDir = defaultDir
+	}
+	if u.opts.vault {
+		sum := sha256.Sum256([]byte(u.opts.configPath))
+		u.dataDir += "-profile-" + hex.EncodeToString(sum[:8])
 	}
 	sharedDir := defaultDir
 	if _, portable := datadir.Portable(); portable {

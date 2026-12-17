@@ -202,6 +202,13 @@ func (s *SystemService) Relaunch(ctx context.Context, open string) bool {
 	return true
 }
 
+// SwitchConfig restarts the app with the other config profile.
+func (s *SystemService) SwitchConfig(ctx context.Context, name string) error {
+	return s.u.switchConfig(ctx, name)
+}
+
+func (s *SystemService) ConfigFiles() ([]string, error) { return s.u.configFiles() }
+
 // DialogService saves the text that a page exports.
 type DialogService struct{ u *ui }
 
