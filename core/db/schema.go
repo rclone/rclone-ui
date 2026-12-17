@@ -29,6 +29,8 @@ type schema struct {
 type schemaFile struct {
 	name string
 	sql  string
+	// hash covers this file and the ones before it.
+	hash string
 }
 
 func loadSchema(fsys fs.FS) (schema, error) {
@@ -49,13 +51,13 @@ func loadSchema(fsys fs.FS) (schema, error) {
 		if err != nil {
 			return schema{}, err
 		}
-		s.files = append(s.files, schemaFile{name: e.Name(), sql: string(body)})
 		h.Write([]byte(e.Name() + "\x00" + strings.Join(strings.Fields(stripComments(string(body))), " ") + "\x00"))
+		s.files = append(s.files, schemaFile{name: e.Name(), sql: string(body), hash: hex.EncodeToString(h.Sum(nil))})
 	}
 	if len(s.files) == 0 {
 		return schema{}, errors.New("migrations: no schema files")
 	}
-	s.hash = hex.EncodeToString(h.Sum(nil))
+	s.hash = s.files[len(s.files)-1].hash
 	return s, nil
 }
 
@@ -69,14 +71,11 @@ func embeddedSchema() (schema, error) {
 
 func (d *DB) applySchema(ctx context.Context, s schema) error {
 	return d.Write(ctx, func(tx *sql.Tx) error {
-		var objects int
-		if err := tx.QueryRowContext(ctx, `SELECT count(*) FROM sqlite_schema`).Scan(&objects); err != nil {
-			return fmt.Errorf("open %s: %w", d.Path, err)
+		files, err := d.notRun(ctx, tx, s)
+		if err != nil || len(files) == 0 {
+			return err
 		}
-		if objects > 0 {
-			return d.checkSchema(ctx, tx, s.hash)
-		}
-		for _, f := range s.files {
+		for _, f := range files {
 			if _, err := tx.ExecContext(ctx, f.sql); err != nil {
 				return fmt.Errorf("%s: schema file %s failed: %w", d.Path, f.name, err)
 			}
@@ -85,24 +84,35 @@ func (d *DB) applySchema(ctx context.Context, s schema) error {
 	})
 }
 
-func (d *DB) checkSchema(ctx context.Context, tx *sql.Tx, hash string) error {
+// notRun returns the files that the database hasn't run. meta.schema holds the hash of the files
+// that it ran, which must be the first files of s.
+func (d *DB) notRun(ctx context.Context, tx *sql.Tx, s schema) ([]schemaFile, error) {
+	var objects int
+	if err := tx.QueryRowContext(ctx, `SELECT count(*) FROM sqlite_schema`).Scan(&objects); err != nil {
+		return nil, fmt.Errorf("open %s: %w", d.Path, err)
+	}
+	if objects == 0 {
+		return s.files, nil
+	}
 	var tables int
 	if err := tx.QueryRowContext(ctx, `SELECT count(*) FROM sqlite_schema WHERE type = 'table' AND name = 'meta'`).Scan(&tables); err != nil {
-		return fmt.Errorf("open %s: %w", d.Path, err)
+		return nil, fmt.Errorf("open %s: %w", d.Path, err)
 	}
 	var got string
 	if tables > 0 {
 		err := tx.QueryRowContext(ctx, `SELECT value FROM meta WHERE key = ?`, schemaKey).Scan(&got)
 		if err != nil && !errors.Is(err, sql.ErrNoRows) {
-			return fmt.Errorf("open %s: %w", d.Path, err)
+			return nil, fmt.Errorf("open %s: %w", d.Path, err)
 		}
 	}
-	if got == hash {
-		return nil
+	for i, f := range s.files {
+		if f.hash == got {
+			return s.files[i+1:], nil
+		}
 	}
 	dir := filepath.Dir(d.Path)
-	return &reason{kind: ErrSchemaChanged, msg: fmt.Sprintf(
-		"%s was made with a different schema. Rclone UI 4 isn't released, so its database isn't migrated. Quit, delete the data folder %s, and start again.",
+	return nil, &reason{kind: ErrSchemaChanged, msg: fmt.Sprintf(
+		"%s was made by a newer version of Rclone UI, or by another app. Update Rclone UI, or quit, move the data folder %s somewhere else, and start again.",
 		d.Path, dir)}
 }
 

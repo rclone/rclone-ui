@@ -36,6 +36,34 @@ func TestSchemaGolden(t *testing.T) {
 	}
 }
 
+// Each file in testdata/released is a dump (sqlite3 .dump) of a new database that a release made.
+func TestReleasedDatabasesOpenWithThisSchema(t *testing.T) {
+	dumps, err := filepath.Glob(filepath.Join("testdata", "released", "*.sql"))
+	testutil.Must(t, err)
+	if len(dumps) == 0 {
+		t.Fatal("no dumps in testdata/released")
+	}
+	want, err := os.ReadFile(filepath.Join("testdata", "schema", "app.sql"))
+	testutil.Must(t, err)
+	for _, dump := range dumps {
+		t.Run(filepath.Base(dump), func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "app.db")
+			body, err := os.ReadFile(dump)
+			testutil.Must(t, err)
+			c, err := sql.Open("sqlite", fileURI(path)+"?_pragma=journal_mode(WAL)")
+			testutil.Must(t, err)
+			_, err = c.Exec(string(body))
+			testutil.Must(t, err)
+			testutil.Must(t, c.Close())
+
+			d := openT(t, path)
+			if got := schemaOf(t, d.W); got != string(want) {
+				t.Fatalf("schema differs from a new database's; got:\n%s", got)
+			}
+		})
+	}
+}
+
 func TestReopenKeepsTheSchemaAndReadersAreQueryOnly(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "app.db")
 	d := openT(t, path)
@@ -147,6 +175,31 @@ func TestSchemaHash(t *testing.T) {
 	}
 }
 
+func TestNewSchemaFilesRunOnceOnAnOldDatabase(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "app.db")
+	old := map[string]string{"0002_x.sql": "CREATE TABLE x (a TEXT);"}
+	d, err := open(ctx(t), path, options{schema: testSchema(t, old)})
+	testutil.Must(t, err)
+	_, err = d.W.Exec(`INSERT INTO x (a) VALUES ('kept')`)
+	testutil.Must(t, err)
+	testutil.Must(t, d.Close())
+
+	newer := testSchema(t, map[string]string{
+		"0002_x.sql": old["0002_x.sql"],
+		"0003_y.sql": "ALTER TABLE x ADD COLUMN b TEXT NOT NULL DEFAULT 'new';",
+	})
+	for range 2 {
+		d, err = open(ctx(t), path, options{schema: newer})
+		testutil.Must(t, err)
+		var a, b string
+		testutil.Must(t, d.W.QueryRow(`SELECT a, b FROM x`).Scan(&a, &b))
+		testutil.Must(t, d.Close())
+		if a != "kept" || b != "new" {
+			t.Fatalf("row = %q, %q, want kept, new", a, b)
+		}
+	}
+}
+
 func TestChangedSchemaIsRefusedAndTheFileUnchanged(t *testing.T) {
 	for _, c := range []struct {
 		name string
@@ -160,6 +213,23 @@ func TestChangedSchemaIsRefusedAndTheFileUnchanged(t *testing.T) {
 		{"no meta.schema", func(t *testing.T, path string) {
 			d := openT(t, path)
 			_, err := d.W.Exec(`DELETE FROM meta WHERE key = ?`, schemaKey)
+			testutil.Must(t, err)
+			testutil.Must(t, d.Close())
+		}},
+		{"a newer version's file, which ran a file this build doesn't have", func(t *testing.T, path string) {
+			sub, err := fs.Sub(embedded, "migrations")
+			testutil.Must(t, err)
+			fsys := fstest.MapFS{"9999_newer.sql": {Data: []byte("CREATE TABLE newer (a)")}}
+			names, err := fs.Glob(sub, "*.sql")
+			testutil.Must(t, err)
+			for _, name := range names {
+				body, err := fs.ReadFile(sub, name)
+				testutil.Must(t, err)
+				fsys[name] = &fstest.MapFile{Data: body}
+			}
+			s, err := loadSchema(fsys)
+			testutil.Must(t, err)
+			d, err := open(ctx(t), path, options{schema: s})
 			testutil.Must(t, err)
 			testutil.Must(t, d.Close())
 		}},
@@ -181,7 +251,7 @@ func TestChangedSchemaIsRefusedAndTheFileUnchanged(t *testing.T) {
 			if !errors.Is(err, ErrSchemaChanged) {
 				t.Fatalf("Open = %v, want ErrSchemaChanged", err)
 			}
-			want := path + " was made with a different schema. Rclone UI 4 isn't released, so its database isn't migrated. Quit, delete the data folder " + dir + ", and start again."
+			want := path + " was made by a newer version of Rclone UI, or by another app. Update Rclone UI, or quit, move the data folder " + dir + " somewhere else, and start again."
 			if err.Error() != want {
 				t.Fatalf("message:\n%s\nwant:\n%s", err, want)
 			}

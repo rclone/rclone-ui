@@ -17,8 +17,8 @@ import (
 )
 
 var (
-	// ErrSchemaChanged means the file was made with a schema other than this build's. Its data
-	// folder has to be deleted, because the database isn't migrated before the release.
+	// ErrSchemaChanged means the file ran schema files that this build doesn't have. A newer
+	// version or another app made it, or one of its schema files was edited since.
 	ErrSchemaChanged = errors.New("database was made with a different schema")
 	// ErrNotWAL means the filesystem refused the write-ahead log, as a network share may.
 	ErrNotWAL = errors.New("database cannot use the write-ahead log")
@@ -40,8 +40,8 @@ type options struct {
 }
 
 // Open creates the file (0600) if it's missing, applies the DSN pragmas, and refuses any journal
-// mode other than WAL. It then gives a new file this build's schema, and refuses a file that was
-// made with another schema (schema.go).
+// mode other than WAL. It then runs the schema files that the file hasn't run, and refuses a file
+// that ran files this build doesn't have (schema.go).
 func Open(ctx context.Context, path string) (*DB, error) {
 	s, err := embeddedSchema()
 	if err != nil {
