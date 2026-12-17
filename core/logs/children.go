@@ -185,15 +185,25 @@ func fromJSON(m map[string]any, component, subcomponent string, now time.Time, m
 	return rec
 }
 
+// rcloneText matches a line in rclone's text format, which rclone uses before its JSON logging
+// starts: the date, the time and the level, as in "2026/12/17 01:11:41 DEBUG : Setting …".
+var rcloneText = regexp.MustCompile(`^\d{4}/\d{2}/\d{2} \d{2}:\d{2}:\d{2}(?:\.\d{6})? ([A-Z]+) *: (.*)$`)
+
 // RcloneChild parses the lines of one of the app's rclone children, which run with
-// --use-json-log. A JSON line keeps its level, message, object, objectType, source and size. Any
-// other line is logged as an error: for example, what rclone prints before its logging starts,
-// a flag error, or a panic. component and subcomponent are the child's.
+// --use-json-log. A JSON line keeps its level, message, object, objectType, source and size. A
+// line in rclone's text format keeps its level and message. Any other line is logged as an
+// error: for example, a flag error or a panic. component and subcomponent are the child's.
 func RcloneChild(component, subcomponent string) LineParser {
 	return func(line string, _ Stream, now time.Time) (Record, bool) {
 		m, ok := jsonLine(line)
 		if !ok {
-			return Record{Time: now, Level: slog.LevelError, Component: component, Subcomponent: subcomponent, Message: line}, true
+			rec := Record{Time: now, Level: slog.LevelError, Component: component, Subcomponent: subcomponent, Message: line}
+			if t := rcloneText.FindStringSubmatch(line); t != nil {
+				if l, ok := levelOf(t[1]); ok {
+					rec.Level, rec.Message = l, t[2]
+				}
+			}
+			return rec, true
 		}
 		object, objectType, source := take(m, "object"), take(m, "objectType"), take(m, "source")
 		var size *int64

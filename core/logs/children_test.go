@@ -126,6 +126,29 @@ func TestRcloneChildLines(t *testing.T) {
 	}
 }
 
+func TestRcloneChildTextLinesKeepTheirLevel(t *testing.T) {
+	input := "2026/12/17 01:11:41 DEBUG : Setting --rc-pass XXX from environment variable RCLONE_RC_PASS=XXX\n" +
+		"2026/12/17 01:11:41 NOTICE: Config file \"/x/rclone.conf\" not found - using defaults\n" +
+		"2026/12/17 01:11:41.123456 INFO  : photos: Starting\n"
+	got := readChild(t, input, Stderr, RcloneChild(CompMounts, "/m"))
+	want := []struct {
+		level   slog.Level
+		message string
+	}{
+		{slog.LevelDebug, "Setting --rc-pass XXX from environment variable RCLONE_RC_PASS=XXX"},
+		{LevelNotice, `Config file "/x/rclone.conf" not found - using defaults`},
+		{slog.LevelInfo, "photos: Starting"},
+	}
+	if len(got) != len(want) {
+		t.Fatalf("%d records: %+v", len(got), got)
+	}
+	for i, w := range want {
+		if got[i].Level != w.level || got[i].Message != w.message {
+			t.Errorf("record %d = %v %q, want %v %q", i, got[i].Level, got[i].Message, w.level, w.message)
+		}
+	}
+}
+
 func jsonText(v any) string {
 	switch v := v.(type) {
 	case string:

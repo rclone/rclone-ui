@@ -200,12 +200,10 @@ func (u *Unit) lines(p *Process) (logs.LineParser, func(logs.Record)) {
 	return parse, emit
 }
 
-// masking hides a rclone child's own secrets in its records. At DEBUG level, before its logging
-// is set up, rclone prints every flag that it reads from the environment, with the value quoted
-// (%q). For example: "Setting --rc-pass "…" from environment variable RCLONE_RC_PASS="…""
-// (fs/config/flags/flags.go), and "Setting  pass="…" from environment variable RCLONE_PASS"
-// (fs/configmap.go). The records are masked after parsing, once the JSON line is decoded, and
-// this covers the text of a Go panic too.
+// masking hides a child's own secrets in its records. It runs after parsing, so it also covers a
+// decoded JSON line and the text of a Go panic. rclone hides the values of the sensitive options
+// that it reads from the environment (fs/config/flags/flags.go), so for rclone it is a second line
+// of defence.
 func masking(emit func(logs.Record), secrets ...string) func(logs.Record) {
 	m := logs.NewMask(secrets...)
 	if m == nil {
