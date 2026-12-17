@@ -1,6 +1,6 @@
 {
     "name": "rclone-ui",
-    "version": "4.0.0",
+    "version": "4.0.1",
     "description": "The GUI for rclone & s3",
     "author": {
         "name": "Rclone UI",
