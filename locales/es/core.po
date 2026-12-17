@@ -1587,6 +1587,10 @@ msgstr "Lanzador"
 msgid "Learn more about what you can do with Rclone UI."
 msgstr "Descubre qué puedes hacer con Rclone UI."
 
+#: app/app.go
+msgid "Link Refused"
+msgstr "Enlace rechazado"
+
 #: app/launcher/launcher.go
 msgid "Loading…"
 msgstr "Cargando…"
@@ -3117,6 +3121,11 @@ msgstr "No es una URL válida"
 #: core/files/service.go
 msgid "This is the root. Pick an entry inside it."
 msgstr "Esta es la raíz. Elige un elemento de su interior."
+
+#. %s is what makes rclone run the program: an rclone option, such as --metadata-mapper, or a path, such as :sftp,ssh=…:
+#: app/app.go
+msgid "This link would add a template that makes rclone run a program on this computer, so it was refused: %s\n\nIf you want such a template, set it up in the Templates window yourself."
+msgstr "Se rechazó este enlace, porque añadiría una plantilla que hace que rclone ejecute un programa en este equipo: %s\n\nSi quieres una plantilla así, créala tú mismo en la ventana Plantillas."
 
 #: core/mounts/mounts.go
 msgid "This mount is not running any more."
