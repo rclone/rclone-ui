@@ -44,11 +44,22 @@ type Agents struct {
 	Token string `json:"token"`
 }
 
+// The number of ended transfers that History keeps, and its bounds. The pages show at most 5,000
+// ended transfers, so the record keeps no more than that.
+const (
+	DefaultKeepEnded = 500
+	MinKeepEnded     = 100
+	MaxKeepEnded     = 5000
+)
+
 type Transfers struct {
 	// BwLimit limits the bandwidth of every transfer, mount and serve together, as rclone's
 	// --bwlimit does: "10M", or an upload and a download speed, "10M:2M". "" means no limit. A
 	// change applies at once.
 	BwLimit string `json:"bwLimit"`
+	// KeepEnded is how many of the transfers that have ended History keeps, from MinKeepEnded to
+	// MaxKeepEnded: the ones that ended last. A lower number deletes the older ones at once.
+	KeepEnded int `json:"keepEnded"`
 }
 
 type General struct {
@@ -116,6 +127,7 @@ type Patch struct {
 	TrayIcon          *TrayIcon `json:"trayIcon,omitempty"`
 	Proxy             *Proxy    `json:"proxy,omitempty"`
 	BwLimit           *string   `json:"bwLimit,omitempty"`
+	KeepEnded         *int      `json:"keepEnded,omitempty"`
 	Channel           *string   `json:"channel,omitempty"`
 	SkippedVersion    *string   `json:"skippedVersion,omitempty"`
 	AgentsEnabled     *bool     `json:"agentsEnabled,omitempty"`
@@ -135,6 +147,7 @@ func (p Patch) apply(s *Settings) {
 	set(&s.General.Language, p.Language)
 	set(&s.Appearance.TrayIcon, p.TrayIcon)
 	set(&s.Transfers.BwLimit, p.BwLimit)
+	set(&s.Transfers.KeepEnded, p.KeepEnded)
 	set(&s.Updates.Channel, p.Channel)
 	set(&s.Updates.SkippedVersion, p.SkippedVersion)
 	set(&s.Agents.Enabled, p.AgentsEnabled)

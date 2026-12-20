@@ -30,9 +30,10 @@ type Service struct {
 	db  *db.DB
 	bus *bus.Bus
 
-	mu        sync.Mutex
-	onBwLimit []func(ctx context.Context, limit string)
-	onChange  []func(Settings)
+	mu          sync.Mutex
+	onBwLimit   []func(ctx context.Context, limit string)
+	onKeepEnded []func(ctx context.Context, n int)
+	onChange    []func(Settings)
 }
 
 func (s *Service) OnChange(fn func(Settings)) {
@@ -46,6 +47,14 @@ func (s *Service) OnChange(fn func(Settings)) {
 func (s *Service) OnBwLimit(fn func(ctx context.Context, limit string)) {
 	s.mu.Lock()
 	s.onBwLimit = append(s.onBwLimit, fn)
+	s.mu.Unlock()
+}
+
+// OnKeepEnded adds fn to the functions called after the number of ended transfers that History
+// keeps changes, with the new number.
+func (s *Service) OnKeepEnded(fn func(ctx context.Context, n int)) {
+	s.mu.Lock()
+	s.onKeepEnded = append(s.onKeepEnded, fn)
 	s.mu.Unlock()
 }
 
@@ -63,6 +72,7 @@ func Defaults() Settings {
 	return Settings{
 		Appearance: Appearance{TrayIcon: TrayIconDefault},
 		Proxy:      Proxy{IgnoredHosts: []string{}},
+		Transfers:  Transfers{KeepEnded: DefaultKeepEnded},
 		Updates:    Updates{Channel: defaultChannel(version.App)},
 		Agents:     Agents{Port: DefaultAgentPort},
 		Telemetry:  Telemetry{Enabled: TelemetryDefault(runtime.GOOS)},
@@ -109,8 +119,14 @@ func load(ctx context.Context, tx *sql.Tx) (Settings, error) {
 	if out.Proxy.IgnoredHosts == nil {
 		out.Proxy.IgnoredHosts = []string{}
 	}
+	// A number that validate refuses would refuse every later change too, whatever it changes.
+	if !keepsEnough(out.Transfers.KeepEnded) {
+		out.Transfers.KeepEnded = DefaultKeepEnded
+	}
 	return out, nil
 }
+
+func keepsEnough(n int) bool { return n >= MinKeepEnded && n <= MaxKeepEnded }
 
 // Update applies p to the settings, saves them, and returns the new settings. restart is true
 // when part of the change only applies after the app starts again. That is the proxy, which
@@ -152,6 +168,14 @@ func (s *Service) Update(ctx context.Context, p Patch) (out Settings, restart bo
 			fn(ctx, next.Transfers.BwLimit)
 		}
 	}
+	if cur.Transfers.KeepEnded != next.Transfers.KeepEnded {
+		s.mu.Lock()
+		fns := slices.Clone(s.onKeepEnded)
+		s.mu.Unlock()
+		for _, fn := range fns {
+			fn(ctx, next.Transfers.KeepEnded)
+		}
+	}
 	s.mu.Lock()
 	changed := slices.Clone(s.onChange)
 	s.mu.Unlock()
@@ -181,6 +205,9 @@ func validate(st Settings) error {
 	}
 	if _, err := BwLimit(st.Transfers.BwLimit); err != nil {
 		return err
+	}
+	if !keepsEnough(st.Transfers.KeepEnded) {
+		return invalid(errs.Field("transfers.keep_ended", "History keeps from %d to %d transfers.", MinKeepEnded, MaxKeepEnded))
 	}
 	if !i18n.Valid(st.General.Language) {
 		return invalid(errs.Field("general.language", "%q is not one of the app's languages", st.General.Language))

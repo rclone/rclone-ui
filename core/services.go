@@ -178,10 +178,29 @@ func (c *Core) start(ctx context.Context) error {
 	if prev := c.logs.Previous(); !prev.IsZero() {
 		last = prev.UnixMilli()
 	}
+	// Set the limit before Recover: it resumes transfers, and one that ends trims the record with
+	// whatever limit is set then, even before Recover returns.
+	c.settings.OnKeepEnded(func(ctx context.Context, _ int) { c.keepEnded(ctx) })
+	c.keepEnded(ctx)
 	if err := c.transfers.Recover(ctx, last); err != nil {
 		return fmt.Errorf("transfers: %w", err)
 	}
 	return nil
+}
+
+// keepEnded gives the transfers the number of ended transfers that History keeps. It reads the
+// saved number again, one change at a time, so that of two changes saved at once the transfers end
+// with the last one, whichever hook runs last.
+func (c *Core) keepEnded(ctx context.Context) {
+	c.keepMu.Lock()
+	defer c.keepMu.Unlock()
+	ctx = context.WithoutCancel(ctx)
+	st, err := c.settings.Get(ctx)
+	if err != nil {
+		logs.Logger(logs.CompApp, "transfers").ErrorContext(ctx, "reading how many transfers History keeps", "error", err)
+		return
+	}
+	c.transfers.SetKeepEnded(ctx, st.Transfers.KeepEnded)
 }
 
 func (c *Core) background() {

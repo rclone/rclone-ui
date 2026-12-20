@@ -1511,6 +1511,7 @@ msgstr "无法连接"
 #: src/pages/Remotes/Config/ConfigPanel.tsx
 #: src/pages/Remotes/RemoteCreateDrawer.tsx
 #: src/pages/Schedules/index.tsx
+#: src/pages/Settings/historyKeep.ts
 #: src/pages/Settings/ProxyRows.tsx
 #: src/pages/Templates/index.tsx
 #: src/pages/Templates/TemplateDrawer.tsx
@@ -3822,6 +3823,7 @@ msgstr "从程序坞中隐藏"
 msgid "Hide value"
 msgstr "隐藏内容"
 
+#: src/pages/Settings/sections.tsx
 #: src/routes.ts
 msgid "History"
 msgstr "历史记录"
@@ -3833,6 +3835,10 @@ msgstr "历史记录与重试"
 #: src/pages/History/clear.ts
 msgid "History had nothing to clear"
 msgstr "历史记录中没有可清空的内容"
+
+#: src/pages/Settings/HistoryGroup.tsx
+msgid "History keeps the transfers that ended last, up to this number, and deletes the oldest as new ones end. Running transfers always stay."
+msgstr "历史记录会保留最近结束的传输，最多保留这个数量，并在新的传输结束时删除最早的记录。正在运行的传输始终保留。"
 
 #: src/pages/History/clear.ts
 msgid "History not cleared"
@@ -3894,6 +3900,10 @@ msgstr "如何比较、复制和删除文件"
 #: src/pages/Guides/guides.ts
 msgid "How it works"
 msgstr "工作原理"
+
+#: src/pages/Settings/sections.tsx
+msgid "How many of your past transfers History keeps."
+msgstr "历史记录保留多少个过去的传输。"
 
 #: src/pages/Wizard/flow.ts
 msgid "How much should go?"
@@ -4129,6 +4139,11 @@ msgstr "只用这一次"
 msgid "Keep"
 msgstr "保留"
 
+#. Button: keeps this many transfers.
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep {shown}"
+msgstr "保留 {shown} 个"
+
 #: src/pages/Wizard/flow.ts
 msgid "Keep {somewhere} and {somewhere} the same."
 msgstr "让 {somewhere} 和 {somewhere} 保持一致。"
@@ -4136,6 +4151,10 @@ msgstr "让 {somewhere} 和 {somewhere} 保持一致。"
 #: src/pages/Wizard/flow.ts
 msgid "Keep {source} and {destination} in sync."
 msgstr "保持 {source} 和 {destination} 同步。"
+
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep fewer transfers"
+msgstr "保留更少的传输"
 
 #: src/components/MetadataMapper.tsx
 msgid "Keep fields that no rule mentions"
@@ -4170,6 +4189,10 @@ msgstr "让 Rclone UI 保持运行"
 #: src/pages/Guides/guides.ts
 msgid "Keep it working"
 msgstr "维护远程存储"
+
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep only the latest {shown} transfers? The older ones that have ended are deleted from History now, and this can't be undone. Your files stay as they are."
+msgstr "只保留最近的 {shown} 个传输吗？更早的已结束传输会立即从历史记录中删除，且无法撤销。你的文件保持不变。"
 
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
@@ -7705,6 +7728,7 @@ msgid "Settings kept as the template ‘{name}’."
 msgstr "设置将保存为模板“{name}”。"
 
 #: lib/settings.ts
+#: src/pages/Settings/HistoryGroup.tsx
 msgid "Settings not saved"
 msgstr "无法保存设置"
 
@@ -9088,6 +9112,10 @@ msgstr "正在传输"
 #: src/pages/Guides/guides.ts
 msgid "transfers"
 msgstr "传输任务"
+
+#: src/pages/Settings/HistoryGroup.tsx
+msgid "Transfers to keep"
+msgstr "保留的传输数量"
 
 #: src/pages/Guides/guides.ts
 msgid "tray"

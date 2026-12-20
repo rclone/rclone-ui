@@ -39,6 +39,7 @@ const (
 	// rclone's signal handling off (core.Start), so that shutdown never runs here, and each tick
 	// puts the cap back (capCompleted).
 	maxCompleted = 2000
+	// keepEnded is how many ended transfers the record keeps when Options.KeepEnded is not set.
 	keepEnded    = 500
 	shutdownWait = 5 * time.Second
 )
@@ -64,6 +65,9 @@ type Options struct {
 	Now        func() time.Time
 	Executable string
 	Ended      func(Transfer)
+	// KeepEnded is how many ended transfers the record keeps: the ones that ended last. 0 keeps
+	// 500. SetKeepEnded changes it.
+	KeepEnded int
 }
 
 type Service struct {
@@ -76,6 +80,7 @@ type Service struct {
 	log      *slog.Logger
 
 	interrupted atomic.Int64
+	keep        atomic.Int64
 
 	startMu  sync.RWMutex
 	stopping atomic.Bool
@@ -143,6 +148,10 @@ func New(o Options) *Service {
 	}
 	if s.now == nil {
 		s.now = time.Now
+	}
+	s.keep.Store(keepEnded)
+	if o.KeepEnded > 0 {
+		s.keep.Store(int64(o.KeepEnded))
 	}
 	if s.exe == "" {
 		s.exe, _ = os.Executable()
@@ -871,16 +880,70 @@ func (s *Service) changed(id string, state State, operation operations.Operation
 	})
 }
 
-func (s *Service) retain(ctx context.Context) {
+// maxTrimSaid is the most transfers that one trim reports one by one, with StateDeleted. A trim of
+// more reports StateCleared once, and the lists show their first page again.
+const maxTrimSaid = 20
+
+// trim deletes the ended transfers beyond the ones that ended last, and returns their IDs. Like
+// ClearEnded, it keeps the ones whose end is not told yet.
+func (s *Service) trim(ctx context.Context) []string {
+	var gone []string
 	err := s.db.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.ExecContext(ctx, `DELETE FROM transfers WHERE id IN (
+		open := s.open()
+		q := `DELETE FROM transfers WHERE id IN (
 			SELECT id FROM transfers WHERE ended_ms IS NOT NULL AND resume = 0
-			ORDER BY ended_ms DESC, id DESC LIMIT -1 OFFSET ?)`, keepEnded)
+			ORDER BY ended_ms DESC, id DESC LIMIT -1 OFFSET ?)`
+		args := append([]any{s.keep.Load()}, open...)
+		if len(open) > 0 {
+			q += ` AND id NOT IN (?` + strings.Repeat(`, ?`, len(open)-1) + `)`
+		}
+		rows, err := tx.QueryContext(ctx, q+` RETURNING id`, args...)
+		if err != nil {
+			return err
+		}
+		gone, err = db.Collect(rows, func(r db.Scanner) (string, error) {
+			var id string
+			return id, r.Scan(&id)
+		})
 		return err
 	})
 	if err != nil {
 		s.log.ErrorContext(ctx, "trimming the transfer ledger", "error", err)
+		return nil
 	}
+	return gone
+}
+
+// retain trims the record after a transfer ended, and says which transfers went, so that the
+// lists drop their rows.
+func (s *Service) retain(ctx context.Context) { s.saidTrimmed(s.trim(ctx)) }
+
+func (s *Service) saidTrimmed(gone []string) {
+	switch {
+	case len(gone) == 0:
+	case len(gone) > maxTrimSaid:
+		s.bus.Publish(bus.TransfersChanged, bus.TransfersChangedData{State: string(StateCleared), Sources: []string{}})
+	default:
+		for _, id := range gone {
+			s.bus.Publish(bus.TransfersChanged, bus.TransfersChangedData{ID: id, State: string(StateDeleted), Sources: []string{}})
+		}
+	}
+}
+
+// KeepEnded returns how many ended transfers the record keeps.
+func (s *Service) KeepEnded() int { return int(s.keep.Load()) }
+
+// SetKeepEnded sets how many ended transfers the record keeps, and deletes the older ones beyond
+// it at once, even when ctx ends first. transfers.changed reports StateDeleted for each, or
+// StateCleared once, with no ID, when there are many.
+func (s *Service) SetKeepEnded(ctx context.Context, n int) {
+	if n <= 0 || s.keep.Swap(int64(n)) == int64(n) {
+		return
+	}
+	ctx = context.WithoutCancel(ctx)
+	gone := s.trim(ctx)
+	s.log.InfoContext(ctx, "transfer history limit set", "keep", n, "deleted", len(gone))
+	s.saidTrimmed(gone)
 }
 
 // ClearEnded deletes the record of every transfer that has ended, with its files, and returns how

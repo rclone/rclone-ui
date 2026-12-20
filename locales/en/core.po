@@ -1557,6 +1557,10 @@ msgstr ""
 msgid "History (%d running)"
 msgstr ""
 
+#: core/settings/service.go
+msgid "History keeps from %d to %d transfers."
+msgstr ""
+
 #: core/operations/builders.go
 msgid "Include rules are not supported with multiple sources"
 msgstr ""

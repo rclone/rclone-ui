@@ -1511,6 +1511,7 @@ msgstr "Can’t connect"
 #: src/pages/Remotes/Config/ConfigPanel.tsx
 #: src/pages/Remotes/RemoteCreateDrawer.tsx
 #: src/pages/Schedules/index.tsx
+#: src/pages/Settings/historyKeep.ts
 #: src/pages/Settings/ProxyRows.tsx
 #: src/pages/Templates/index.tsx
 #: src/pages/Templates/TemplateDrawer.tsx
@@ -3822,6 +3823,7 @@ msgstr "Hide it from the Dock"
 msgid "Hide value"
 msgstr "Hide value"
 
+#: src/pages/Settings/sections.tsx
 #: src/routes.ts
 msgid "History"
 msgstr "History"
@@ -3833,6 +3835,10 @@ msgstr "History and retries"
 #: src/pages/History/clear.ts
 msgid "History had nothing to clear"
 msgstr "History had nothing to clear"
+
+#: src/pages/Settings/HistoryGroup.tsx
+msgid "History keeps the transfers that ended last, up to this number, and deletes the oldest as new ones end. Running transfers always stay."
+msgstr "History keeps the transfers that ended last, up to this number, and deletes the oldest as new ones end. Running transfers always stay."
 
 #: src/pages/History/clear.ts
 msgid "History not cleared"
@@ -3894,6 +3900,10 @@ msgstr "How files are compared, copied and deleted"
 #: src/pages/Guides/guides.ts
 msgid "How it works"
 msgstr "How it works"
+
+#: src/pages/Settings/sections.tsx
+msgid "How many of your past transfers History keeps."
+msgstr "How many of your past transfers History keeps."
 
 #: src/pages/Wizard/flow.ts
 msgid "How much should go?"
@@ -4129,6 +4139,11 @@ msgstr "Just this once"
 msgid "Keep"
 msgstr "Keep"
 
+#. Button: keeps this many transfers.
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep {shown}"
+msgstr "Keep {shown}"
+
 #: src/pages/Wizard/flow.ts
 msgid "Keep {somewhere} and {somewhere} the same."
 msgstr "Keep {somewhere} and {somewhere} the same."
@@ -4136,6 +4151,10 @@ msgstr "Keep {somewhere} and {somewhere} the same."
 #: src/pages/Wizard/flow.ts
 msgid "Keep {source} and {destination} in sync."
 msgstr "Keep {source} and {destination} in sync."
+
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep fewer transfers"
+msgstr "Keep fewer transfers"
 
 #: src/components/MetadataMapper.tsx
 msgid "Keep fields that no rule mentions"
@@ -4170,6 +4189,10 @@ msgstr "Keep it running"
 #: src/pages/Guides/guides.ts
 msgid "Keep it working"
 msgstr "Keep it working"
+
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep only the latest {shown} transfers? The older ones that have ended are deleted from History now, and this can't be undone. Your files stay as they are."
+msgstr "Keep only the latest {shown} transfers? The older ones that have ended are deleted from History now, and this can't be undone. Your files stay as they are."
 
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
@@ -7705,6 +7728,7 @@ msgid "Settings kept as the template ‘{name}’."
 msgstr "Settings kept as the template ‘{name}’."
 
 #: lib/settings.ts
+#: src/pages/Settings/HistoryGroup.tsx
 msgid "Settings not saved"
 msgstr "Settings not saved"
 
@@ -9088,6 +9112,10 @@ msgstr "Transferring"
 #: src/pages/Guides/guides.ts
 msgid "transfers"
 msgstr "transfers"
+
+#: src/pages/Settings/HistoryGroup.tsx
+msgid "Transfers to keep"
+msgstr "Transfers to keep"
 
 #: src/pages/Guides/guides.ts
 msgid "tray"

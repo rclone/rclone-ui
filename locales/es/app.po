@@ -1511,6 +1511,7 @@ msgstr "No se puede conectar"
 #: src/pages/Remotes/Config/ConfigPanel.tsx
 #: src/pages/Remotes/RemoteCreateDrawer.tsx
 #: src/pages/Schedules/index.tsx
+#: src/pages/Settings/historyKeep.ts
 #: src/pages/Settings/ProxyRows.tsx
 #: src/pages/Templates/index.tsx
 #: src/pages/Templates/TemplateDrawer.tsx
@@ -3822,6 +3823,7 @@ msgstr "Ocultarlo del Dock"
 msgid "Hide value"
 msgstr "Ocultar valor"
 
+#: src/pages/Settings/sections.tsx
 #: src/routes.ts
 msgid "History"
 msgstr "Historial"
@@ -3833,6 +3835,10 @@ msgstr "Historial y reintentos"
 #: src/pages/History/clear.ts
 msgid "History had nothing to clear"
 msgstr "No había nada que borrar en el historial"
+
+#: src/pages/Settings/HistoryGroup.tsx
+msgid "History keeps the transfers that ended last, up to this number, and deletes the oldest as new ones end. Running transfers always stay."
+msgstr "El historial conserva las transferencias que terminaron más recientemente, hasta este número, y elimina las más antiguas a medida que terminan otras. Las transferencias en curso siempre se conservan."
 
 #: src/pages/History/clear.ts
 msgid "History not cleared"
@@ -3894,6 +3900,10 @@ msgstr "Cómo se comparan, copian y eliminan los archivos"
 #: src/pages/Guides/guides.ts
 msgid "How it works"
 msgstr "Cómo funciona"
+
+#: src/pages/Settings/sections.tsx
+msgid "How many of your past transfers History keeps."
+msgstr "Cuántas de tus transferencias pasadas conserva el historial."
 
 #: src/pages/Wizard/flow.ts
 msgid "How much should go?"
@@ -4129,6 +4139,11 @@ msgstr "Solo esta vez"
 msgid "Keep"
 msgstr "Conservar"
 
+#. Button: keeps this many transfers.
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep {shown}"
+msgstr "Conservar {shown}"
+
 #: src/pages/Wizard/flow.ts
 msgid "Keep {somewhere} and {somewhere} the same."
 msgstr "Mantener {somewhere} y {somewhere} iguales."
@@ -4136,6 +4151,10 @@ msgstr "Mantener {somewhere} y {somewhere} iguales."
 #: src/pages/Wizard/flow.ts
 msgid "Keep {source} and {destination} in sync."
 msgstr "Mantener {source} y {destination} sincronizados."
+
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep fewer transfers"
+msgstr "Conservar menos transferencias"
 
 #: src/components/MetadataMapper.tsx
 msgid "Keep fields that no rule mentions"
@@ -4170,6 +4189,10 @@ msgstr "Mantener Rclone UI en marcha"
 #: src/pages/Guides/guides.ts
 msgid "Keep it working"
 msgstr "Cuidar tus remotos"
+
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep only the latest {shown} transfers? The older ones that have ended are deleted from History now, and this can't be undone. Your files stay as they are."
+msgstr "¿Conservar solo las últimas {shown} transferencias? Las más antiguas que hayan terminado se eliminan ahora del historial, y no se puede deshacer. Tus archivos se quedan como están."
 
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
@@ -7705,6 +7728,7 @@ msgid "Settings kept as the template ‘{name}’."
 msgstr "Configuración guardada como la plantilla “{name}”."
 
 #: lib/settings.ts
+#: src/pages/Settings/HistoryGroup.tsx
 msgid "Settings not saved"
 msgstr "No se pudo guardar la configuración"
 
@@ -9088,6 +9112,10 @@ msgstr "Transfiriendo"
 #: src/pages/Guides/guides.ts
 msgid "transfers"
 msgstr "transferencias"
+
+#: src/pages/Settings/HistoryGroup.tsx
+msgid "Transfers to keep"
+msgstr "Transferencias que se conservan"
 
 #: src/pages/Guides/guides.ts
 msgid "tray"

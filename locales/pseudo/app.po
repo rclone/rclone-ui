@@ -1509,6 +1509,7 @@ msgstr ""
 #: src/pages/Remotes/Config/ConfigPanel.tsx
 #: src/pages/Remotes/RemoteCreateDrawer.tsx
 #: src/pages/Schedules/index.tsx
+#: src/pages/Settings/historyKeep.ts
 #: src/pages/Settings/ProxyRows.tsx
 #: src/pages/Templates/index.tsx
 #: src/pages/Templates/TemplateDrawer.tsx
@@ -3820,6 +3821,7 @@ msgstr ""
 msgid "Hide value"
 msgstr ""
 
+#: src/pages/Settings/sections.tsx
 #: src/routes.ts
 msgid "History"
 msgstr ""
@@ -3830,6 +3832,10 @@ msgstr ""
 
 #: src/pages/History/clear.ts
 msgid "History had nothing to clear"
+msgstr ""
+
+#: src/pages/Settings/HistoryGroup.tsx
+msgid "History keeps the transfers that ended last, up to this number, and deletes the oldest as new ones end. Running transfers always stay."
 msgstr ""
 
 #: src/pages/History/clear.ts
@@ -3891,6 +3897,10 @@ msgstr ""
 
 #: src/pages/Guides/guides.ts
 msgid "How it works"
+msgstr ""
+
+#: src/pages/Settings/sections.tsx
+msgid "How many of your past transfers History keeps."
 msgstr ""
 
 #: src/pages/Wizard/flow.ts
@@ -4127,12 +4137,21 @@ msgstr ""
 msgid "Keep"
 msgstr ""
 
+#. Button: keeps this many transfers.
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep {shown}"
+msgstr ""
+
 #: src/pages/Wizard/flow.ts
 msgid "Keep {somewhere} and {somewhere} the same."
 msgstr ""
 
 #: src/pages/Wizard/flow.ts
 msgid "Keep {source} and {destination} in sync."
+msgstr ""
+
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep fewer transfers"
 msgstr ""
 
 #: src/components/MetadataMapper.tsx
@@ -4167,6 +4186,10 @@ msgstr ""
 
 #: src/pages/Guides/guides.ts
 msgid "Keep it working"
+msgstr ""
+
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep only the latest {shown} transfers? The older ones that have ended are deleted from History now, and this can't be undone. Your files stay as they are."
 msgstr ""
 
 #: src/pages/Commander/introScenes.tsx
@@ -7701,6 +7724,7 @@ msgid "Settings kept as the template ‘{name}’."
 msgstr ""
 
 #: lib/settings.ts
+#: src/pages/Settings/HistoryGroup.tsx
 msgid "Settings not saved"
 msgstr ""
 
@@ -9079,6 +9103,10 @@ msgstr ""
 
 #: src/pages/Guides/guides.ts
 msgid "transfers"
+msgstr ""
+
+#: src/pages/Settings/HistoryGroup.tsx
+msgid "Transfers to keep"
 msgstr ""
 
 #: src/pages/Guides/guides.ts
