@@ -335,6 +335,58 @@ func TestDeleteEnded(t *testing.T) {
 	}
 }
 
+// A number names one transfer for good: in History, in a toast and in a notification. So a delete
+// or a clear of the newest transfers must not let the next ones take their numbers.
+func TestNumbersAreNotGivenAgain(t *testing.T) {
+	f := newFixture(t)
+	record := func() Started {
+		t.Helper()
+		done, err := f.s.Done(f.ctx, DoneRequest{
+			Form: operations.DeleteArgs{Sources: []string{"gdrive:a/b.txt"}}.Form(), Origin: Origin{Kind: OriginCommander},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		f.settled()
+		return done
+	}
+	want := func(what string, got Started, seq int64) {
+		t.Helper()
+		if got.Seq != seq {
+			t.Errorf("%s: #%d, want #%d", what, got.Seq, seq)
+		}
+	}
+
+	record()
+	newest := record()
+	want("the second", newest, 2)
+	if err := f.s.DeleteEnded(f.ctx, newest.ID); err != nil {
+		t.Fatal(err)
+	}
+	want("after the newest was deleted", record(), 3)
+
+	if n, err := f.s.ClearEnded(f.ctx); err != nil || n != 2 {
+		t.Fatalf("cleared %d: %v, want 2", n, err)
+	}
+	want("after a clear", record(), 4)
+
+	rw := row{
+		id: newID(time.Now()), operation: "delete", sources: []string{"/a"}, origin: page,
+		plan: *planOf(operations.Step{Op: operations.OpDelete, Src: "/a"}),
+	}
+	seq, err := f.s.insert(f.ctx, rw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if seq != 5 {
+		t.Errorf("a started transfer: #%d, want #5", seq)
+	}
+
+	// A row that the record has above the saved number still counts.
+	f.seed("big", 100, nil)
+	want("after a higher number", record(), 101)
+}
+
 func TestDeleteEndedThroughTheAPI(t *testing.T) {
 	f := newFixture(t)
 	f.seed("1-done", 1, nil)

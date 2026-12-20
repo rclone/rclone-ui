@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"os"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -398,6 +399,22 @@ func nullable[T ~string | ~[]byte](v T) any {
 	return string(v)
 }
 
+// seqKey is the meta key that holds the highest number given to a transfer. The record can lose
+// its newest transfers (a clear, a delete, a run with nothing to do), and a number from their
+// rows alone would then be given again, to a different transfer than the one that History, a
+// toast or a notification already named with it.
+const seqKey = "transfers.seq"
+
+// nextSeq is the SQL for a new transfer's number: one more than the highest given so far, from
+// the record or from seqKey. givenSeq then saves the number in the same transaction.
+const nextSeq = `(SELECT MAX(
+	COALESCE((SELECT MAX(seq) FROM transfers), 0),
+	COALESCE((SELECT CAST(value AS INTEGER) FROM meta WHERE key = '` + seqKey + `'), 0)) + 1)`
+
+func givenSeq(ctx context.Context, tx *sql.Tx, seq int64) error {
+	return db.SetMeta(ctx, tx, seqKey, strconv.FormatInt(seq, 10))
+}
+
 func (s *Service) insert(ctx context.Context, rw row) (int64, error) {
 	sources, err := json.Marshal(rw.sources)
 	if err != nil {
@@ -409,15 +426,19 @@ func (s *Service) insert(ctx context.Context, rw row) (int64, error) {
 	}
 	var seq int64
 	err = s.db.Write(ctx, func(tx *sql.Tx) error {
-		return tx.QueryRowContext(ctx, `INSERT INTO transfers (id, seq, created_ms, state,
+		err := tx.QueryRowContext(ctx, `INSERT INTO transfers (id, seq, created_ms, state,
 			operation, sources, destination, is_dry_run, origin_kind, origin_id, origin_name, args,
 			preset, request, stats_group, retry_of)
-			VALUES (?, (SELECT COALESCE(MAX(seq), 0) + 1 FROM transfers), ?, 'queued', ?, ?, ?, ?,
+			VALUES (?, `+nextSeq+`, ?, 'queued', ?, ?, ?, ?,
 			?, ?, ?, ?, ?, ?, ?, ?) RETURNING seq`,
 			rw.id, s.now().UnixMilli(), rw.operation, string(sources), nullable(rw.destination),
 			rw.dryRun, rw.origin.Kind, nullable(rw.origin.ID), nullable(rw.origin.Name),
 			nullable(rw.args), nullable(rw.preset), string(request), groupOf(rw.id),
 			nullable(rw.retryOf)).Scan(&seq)
+		if err != nil {
+			return err
+		}
+		return givenSeq(ctx, tx, seq)
 	})
 	return seq, err
 }

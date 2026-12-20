@@ -54,14 +54,18 @@ func (s *Service) Done(ctx context.Context, r DoneRequest) (Started, error) {
 	s.tell(id)
 	defer s.told(id)
 	err = s.db.Write(ctx, func(tx *sql.Tx) error {
-		return tx.QueryRowContext(ctx, `INSERT INTO transfers (id, seq, created_ms, started_ms,
+		err := tx.QueryRowContext(ctx, `INSERT INTO transfers (id, seq, created_ms, started_ms,
 			ended_ms, state, operation, sources, is_dry_run, origin_kind, origin_id, origin_name,
 			args, request, stats_group, final_stats)
-			VALUES (?, (SELECT COALESCE(MAX(seq), 0) + 1 FROM transfers), ?, ?, ?, 'completed', ?, ?,
+			VALUES (?, `+nextSeq+`, ?, ?, ?, 'completed', ?, ?,
 			0, ?, ?, ?, ?, ?, ?, ?) RETURNING seq`,
 			id, r.Began.UnixMilli(), r.Began.UnixMilli(), now.UnixMilli(), operation,
 			string(srcs), r.Origin.Kind, nullable(r.Origin.ID), nullable(r.Origin.Name),
 			nullable(args), string(request), groupOf(id), string(stats)).Scan(&seq)
+		if err != nil {
+			return err
+		}
+		return givenSeq(ctx, tx, seq)
 	})
 	if err != nil {
 		return Started{}, fmt.Errorf("recording the %s: %w", r.Form.Operation, err)
