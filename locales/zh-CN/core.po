@@ -1841,6 +1841,10 @@ msgstr "只有双向同步的文件夹才能合并。"
 msgid "Only a copy or a move has landings."
 msgstr "只有复制和移动会显示内容将放在哪里。"
 
+#: core/transfers/service.go
+msgid "Only a transfer that has ended can be deleted"
+msgstr "只能删除已结束的传输"
+
 #: core/transfers/api.go
 msgid "Only an operation page's form has a command."
 msgstr "只有操作窗口中的表单才有对应的命令。"

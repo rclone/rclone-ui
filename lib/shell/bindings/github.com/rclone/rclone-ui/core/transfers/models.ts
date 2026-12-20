@@ -636,6 +636,12 @@ export enum State {
      * record of the ended transfers was deleted (ClearEnded).
      */
     StateCleared = "cleared",
+
+    /**
+     * StateDeleted is never stored either. transfers.changed reports it, with the transfer's ID,
+     * when the record of one ended transfer was deleted (DeleteEnded).
+     */
+    StateDeleted = "deleted",
 };
 
 /**

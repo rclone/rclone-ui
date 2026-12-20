@@ -3,11 +3,13 @@ import searchCases from '../../testdata/transfer_search_cases.json'
 import type { Transfers } from '../core/types'
 import {
     CLEARED,
+    DELETED,
     ENDED_CAP,
     ENDED_PAGE,
     type EndedAsk,
     EndedList,
     endedChange,
+    isDeletion,
     latestEnd,
     matches,
     mergeRows,
@@ -46,7 +48,9 @@ function core(rows: Transfers.Transfer[]) {
                 .filter((t) => (t.endedAt ?? 0) >= ask.after)
                 .sort((a, b) => (a.endedAt ?? 0) - (b.endedAt ?? 0))
         } else if (ask.before) {
+            // Like the core, which no longer knows where a deleted row was.
             const at = found.findIndex((t) => t.id === ask.before)
+            if (at === -1) return { items: [], more: false }
             found = found.slice(at + 1)
         }
         const page = found.slice(0, ask.limit)
@@ -90,13 +94,19 @@ describe('latestEnd', () => {
 describe('endedChange', () => {
     it('asks for the newer rows when a transfer ends, and for all of them after a clear', () => {
         expect(CLEARED).toBe('cleared')
+        expect(DELETED).toBe('deleted')
         for (const state of ['queued', 'running', 'dropped']) {
             expect(endedChange(state)).toBe('none')
+            expect(isDeletion(state)).toBe(false)
         }
         for (const state of ['completed', 'failed', 'stopped', 'interrupted']) {
             expect(endedChange(state)).toBe('newer')
+            expect(isDeletion(state)).toBe(false)
         }
+        expect(endedChange(DELETED)).toBe('drop')
         expect(endedChange(CLEARED)).toBe('all')
+        expect(isDeletion(DELETED)).toBe(true)
+        expect(isDeletion(CLEARED)).toBe(true)
     })
 })
 
@@ -280,5 +290,109 @@ describe('EndedList cursor and question time', () => {
         } finally {
             now.mockRestore()
         }
+    })
+})
+
+describe('EndedList drop', () => {
+    const seqs = (list: EndedList) => list.snapshot().items.map((t) => t.seq)
+    const forget = (rows: Transfers.Transfer[], seq: number) => {
+        rows.splice(
+            rows.findIndex((t) => t.seq === seq),
+            1
+        )
+        return row(seq).id
+    }
+
+    it('takes the row away without asking for the rows again', async () => {
+        const rows = [row(1), row(2), row(3)]
+        const { fetch, asked } = core(rows)
+        const list = new EndedList(fetch)
+        list.setFilter({ state: '', search: '' })
+        await flush()
+        list.drop(forget(rows, 2))
+        expect(seqs(list)).toEqual([3, 1])
+        const shown = list.snapshot()
+        list.drop('not-shown')
+        list.drop(row(2).id)
+        expect(list.snapshot()).toBe(shown)
+        await flush()
+        expect(asked).toHaveLength(1)
+    })
+
+    it('goes on with the older rows from the row above the deleted one they started from', async () => {
+        const rows = Array.from({ length: 300 }, (_, i) => row(i + 1))
+        const { fetch, asked } = core(rows)
+        const list = new EndedList(fetch)
+        list.setFilter({ state: '', search: '' })
+        await flush()
+        expect(list.snapshot().items.at(-1)?.seq).toBe(101)
+        list.drop(forget(rows, 101))
+        list.older()
+        await flush()
+        expect(asked.at(-1)?.before).toBe(row(102).id)
+        expect(seqs(list)).toEqual(
+            Array.from({ length: 300 }, (_, i) => 300 - i).filter((n) => n !== 101)
+        )
+        expect(list.snapshot().hasOlder).toBe(false)
+    })
+
+    it('starts again from the top when the only row was the one deleted', async () => {
+        const rows = [row(1), row(2), row(3)]
+        const { fetch, asked } = core(rows)
+        const list = new EndedList(fetch, 100, 1)
+        list.setFilter({ state: '', search: '' })
+        await flush()
+        expect(seqs(list)).toEqual([3])
+        list.drop(forget(rows, 3))
+        expect(seqs(list)).toEqual([])
+        expect(list.snapshot().hasOlder).toBe(true)
+        list.older()
+        await flush()
+        expect(asked.at(-1)?.before).toBe('')
+        expect(seqs(list)).toEqual([2])
+    })
+
+    it('asks again for an older page that was on its way from the row deleted', async () => {
+        const rows = Array.from({ length: 300 }, (_, i) => row(i + 1))
+        const { fetch } = core(rows)
+        const asked: string[] = []
+        const answers: (() => void)[] = []
+        const list = new EndedList((ask) => {
+            if (!ask.before) return fetch(ask)
+            asked.push(ask.before)
+            // The core reads the rows when it answers: after the delete, for the first one.
+            return new Promise((resolve) => answers.push(() => resolve(fetch(ask))))
+        })
+        list.setFilter({ state: '', search: '' })
+        await flush()
+        list.older()
+        await flush()
+        list.drop(forget(rows, 101))
+        for (const answer of answers) answer()
+        await flush()
+        await flush()
+        expect(asked).toEqual([row(101).id, row(102).id])
+        expect(list.snapshot()).toMatchObject({ hasOlder: false, loading: false, error: null })
+        expect(list.snapshot().items).toHaveLength(299)
+    })
+
+    it('leaves the deleted row out of a page asked for before the delete', async () => {
+        const rows = [row(1), row(2)]
+        const { fetch } = core(rows)
+        let answer = () => {}
+        const list = new EndedList(async (ask) => {
+            const page = await fetch(ask)
+            if (!ask.after) return page
+            return new Promise((resolve) => (answer = () => resolve(page)))
+        })
+        list.setFilter({ state: '', search: '' })
+        await flush()
+        rows.push(row(3))
+        list.newer()
+        await flush()
+        list.drop(forget(rows, 3))
+        answer()
+        await flush()
+        expect(seqs(list)).toEqual([2, 1])
     })
 })

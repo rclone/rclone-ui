@@ -1697,6 +1697,10 @@ msgstr "Limpieza"
 msgid "Clear history"
 msgstr "Borrar historial"
 
+#: src/pages/Settings/LauncherGroup.tsx
+msgid "Clear launcher history"
+msgstr "Borrar historial del lanzador"
+
 #: src/pages/Wizard/flow.ts
 msgid "Clear out {somewhere}."
 msgstr "Vaciar {somewhere}."
@@ -1708,8 +1712,12 @@ msgid "Clear search"
 msgstr "Borrar búsqueda"
 
 #: src/pages/History/clear.ts
-msgid "Clear the history? Each transfer that has ended is removed, with its files and errors, and this can't be undone. Running transfers stay."
-msgstr "¿Borrar el historial? Se eliminarán todas las transferencias que hayan terminado, con sus archivos y errores. No se puede deshacer. Las transferencias en curso se conservan."
+msgid "Clear the history? The record of each transfer that has ended is deleted, and this can't be undone. Your files stay as they are, and so do the running transfers."
+msgstr "¿Borrar el historial? Se elimina el registro de cada transferencia que haya terminado, y no se puede deshacer. Tus archivos se quedan como están, igual que las transferencias en curso."
+
+#: src/pages/Settings/LauncherGroup.tsx
+msgid "Clear the launcher history? The launcher forgets what you picked and what you typed to find it."
+msgstr "¿Borrar el historial del lanzador? Olvidará lo que elegiste y lo que escribiste para encontrarlo."
 
 #: src/components/PathFinder.tsx
 msgid "Clear the paths"
@@ -2108,8 +2116,8 @@ msgid "Couldn't check the remotes"
 msgstr "No se pudieron comprobar los remotos"
 
 #: src/pages/Settings/LauncherGroup.tsx
-msgid "Couldn't delete the launcher history: {reason}"
-msgstr "No se pudo eliminar el historial del lanzador: {reason}"
+msgid "Couldn't clear the launcher history: {reason}"
+msgstr "No se pudo borrar el historial del lanzador: {reason}"
 
 #: src/pages/Templates/TemplateDrawer.tsx
 msgid "Couldn't load rclone's options"
@@ -2283,6 +2291,7 @@ msgstr "eliminar"
 #: src/pages/Automounts/AutomountRow.tsx
 #: src/pages/Automounts/index.tsx
 #: src/pages/Delete.tsx
+#: src/pages/History/clear.ts
 #: src/pages/Notifications/TargetRow.tsx
 #: src/pages/Remotes/RemoteCard.tsx
 #: src/pages/Schedules/ScheduleRow.tsx
@@ -2328,6 +2337,15 @@ msgstr "Eliminar {remote}"
 msgid "Delete {remote}? The connection settings are removed. The files stored on it stay where they are."
 msgstr "¿Eliminar {remote}? Se quita la configuración de conexión. Los archivos que guarda se quedan donde están."
 
+#: src/pages/History/rows.tsx
+#: src/pages/History/TransferDetails.tsx
+msgid "Delete #{seq} from History"
+msgstr "Eliminar #{seq} del historial"
+
+#: src/pages/History/clear.ts
+msgid "Delete #{seq} from History? Its record is deleted, and this can't be undone. Your files stay as they are."
+msgstr "¿Eliminar #{seq} del historial? Se elimina su registro, y no se puede deshacer. Tus archivos se quedan como están."
+
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
 msgid "Delete after transfer"
@@ -2357,9 +2375,11 @@ msgstr "Eliminar archivos"
 msgid "Delete folder"
 msgstr "Eliminar carpeta"
 
-#: src/pages/Settings/LauncherGroup.tsx
-msgid "Delete history"
-msgstr "Eliminar historial"
+#: src/pages/History/clear.ts
+#: src/pages/History/rows.tsx
+#: src/pages/History/TransferDetails.tsx
+msgid "Delete from History"
+msgstr "Eliminar del historial"
 
 #: src/pages/Wizard/flow.ts
 msgid "Delete in the rclone docs"
@@ -2400,10 +2420,6 @@ msgstr "Eliminar los archivos de {sources}."
 #: src/components/operation/summary.ts
 msgid "Delete the files in {what}"
 msgstr "Eliminar los archivos de {what}"
-
-#: src/pages/Settings/LauncherGroup.tsx
-msgid "Delete the launcher history? The launcher forgets what you picked and what you typed to find it."
-msgstr "¿Eliminar el historial del lanzador? Olvidará lo que elegiste y lo que escribiste para encontrarlo."
 
 #: src/pages/Watchers/status.ts
 msgid "Delete the same files in {other}? This can't be undone."
@@ -2446,6 +2462,10 @@ msgstr "Eliminados"
 #: src/pages/Watchers/index.tsx
 msgid "Deleted {name}"
 msgstr "Se eliminó {name}"
+
+#: src/pages/History/clear.ts
+msgid "Deleted #{seq} from History"
+msgstr "Se eliminó #{seq} del historial"
 
 #: src/pages/Automounts/index.tsx
 msgid "Deleted the automount of {source}"
@@ -8478,8 +8498,8 @@ msgid "The launcher"
 msgstr "El lanzador"
 
 #: src/pages/Settings/LauncherGroup.tsx
-msgid "The launcher history was deleted."
-msgstr "Se eliminó el historial del lanzador."
+msgid "The launcher history was cleared."
+msgstr "Se borró el historial del lanzador."
 
 #: src/pages/Guides/guides.ts
 msgid "The launcher is the fastest way around Rclone UI. It opens over whatever you are doing, and closes again when you pick something."
@@ -9034,6 +9054,10 @@ msgstr "Se pueden conectar las herramientas que usan la API de S3."
 #: src/pages/Guides/guides.ts
 msgid "transfer"
 msgstr "transferencia"
+
+#: src/pages/History/clear.ts
+msgid "Transfer not deleted"
+msgstr "No se pudo eliminar la transferencia"
 
 #: src/pages/Commander/TransfersBar.tsx
 msgid "Transfer progress"

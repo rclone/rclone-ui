@@ -1697,6 +1697,10 @@ msgstr "清理"
 msgid "Clear history"
 msgstr "清空历史记录"
 
+#: src/pages/Settings/LauncherGroup.tsx
+msgid "Clear launcher history"
+msgstr "清空启动器历史记录"
+
 #: src/pages/Wizard/flow.ts
 msgid "Clear out {somewhere}."
 msgstr "清空 {somewhere}。"
@@ -1708,8 +1712,12 @@ msgid "Clear search"
 msgstr "清空搜索"
 
 #: src/pages/History/clear.ts
-msgid "Clear the history? Each transfer that has ended is removed, with its files and errors, and this can't be undone. Running transfers stay."
-msgstr "要清空历史记录吗？所有已结束的传输及其文件和错误都会被移除，且无法撤销。正在运行的传输会保留。"
+msgid "Clear the history? The record of each transfer that has ended is deleted, and this can't be undone. Your files stay as they are, and so do the running transfers."
+msgstr "要清空历史记录吗？每个已结束传输的记录都会被删除，且无法撤销。你的文件保持不变，正在运行的传输也会保留。"
+
+#: src/pages/Settings/LauncherGroup.tsx
+msgid "Clear the launcher history? The launcher forgets what you picked and what you typed to find it."
+msgstr "要清空启动器历史记录吗？启动器会忘记你选择过的内容，以及搜索时输入的文字。"
 
 #: src/components/PathFinder.tsx
 msgid "Clear the paths"
@@ -2108,8 +2116,8 @@ msgid "Couldn't check the remotes"
 msgstr "无法检查远程存储"
 
 #: src/pages/Settings/LauncherGroup.tsx
-msgid "Couldn't delete the launcher history: {reason}"
-msgstr "无法删除启动器历史记录：{reason}"
+msgid "Couldn't clear the launcher history: {reason}"
+msgstr "无法清空启动器历史记录：{reason}"
 
 #: src/pages/Templates/TemplateDrawer.tsx
 msgid "Couldn't load rclone's options"
@@ -2283,6 +2291,7 @@ msgstr "删除"
 #: src/pages/Automounts/AutomountRow.tsx
 #: src/pages/Automounts/index.tsx
 #: src/pages/Delete.tsx
+#: src/pages/History/clear.ts
 #: src/pages/Notifications/TargetRow.tsx
 #: src/pages/Remotes/RemoteCard.tsx
 #: src/pages/Schedules/ScheduleRow.tsx
@@ -2328,6 +2337,15 @@ msgstr "删除 {remote}"
 msgid "Delete {remote}? The connection settings are removed. The files stored on it stay where they are."
 msgstr "要删除 {remote} 吗？连接设置会被移除。其中存储的文件会原样保留。"
 
+#: src/pages/History/rows.tsx
+#: src/pages/History/TransferDetails.tsx
+msgid "Delete #{seq} from History"
+msgstr "从历史记录中删除 #{seq}"
+
+#: src/pages/History/clear.ts
+msgid "Delete #{seq} from History? Its record is deleted, and this can't be undone. Your files stay as they are."
+msgstr "要从历史记录中删除 #{seq} 吗？它的记录会被删除，且无法撤销。你的文件保持不变。"
+
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
 msgid "Delete after transfer"
@@ -2357,9 +2375,11 @@ msgstr "删除文件"
 msgid "Delete folder"
 msgstr "删除文件夹"
 
-#: src/pages/Settings/LauncherGroup.tsx
-msgid "Delete history"
-msgstr "删除历史记录"
+#: src/pages/History/clear.ts
+#: src/pages/History/rows.tsx
+#: src/pages/History/TransferDetails.tsx
+msgid "Delete from History"
+msgstr "从历史记录中删除"
 
 #: src/pages/Wizard/flow.ts
 msgid "Delete in the rclone docs"
@@ -2400,10 +2420,6 @@ msgstr "删除 {sources} 中的文件。"
 #: src/components/operation/summary.ts
 msgid "Delete the files in {what}"
 msgstr "删除 {what} 中的文件"
-
-#: src/pages/Settings/LauncherGroup.tsx
-msgid "Delete the launcher history? The launcher forgets what you picked and what you typed to find it."
-msgstr "要删除启动器历史记录吗？启动器会忘记你选择过的内容，以及搜索时输入的文字。"
 
 #: src/pages/Watchers/status.ts
 msgid "Delete the same files in {other}? This can't be undone."
@@ -2446,6 +2462,10 @@ msgstr "已删除"
 #: src/pages/Watchers/index.tsx
 msgid "Deleted {name}"
 msgstr "已删除“{name}”"
+
+#: src/pages/History/clear.ts
+msgid "Deleted #{seq} from History"
+msgstr "已从历史记录中删除 #{seq}"
 
 #: src/pages/Automounts/index.tsx
 msgid "Deleted the automount of {source}"
@@ -8478,8 +8498,8 @@ msgid "The launcher"
 msgstr "启动器"
 
 #: src/pages/Settings/LauncherGroup.tsx
-msgid "The launcher history was deleted."
-msgstr "启动器历史记录已删除。"
+msgid "The launcher history was cleared."
+msgstr "启动器历史记录已清空。"
 
 #: src/pages/Guides/guides.ts
 msgid "The launcher is the fastest way around Rclone UI. It opens over whatever you are doing, and closes again when you pick something."
@@ -9034,6 +9054,10 @@ msgstr "使用 S3 API 的工具可以连接到它。"
 #: src/pages/Guides/guides.ts
 msgid "transfer"
 msgstr "传输"
+
+#: src/pages/History/clear.ts
+msgid "Transfer not deleted"
+msgstr "无法删除传输"
 
 #: src/pages/Commander/TransfersBar.tsx
 msgid "Transfer progress"

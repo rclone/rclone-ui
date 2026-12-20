@@ -26,6 +26,9 @@ const (
 	// StateCleared is never stored either. transfers.changed reports it, with no ID, when the
 	// record of the ended transfers was deleted (ClearEnded).
 	StateCleared State = "cleared"
+	// StateDeleted is never stored either. transfers.changed reports it, with the transfer's ID,
+	// when the record of one ended transfer was deleted (DeleteEnded).
+	StateDeleted State = "deleted"
 )
 
 // OriginKind is where a transfer was started from.

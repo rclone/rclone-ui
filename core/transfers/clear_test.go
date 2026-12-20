@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/rclone/rclone-ui/core/bus"
+	"github.com/rclone/rclone-ui/core/errs"
 	"github.com/rclone/rclone-ui/core/internal/late"
 	"github.com/rclone/rclone-ui/core/notifications"
 	"github.com/rclone/rclone-ui/core/operations"
@@ -267,4 +268,142 @@ func TestClearEndedKeepsARunningTransfer(t *testing.T) {
 	}
 	f.kept(map[string]bool{started.ID: false})
 	f.settled()
+}
+
+func (f *fixture) deletedEvents() []bus.TransfersChangedData {
+	var out []bus.TransfersChangedData
+	for _, ev := range f.published(bus.TransfersChanged) {
+		if d := ev.Data.(bus.TransfersChangedData); d.State == string(StateDeleted) {
+			out = append(out, d)
+		}
+	}
+	return out
+}
+
+func TestDeleteEnded(t *testing.T) {
+	f := newFixture(t)
+	f.seed("1-queued", 1, map[string]any{"state": "queued", "ended_ms": nil})
+	f.seed("2-running", 2, map[string]any{"state": "running", "ended_ms": nil})
+	f.seed("3-stopping", 3, map[string]any{"state": "stopped", "ended_ms": nil})
+	f.seed("4-resume", 4, map[string]any{"state": "interrupted", "resume": 1})
+	f.seed("5-done", 5, nil)
+	f.seed("6-failed", 6, map[string]any{"state": "failed", "error": "directory not found"})
+	for _, id := range []string{"5-done", "6-failed"} {
+		f.exec(`INSERT INTO transfer_files (transfer_id, outcome, src_fs, name) VALUES (?, 'failed', '', 'x')`, id)
+	}
+
+	if err := f.s.DeleteEnded(f.ctx, "5-done"); err != nil {
+		t.Fatal(err)
+	}
+	f.kept(map[string]bool{
+		"1-queued": true, "2-running": true, "3-stopping": true, "4-resume": true,
+		"5-done": false, "6-failed": true,
+	})
+	if got := f.countOf(`SELECT COUNT(*) FROM transfer_files WHERE transfer_id = '5-done'`); got != 0 {
+		t.Errorf("%d files of the deleted transfer kept", got)
+	}
+	if got := f.countOf(`SELECT COUNT(*) FROM transfer_files WHERE transfer_id = '6-failed'`); got != 1 {
+		t.Errorf("%d files of the other transfer, want 1", got)
+	}
+
+	for _, id := range []string{"1-queued", "2-running", "3-stopping", "4-resume"} {
+		err := f.s.DeleteEnded(f.ctx, id)
+		if !errors.Is(err, ErrStillOpen) {
+			t.Errorf("%s: %v, want ErrStillOpen", id, err)
+		}
+		if e := errs.Of(err); e == nil || e.Code != errs.CodePrecondition {
+			t.Errorf("%s: %#v, want a precondition error", id, err)
+		}
+	}
+	for _, id := range []string{"5-done", "nope", ""} {
+		err := f.s.DeleteEnded(f.ctx, id)
+		if !errors.Is(err, ErrNotFound) {
+			t.Errorf("%q: %v, want ErrNotFound", id, err)
+		}
+		if e := errs.Of(err); e == nil || e.Code != errs.CodeNotFound {
+			t.Errorf("%q: %#v, want a not_found error", id, err)
+		}
+	}
+	f.kept(map[string]bool{"1-queued": true, "2-running": true, "3-stopping": true, "4-resume": true, "6-failed": true})
+
+	f.settled()
+	if got := f.deletedEvents(); len(got) != 1 || got[0].ID != "5-done" || got[0].Operation != "" || len(got[0].Sources) != 0 {
+		t.Fatalf("transfers.changed said %+v, want one delete of 5-done", got)
+	}
+	if got := f.clearedEvents(); len(got) != 0 {
+		t.Errorf("a delete said a clear: %+v", got)
+	}
+}
+
+func TestDeleteEndedThroughTheAPI(t *testing.T) {
+	f := newFixture(t)
+	f.seed("1-done", 1, nil)
+	f.seed("2-running", 2, map[string]any{"state": "running", "ended_ms": nil})
+	api := NewAPI(late.Of(f.s), late.Of[Templates](templatesOf{}))
+	if err := api.DeleteEnded(f.ctx, "1-done"); err != nil {
+		t.Fatal(err)
+	}
+	if err := api.DeleteEnded(f.ctx, "2-running"); !errors.Is(err, ErrStillOpen) {
+		t.Errorf("a running transfer: %v, want ErrStillOpen", err)
+	}
+	if _, err := api.Get(f.ctx, "1-done"); !errors.Is(err, ErrNotFound) {
+		t.Errorf("after the delete, Get: %v, want ErrNotFound", err)
+	}
+	f.kept(map[string]bool{"1-done": false, "2-running": true})
+}
+
+func TestDeleteEndedKeepsAnEndNotToldYet(t *testing.T) {
+	f := newFixture(t)
+	f.seed("1-ending", 1, nil)
+	f.seed("2-telling", 2, nil)
+	f.s.mu.Lock()
+	f.s.running["1-ending"] = &running{id: "1-ending"}
+	f.s.mu.Unlock()
+	t.Cleanup(func() {
+		f.s.mu.Lock()
+		delete(f.s.running, "1-ending")
+		f.s.mu.Unlock()
+	})
+	f.s.tell("2-telling")
+	for _, id := range []string{"1-ending", "2-telling"} {
+		if err := f.s.DeleteEnded(f.ctx, id); !errors.Is(err, ErrStillOpen) {
+			t.Errorf("%s: %v, want ErrStillOpen", id, err)
+		}
+	}
+	f.kept(map[string]bool{"1-ending": true, "2-telling": true})
+
+	f.s.mu.Lock()
+	delete(f.s.running, "1-ending")
+	f.s.mu.Unlock()
+	f.s.told("2-telling")
+	for _, id := range []string{"1-ending", "2-telling"} {
+		if err := f.s.DeleteEnded(f.ctx, id); err != nil {
+			t.Errorf("once told, %s: %v", id, err)
+		}
+	}
+	f.kept(map[string]bool{"1-ending": false, "2-telling": false})
+}
+
+// A transfer's own end callback runs while its end is told, so a delete of it from there is refused,
+// and one once Done returns goes through.
+func TestDeleteEndedWhileItsEndIsTold(t *testing.T) {
+	heard := make(chan error, 1)
+	var f *fixture
+	f = newFixture(t, func(o *Options) {
+		o.Ended = func(tr Transfer) { heard <- f.s.DeleteEnded(context.Background(), tr.ID) }
+	})
+	done, err := f.s.Done(f.ctx, DoneRequest{
+		Form: operations.DeleteArgs{Sources: []string{"gdrive:a/b.txt"}}.Form(), Origin: Origin{Kind: OriginCommander},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := <-heard; !errors.Is(err, ErrStillOpen) {
+		t.Errorf("a delete while its end was told: %v, want ErrStillOpen", err)
+	}
+	f.kept(map[string]bool{done.ID: true})
+	if err := f.s.DeleteEnded(f.ctx, done.ID); err != nil {
+		t.Fatal(err)
+	}
+	f.kept(map[string]bool{done.ID: false})
 }

@@ -72,3 +72,12 @@ test('a cleared history is not the end of a transfer', () => {
     emit('transfers.changed', { id: 't4', state: 'completed' })
     expect(heard).toEqual(['t4 completed'])
 })
+
+test('a transfer deleted from History is not its end', () => {
+    const heard: string[] = []
+    onTransferEnd('t5', (state) => heard.push(`t5 ${state}`))
+    emit('transfers.changed', { id: 't5', state: 'deleted', operation: '', sources: [] })
+    expect(heard).toEqual([])
+    emit('transfers.changed', { id: 't5', state: 'stopped' })
+    expect(heard).toEqual(['t5 stopped'])
+})

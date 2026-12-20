@@ -1874,6 +1874,10 @@ msgstr ""
 msgid "Only a copy or a move has landings."
 msgstr ""
 
+#: core/transfers/service.go
+msgid "Only a transfer that has ended can be deleted"
+msgstr ""
+
 #: core/transfers/api.go
 msgid "Only an operation page's form has a command."
 msgstr ""

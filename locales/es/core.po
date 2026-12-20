@@ -1874,6 +1874,10 @@ msgstr "Solo se pueden combinar las carpetas de un Bisync."
 msgid "Only a copy or a move has landings."
 msgstr "Solo la copia y el movimiento muestran dónde quedará cada elemento."
 
+#: core/transfers/service.go
+msgid "Only a transfer that has ended can be deleted"
+msgstr "Solo se puede eliminar una transferencia que haya terminado"
+
 #: core/transfers/api.go
 msgid "Only an operation page's form has a command."
 msgstr "Solo el formulario de la ventana de una operación tiene un comando."

@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"net/url"
 	"os"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -52,6 +53,7 @@ var (
 	ErrNotRunning   = errs.New("This transfer is not running")
 	ErrNotEnded     = errs.New("Only the failed items of a transfer that has ended can be retried")
 	ErrNoRetry      = errs.New("Nothing to retry")
+	ErrStillOpen    = errs.Precondition("Only a transfer that has ended can be deleted")
 )
 
 type Options struct {
@@ -910,6 +912,37 @@ func (s *Service) ClearEnded(ctx context.Context) (int, error) {
 		s.bus.Publish(bus.TransfersChanged, bus.TransfersChangedData{State: string(StateCleared), Sources: []string{}})
 	}
 	return int(n), nil
+}
+
+// DeleteEnded deletes the record of one transfer that has ended, with its files. It refuses a
+// transfer that is queued or running, one whose end is not told yet, and an interrupted one that
+// the next start resumes, with ErrStillOpen, and one that isn't in the record with ErrNotFound.
+// transfers.changed then reports StateDeleted with the transfer's ID.
+func (s *Service) DeleteEnded(ctx context.Context, id string) error {
+	err := s.db.Write(ctx, func(tx *sql.Tx) error {
+		var ended bool
+		err := tx.QueryRowContext(ctx, `SELECT ended_ms IS NOT NULL AND resume = 0 FROM transfers
+			WHERE id = ?`, id).Scan(&ended)
+		if errors.Is(err, sql.ErrNoRows) {
+			return ErrNotFound
+		}
+		if err != nil {
+			return err
+		}
+		// As in ClearEnded: the writer runs one transaction at a time, so an end written before
+		// this is still among the open ones until it is told.
+		if !ended || slices.Contains(s.open(), any(id)) {
+			return ErrStillOpen
+		}
+		_, err = tx.ExecContext(ctx, `DELETE FROM transfers WHERE id = ?`, id)
+		return err
+	})
+	if err != nil {
+		return err
+	}
+	s.log.InfoContext(ctx, "transfer deleted from the history", "transfer", id)
+	s.bus.Publish(bus.TransfersChanged, bus.TransfersChangedData{ID: id, State: string(StateDeleted), Sources: []string{}})
+	return nil
 }
 
 // open returns the ids of the transfers that run, and of the ones whose end is not told yet.

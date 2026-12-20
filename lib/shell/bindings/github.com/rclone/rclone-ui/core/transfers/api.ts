@@ -47,6 +47,15 @@ export function Command(f: operations$0.Form): $CancellablePromise<operations$0.
 }
 
 /**
+ * DeleteEnded deletes the record of one transfer that has ended, with its files. A transfer that
+ * is queued or running, or that the next start resumes, is refused with a precondition error.
+ * transfers.changed then reports StateDeleted with the transfer's ID.
+ */
+export function DeleteEnded(id: string): $CancellablePromise<void> {
+    return $Call.ByID(2487467086, id);
+}
+
+/**
  * Files returns a page of a transfer's files with one outcome, newest first. before is the last
  * cursor shown.
  */

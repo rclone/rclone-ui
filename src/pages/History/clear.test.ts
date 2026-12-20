@@ -1,17 +1,21 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { coreFailure } from '../../../lib/errors.testing'
-import { clearAndTell, confirmClearHistory } from './clear'
+import { clearAndTell, confirmClearHistory, confirmDeleteTransfer, deleteAndTell } from './clear'
 
 const fake = vi.hoisted(() => ({
     ask: vi.fn(async (_text: string, _o: unknown) => true),
     clearHistory: vi.fn(async () => 0),
+    deleteTransfer: vi.fn(async (_id: string) => undefined),
     toastSuccess: vi.fn((_title: string) => undefined),
     reportError: vi.fn(async (_error: unknown, _o: unknown) => undefined),
     steps: [] as string[],
 }))
 
 vi.mock('../../../lib/shell', () => ({ ask: fake.ask }))
-vi.mock('../../../lib/transfers', () => ({ clearHistory: fake.clearHistory }))
+vi.mock('../../../lib/transfers', () => ({
+    clearHistory: fake.clearHistory,
+    deleteTransfer: fake.deleteTransfer,
+}))
 vi.mock('../../../lib/errors', () => ({ reportError: fake.reportError }))
 vi.mock('../../components/toast', () => ({ toastSuccess: fake.toastSuccess }))
 
@@ -30,7 +34,7 @@ describe('confirmClearHistory', () => {
         fake.ask.mockResolvedValueOnce(true)
         expect(await confirmClearHistory()).toBe(true)
         expect(fake.ask).toHaveBeenLastCalledWith(
-            "Clear the history? Each transfer that has ended is removed, with its files and errors, and this can't be undone. Running transfers stay.",
+            "Clear the history? The record of each transfer that has ended is deleted, and this can't be undone. Your files stay as they are, and so do the running transfers.",
             {
                 title: 'Clear history',
                 kind: 'warning',
@@ -91,5 +95,44 @@ describe('clearAndTell', () => {
         expect(await clearAndTell(onCleared)).toBe(true)
         expect(fake.steps).toEqual(['toast Cleared 2 transfers from History'])
         expect(fake.reportError).not.toHaveBeenCalled()
+    })
+})
+
+describe('confirmDeleteTransfer', () => {
+    it('asks with a destructive question that names the transfer and says the files stay', async () => {
+        fake.ask.mockResolvedValueOnce(false)
+        expect(await confirmDeleteTransfer(12)).toBe(false)
+        fake.ask.mockResolvedValueOnce(true)
+        expect(await confirmDeleteTransfer(12)).toBe(true)
+        expect(fake.ask).toHaveBeenLastCalledWith(
+            "Delete #12 from History? Its record is deleted, and this can't be undone. Your files stay as they are.",
+            {
+                title: 'Delete from History',
+                kind: 'warning',
+                destructive: true,
+                okLabel: 'Delete',
+                cancelLabel: 'Keep it',
+            }
+        )
+    })
+})
+
+describe('deleteAndTell', () => {
+    it('deletes the transfer, then says so', async () => {
+        expect(await deleteAndTell('t-12', 12)).toBe(true)
+        expect(fake.deleteTransfer).toHaveBeenCalledWith('t-12')
+        expect(fake.steps).toEqual(['toast Deleted #12 from History'])
+        expect(fake.reportError).not.toHaveBeenCalled()
+    })
+
+    it('reports a failure, and does not say it deleted', async () => {
+        const failure = coreFailure('precondition', 'Only a transfer that has ended can be deleted')
+        fake.deleteTransfer.mockRejectedValueOnce(failure)
+        expect(await deleteAndTell('t-12', 12)).toBe(false)
+        expect(fake.reportError).toHaveBeenCalledWith(failure, {
+            title: 'Transfer not deleted',
+            log: ['[History] not deleted', 't-12'],
+        })
+        expect(fake.toastSuccess).not.toHaveBeenCalled()
     })
 })

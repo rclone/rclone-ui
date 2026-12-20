@@ -434,13 +434,18 @@ function ClearHistory({
     isDisabled: boolean
     onCleared: () => Promise<void>
 }) {
+    const busy = useRef(false)
     const [clearing, setClearing] = useState(false)
     const clear = async () => {
-        if (!(await confirmClearHistory())) return
-        setClearing(true)
+        // A second press before the first is answered would ask, and clear, twice.
+        if (busy.current) return
+        busy.current = true
         try {
+            if (!(await confirmClearHistory())) return
+            setClearing(true)
             await clearAndTell(onCleared)
         } finally {
+            busy.current = false
             setClearing(false)
         }
     }

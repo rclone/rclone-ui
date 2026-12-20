@@ -1,13 +1,13 @@
 import { plural, t } from '@lingui/core/macro'
 import { reportError } from '../../../lib/errors'
 import { ask } from '../../../lib/shell'
-import { clearHistory } from '../../../lib/transfers'
+import { clearHistory, deleteTransfer } from '../../../lib/transfers'
 import { toastSuccess } from '../../components/toast'
 
 /** Asks before the history is cleared. Resolves true when the user chose to clear it. */
 export function confirmClearHistory(): Promise<boolean> {
     return ask(
-        t`Clear the history? Each transfer that has ended is removed, with its files and errors, and this can't be undone. Running transfers stay.`,
+        t`Clear the history? The record of each transfer that has ended is deleted, and this can't be undone. Your files stay as they are, and so do the running transfers.`,
         {
             title: t`Clear history`,
             kind: 'warning',
@@ -41,5 +41,37 @@ export async function clearAndTell(onCleared: () => Promise<void>): Promise<bool
               })
             : t`History had nothing to clear`
     )
+    return true
+}
+
+/** Asks before one transfer is deleted from History. Resolves true when the user chose to. */
+export function confirmDeleteTransfer(seq: number): Promise<boolean> {
+    return ask(
+        t`Delete #${seq} from History? Its record is deleted, and this can't be undone. Your files stay as they are.`,
+        {
+            title: t`Delete from History`,
+            kind: 'warning',
+            destructive: true,
+            okLabel: t`Delete`,
+            cancelLabel: t`Keep it`,
+        }
+    )
+}
+
+/**
+ * Deletes the record of one transfer that has ended, then says so. A failure is reported in a
+ * dialog. Resolves true when it was deleted.
+ */
+export async function deleteAndTell(id: string, seq: number): Promise<boolean> {
+    try {
+        await deleteTransfer(id)
+    } catch (error) {
+        await reportError(error, {
+            title: t`Transfer not deleted`,
+            log: ['[History] not deleted', id],
+        })
+        return false
+    }
+    toastSuccess(t`Deleted #${seq} from History`)
     return true
 }
