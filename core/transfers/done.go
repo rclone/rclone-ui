@@ -51,6 +51,8 @@ func (s *Service) Done(ctx context.Context, r DoneRequest) (Started, error) {
 		return Started{}, err
 	}
 	var seq int64
+	s.tell(id)
+	defer s.told(id)
 	err = s.db.Write(ctx, func(tx *sql.Tx) error {
 		return tx.QueryRowContext(ctx, `INSERT INTO transfers (id, seq, created_ms, started_ms,
 			ended_ms, state, operation, sources, is_dry_run, origin_kind, origin_id, origin_name,

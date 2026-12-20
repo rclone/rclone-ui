@@ -2,6 +2,7 @@ import { browse, files, transfers } from '../../../lib/core/api'
 import type { Files } from '../../../lib/core/types'
 import { coreError } from '../../../lib/errors'
 import { onLive, onResync } from '../../../lib/live'
+import { CLEARED } from '../../../lib/transfers/ended'
 import { entryChanged } from './listing'
 
 export type RenameItem = Files.RenameItem
@@ -44,7 +45,7 @@ const KEPT_ENDS = 200
 const waiting = new Map<string, Set<(state: string) => void>>()
 
 function ended(id: string, state: string) {
-    if (state === 'queued' || state === 'running') return
+    if (state === 'queued' || state === 'running' || state === CLEARED) return
     if (state !== ELSEWHERE) {
         ends.set(id, state)
         if (ends.size > KEPT_ENDS) ends.delete(ends.keys().next().value as string)

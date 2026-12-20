@@ -26,6 +26,15 @@ export function Check(f: operations$0.Form): $CancellablePromise<void> {
 }
 
 /**
+ * ClearEnded deletes the record of every transfer that has ended, with its files, and returns how
+ * many it deleted. The queued and running transfers stay, and so do the interrupted ones that the
+ * next start resumes. When it deleted any, transfers.changed reports StateCleared with no ID.
+ */
+export function ClearEnded(): $CancellablePromise<number> {
+    return $Call.ByID(3006085462);
+}
+
+/**
  * Command returns what Start would run for the form of an operation page (copy, move, sync,
  * bisync, delete, purge or download): one rclone command for each step of the transfer, for this
  * computer's shell, and a program that runs the same steps with rclone-sdk. Nothing is started.

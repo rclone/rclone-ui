@@ -23,6 +23,9 @@ const (
 	// owner found its end quiet (Owner.Quiet), such as a watcher's run that changed nothing. It
 	// was removed from the record instead of ended.
 	StateDropped State = "dropped"
+	// StateCleared is never stored either. transfers.changed reports it, with no ID, when the
+	// record of the ended transfers was deleted (ClearEnded).
+	StateCleared State = "cleared"
 )
 
 // OriginKind is where a transfer was started from.

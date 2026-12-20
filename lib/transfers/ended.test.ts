@@ -2,10 +2,12 @@ import { describe, expect, it, test, vi } from 'vitest'
 import searchCases from '../../testdata/transfer_search_cases.json'
 import type { Transfers } from '../core/types'
 import {
+    CLEARED,
     ENDED_CAP,
     ENDED_PAGE,
     type EndedAsk,
     EndedList,
+    endedChange,
     latestEnd,
     matches,
     mergeRows,
@@ -82,6 +84,19 @@ describe('latestEnd', () => {
     it('is the latest end, not the newest row', () => {
         expect(latestEnd([row(3, 10), row(2, 50), row(1, 20)])).toBe(50)
         expect(latestEnd([])).toBe(0)
+    })
+})
+
+describe('endedChange', () => {
+    it('asks for the newer rows when a transfer ends, and for all of them after a clear', () => {
+        expect(CLEARED).toBe('cleared')
+        for (const state of ['queued', 'running', 'dropped']) {
+            expect(endedChange(state)).toBe('none')
+        }
+        for (const state of ['completed', 'failed', 'stopped', 'interrupted']) {
+            expect(endedChange(state)).toBe('newer')
+        }
+        expect(endedChange(CLEARED)).toBe('all')
     })
 })
 
@@ -184,6 +199,23 @@ describe('EndedList', () => {
         await flush()
         expect(list.snapshot().items).toHaveLength(200)
         expect(list.snapshot().hasOlder).toBe(true)
+    })
+
+    it('drops every row after a clear when it shows the first page again', async () => {
+        const rows = Array.from({ length: 450 }, (_, i) => row(i + 1))
+        const { fetch } = core(rows)
+        const list = new EndedList(fetch)
+        list.setFilter({ state: '', search: '' })
+        await flush()
+        list.older()
+        await flush()
+        expect(list.snapshot().items).toHaveLength(400)
+        rows.length = 0
+        list.newer()
+        await flush()
+        expect(list.snapshot().items).toHaveLength(400)
+        await list.refresh()
+        expect(list.snapshot()).toMatchObject({ items: [], hasOlder: false, error: null })
     })
 
     it('reports a failure, and retries what failed', async () => {

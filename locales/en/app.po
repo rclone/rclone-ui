@@ -132,6 +132,10 @@ msgstr "{checking, plural, one {Checking # file} other {Checking # files}}"
 msgid "{checks, plural, one {# checked} other {# checked}}"
 msgstr "{checks, plural, one {# checked} other {# checked}}"
 
+#: src/pages/History/clear.ts
+msgid "{cleared, plural, one {Cleared # transfer from History} other {Cleared # transfers from History}}"
+msgstr "{cleared, plural, one {Cleared # transfer from History} other {Cleared # transfers from History}}"
+
 #. A column header for a screen reader. {column} is its name, such as Size.
 #: src/components/navigator/FilePanel.tsx
 msgid "{column}, sorted ascending. Activate to sort descending."
@@ -1687,6 +1691,12 @@ msgstr "Claude Desktop, Cursor"
 msgid "Cleanup"
 msgstr "Cleanup"
 
+#. Button: deletes the record of every transfer that has ended.
+#: src/pages/History/clear.ts
+#: src/pages/History/HistoryList.tsx
+msgid "Clear history"
+msgstr "Clear history"
+
 #: src/pages/Wizard/flow.ts
 msgid "Clear out {somewhere}."
 msgstr "Clear out {somewhere}."
@@ -1696,6 +1706,10 @@ msgstr "Clear out {somewhere}."
 #: src/pages/Remotes/index.tsx
 msgid "Clear search"
 msgstr "Clear search"
+
+#: src/pages/History/clear.ts
+msgid "Clear the history? Each transfer that has ended is removed, with its files and errors, and this can't be undone. Running transfers stay."
+msgstr "Clear the history? Each transfer that has ended is removed, with its files and errors, and this can't be undone. Running transfers stay."
 
 #: src/components/PathFinder.tsx
 msgid "Clear the paths"
@@ -3796,6 +3810,14 @@ msgstr "History"
 msgid "History and retries"
 msgstr "History and retries"
 
+#: src/pages/History/clear.ts
+msgid "History had nothing to clear"
+msgstr "History had nothing to clear"
+
+#: src/pages/History/clear.ts
+msgid "History not cleared"
+msgstr "History not cleared"
+
 #: src/pages/Settings/LauncherGroup.tsx
 msgid "Hold Command, Control or Option with {shortcut}."
 msgstr "Hold Command, Control or Option with {shortcut}."
@@ -4114,6 +4136,7 @@ msgid "keep in sync"
 msgstr "keep in sync"
 
 #. Button: keeps the remote instead of deleting it.
+#: src/pages/History/clear.ts
 #: src/pages/Remotes/index.tsx
 #: src/pages/Schedules/index.tsx
 #: src/pages/Watchers/index.tsx

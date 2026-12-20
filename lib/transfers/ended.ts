@@ -30,6 +30,19 @@ export interface EndedSnapshot {
     askedAt: number
 }
 
+/** transfers.changed reports this state, with no transfer, when the ended transfers were deleted. */
+export const CLEARED = 'cleared'
+
+/**
+ * What a transfers.changed event asks of the ended list: nothing for a transfer that is still open
+ * or was dropped, the newer rows for one that ended, and all the rows again after a clear, which
+ * only a new first page drops.
+ */
+export function endedChange(state: string): 'none' | 'newer' | 'all' {
+    if (state === CLEARED) return 'all'
+    return state === 'queued' || state === 'running' || state === 'dropped' ? 'none' : 'newer'
+}
+
 export const newestFirst = (a: Transfer, b: Transfer) =>
     b.createdAt - a.createdAt || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0)
 

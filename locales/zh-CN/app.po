@@ -132,6 +132,10 @@ msgstr "{checking, plural, other {正在检查 # 个文件}}"
 msgid "{checks, plural, one {# checked} other {# checked}}"
 msgstr "{checks, plural, other {已检查 # 个}}"
 
+#: src/pages/History/clear.ts
+msgid "{cleared, plural, one {Cleared # transfer from History} other {Cleared # transfers from History}}"
+msgstr "{cleared, plural, other {已从历史记录中移除 # 个传输}}"
+
 #. A column header for a screen reader. {column} is its name, such as Size.
 #: src/components/navigator/FilePanel.tsx
 msgid "{column}, sorted ascending. Activate to sort descending."
@@ -1687,6 +1691,12 @@ msgstr "Claude Desktop、Cursor"
 msgid "Cleanup"
 msgstr "清理"
 
+#. Button: deletes the record of every transfer that has ended.
+#: src/pages/History/clear.ts
+#: src/pages/History/HistoryList.tsx
+msgid "Clear history"
+msgstr "清空历史记录"
+
 #: src/pages/Wizard/flow.ts
 msgid "Clear out {somewhere}."
 msgstr "清空 {somewhere}。"
@@ -1696,6 +1706,10 @@ msgstr "清空 {somewhere}。"
 #: src/pages/Remotes/index.tsx
 msgid "Clear search"
 msgstr "清空搜索"
+
+#: src/pages/History/clear.ts
+msgid "Clear the history? Each transfer that has ended is removed, with its files and errors, and this can't be undone. Running transfers stay."
+msgstr "要清空历史记录吗？所有已结束的传输及其文件和错误都会被移除，且无法撤销。正在运行的传输会保留。"
 
 #: src/components/PathFinder.tsx
 msgid "Clear the paths"
@@ -3796,6 +3810,14 @@ msgstr "历史记录"
 msgid "History and retries"
 msgstr "历史记录与重试"
 
+#: src/pages/History/clear.ts
+msgid "History had nothing to clear"
+msgstr "历史记录中没有可清空的内容"
+
+#: src/pages/History/clear.ts
+msgid "History not cleared"
+msgstr "无法清空历史记录"
+
 #: src/pages/Settings/LauncherGroup.tsx
 msgid "Hold Command, Control or Option with {shortcut}."
 msgstr "按住 Command、Control 或 Option，再按 {shortcut}。"
@@ -4114,6 +4136,7 @@ msgid "keep in sync"
 msgstr "保持同步"
 
 #. Button: keeps the remote instead of deleting it.
+#: src/pages/History/clear.ts
 #: src/pages/Remotes/index.tsx
 #: src/pages/Schedules/index.tsx
 #: src/pages/Watchers/index.tsx

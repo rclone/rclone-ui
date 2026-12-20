@@ -132,6 +132,10 @@ msgstr ""
 msgid "{checks, plural, one {# checked} other {# checked}}"
 msgstr ""
 
+#: src/pages/History/clear.ts
+msgid "{cleared, plural, one {Cleared # transfer from History} other {Cleared # transfers from History}}"
+msgstr ""
+
 #. A column header for a screen reader. {column} is its name, such as Size.
 #: src/components/navigator/FilePanel.tsx
 msgid "{column}, sorted ascending. Activate to sort descending."
@@ -1685,6 +1689,12 @@ msgstr ""
 msgid "Cleanup"
 msgstr ""
 
+#. Button: deletes the record of every transfer that has ended.
+#: src/pages/History/clear.ts
+#: src/pages/History/HistoryList.tsx
+msgid "Clear history"
+msgstr ""
+
 #: src/pages/Wizard/flow.ts
 msgid "Clear out {somewhere}."
 msgstr ""
@@ -1693,6 +1703,10 @@ msgstr ""
 #: src/pages/History/HistoryList.tsx
 #: src/pages/Remotes/index.tsx
 msgid "Clear search"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "Clear the history? Each transfer that has ended is removed, with its files and errors, and this can't be undone. Running transfers stay."
 msgstr ""
 
 #: src/components/PathFinder.tsx
@@ -3794,6 +3808,14 @@ msgstr ""
 msgid "History and retries"
 msgstr ""
 
+#: src/pages/History/clear.ts
+msgid "History had nothing to clear"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "History not cleared"
+msgstr ""
+
 #: src/pages/Settings/LauncherGroup.tsx
 msgid "Hold Command, Control or Option with {shortcut}."
 msgstr ""
@@ -4112,6 +4134,7 @@ msgid "keep in sync"
 msgstr ""
 
 #. Button: keeps the remote instead of deleting it.
+#: src/pages/History/clear.ts
 #: src/pages/Remotes/index.tsx
 #: src/pages/Schedules/index.tsx
 #: src/pages/Watchers/index.tsx

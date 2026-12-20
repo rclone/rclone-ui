@@ -132,6 +132,10 @@ msgstr "{checking, plural, one {Comprobando # archivo} other {Comprobando # arch
 msgid "{checks, plural, one {# checked} other {# checked}}"
 msgstr "{checks, plural, one {# comprobado} other {# comprobados}}"
 
+#: src/pages/History/clear.ts
+msgid "{cleared, plural, one {Cleared # transfer from History} other {Cleared # transfers from History}}"
+msgstr "{cleared, plural, one {Se borró # transferencia del historial} other {Se borraron # transferencias del historial}}"
+
 #. A column header for a screen reader. {column} is its name, such as Size.
 #: src/components/navigator/FilePanel.tsx
 msgid "{column}, sorted ascending. Activate to sort descending."
@@ -1687,6 +1691,12 @@ msgstr "Claude Desktop, Cursor"
 msgid "Cleanup"
 msgstr "Limpieza"
 
+#. Button: deletes the record of every transfer that has ended.
+#: src/pages/History/clear.ts
+#: src/pages/History/HistoryList.tsx
+msgid "Clear history"
+msgstr "Borrar historial"
+
 #: src/pages/Wizard/flow.ts
 msgid "Clear out {somewhere}."
 msgstr "Vaciar {somewhere}."
@@ -1696,6 +1706,10 @@ msgstr "Vaciar {somewhere}."
 #: src/pages/Remotes/index.tsx
 msgid "Clear search"
 msgstr "Borrar búsqueda"
+
+#: src/pages/History/clear.ts
+msgid "Clear the history? Each transfer that has ended is removed, with its files and errors, and this can't be undone. Running transfers stay."
+msgstr "¿Borrar el historial? Se eliminarán todas las transferencias que hayan terminado, con sus archivos y errores. No se puede deshacer. Las transferencias en curso se conservan."
 
 #: src/components/PathFinder.tsx
 msgid "Clear the paths"
@@ -3796,6 +3810,14 @@ msgstr "Historial"
 msgid "History and retries"
 msgstr "Historial y reintentos"
 
+#: src/pages/History/clear.ts
+msgid "History had nothing to clear"
+msgstr "No había nada que borrar en el historial"
+
+#: src/pages/History/clear.ts
+msgid "History not cleared"
+msgstr "No se pudo borrar el historial"
+
 #: src/pages/Settings/LauncherGroup.tsx
 msgid "Hold Command, Control or Option with {shortcut}."
 msgstr "Mantén pulsado Command, Control u Option y pulsa {shortcut}."
@@ -4114,6 +4136,7 @@ msgid "keep in sync"
 msgstr "mantener sincronizado"
 
 #. Button: keeps the remote instead of deleting it.
+#: src/pages/History/clear.ts
 #: src/pages/Remotes/index.tsx
 #: src/pages/Schedules/index.tsx
 #: src/pages/Watchers/index.tsx

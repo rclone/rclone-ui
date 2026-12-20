@@ -62,3 +62,13 @@ test('a transfer the core does not have is no longer waited for after resync', a
     emit('transfers.changed', { id: 't3', state: 'completed' })
     expect(heard).toEqual([`t3 ${ELSEWHERE}`, 'again completed'])
 })
+
+test('a cleared history is not the end of a transfer', () => {
+    const heard: string[] = []
+    onTransferEnd('t4', (state) => heard.push(`t4 ${state}`))
+    emit('transfers.changed', { id: '', state: 'cleared', operation: '', sources: [] })
+    onTransferEnd('', (state) => heard.push(`no transfer ${state}`))
+    expect(heard).toEqual([])
+    emit('transfers.changed', { id: 't4', state: 'completed' })
+    expect(heard).toEqual(['t4 completed'])
+})

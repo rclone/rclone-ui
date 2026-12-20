@@ -84,6 +84,9 @@ type Service struct {
 
 	mu      sync.Mutex
 	running map[string]*running
+	// telling holds the transfers whose end is written, or about to be, and not told yet
+	// (said), so that ClearEnded keeps them. A running transfer moves here from running.
+	telling map[string]struct{}
 	ticking bool
 	onEnded func(Transfer)
 	owners  map[string]Owner
@@ -131,6 +134,7 @@ func New(o Options) *Service {
 		db: o.DB, bus: o.Bus, notifier: o.Notifier, run: o.Run, now: o.Now, exe: o.Executable, onEnded: o.Ended,
 		log:      logs.Logger(logs.CompTransfers, ""),
 		running:  map[string]*running{},
+		telling:  map[string]struct{}{},
 		owners:   map[string]Owner{},
 		endWaits: endRetries,
 		shutdown: make(chan struct{}),
@@ -418,6 +422,8 @@ func (s *Service) markRunning(ctx context.Context, id string, startedMS int64) (
 }
 
 func (s *Service) refused(ctx context.Context, rw row, seq int64, cause error) {
+	s.tell(rw.id)
+	defer s.told(rw.id)
 	group := groupOf(rw.id)
 	ended, errText := stateOf(textOf(cause), outcome{})
 	var state State
@@ -483,6 +489,7 @@ func (s *Service) sleep(d time.Duration) {
 
 func (s *Service) finish(rn *running) {
 	defer s.ends.Done()
+	defer s.told(rn.id)
 	ctx := logs.With(context.Background(), logs.Transfer(rn.id), logs.StatsGroup(rn.group),
 		logs.Operation(string(rn.operation)), logs.Job(rn.job.ID))
 	job := rn.job // its fields are final, because OnFinish runs after the job's finish() sets them
@@ -529,6 +536,7 @@ func (s *Service) finish(rn *running) {
 	}
 	s.mu.Lock()
 	delete(s.running, rn.id)
+	s.telling[rn.id] = struct{}{}
 	s.mu.Unlock()
 	rclone.DeleteGroup(ctx, rn.group)
 
@@ -871,6 +879,65 @@ func (s *Service) retain(ctx context.Context) {
 	if err != nil {
 		s.log.ErrorContext(ctx, "trimming the transfer ledger", "error", err)
 	}
+}
+
+// ClearEnded deletes the record of every transfer that has ended, with its files, and returns how
+// many it deleted. It keeps the transfers that are queued or running, the ones whose end is not
+// told yet, and the interrupted ones that the next start resumes. When it deleted any,
+// transfers.changed reports StateCleared with no ID.
+func (s *Service) ClearEnded(ctx context.Context) (int, error) {
+	var n int64
+	err := s.db.Write(ctx, func(tx *sql.Tx) error {
+		// The writer runs one transaction at a time. So a transfer's end is either written before
+		// this reads the open ones, which then still hold it, or after the delete.
+		keep := s.open()
+		q := `DELETE FROM transfers WHERE ended_ms IS NOT NULL AND resume = 0`
+		if len(keep) > 0 {
+			q += ` AND id NOT IN (?` + strings.Repeat(`, ?`, len(keep)-1) + `)`
+		}
+		res, err := tx.ExecContext(ctx, q, keep...)
+		if err != nil {
+			return err
+		}
+		n, err = res.RowsAffected()
+		return err
+	})
+	if err != nil {
+		return 0, err
+	}
+	s.log.InfoContext(ctx, "transfer history cleared", "deleted", n)
+	if n > 0 {
+		s.bus.Publish(bus.TransfersChanged, bus.TransfersChangedData{State: string(StateCleared), Sources: []string{}})
+	}
+	return int(n), nil
+}
+
+// open returns the ids of the transfers that run, and of the ones whose end is not told yet.
+func (s *Service) open() []any {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	ids := make([]any, 0, len(s.running)+len(s.telling))
+	for id := range s.running {
+		ids = append(ids, id)
+	}
+	for id := range s.telling {
+		ids = append(ids, id)
+	}
+	return ids
+}
+
+// tell marks a transfer whose end is about to be written, until told, so that ClearEnded keeps
+// it while its end is told.
+func (s *Service) tell(id string) {
+	s.mu.Lock()
+	s.telling[id] = struct{}{}
+	s.mu.Unlock()
+}
+
+func (s *Service) told(id string) {
+	s.mu.Lock()
+	delete(s.telling, id)
+	s.mu.Unlock()
 }
 
 func (s *Service) Stop(ctx context.Context, id string) error {

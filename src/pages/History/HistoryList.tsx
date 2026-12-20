@@ -18,6 +18,7 @@ import {
     ArrowsRotate as ArrowsRotateIcon,
     Plus as PlusIcon,
     Search as SearchIcon,
+    Trash as TrashIcon,
 } from '@zappicon/react'
 import {
     type ReactNode,
@@ -45,6 +46,7 @@ import { SectionTitle } from '../../components/look/SectionTitle'
 import { StatusDot } from '../../components/look/Status'
 import { WindowHeader } from '../../components/look/WindowHeader'
 import { WINDOWS } from '../../routes'
+import { clearAndTell, confirmClearHistory } from './clear'
 import { byDay, operationLabel } from './describe'
 import { type Handoff, nextHandoff } from './handoff'
 import { EndedRow, RunningCard, toRow } from './rows'
@@ -135,6 +137,8 @@ export default function HistoryList({
     const nothing = runningRows.length === 0 && endedRows.length === 0
     const error = activeQuery.error ?? ended.error
     const count = active.length
+    const nothingEnded =
+        !filtered && ended.settled && !ended.error && ended.items.length === 0 && !ended.hasOlder
 
     const header = (
         <WindowHeader
@@ -150,17 +154,22 @@ export default function HistoryList({
                 </span>
             }
             actions={
-                <Tooltip content={t`Refresh`} color="foreground">
-                    <Button
-                        isIconOnly={true}
-                        variant="flat"
-                        aria-label={t`Refresh`}
-                        onPress={refresh}
-                        data-focus-visible="false"
-                    >
-                        <ArrowsRotateIcon className={cn('size-4', refreshing && 'animate-spin')} />
-                    </Button>
-                </Tooltip>
+                <>
+                    <ClearHistory isDisabled={nothingEnded} onCleared={list.refresh} />
+                    <Tooltip content={t`Refresh`} color="foreground">
+                        <Button
+                            isIconOnly={true}
+                            variant="flat"
+                            aria-label={t`Refresh`}
+                            onPress={refresh}
+                            data-focus-visible="false"
+                        >
+                            <ArrowsRotateIcon
+                                className={cn('size-4', refreshing && 'animate-spin')}
+                            />
+                        </Button>
+                    </Tooltip>
+                </>
             }
         />
     )
@@ -411,6 +420,44 @@ function StartTransfer() {
                 })}
             </DropdownMenu>
         </Dropdown>
+    )
+}
+
+/**
+ * Deletes the record of every transfer that has ended, once the user confirms. The running and
+ * queued transfers stay. onCleared shows the list again, and the button waits for it.
+ */
+function ClearHistory({
+    isDisabled,
+    onCleared,
+}: {
+    isDisabled: boolean
+    onCleared: () => Promise<void>
+}) {
+    const [clearing, setClearing] = useState(false)
+    const clear = async () => {
+        if (!(await confirmClearHistory())) return
+        setClearing(true)
+        try {
+            await clearAndTell(onCleared)
+        } finally {
+            setClearing(false)
+        }
+    }
+    return (
+        <Button
+            variant="flat"
+            color="danger"
+            startContent={clearing ? undefined : <TrashIcon className="size-4" />}
+            isDisabled={isDisabled}
+            isLoading={clearing}
+            onPress={clear}
+            data-focus-visible="false"
+        >
+            <Trans comment="Button: deletes the record of every transfer that has ended.">
+                Clear history
+            </Trans>
+        </Button>
     )
 }
 

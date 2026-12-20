@@ -6,7 +6,7 @@ import type { Bus, Operations, Transfers } from '../core/types'
 import { onLive, onResync } from '../live'
 import type { OperationName } from '../operations'
 import { openWindow } from '../shell'
-import { type EndedFilter, EndedList } from './ended'
+import { type EndedFilter, EndedList, endedChange } from './ended'
 
 export async function startTransfer(
     form: Operations.Form,
@@ -55,7 +55,14 @@ export function useEndedTransfers(filter: EndedFilter) {
         }
         const offs = [
             onLive('transfers.changed', (change) => {
-                if (!['queued', 'running', 'dropped'].includes(change.state)) later()
+                const asks = endedChange(change.state)
+                if (asks === 'newer') {
+                    later()
+                } else if (asks === 'all') {
+                    if (timer !== null) clearTimeout(timer)
+                    timer = null
+                    list.refresh()
+                }
             }),
             onResync(later),
         ]
@@ -94,6 +101,14 @@ export async function retryTransfer(id: string, keys: string[][] = []): Promise<
 
 export async function stopTransfer(id: string): Promise<void> {
     await api.Stop(id)
+}
+
+/**
+ * Deletes the record of every transfer that has ended, and resolves with how many it deleted. The
+ * transfers that are still open stay.
+ */
+export async function clearHistory(): Promise<number> {
+    return api.ClearEnded()
 }
 
 const FILES_PAGE = 200
