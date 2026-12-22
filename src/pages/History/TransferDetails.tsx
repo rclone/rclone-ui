@@ -72,11 +72,11 @@ export default function TransferDetails({
     onRetry: () => void
 }) {
     const { transfer: detail, query } = useTransfer(id)
+    // The query still holds a transfer that was read before its record was deleted.
+    if (coreError(query.error)?.code === 'not_found') return <TransferNotFound onBack={onBack} />
     if (!detail) {
         if (query.isError) {
-            return coreError(query.error)?.code === 'not_found' ? (
-                <TransferNotFound onBack={onBack} />
-            ) : (
+            return (
                 <>
                     <BackBar label={WINDOWS.history.title} onBack={onBack} />
                     <EmptyState
