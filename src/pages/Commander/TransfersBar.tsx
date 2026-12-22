@@ -26,6 +26,7 @@ import { ToneProgress } from '../../components/look/ToneProgress'
 import { TIP } from '../../components/look/tip'
 import type { Tone } from '../../components/look/tones'
 import { onTransferEnd, PlacesMenu } from '../../components/navigator'
+import { goneOf } from './gone'
 
 // The tooltip says why the button is disabled, and the wrapping div keeps it working while the
 // button is disabled.
@@ -158,16 +159,10 @@ function useGone(
     ids: readonly string[],
     answer: readonly { transfer: { id: string } }[] | undefined
 ): ReadonlySet<string> {
-    const [restored] = useState(() => ids)
-    const [gone, setGone] = useState<ReadonlySet<string> | null>(
-        restored.length > 0 ? null : new Set()
-    )
-    useEffect(() => {
-        if (gone !== null || answer === undefined) return
-        const known = new Set(answer.map((item) => item.transfer.id))
-        setGone(new Set(restored.filter((id) => !known.has(id))))
-    }, [gone, answer, restored])
-    return gone ?? NONE
+    const [gone, setGone] = useState(NONE)
+    const next = goneOf(gone, ids, answer)
+    if (next !== gone) setGone(next)
+    return next
 }
 
 export default function TransfersBar({
