@@ -228,6 +228,74 @@ describe('EndedList', () => {
         expect(list.snapshot()).toMatchObject({ items: [], hasOlder: false, error: null })
     })
 
+    it('asks once for a clear that the window and transfers.changed both show', async () => {
+        const rows = [row(1), row(2)]
+        const { asked, fetch } = core(rows)
+        const list = new EndedList(fetch)
+        list.setFilter({ state: '', search: '' })
+        await flush()
+        rows.length = 0
+        const before = asked.length
+        const fromWindow = list.afterClear()
+        const fromChange = list.afterClear()
+        expect(fromChange).toBe(fromWindow)
+        await fromChange
+        expect(asked).toHaveLength(before + 1)
+        expect(list.snapshot()).toMatchObject({ items: [], loading: false, error: null })
+
+        // A clear after that page came is another clear: it asks again.
+        await list.afterClear()
+        expect(asked).toHaveLength(before + 2)
+    })
+
+    it('lets a clear wait for the rows that the first clear asked for', async () => {
+        const pages: ((page: { items: Transfers.Transfer[]; more: boolean }) => void)[] = []
+        const list = new EndedList(() => new Promise((resolve) => pages.push(resolve)))
+        list.setFilter({ state: '', search: '' })
+        pages[0]({ items: [row(1), row(2)], more: false })
+        await flush()
+        let shown = false
+        const fromChange = list.afterClear()
+        list.afterClear().then(() => {
+            shown = true
+        })
+        await flush()
+        expect(pages).toHaveLength(2)
+        expect(shown).toBe(false)
+        pages[1]({ items: [], more: false })
+        await fromChange
+        await flush()
+        expect(shown).toBe(true)
+        expect(list.snapshot().items).toEqual([])
+    })
+
+    it('never joins a clear to a plain refresh or a new filter, which may be older', async () => {
+        const rows = [row(1)]
+        const { asked, fetch } = core(rows)
+        const list = new EndedList(fetch)
+        list.setFilter({ state: '', search: '' })
+        await flush()
+        const before = asked.length
+
+        list.refresh()
+        list.afterClear()
+        expect(asked).toHaveLength(before + 2)
+        await flush()
+
+        list.afterClear()
+        list.refresh()
+        list.afterClear()
+        expect(asked).toHaveLength(before + 5)
+        await flush()
+
+        list.afterClear()
+        list.setFilter({ state: 'failed', search: '' })
+        list.afterClear()
+        expect(asked).toHaveLength(before + 8)
+        await flush()
+        expect(list.snapshot()).toMatchObject({ items: [], loading: false })
+    })
+
     it('reports a failure, and retries what failed', async () => {
         let fail = true
         const list = new EndedList(async () => {

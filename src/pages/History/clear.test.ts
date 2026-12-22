@@ -68,10 +68,12 @@ describe('clearAndTell', () => {
         expect(fake.reportError).not.toHaveBeenCalled()
     })
 
-    it('says so when there was nothing to clear', async () => {
+    it('says so when there was nothing to clear, without showing the list again', async () => {
         fake.clearHistory.mockResolvedValueOnce(0)
-        expect(await clearAndTell(refreshed())).toBe(true)
-        expect(fake.steps).toEqual(['refreshed', 'toast History had nothing to clear'])
+        const onCleared = refreshed()
+        expect(await clearAndTell(onCleared)).toBe(true)
+        expect(onCleared).not.toHaveBeenCalled()
+        expect(fake.steps).toEqual(['toast History had nothing to clear'])
     })
 
     it('reports a failure, and neither refreshes nor says it cleared', async () => {

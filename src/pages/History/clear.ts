@@ -20,8 +20,9 @@ export function confirmClearHistory(): Promise<boolean> {
 
 /**
  * Deletes the record of every transfer that has ended, waits for onCleared to show the list
- * again, then says how many it deleted. A failure is reported in a dialog. Resolves true when the
- * history was cleared.
+ * again, then says how many it deleted. When it deleted none, the list has nothing new to show,
+ * and onCleared isn't called. A failure is reported in a dialog. Resolves true when the history
+ * was cleared.
  */
 export async function clearAndTell(onCleared: () => Promise<void>): Promise<boolean> {
     let cleared: number
@@ -32,7 +33,7 @@ export async function clearAndTell(onCleared: () => Promise<void>): Promise<bool
         return false
     }
     // The list shows its own failure to load. The history was cleared all the same.
-    await onCleared().catch(() => undefined)
+    if (cleared > 0) await onCleared().catch(() => undefined)
     toastSuccess(
         cleared > 0
             ? plural(cleared, {

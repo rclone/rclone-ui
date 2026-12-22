@@ -64,7 +64,7 @@ export function useEndedTransfers(filter: EndedFilter) {
                 } else if (asks === 'all') {
                     if (timer !== null) clearTimeout(timer)
                     timer = null
-                    list.refresh()
+                    list.afterClear()
                 }
             }),
             onResync(later),

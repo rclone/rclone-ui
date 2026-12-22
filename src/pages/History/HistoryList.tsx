@@ -155,7 +155,7 @@ export default function HistoryList({
             }
             actions={
                 <>
-                    <ClearHistory isDisabled={nothingEnded} onCleared={list.refresh} />
+                    <ClearHistory isDisabled={nothingEnded} onCleared={list.afterClear} />
                     <Tooltip content={t`Refresh`} color="foreground">
                         <Button
                             isIconOnly={true}

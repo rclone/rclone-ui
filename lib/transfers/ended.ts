@@ -112,6 +112,8 @@ export class EndedList {
     private cursor = ''
     /** The transfers deleted since the first page was asked: a page asked before leaves them out. */
     private readonly gone = new Set<string>()
+    /** The first page that afterClear asked for, while it is on its way. */
+    private clearing: Promise<void> | null = null
 
     constructor(
         private readonly fetch: EndedFetch,
@@ -138,6 +140,7 @@ export class EndedList {
         this.inFlight = null
         this.queue = []
         this.gone.clear()
+        this.clearing = null
         this.set({ ...INITIAL, askedAt: this.state.askedAt })
         this.request('first')
     }
@@ -147,7 +150,23 @@ export class EndedList {
         this.inFlight = null
         this.queue = []
         this.gone.clear()
+        this.clearing = null
         return this.request('first')
+    }
+
+    /**
+     * Shows the first page again after the ended transfers were cleared. The window that clears
+     * asks for it, and so does transfers.changed, in either order: both are asked once the
+     * delete is written, so the second waits for the page the first asked for instead of asking
+     * again. A plain refresh may have been asked before the delete, so it is never joined.
+     */
+    afterClear = () => {
+        if (this.clearing) return this.clearing
+        const done = this.refresh().finally(() => {
+            if (this.clearing === done) this.clearing = null
+        })
+        this.clearing = done
+        return done
     }
 
     /**
