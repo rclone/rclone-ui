@@ -116,20 +116,29 @@ type EndedQuery struct {
 
 var ErrNotAnEnd = errs.New("Not a state that a transfer ends in")
 
+// whereEnded returns the SQL condition, and its arguments, for the transfers that ended in state.
+// StateStopped also takes the interrupted ones. "" takes them all.
+func whereEnded(state State) (string, []any, error) {
+	const ended = `ended_ms IS NOT NULL`
+	switch state {
+	case "":
+		return ended, nil, nil
+	case StateCompleted, StateFailed:
+		return ended + ` AND state = ?`, []any{state}, nil
+	case StateStopped:
+		return ended + ` AND state IN (?, ?)`, []any{StateStopped, StateInterrupted}, nil
+	}
+	return "", nil, fmt.Errorf("%w: %q", ErrNotAnEnd, state)
+}
+
 func (s *Service) Ended(ctx context.Context, q EndedQuery) (EndedPage, error) {
 	limit := q.Limit
 	if limit <= 0 || limit > maxPage {
 		limit = maxPage
 	}
-	where, args := `ended_ms IS NOT NULL`, []any{}
-	switch q.State {
-	case "":
-	case StateCompleted, StateFailed:
-		where, args = where+` AND state = ?`, append(args, q.State)
-	case StateStopped:
-		where, args = where+` AND state IN (?, ?)`, append(args, StateStopped, StateInterrupted)
-	default:
-		return EndedPage{}, fmt.Errorf("%w: %q", ErrNotAnEnd, q.State)
+	where, args, err := whereEnded(q.State)
+	if err != nil {
+		return EndedPage{}, err
 	}
 	order := `created_ms DESC, id DESC`
 	switch {

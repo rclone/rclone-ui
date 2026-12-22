@@ -11,6 +11,12 @@ msgstr ""
 msgid "‘{name}’ cannot be a remote name. A name may contain letters, digits, spaces and _ - . + @, and cannot start with - or a space."
 msgstr ""
 
+#: src/pages/History/clear.ts
+msgid "“{all}” deletes the record of every transfer that has ended, including any that the current tab or search hides. “{finished}” keeps the ones that failed or were stopped.\n"
+"\n"
+"This can't be undone. Your files and the running transfers stay as they are."
+msgstr ""
+
 #: src/components/navigator/selection.ts
 msgid "“{name}” is selected, so its contents are included already. Unselect it to choose items inside it."
 msgstr ""
@@ -130,6 +136,10 @@ msgstr ""
 #. How many files a transfer compared, when it moved nothing: "30 checked".
 #: src/pages/History/describe.ts
 msgid "{checks, plural, one {# checked} other {# checked}}"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "{cleared, plural, one {Cleared # finished transfer from History} other {Cleared # finished transfers from History}}"
 msgstr ""
 
 #: src/pages/History/clear.ts
@@ -1503,6 +1513,7 @@ msgstr ""
 #: src/pages/Bisync.tsx
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
+#: src/pages/History/clear.ts
 #: src/pages/History/TransferRetry.tsx
 #: src/pages/Notifications/NotificationTargetDrawer.tsx
 #: src/pages/Notifications/SmtpDrawer.tsx
@@ -1690,8 +1701,17 @@ msgstr ""
 msgid "Cleanup"
 msgstr ""
 
-#. Button: deletes the record of every transfer that has ended.
+#. Button: clears all of History.
 #: src/pages/History/clear.ts
+msgid "Clear all"
+msgstr ""
+
+#. Button: clears the finished transfers from History, and keeps the failed ones.
+#: src/pages/History/clear.ts
+msgid "Clear finished only"
+msgstr ""
+
+#. Button: asks which of the ended transfers' records to delete.
 #: src/pages/History/HistoryList.tsx
 msgid "Clear history"
 msgstr ""
@@ -1708,10 +1728,6 @@ msgstr ""
 #: src/pages/History/HistoryList.tsx
 #: src/pages/Remotes/index.tsx
 msgid "Clear search"
-msgstr ""
-
-#: src/pages/History/clear.ts
-msgid "Clear the history? The record of each transfer that has ended is deleted, and this can't be undone. Your files stay as they are, and so do the running transfers."
 msgstr ""
 
 #: src/pages/Settings/LauncherGroup.tsx
@@ -3828,6 +3844,10 @@ msgstr ""
 
 #: src/pages/Guides/guides.ts
 msgid "History and retries"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "History had no finished transfers to clear"
 msgstr ""
 
 #: src/pages/History/clear.ts
@@ -9480,6 +9500,10 @@ msgstr ""
 
 #: src/components/operation/summary.ts
 msgid "What changes on either side is copied to the other."
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "What do you want to clear?"
 msgstr ""
 
 #: src/pages/Wizard/flow.ts

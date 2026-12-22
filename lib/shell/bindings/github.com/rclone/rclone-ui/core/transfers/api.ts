@@ -26,12 +26,13 @@ export function Check(f: operations$0.Form): $CancellablePromise<void> {
 }
 
 /**
- * ClearEnded deletes the record of every transfer that has ended, with its files, and returns how
- * many it deleted. The queued and running transfers stay, and so do the interrupted ones that the
- * next start resumes. When it deleted any, transfers.changed reports StateCleared with no ID.
+ * ClearEnded deletes the record of every transfer that has ended in state, with its files, and
+ * returns how many it deleted. As in EndedQuery, "" means any state. The queued and running
+ * transfers stay, and so do the interrupted ones that the next start resumes. When it deleted any,
+ * transfers.changed reports StateCleared with no ID.
  */
-export function ClearEnded(): $CancellablePromise<number> {
-    return $Call.ByID(3006085462);
+export function ClearEnded(state: $models.State): $CancellablePromise<number> {
+    return $Call.ByID(3006085462, state);
 }
 
 /**

@@ -415,6 +415,17 @@ func givenSeq(ctx context.Context, tx *sql.Tx, seq int64) error {
 	return db.SetMeta(ctx, tx, seqKey, strconv.FormatInt(seq, 10))
 }
 
+// saveSeq saves the highest number given so far. A delete of rows calls it first, in the same
+// transaction: 4.0.1 and earlier didn't save the number, so their transfers' numbers are only in
+// their rows.
+func saveSeq(ctx context.Context, tx *sql.Tx) error {
+	var next int64
+	if err := tx.QueryRowContext(ctx, `SELECT `+nextSeq).Scan(&next); err != nil {
+		return err
+	}
+	return givenSeq(ctx, tx, next-1)
+}
+
 func (s *Service) insert(ctx context.Context, rw row) (int64, error) {
 	sources, err := json.Marshal(rw.sources)
 	if err != nil {
@@ -910,6 +921,9 @@ const maxTrimSaid = 20
 func (s *Service) trim(ctx context.Context) []string {
 	var gone []string
 	err := s.db.Write(ctx, func(tx *sql.Tx) error {
+		if err := saveSeq(ctx, tx); err != nil {
+			return err
+		}
 		open := s.open()
 		q := `DELETE FROM transfers WHERE id IN (
 			SELECT id FROM transfers WHERE ended_ms IS NOT NULL AND resume = 0
@@ -967,21 +981,28 @@ func (s *Service) SetKeepEnded(ctx context.Context, n int) {
 	s.saidTrimmed(gone)
 }
 
-// ClearEnded deletes the record of every transfer that has ended, with its files, and returns how
-// many it deleted. It keeps the transfers that are queued or running, the ones whose end is not
+// ClearEnded deletes the record of every transfer that has ended in state, with its files, and
+// returns how many it deleted. As in EndedQuery, "" means any state. It keeps the transfers that are queued or running, the ones whose end is not
 // told yet, and the interrupted ones that the next start resumes. When it deleted any,
 // transfers.changed reports StateCleared with no ID.
-func (s *Service) ClearEnded(ctx context.Context) (int, error) {
+func (s *Service) ClearEnded(ctx context.Context, state State) (int, error) {
+	where, args, err := whereEnded(state)
+	if err != nil {
+		return 0, err
+	}
 	var n int64
-	err := s.db.Write(ctx, func(tx *sql.Tx) error {
+	err = s.db.Write(ctx, func(tx *sql.Tx) error {
 		// The writer runs one transaction at a time. So a transfer's end is either written before
 		// this reads the open ones, which then still hold it, or after the delete.
 		keep := s.open()
-		q := `DELETE FROM transfers WHERE ended_ms IS NOT NULL AND resume = 0`
+		if err := saveSeq(ctx, tx); err != nil {
+			return err
+		}
+		q := `DELETE FROM transfers WHERE ` + where + ` AND resume = 0`
 		if len(keep) > 0 {
 			q += ` AND id NOT IN (?` + strings.Repeat(`, ?`, len(keep)-1) + `)`
 		}
-		res, err := tx.ExecContext(ctx, q, keep...)
+		res, err := tx.ExecContext(ctx, q, slices.Concat(args, keep)...)
 		if err != nil {
 			return err
 		}
@@ -991,7 +1012,7 @@ func (s *Service) ClearEnded(ctx context.Context) (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	s.log.InfoContext(ctx, "transfer history cleared", "deleted", n)
+	s.log.InfoContext(ctx, "transfer history cleared", "state", string(state), "deleted", n)
 	if n > 0 {
 		s.bus.Publish(bus.TransfersChanged, bus.TransfersChangedData{State: string(StateCleared), Sources: []string{}})
 	}
@@ -1017,6 +1038,9 @@ func (s *Service) DeleteEnded(ctx context.Context, id string) error {
 		// this is still among the open ones until it is told.
 		if !ended || slices.Contains(s.open(), any(id)) {
 			return ErrStillOpen
+		}
+		if err := saveSeq(ctx, tx); err != nil {
+			return err
 		}
 		_, err = tx.ExecContext(ctx, `DELETE FROM transfers WHERE id = ?`, id)
 		return err

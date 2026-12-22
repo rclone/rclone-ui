@@ -633,8 +633,8 @@ export enum State {
 
     /**
      * StateCleared is never stored either. transfers.changed reports it, with no ID, when the
-     * record of ended transfers was deleted: all of them (ClearEnded), or the older ones beyond a
-     * lower limit (SetKeepEnded).
+     * record of ended transfers was deleted: all of them or the ones in one state (ClearEnded), or
+     * the older ones beyond a lower limit (SetKeepEnded).
      */
     StateCleared = "cleared",
 

@@ -46,7 +46,7 @@ import { SectionTitle } from '../../components/look/SectionTitle'
 import { StatusDot } from '../../components/look/Status'
 import { WindowHeader } from '../../components/look/WindowHeader'
 import { WINDOWS } from '../../routes'
-import { clearAndTell, confirmClearHistory } from './clear'
+import { askWhatToClear, clearAndTell } from './clear'
 import { byDay, operationLabel } from './describe'
 import { type Handoff, nextHandoff } from './handoff'
 import { EndedRow, RunningCard, toRow } from './rows'
@@ -358,6 +358,15 @@ export default function HistoryList({
                                 refresh()
                             }}
                         />
+                    ) : !filtered && !asked ? (
+                        <EmptyState
+                            icon={LOOK.icon}
+                            tone={LOOK.tone}
+                            title={tab.empty}
+                            description={t`Every operation you start shows up here. Your history stays after a restart.`}
+                            className="flex-1 min-h-0"
+                            actions={<StartTransfer />}
+                        />
                     ) : (
                         <EmptyState
                             icon={SearchIcon}
@@ -428,8 +437,8 @@ function StartTransfer() {
 }
 
 /**
- * Deletes the record of every transfer that has ended, once the user confirms. The running and
- * queued transfers stay. onCleared shows the list again, and the button waits for it.
+ * Deletes the record of every transfer that has ended, or of the finished ones only, as the user
+ * chooses. The running and queued transfers stay. onCleared shows the list again, and the button waits for it.
  */
 function ClearHistory({
     isDisabled,
@@ -445,9 +454,10 @@ function ClearHistory({
         if (busy.current) return
         busy.current = true
         try {
-            if (!(await confirmClearHistory())) return
+            const scope = await askWhatToClear()
+            if (!scope) return
             setClearing(true)
-            await clearAndTell(onCleared)
+            await clearAndTell(scope, onCleared)
         } finally {
             busy.current = false
             setClearing(false)
@@ -463,7 +473,7 @@ function ClearHistory({
             onPress={clear}
             data-focus-visible="false"
         >
-            <Trans comment="Button: deletes the record of every transfer that has ended.">
+            <Trans comment="Button: asks which of the ended transfers' records to delete.">
                 Clear history
             </Trans>
         </Button>

@@ -11,6 +11,14 @@ msgstr ""
 msgid "‘{name}’ cannot be a remote name. A name may contain letters, digits, spaces and _ - . + @, and cannot start with - or a space."
 msgstr "“{name}” no puede ser el nombre de un remoto. Un nombre puede tener letras, números, espacios y _ - . + @, y no puede empezar por - ni por un espacio."
 
+#: src/pages/History/clear.ts
+msgid "“{all}” deletes the record of every transfer that has ended, including any that the current tab or search hides. “{finished}” keeps the ones that failed or were stopped.\n"
+"\n"
+"This can't be undone. Your files and the running transfers stay as they are."
+msgstr "“{all}” elimina el registro de todas las transferencias que ya no están en curso, incluidas las que ocultan la pestaña o la búsqueda actuales. “{finished}” conserva las que fallaron o se detuvieron.\n"
+"\n"
+"No se puede deshacer. Tus archivos y las transferencias en curso se quedan como están."
+
 #: src/components/navigator/selection.ts
 msgid "“{name}” is selected, so its contents are included already. Unselect it to choose items inside it."
 msgstr "“{name}” está seleccionada, así que su contenido ya está incluido. Deselecciónala para elegir elementos de su interior."
@@ -131,6 +139,10 @@ msgstr "{checking, plural, one {Comprobando # archivo} other {Comprobando # arch
 #: src/pages/History/describe.ts
 msgid "{checks, plural, one {# checked} other {# checked}}"
 msgstr "{checks, plural, one {# comprobado} other {# comprobados}}"
+
+#: src/pages/History/clear.ts
+msgid "{cleared, plural, one {Cleared # finished transfer from History} other {Cleared # finished transfers from History}}"
+msgstr "{cleared, plural, one {Se borró # transferencia terminada del historial} other {Se borraron # transferencias terminadas del historial}}"
 
 #: src/pages/History/clear.ts
 msgid "{cleared, plural, one {Cleared # transfer from History} other {Cleared # transfers from History}}"
@@ -1505,6 +1517,7 @@ msgstr "No se puede conectar"
 #: src/pages/Bisync.tsx
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
+#: src/pages/History/clear.ts
 #: src/pages/History/TransferRetry.tsx
 #: src/pages/Notifications/NotificationTargetDrawer.tsx
 #: src/pages/Notifications/SmtpDrawer.tsx
@@ -1692,8 +1705,17 @@ msgstr "Claude Desktop, Cursor"
 msgid "Cleanup"
 msgstr "Limpieza"
 
-#. Button: deletes the record of every transfer that has ended.
+#. Button: clears all of History.
 #: src/pages/History/clear.ts
+msgid "Clear all"
+msgstr "Borrar todo"
+
+#. Button: clears the finished transfers from History, and keeps the failed ones.
+#: src/pages/History/clear.ts
+msgid "Clear finished only"
+msgstr "Borrar solo terminadas"
+
+#. Button: asks which of the ended transfers' records to delete.
 #: src/pages/History/HistoryList.tsx
 msgid "Clear history"
 msgstr "Borrar historial"
@@ -1711,10 +1733,6 @@ msgstr "Vaciar {somewhere}."
 #: src/pages/Remotes/index.tsx
 msgid "Clear search"
 msgstr "Borrar búsqueda"
-
-#: src/pages/History/clear.ts
-msgid "Clear the history? The record of each transfer that has ended is deleted, and this can't be undone. Your files stay as they are, and so do the running transfers."
-msgstr "¿Borrar el historial? Se elimina el registro de cada transferencia que haya terminado, y no se puede deshacer. Tus archivos se quedan como están, igual que las transferencias en curso."
 
 #: src/pages/Settings/LauncherGroup.tsx
 msgid "Clear the launcher history? The launcher forgets what you picked and what you typed to find it."
@@ -3831,6 +3849,10 @@ msgstr "Historial"
 #: src/pages/Guides/guides.ts
 msgid "History and retries"
 msgstr "Historial y reintentos"
+
+#: src/pages/History/clear.ts
+msgid "History had no finished transfers to clear"
+msgstr "No había transferencias terminadas que borrar en el historial"
 
 #: src/pages/History/clear.ts
 msgid "History had nothing to clear"
@@ -9489,6 +9511,10 @@ msgstr "Qué y dónde"
 #: src/components/operation/summary.ts
 msgid "What changes on either side is copied to the other."
 msgstr "Lo que cambia en un lado se copia al otro."
+
+#: src/pages/History/clear.ts
+msgid "What do you want to clear?"
+msgstr "¿Qué quieres borrar?"
 
 #: src/pages/Wizard/flow.ts
 msgid "What do you want to do?"

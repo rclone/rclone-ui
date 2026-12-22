@@ -11,6 +11,14 @@ msgstr ""
 msgid "‘{name}’ cannot be a remote name. A name may contain letters, digits, spaces and _ - . + @, and cannot start with - or a space."
 msgstr "“{name}”不能用作远程存储的名称。名称可以包含字母、数字、空格和 _ - . + @，且不能以 - 或空格开头。"
 
+#: src/pages/History/clear.ts
+msgid "“{all}” deletes the record of every transfer that has ended, including any that the current tab or search hides. “{finished}” keeps the ones that failed or were stopped.\n"
+"\n"
+"This can't be undone. Your files and the running transfers stay as they are."
+msgstr "“{all}”会删除所有已结束传输的记录，包括被当前标签页或搜索隐藏的记录。“{finished}”会保留失败和已停止的传输。\n"
+"\n"
+"此操作无法撤销。你的文件和正在运行的传输保持不变。"
+
 #: src/components/navigator/selection.ts
 msgid "“{name}” is selected, so its contents are included already. Unselect it to choose items inside it."
 msgstr "“{name}”已选中，其中的内容已包含在内。取消选中它，才能选择其中的项目。"
@@ -131,6 +139,10 @@ msgstr "{checking, plural, other {正在检查 # 个文件}}"
 #: src/pages/History/describe.ts
 msgid "{checks, plural, one {# checked} other {# checked}}"
 msgstr "{checks, plural, other {已检查 # 个}}"
+
+#: src/pages/History/clear.ts
+msgid "{cleared, plural, one {Cleared # finished transfer from History} other {Cleared # finished transfers from History}}"
+msgstr "{cleared, plural, other {已从历史记录中移除 # 个已完成的传输}}"
 
 #: src/pages/History/clear.ts
 msgid "{cleared, plural, one {Cleared # transfer from History} other {Cleared # transfers from History}}"
@@ -1505,6 +1517,7 @@ msgstr "无法连接"
 #: src/pages/Bisync.tsx
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
+#: src/pages/History/clear.ts
 #: src/pages/History/TransferRetry.tsx
 #: src/pages/Notifications/NotificationTargetDrawer.tsx
 #: src/pages/Notifications/SmtpDrawer.tsx
@@ -1692,8 +1705,17 @@ msgstr "Claude Desktop、Cursor"
 msgid "Cleanup"
 msgstr "清理"
 
-#. Button: deletes the record of every transfer that has ended.
+#. Button: clears all of History.
 #: src/pages/History/clear.ts
+msgid "Clear all"
+msgstr "全部清空"
+
+#. Button: clears the finished transfers from History, and keeps the failed ones.
+#: src/pages/History/clear.ts
+msgid "Clear finished only"
+msgstr "仅清空已完成的"
+
+#. Button: asks which of the ended transfers' records to delete.
 #: src/pages/History/HistoryList.tsx
 msgid "Clear history"
 msgstr "清空历史记录"
@@ -1711,10 +1733,6 @@ msgstr "清空 {somewhere}。"
 #: src/pages/Remotes/index.tsx
 msgid "Clear search"
 msgstr "清空搜索"
-
-#: src/pages/History/clear.ts
-msgid "Clear the history? The record of each transfer that has ended is deleted, and this can't be undone. Your files stay as they are, and so do the running transfers."
-msgstr "要清空历史记录吗？每个已结束传输的记录都会被删除，且无法撤销。你的文件保持不变，正在运行的传输也会保留。"
 
 #: src/pages/Settings/LauncherGroup.tsx
 msgid "Clear the launcher history? The launcher forgets what you picked and what you typed to find it."
@@ -3831,6 +3849,10 @@ msgstr "历史记录"
 #: src/pages/Guides/guides.ts
 msgid "History and retries"
 msgstr "历史记录与重试"
+
+#: src/pages/History/clear.ts
+msgid "History had no finished transfers to clear"
+msgstr "历史记录中没有可清空的已完成传输"
 
 #: src/pages/History/clear.ts
 msgid "History had nothing to clear"
@@ -9489,6 +9511,10 @@ msgstr "内容与位置"
 #: src/components/operation/summary.ts
 msgid "What changes on either side is copied to the other."
 msgstr "任意一侧的更改都会复制到另一侧。"
+
+#: src/pages/History/clear.ts
+msgid "What do you want to clear?"
+msgstr "要清空哪些记录？"
 
 #: src/pages/Wizard/flow.ts
 msgid "What do you want to do?"

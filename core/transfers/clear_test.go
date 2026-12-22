@@ -62,7 +62,7 @@ func TestClearEnded(t *testing.T) {
 		f.exec(`INSERT INTO transfer_files (transfer_id, outcome, src_fs, name) VALUES (?, 'transferred', '', 'x')`, id)
 	}
 
-	n, err := f.s.ClearEnded(f.ctx)
+	n, err := f.s.ClearEnded(f.ctx, "")
 	if err != nil || n != 5 {
 		t.Fatalf("cleared %d: %v, want 5", n, err)
 	}
@@ -88,7 +88,7 @@ func TestClearEnded(t *testing.T) {
 		t.Fatalf("transfers.changed said %+v, want one clear with no transfer", got)
 	}
 
-	if n, err := f.s.ClearEnded(f.ctx); err != nil || n != 0 {
+	if n, err := f.s.ClearEnded(f.ctx, ""); err != nil || n != 0 {
 		t.Fatalf("a second clear: %d %v, want 0", n, err)
 	}
 	f.settled()
@@ -97,12 +97,38 @@ func TestClearEnded(t *testing.T) {
 	}
 }
 
+func TestClearEndedInOneState(t *testing.T) {
+	f := newFixture(t)
+	f.seed("1-running", 1, map[string]any{"state": "running", "ended_ms": nil})
+	f.seed("2-done", 2, nil)
+	f.seed("3-failed", 3, map[string]any{"state": "failed"})
+	f.seed("4-stopped", 4, map[string]any{"state": "stopped"})
+	f.seed("5-interrupted", 5, map[string]any{"state": "interrupted"})
+	f.seed("6-telling", 6, nil)
+	f.s.tell("6-telling")
+
+	if n, err := f.s.ClearEnded(f.ctx, StateCompleted); err != nil || n != 1 {
+		t.Fatalf("cleared %d: %v, want 1", n, err)
+	}
+	f.kept(map[string]bool{
+		"1-running": true, "2-done": false, "3-failed": true, "4-stopped": true, "5-interrupted": true, "6-telling": true,
+	})
+	f.settled()
+	if got := f.clearedEvents(); len(got) != 1 {
+		t.Errorf("said %+v, want one clear", got)
+	}
+	if _, err := f.s.ClearEnded(f.ctx, StateRunning); !errors.Is(err, ErrNotAnEnd) {
+		t.Errorf("a clear of the running ones: %v, want ErrNotAnEnd", err)
+	}
+	f.kept(map[string]bool{"1-running": true, "3-failed": true})
+}
+
 func TestClearEndedThroughTheAPI(t *testing.T) {
 	f := newFixture(t)
 	f.seed("1-done", 1, nil)
 	f.seed("2-running", 2, map[string]any{"state": "running", "ended_ms": nil})
 	api := NewAPI(late.Of(f.s), late.Of[Templates](templatesOf{}))
-	if n, err := api.ClearEnded(f.ctx); err != nil || n != 1 {
+	if n, err := api.ClearEnded(f.ctx, ""); err != nil || n != 1 {
 		t.Fatalf("cleared %d: %v, want 1", n, err)
 	}
 	page, err := api.ListEnded(f.ctx, EndedQuery{})
@@ -129,7 +155,7 @@ func TestClearEndedKeepsAnEndNotToldYet(t *testing.T) {
 	})
 	f.s.tell("2-telling")
 
-	if n, err := f.s.ClearEnded(f.ctx); err != nil || n != 1 {
+	if n, err := f.s.ClearEnded(f.ctx, ""); err != nil || n != 1 {
 		t.Fatalf("cleared %d: %v, want 1", n, err)
 	}
 	f.kept(map[string]bool{"1-ending": true, "2-telling": true, "3-done": false})
@@ -138,7 +164,7 @@ func TestClearEndedKeepsAnEndNotToldYet(t *testing.T) {
 	delete(f.s.running, "1-ending")
 	f.s.mu.Unlock()
 	f.s.told("2-telling")
-	if n, err := f.s.ClearEnded(f.ctx); err != nil || n != 2 {
+	if n, err := f.s.ClearEnded(f.ctx, ""); err != nil || n != 2 {
 		t.Fatalf("once told: cleared %d: %v, want 2", n, err)
 	}
 	f.kept(map[string]bool{"1-ending": false, "2-telling": false})
@@ -157,7 +183,7 @@ func TestClearEndedWhileAnEndIsTold(t *testing.T) {
 	var f *fixture
 	f = newFixture(t, func(o *Options) {
 		o.Ended = func(tr Transfer) {
-			n, err := f.s.ClearEnded(context.Background())
+			n, err := f.s.ClearEnded(context.Background(), "")
 			heard <- heardClear{tr.ID, n, err}
 		}
 	})
@@ -230,7 +256,7 @@ func TestClearEndedWhileAnEndIsTold(t *testing.T) {
 	if telling != 0 {
 		t.Errorf("%d ends still marked as being told", telling)
 	}
-	if n, err := f.s.ClearEnded(ctx); err != nil || n != 1 {
+	if n, err := f.s.ClearEnded(ctx, ""); err != nil || n != 1 {
 		t.Fatalf("cleared %d: %v, want 1", n, err)
 	}
 	f.kept(map[string]bool{copied.ID: false, rw.id: false, done.ID: false})
@@ -249,7 +275,7 @@ func TestClearEndedKeepsARunningTransfer(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if n, err := f.s.ClearEnded(f.ctx); err != nil || n != 1 {
+	if n, err := f.s.ClearEnded(f.ctx, ""); err != nil || n != 1 {
 		t.Fatalf("cleared %d: %v, want 1", n, err)
 	}
 	if got := f.get(started.ID); got.State != StateRunning || got.EndedAt != nil {
@@ -263,7 +289,7 @@ func TestClearEndedKeepsARunningTransfer(t *testing.T) {
 	if tr := f.wait(started.ID); tr.State != StateStopped {
 		t.Fatalf("state %s, want stopped", tr.State)
 	}
-	if n, err := f.s.ClearEnded(f.ctx); err != nil || n != 1 {
+	if n, err := f.s.ClearEnded(f.ctx, ""); err != nil || n != 1 {
 		t.Fatalf("once stopped: cleared %d: %v, want 1", n, err)
 	}
 	f.kept(map[string]bool{started.ID: false})
@@ -365,7 +391,7 @@ func TestNumbersAreNotGivenAgain(t *testing.T) {
 	}
 	want("after the newest was deleted", record(), 3)
 
-	if n, err := f.s.ClearEnded(f.ctx); err != nil || n != 2 {
+	if n, err := f.s.ClearEnded(f.ctx, ""); err != nil || n != 2 {
 		t.Fatalf("cleared %d: %v, want 2", n, err)
 	}
 	want("after a clear", record(), 4)
@@ -385,6 +411,35 @@ func TestNumbersAreNotGivenAgain(t *testing.T) {
 	// A row that the record has above the saved number still counts.
 	f.seed("big", 100, nil)
 	want("after a higher number", record(), 101)
+}
+
+// 4.0.1 and earlier didn't save the highest number given. Whatever deletes the newest of their
+// transfers first must save it.
+func TestNumbersOfAnOlderAppAreNotGivenAgain(t *testing.T) {
+	for name, remove := range map[string]func(f *fixture) error{
+		"clear":  func(f *fixture) error { _, err := f.s.ClearEnded(f.ctx, ""); return err },
+		"delete": func(f *fixture) error { return f.s.DeleteEnded(f.ctx, "300-newest") },
+		"trim":   func(f *fixture) error { f.s.SetKeepEnded(f.ctx, 1); return nil },
+	} {
+		t.Run(name, func(t *testing.T) {
+			f := newFixture(t)
+			f.seed("1-old", 1, map[string]any{"ended_ms": 1000})
+			f.seed("300-newest", 300, nil)
+			if err := remove(f); err != nil {
+				t.Fatal(err)
+			}
+			f.kept(map[string]bool{"300-newest": false})
+			done, err := f.s.Done(f.ctx, DoneRequest{
+				Form: operations.DeleteArgs{Sources: []string{"gdrive:a/b.txt"}}.Form(), Origin: Origin{Kind: OriginCommander},
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if done.Seq != 301 {
+				t.Errorf("the next transfer is #%d, want #301", done.Seq)
+			}
+		})
+	}
 }
 
 func TestDeleteEndedThroughTheAPI(t *testing.T) {

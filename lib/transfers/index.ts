@@ -107,12 +107,15 @@ export async function stopTransfer(id: string): Promise<void> {
     await api.Stop(id)
 }
 
+/** What a clear of the history deletes: every transfer that has ended, or only the finished ones. */
+export type ClearScope = 'all' | 'finished'
+
 /**
- * Deletes the record of every transfer that has ended, and resolves with how many it deleted. The
- * transfers that are still open stay.
+ * Deletes the record of the transfers that have ended in scope, and resolves with how many it
+ * deleted. The transfers that are still open stay.
  */
-export async function clearHistory(): Promise<number> {
-    return api.ClearEnded()
+export async function clearHistory(scope: ClearScope): Promise<number> {
+    return api.ClearEnded((scope === 'finished' ? 'completed' : '') as Transfers.State)
 }
 
 const deletedHere = new Set<(id: string) => void>()

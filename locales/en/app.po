@@ -11,6 +11,14 @@ msgstr ""
 msgid "‘{name}’ cannot be a remote name. A name may contain letters, digits, spaces and _ - . + @, and cannot start with - or a space."
 msgstr "‘{name}’ cannot be a remote name. A name may contain letters, digits, spaces and _ - . + @, and cannot start with - or a space."
 
+#: src/pages/History/clear.ts
+msgid "“{all}” deletes the record of every transfer that has ended, including any that the current tab or search hides. “{finished}” keeps the ones that failed or were stopped.\n"
+"\n"
+"This can't be undone. Your files and the running transfers stay as they are."
+msgstr "“{all}” deletes the record of every transfer that has ended, including any that the current tab or search hides. “{finished}” keeps the ones that failed or were stopped.\n"
+"\n"
+"This can't be undone. Your files and the running transfers stay as they are."
+
 #: src/components/navigator/selection.ts
 msgid "“{name}” is selected, so its contents are included already. Unselect it to choose items inside it."
 msgstr "“{name}” is selected, so its contents are included already. Unselect it to choose items inside it."
@@ -131,6 +139,10 @@ msgstr "{checking, plural, one {Checking # file} other {Checking # files}}"
 #: src/pages/History/describe.ts
 msgid "{checks, plural, one {# checked} other {# checked}}"
 msgstr "{checks, plural, one {# checked} other {# checked}}"
+
+#: src/pages/History/clear.ts
+msgid "{cleared, plural, one {Cleared # finished transfer from History} other {Cleared # finished transfers from History}}"
+msgstr "{cleared, plural, one {Cleared # finished transfer from History} other {Cleared # finished transfers from History}}"
 
 #: src/pages/History/clear.ts
 msgid "{cleared, plural, one {Cleared # transfer from History} other {Cleared # transfers from History}}"
@@ -1505,6 +1517,7 @@ msgstr "Can’t connect"
 #: src/pages/Bisync.tsx
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
+#: src/pages/History/clear.ts
 #: src/pages/History/TransferRetry.tsx
 #: src/pages/Notifications/NotificationTargetDrawer.tsx
 #: src/pages/Notifications/SmtpDrawer.tsx
@@ -1692,8 +1705,17 @@ msgstr "Claude Desktop, Cursor"
 msgid "Cleanup"
 msgstr "Cleanup"
 
-#. Button: deletes the record of every transfer that has ended.
+#. Button: clears all of History.
 #: src/pages/History/clear.ts
+msgid "Clear all"
+msgstr "Clear all"
+
+#. Button: clears the finished transfers from History, and keeps the failed ones.
+#: src/pages/History/clear.ts
+msgid "Clear finished only"
+msgstr "Clear finished only"
+
+#. Button: asks which of the ended transfers' records to delete.
 #: src/pages/History/HistoryList.tsx
 msgid "Clear history"
 msgstr "Clear history"
@@ -1711,10 +1733,6 @@ msgstr "Clear out {somewhere}."
 #: src/pages/Remotes/index.tsx
 msgid "Clear search"
 msgstr "Clear search"
-
-#: src/pages/History/clear.ts
-msgid "Clear the history? The record of each transfer that has ended is deleted, and this can't be undone. Your files stay as they are, and so do the running transfers."
-msgstr "Clear the history? The record of each transfer that has ended is deleted, and this can't be undone. Your files stay as they are, and so do the running transfers."
 
 #: src/pages/Settings/LauncherGroup.tsx
 msgid "Clear the launcher history? The launcher forgets what you picked and what you typed to find it."
@@ -3831,6 +3849,10 @@ msgstr "History"
 #: src/pages/Guides/guides.ts
 msgid "History and retries"
 msgstr "History and retries"
+
+#: src/pages/History/clear.ts
+msgid "History had no finished transfers to clear"
+msgstr "History had no finished transfers to clear"
 
 #: src/pages/History/clear.ts
 msgid "History had nothing to clear"
@@ -9489,6 +9511,10 @@ msgstr "What and where"
 #: src/components/operation/summary.ts
 msgid "What changes on either side is copied to the other."
 msgstr "What changes on either side is copied to the other."
+
+#: src/pages/History/clear.ts
+msgid "What do you want to clear?"
+msgstr "What do you want to clear?"
 
 #: src/pages/Wizard/flow.ts
 msgid "What do you want to do?"
