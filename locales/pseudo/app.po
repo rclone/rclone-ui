@@ -2361,7 +2361,6 @@ msgstr ""
 msgid "Delete {remote}? The connection settings are removed. The files stored on it stay where they are."
 msgstr ""
 
-#: src/pages/History/rows.tsx
 #: src/pages/History/TransferDetails.tsx
 msgid "Delete #{seq} from History"
 msgstr ""
@@ -2400,7 +2399,6 @@ msgid "Delete folder"
 msgstr ""
 
 #: src/pages/History/clear.ts
-#: src/pages/History/rows.tsx
 #: src/pages/History/TransferDetails.tsx
 msgid "Delete from History"
 msgstr ""

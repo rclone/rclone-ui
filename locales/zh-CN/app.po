@@ -2365,7 +2365,6 @@ msgstr "删除 {remote}"
 msgid "Delete {remote}? The connection settings are removed. The files stored on it stay where they are."
 msgstr "要删除 {remote} 吗？连接设置会被移除。其中存储的文件会原样保留。"
 
-#: src/pages/History/rows.tsx
 #: src/pages/History/TransferDetails.tsx
 msgid "Delete #{seq} from History"
 msgstr "从历史记录中删除 #{seq}"
@@ -2404,7 +2403,6 @@ msgid "Delete folder"
 msgstr "删除文件夹"
 
 #: src/pages/History/clear.ts
-#: src/pages/History/rows.tsx
 #: src/pages/History/TransferDetails.tsx
 msgid "Delete from History"
 msgstr "从历史记录中删除"

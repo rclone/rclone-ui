@@ -13,9 +13,8 @@ import {
     Page as PageIcon,
     PenLine as PenLineIcon,
     SparklesAi as SparklesAiIcon,
-    Trash as TrashIcon,
 } from '@zappicon/react'
-import { memo, useRef, useState } from 'react'
+import { memo } from 'react'
 import type * as Core from '../../../lib/core/types'
 import { formatBytes, formatDate, formatNumber } from '../../../lib/format'
 import { percent } from '../../../lib/transfers/rows'
@@ -24,7 +23,6 @@ import { SURFACE, SURFACE_HOVER } from '../../components/look/Panel'
 import { StatusDot, type StatusKind } from '../../components/look/Status'
 import { ToneProgress } from '../../components/look/ToneProgress'
 import { WINDOWS, type WindowLook } from '../../routes'
-import { confirmDeleteTransfer, deleteAndTell } from './clear'
 import {
     clockOf,
     type NamedOrigin,
@@ -249,39 +247,6 @@ export const RunningCard = memo(function RunningCard({
     )
 })
 
-/** The classes of a row's buttons, which show while the pointer or the focus is on the row. */
-const ON_ROW =
-    'relative z-10 opacity-0 transition-opacity duration-150 ease-out group-hover/row:opacity-100 group-focus-within/row:opacity-100 motion-reduce:transition-none'
-
-/** The row after this one in its list, or the one before it when it is the last. */
-function neighborOf(row: HTMLElement): HTMLElement | undefined {
-    const rows = [
-        ...(row.closest('section') ?? document).querySelectorAll<HTMLElement>('[data-row]'),
-    ]
-    const at = rows.findIndex((button) => row.contains(button))
-    return at === -1 ? undefined : (rows[at + 1] ?? rows[at - 1])
-}
-
-const SETTLE_MS = 1000
-
-/**
- * Moves the focus to next once the confirmation dialog has let it go. The dialog keeps the focus
- * while it closes, then gives it back to the deleted row's button, which is gone by then. A focus
- * that moved anywhere else stays where it is.
- */
-function focusOnceFree(next: HTMLElement, row: HTMLElement) {
-    const until = performance.now() + SETTLE_MS
-    const look = () => {
-        const focused = document.activeElement
-        if (focused?.closest('[role="dialog"]') && performance.now() < until) {
-            requestAnimationFrame(look)
-        } else if (!focused || focused === document.body || row.contains(focused)) {
-            next.focus()
-        }
-    }
-    look()
-}
-
 export const EndedRow = memo(function EndedRow({
     row,
     onSelect,
@@ -296,31 +261,8 @@ export const EndedRow = memo(function EndedRow({
     const standing = standingOf(row)
     const at = row.endedAt ?? row.createdAt
     const seq = row.seq
-    const own = useRef<HTMLDivElement>(null)
-    const busy = useRef(false)
-    const [deleting, setDeleting] = useState(false)
-    const remove = async (byKeyboard: boolean) => {
-        // A second press before the first is answered would ask, and delete, twice.
-        if (busy.current) return
-        busy.current = true
-        try {
-            if (!(await confirmDeleteTransfer(seq))) return
-            // The row goes as soon as the core answers, and a keyboard's focus with it, so where
-            // that focus goes next is chosen first: the row below, or above when it was the last.
-            const node = own.current
-            const next = byKeyboard && node ? neighborOf(node) : undefined
-            setDeleting(true)
-            if ((await deleteAndTell(row.id, seq)) && next && node) focusOnceFree(next, node)
-        } finally {
-            busy.current = false
-            setDeleting(false)
-        }
-    }
     return (
-        <div
-            ref={own}
-            className="relative flex items-center gap-3.5 py-3 pl-4 pr-3 group/row transition-colors duration-150 ease-out hover:bg-default-100/50 has-[[data-row]:focus-visible]:bg-default-100/50"
-        >
+        <div className="relative flex items-center gap-3.5 py-3 pl-4 pr-3 group/row transition-colors duration-150 ease-out hover:bg-default-100/50 has-[[data-row]:focus-visible]:bg-default-100/50">
             <IconTile icon={look.icon} tone={look.tone} size="md" />
             <span className="flex flex-col flex-1 min-w-0 gap-0.5">
                 <span className="flex items-baseline min-w-0 gap-2 text-sm">
@@ -360,28 +302,12 @@ export const EndedRow = memo(function EndedRow({
                         startContent={<ArrowRotateLeftIcon className="size-3.5" />}
                         onPress={() => onRetry(row.id)}
                         aria-label={t`Retry the failures of #${seq}`}
-                        className={ON_ROW}
+                        className="relative z-10 opacity-0 transition-opacity duration-150 ease-out group-hover/row:opacity-100 group-focus-within/row:opacity-100 motion-reduce:transition-none"
                     >
                         <Trans>Retry</Trans>
                     </Button>
                 </Tooltip>
             )}
-            <Tooltip content={t`Delete from History`} color="foreground" delay={300}>
-                <Button
-                    isIconOnly={true}
-                    size="sm"
-                    variant="light"
-                    color="danger"
-                    isLoading={deleting}
-                    onPress={(e) =>
-                        remove(e.pointerType === 'keyboard' || e.pointerType === 'virtual')
-                    }
-                    aria-label={t`Delete #${seq} from History`}
-                    className={cn(ON_ROW, deleting && 'opacity-100')}
-                >
-                    <TrashIcon className="size-4" />
-                </Button>
-            </Tooltip>
             {standing && (
                 <span
                     className={cn(
