@@ -54,6 +54,7 @@ declare module "@wailsio/runtime" {
             "settings.changed": void;
             "templates.changed": void;
             "transfers.changed": bus$0.TransfersChangedData;
+            "transfers.deleted": bus$0.TransfersDeletedData;
             "transfers.progress": bus$0.TransfersProgressData;
             "tunnel.changed": bus$0.TunnelChangedData;
             "update:state": app$0.UpdateState;

@@ -28,26 +28,18 @@ export async function askWhatToClear(): Promise<ClearScope | null> {
 }
 
 /**
- * Deletes the record of the ended transfers in scope, waits for onCleared to show the list again,
- * then says how many it deleted. When it deleted none, the list has nothing new to show,
- * and onCleared isn't called. A failure is reported in a dialog. Resolves true when the history
- * was cleared.
+ * Deletes the record of the ended transfers in scope, then says how many it deleted. A failure is
+ * reported in a dialog.
  */
-export async function clearAndTell(
-    scope: ClearScope,
-    onCleared: () => Promise<void>
-): Promise<boolean> {
+export async function clearAndTell(scope: ClearScope): Promise<void> {
     let cleared: number
     try {
         cleared = await clearHistory(scope)
     } catch (error) {
         await reportError(error, { title: t`History not cleared`, log: ['[History] not cleared'] })
-        return false
+        return
     }
-    // The list shows its own failure to load. The history was cleared all the same.
-    if (cleared > 0) await onCleared().catch(() => undefined)
     toastSuccess(clearedLine(scope, cleared))
-    return true
 }
 
 function clearedLine(scope: ClearScope, cleared: number): string {

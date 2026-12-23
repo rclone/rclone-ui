@@ -30,27 +30,6 @@ export interface EndedSnapshot {
     askedAt: number
 }
 
-/** transfers.changed reports this state, with no transfer, when the ended transfers were deleted. */
-export const CLEARED = 'cleared'
-/** transfers.changed reports this state, with the transfer, when one ended transfer was deleted. */
-export const DELETED = 'deleted'
-
-/** Whether a transfers.changed state says that a record was deleted, not that a transfer changed. */
-export function isDeletion(state: string): boolean {
-    return state === CLEARED || state === DELETED
-}
-
-/**
- * What a transfers.changed event asks of the ended list: nothing for a transfer that is still open
- * or was dropped, the newer rows for one that ended, the transfer's row gone for one that was
- * deleted, and all the rows again after a clear, which only a new first page drops.
- */
-export function endedChange(state: string): 'none' | 'newer' | 'drop' | 'all' {
-    if (state === CLEARED) return 'all'
-    if (state === DELETED) return 'drop'
-    return state === 'queued' || state === 'running' || state === 'dropped' ? 'none' : 'newer'
-}
-
 export const newestFirst = (a: Transfer, b: Transfer) =>
     b.createdAt - a.createdAt || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0)
 
@@ -112,8 +91,6 @@ export class EndedList {
     private cursor = ''
     /** The transfers deleted since the first page was asked: a page asked before leaves them out. */
     private readonly gone = new Set<string>()
-    /** The first page that afterClear asked for, while it is on its way. */
-    private clearing: Promise<void> | null = null
 
     constructor(
         private readonly fetch: EndedFetch,
@@ -140,7 +117,6 @@ export class EndedList {
         this.inFlight = null
         this.queue = []
         this.gone.clear()
-        this.clearing = null
         this.set({ ...INITIAL, askedAt: this.state.askedAt })
         this.request('first')
     }
@@ -150,23 +126,7 @@ export class EndedList {
         this.inFlight = null
         this.queue = []
         this.gone.clear()
-        this.clearing = null
         return this.request('first')
-    }
-
-    /**
-     * Shows the first page again after the ended transfers were cleared. The window that clears
-     * asks for it, and so does transfers.changed, in either order: both are asked once the
-     * delete is written, so the second waits for the page the first asked for instead of asking
-     * again. A plain refresh may have been asked before the delete, so it is never joined.
-     */
-    afterClear = () => {
-        if (this.clearing) return this.clearing
-        const done = this.refresh().finally(() => {
-            if (this.clearing === done) this.clearing = null
-        })
-        this.clearing = done
-        return done
     }
 
     /**

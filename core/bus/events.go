@@ -7,6 +7,7 @@ const (
 
 	TransfersChanged     = "transfers.changed"
 	TransfersProgress    = "transfers.progress"
+	TransfersDeleted     = "transfers.deleted"
 	RemotesChanged       = "remotes.changed"
 	RemotesHealth        = "remotes.health"
 	RemotesSession       = "remotes.session"
@@ -51,6 +52,12 @@ type TransfersChangedData struct {
 	Operation   string   `json:"operation"`
 	Sources     []string `json:"sources"`
 	Destination string   `json:"destination,omitempty"`
+}
+
+// Reports that ended transfers were deleted. ID is the deleted transfer. An empty ID means a
+// clear, which can delete many.
+type TransfersDeletedData struct {
+	ID string `json:"id,omitempty"`
 }
 
 // TransfersProgressData holds the progress of every running transfer, by transfer id. It is sent

@@ -12,6 +12,7 @@ export type CoreEvents = Events.CustomEvents
  */
 export const invalidates: Partial<Record<keyof CoreEvents, string[]>> = {
     'transfers.changed': ['transfers'],
+    'transfers.deleted': ['transfers'],
     'remotes.changed': ['remotes', 'browse', 'transfers/Landings'],
     'files.changed': ['browse', 'transfers/Landings'],
     'remotes.health': ['remotes/Health'],

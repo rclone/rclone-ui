@@ -155,7 +155,7 @@ export default function HistoryList({
             }
             actions={
                 <>
-                    <ClearHistory isDisabled={nothingEnded} onCleared={list.afterClear} />
+                    <ClearHistory isDisabled={nothingEnded} />
                     <Tooltip content={t`Refresh`} color="foreground">
                         <Button
                             isIconOnly={true}
@@ -434,15 +434,9 @@ function StartTransfer() {
 
 /**
  * Deletes the record of every transfer that has ended, or of the finished ones only, as the user
- * chooses. The running and queued transfers stay. onCleared shows the list again, and the button waits for it.
+ * chooses. The running and queued transfers stay.
  */
-function ClearHistory({
-    isDisabled,
-    onCleared,
-}: {
-    isDisabled: boolean
-    onCleared: () => Promise<void>
-}) {
+function ClearHistory({ isDisabled }: { isDisabled: boolean }) {
     const busy = useRef(false)
     const [clearing, setClearing] = useState(false)
     const clear = async () => {
@@ -453,7 +447,7 @@ function ClearHistory({
             const scope = await askWhatToClear()
             if (!scope) return
             setClearing(true)
-            await clearAndTell(scope, onCleared)
+            await clearAndTell(scope)
         } finally {
             busy.current = false
             setClearing(false)

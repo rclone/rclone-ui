@@ -45,6 +45,7 @@ func init() {
 	application.RegisterEvent[application.Void](bus.Resync)
 	application.RegisterEvent[bus.TransfersChangedData](bus.TransfersChanged)
 	application.RegisterEvent[bus.TransfersProgressData](bus.TransfersProgress)
+	application.RegisterEvent[bus.TransfersDeletedData](bus.TransfersDeleted)
 	application.RegisterEvent[bus.RemotesChangedData](bus.RemotesChanged)
 	application.RegisterEvent[bus.RemotesHealthData](bus.RemotesHealth)
 	application.RegisterEvent[bus.RemotesSessionData](bus.RemotesSession)

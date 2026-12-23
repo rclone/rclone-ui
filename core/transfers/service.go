@@ -909,7 +909,7 @@ func (s *Service) retain(ctx context.Context) {
 // ClearEnded deletes the record of every transfer that has ended in state, with its files, and
 // returns how many it deleted. As in EndedQuery, "" means any state. It keeps the transfers that
 // are queued or running, and the interrupted ones that the next start resumes. When it deleted
-// any, transfers.changed reports StateCleared with no ID.
+// any, transfers.deleted reports it with no ID.
 func (s *Service) ClearEnded(ctx context.Context, state State) (int, error) {
 	where, args, err := whereEnded(state)
 	if err != nil {
@@ -932,15 +932,15 @@ func (s *Service) ClearEnded(ctx context.Context, state State) (int, error) {
 	}
 	s.log.InfoContext(ctx, "transfer history cleared", "state", string(state), "deleted", n)
 	if n > 0 {
-		s.bus.Publish(bus.TransfersChanged, bus.TransfersChangedData{State: string(StateCleared), Sources: []string{}})
+		s.bus.Publish(bus.TransfersDeleted, bus.TransfersDeletedData{})
 	}
 	return int(n), nil
 }
 
 // DeleteEnded deletes the record of one transfer that has ended, with its files. It refuses a
 // transfer that is queued or running, and an interrupted one that the next start resumes, with
-// ErrStillOpen, and one that isn't in the record with ErrNotFound. transfers.changed then
-// reports StateDeleted with the transfer's ID.
+// ErrStillOpen, and one that isn't in the record with ErrNotFound. transfers.deleted then
+// reports it with the transfer's ID.
 func (s *Service) DeleteEnded(ctx context.Context, id string) error {
 	err := s.db.Write(ctx, func(tx *sql.Tx) error {
 		var ended bool
@@ -965,7 +965,7 @@ func (s *Service) DeleteEnded(ctx context.Context, id string) error {
 		return err
 	}
 	s.log.InfoContext(ctx, "transfer deleted from the history", "transfer", id)
-	s.bus.Publish(bus.TransfersChanged, bus.TransfersChangedData{ID: id, State: string(StateDeleted), Sources: []string{}})
+	s.bus.Publish(bus.TransfersDeleted, bus.TransfersDeletedData{ID: id})
 	return nil
 }
 

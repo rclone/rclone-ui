@@ -7,7 +7,7 @@ import { coreError } from '../errors'
 import { onLive, onResync } from '../live'
 import type { OperationName } from '../operations'
 import { openWindow } from '../shell'
-import { type EndedFilter, EndedList, endedChange } from './ended'
+import { type EndedFilter, EndedList } from './ended'
 
 export async function startTransfer(
     form: Operations.Form,
@@ -56,19 +56,10 @@ export function useEndedTransfers(filter: EndedFilter) {
         }
         const offs = [
             onLive('transfers.changed', (change) => {
-                const asks = endedChange(change.state)
-                if (asks === 'newer') {
-                    later()
-                } else if (asks === 'drop') {
-                    list.drop(change.id)
-                } else if (asks === 'all') {
-                    if (timer !== null) clearTimeout(timer)
-                    timer = null
-                    list.afterClear()
-                }
+                if (!['queued', 'running', 'dropped'].includes(change.state)) later()
             }),
+            onLive('transfers.deleted', ({ id }) => (id ? list.drop(id) : list.refresh())),
             onResync(later),
-            onDeletedHere(list.drop),
         ]
         return () => {
             if (timer !== null) clearTimeout(timer)
@@ -118,27 +109,13 @@ export async function clearHistory(scope: ClearScope): Promise<number> {
     return api.ClearEnded((scope === 'finished' ? 'completed' : '') as Transfers.State)
 }
 
-const deletedHere = new Set<(id: string) => void>()
-
-/**
- * Deletes the record of one transfer that has ended. The ended lists of this window drop its row
- * as soon as the core answers; the other windows' lists drop it when transfers.changed says so.
- */
+/** Deletes the record of one transfer that has ended. */
 export async function deleteTransfer(id: string): Promise<void> {
     try {
         await api.DeleteEnded(id)
     } catch (error) {
-        // Another window deleted it first: it is gone all the same, and a row still shows it.
+        // Another window deleted it first: it is gone all the same.
         if (coreError(error)?.code !== 'not_found') throw error
-    }
-    for (const drop of [...deletedHere]) drop(id)
-}
-
-/** Calls drop with each transfer that deleteTransfer deletes, until the returned function is called. */
-export function onDeletedHere(drop: (id: string) => void): () => void {
-    deletedHere.add(drop)
-    return () => {
-        deletedHere.delete(drop)
     }
 }
 

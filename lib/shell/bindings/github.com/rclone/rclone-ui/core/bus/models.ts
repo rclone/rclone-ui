@@ -438,6 +438,28 @@ export class TransfersChangedData {
 }
 
 /**
+ * Reports that ended transfers were deleted. ID is the deleted transfer. An empty ID means a
+ * clear, which can delete many.
+ */
+export class TransfersDeletedData {
+    "id"?: string;
+
+    /** Creates a new TransfersDeletedData instance. */
+    constructor($$source: Partial<TransfersDeletedData> = {}) {
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new TransfersDeletedData instance from a string or object.
+     */
+    static createFrom($$source: any = {}): TransfersDeletedData {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new TransfersDeletedData($$parsedSource as Partial<TransfersDeletedData>);
+    }
+}
+
+/**
  * TransfersProgressData holds the progress of every running transfer, by transfer id. It is sent
  * every second while any transfer runs.
  */

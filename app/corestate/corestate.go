@@ -215,7 +215,7 @@ func (s *Store) changed(ctx context.Context, name string) {
 		s.refreshRemotes(ctx)
 	case bus.MountsChanged, bus.ServesChanged, bus.TunnelChanged:
 		s.refreshRunning(ctx)
-	case bus.TransfersChanged:
+	case bus.TransfersChanged, bus.TransfersDeleted:
 		s.refreshTransfers(ctx)
 	case bus.Resync, bus.ConfigChanged:
 		s.refresh(ctx)

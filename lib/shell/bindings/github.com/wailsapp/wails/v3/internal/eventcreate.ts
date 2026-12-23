@@ -43,9 +43,10 @@ function configure() {
         "remotes.session": $$createType13,
         "serves.changed": $$createType14,
         "transfers.changed": $$createType15,
-        "transfers.progress": $$createType16,
-        "tunnel.changed": $$createType17,
-        "update:state": $$createType18,
+        "transfers.deleted": $$createType16,
+        "transfers.progress": $$createType17,
+        "tunnel.changed": $$createType18,
+        "update:state": $$createType19,
     }));
 }
 
@@ -66,8 +67,9 @@ const $$createType12 = bus$0.RemotesHealthData.createFrom;
 const $$createType13 = bus$0.RemotesSessionData.createFrom;
 const $$createType14 = bus$0.ServesChangedData.createFrom;
 const $$createType15 = bus$0.TransfersChangedData.createFrom;
-const $$createType16 = bus$0.TransfersProgressData.createFrom;
-const $$createType17 = bus$0.TunnelChangedData.createFrom;
-const $$createType18 = app$0.UpdateState.createFrom;
+const $$createType16 = bus$0.TransfersDeletedData.createFrom;
+const $$createType17 = bus$0.TransfersProgressData.createFrom;
+const $$createType18 = bus$0.TunnelChangedData.createFrom;
+const $$createType19 = app$0.UpdateState.createFrom;
 
 configure();

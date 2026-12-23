@@ -14,12 +14,10 @@ import (
 	"github.com/rclone/rclone-ui/core/operations"
 )
 
-func (f *fixture) clearedEvents() []bus.TransfersChangedData {
-	var out []bus.TransfersChangedData
-	for _, ev := range f.published(bus.TransfersChanged) {
-		if d := ev.Data.(bus.TransfersChangedData); d.State == string(StateCleared) {
-			out = append(out, d)
-		}
+func (f *fixture) deletedEvents() []bus.TransfersDeletedData {
+	var out []bus.TransfersDeletedData
+	for _, ev := range f.published(bus.TransfersDeleted) {
+		out = append(out, ev.Data.(bus.TransfersDeletedData))
 	}
 	return out
 }
@@ -83,15 +81,18 @@ func TestClearEnded(t *testing.T) {
 		t.Errorf("active %v", got)
 	}
 	f.settled()
-	if got := f.clearedEvents(); len(got) != 1 || got[0].ID != "" || got[0].Operation != "" || len(got[0].Sources) != 0 {
-		t.Fatalf("transfers.changed said %+v, want one clear with no transfer", got)
+	if got := f.deletedEvents(); len(got) != 1 || got[0].ID != "" {
+		t.Fatalf("transfers.deleted said %+v, want one clear with no transfer", got)
+	}
+	if got := f.published(bus.TransfersChanged); len(got) != 0 {
+		t.Errorf("a clear said transfers.changed: %+v", got)
 	}
 
 	if n, err := f.s.ClearEnded(f.ctx, ""); err != nil || n != 0 {
 		t.Fatalf("a second clear: %d %v, want 0", n, err)
 	}
 	f.settled()
-	if got := f.clearedEvents(); len(got) != 1 {
+	if got := f.deletedEvents(); len(got) != 1 {
 		t.Errorf("a clear that deleted nothing was said: %+v", got)
 	}
 }
@@ -111,7 +112,7 @@ func TestClearEndedInOneState(t *testing.T) {
 		"1-running": true, "2-done": false, "3-failed": true, "4-stopped": true, "5-interrupted": true,
 	})
 	f.settled()
-	if got := f.clearedEvents(); len(got) != 1 {
+	if got := f.deletedEvents(); len(got) != 1 {
 		t.Errorf("said %+v, want one clear", got)
 	}
 	if _, err := f.s.ClearEnded(f.ctx, StateRunning); !errors.Is(err, ErrNotAnEnd) {
@@ -169,16 +170,6 @@ func TestClearEndedKeepsARunningTransfer(t *testing.T) {
 	f.settled()
 }
 
-func (f *fixture) deletedEvents() []bus.TransfersChangedData {
-	var out []bus.TransfersChangedData
-	for _, ev := range f.published(bus.TransfersChanged) {
-		if d := ev.Data.(bus.TransfersChangedData); d.State == string(StateDeleted) {
-			out = append(out, d)
-		}
-	}
-	return out
-}
-
 func TestDeleteEnded(t *testing.T) {
 	f := newFixture(t)
 	f.seed("1-queued", 1, map[string]any{"state": "queued", "ended_ms": nil})
@@ -226,11 +217,8 @@ func TestDeleteEnded(t *testing.T) {
 	f.kept(map[string]bool{"1-queued": true, "2-running": true, "3-stopping": true, "4-resume": true, "6-failed": true})
 
 	f.settled()
-	if got := f.deletedEvents(); len(got) != 1 || got[0].ID != "5-done" || got[0].Operation != "" || len(got[0].Sources) != 0 {
-		t.Fatalf("transfers.changed said %+v, want one delete of 5-done", got)
-	}
-	if got := f.clearedEvents(); len(got) != 0 {
-		t.Errorf("a delete said a clear: %+v", got)
+	if got := f.deletedEvents(); len(got) != 1 || got[0].ID != "5-done" {
+		t.Fatalf("transfers.deleted said %+v, want one delete of 5-done", got)
 	}
 }
 
