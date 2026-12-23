@@ -2,7 +2,6 @@ import { cn } from '@heroui/react'
 import { t } from '@lingui/core/macro'
 import {
     GlobeSimple as GlobeSimpleIcon,
-    Inbox as InboxIcon,
     LifeRing as LifeRingIcon,
     PowerOff as PowerOffIcon,
     Search as SearchIcon,
@@ -55,12 +54,6 @@ export const SECTIONS = {
         description: t`The rclone that Rclone UI runs, in your terminal too.`,
         icon: RcloneMark,
         tone: 'sky',
-    },
-    history: {
-        title: t`History`,
-        description: t`How many of your past transfers History keeps.`,
-        icon: InboxIcon,
-        tone: 'indigo',
     },
     agents: {
         title: t({

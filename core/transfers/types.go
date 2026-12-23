@@ -24,12 +24,10 @@ const (
 	// was removed from the record instead of ended.
 	StateDropped State = "dropped"
 	// StateCleared is never stored either. transfers.changed reports it, with no ID, when the
-	// record of ended transfers was deleted: all of them or the ones in one state (ClearEnded), or
-	// the older ones beyond a lower limit (SetKeepEnded).
+	// record of ended transfers was deleted: all of them or the ones in one state (ClearEnded).
 	StateCleared State = "cleared"
 	// StateDeleted is never stored either. transfers.changed reports it, with the transfer's ID,
-	// when the record of one ended transfer was deleted: by DeleteEnded, or by a trim to the
-	// number of ended transfers that the record keeps.
+	// when the record of one ended transfer was deleted by DeleteEnded.
 	StateDeleted State = "deleted"
 )
 

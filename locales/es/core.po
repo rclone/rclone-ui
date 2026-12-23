@@ -1557,10 +1557,6 @@ msgstr "Historial (%d en curso · %d%%)"
 msgid "History (%d running)"
 msgstr "Historial (%d en curso)"
 
-#: core/settings/service.go
-msgid "History keeps from %d to %d transfers."
-msgstr "El historial conserva de %d a %d transferencias."
-
 #: core/operations/builders.go
 msgid "Include rules are not supported with multiple sources"
 msgstr "Las reglas de inclusión no se admiten con varios orígenes"

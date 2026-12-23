@@ -6,7 +6,6 @@ import AboutHeader from './AboutHeader'
 import AgentsGroup from './AgentsGroup'
 import AppearanceGroup from './AppearanceGroup'
 import HelpGroup from './HelpGroup'
-import HistoryGroup from './HistoryGroup'
 import LauncherGroup from './LauncherGroup'
 import Licenses from './Licenses'
 import PrivacyGroup from './PrivacyGroup'
@@ -32,7 +31,6 @@ export default function Settings() {
                     <LauncherGroup />
                     <NetworkGroup />
                     <RcloneGroup />
-                    <HistoryGroup />
                     <AgentsGroup />
                     <PrivacyGroup />
                     <HelpGroup />

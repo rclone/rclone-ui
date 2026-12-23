@@ -419,7 +419,6 @@ func TestNumbersOfAnOlderAppAreNotGivenAgain(t *testing.T) {
 	for name, remove := range map[string]func(f *fixture) error{
 		"clear":  func(f *fixture) error { _, err := f.s.ClearEnded(f.ctx, ""); return err },
 		"delete": func(f *fixture) error { return f.s.DeleteEnded(f.ctx, "300-newest") },
-		"trim":   func(f *fixture) error { f.s.SetKeepEnded(f.ctx, 1); return nil },
 	} {
 		t.Run(name, func(t *testing.T) {
 			f := newFixture(t)

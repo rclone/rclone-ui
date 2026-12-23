@@ -153,7 +153,6 @@ export class Patch {
     "trayIcon"?: TrayIcon | null;
     "proxy"?: Proxy | null;
     "bwLimit"?: string | null;
-    "keepEnded"?: number | null;
     "channel"?: string | null;
     "skippedVersion"?: string | null;
     "agentsEnabled"?: boolean | null;
@@ -348,19 +347,10 @@ export class Transfers {
      */
     "bwLimit": string;
 
-    /**
-     * KeepEnded is how many of the transfers that have ended History keeps, from MinKeepEnded to
-     * MaxKeepEnded: the ones that ended last. A lower number deletes the older ones at once.
-     */
-    "keepEnded": number;
-
     /** Creates a new Transfers instance. */
     constructor($$source: Partial<Transfers> = {}) {
         if (!("bwLimit" in $$source)) {
             this["bwLimit"] = "";
-        }
-        if (!("keepEnded" in $$source)) {
-            this["keepEnded"] = 0;
         }
 
         Object.assign(this, $$source);
