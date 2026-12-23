@@ -234,9 +234,6 @@ export default function HistoryList({
         <div className="flex flex-col flex-1 min-h-0">
             <div className="flex flex-col gap-4 px-6 pt-5 pb-4 shrink-0">
                 {header}
-                {/* The search bar gives way first as the window narrows, so the tabs stay beside it
-                    at the narrowest window, even with a running count or a longer language. The
-                    tabs only wrap below that, where the search would be too small to use. */}
                 <div className="flex flex-wrap items-center gap-3">
                     <Input
                         aria-label={t`Search transfers`}
@@ -246,8 +243,7 @@ export default function HistoryList({
                         isClearable={true}
                         onClear={() => setSearch('')}
                         startContent={<SearchIcon className="size-4 shrink-0 text-default-400" />}
-                        className="flex-1 min-w-32 max-w-sm"
-                        classNames={{ input: 'text-ellipsis' }}
+                        className="flex-1 min-w-56 max-w-sm"
                         autoCapitalize="off"
                         autoComplete="off"
                         autoCorrect="off"
