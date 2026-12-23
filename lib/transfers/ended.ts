@@ -140,11 +140,6 @@ export class EndedList {
         const at = items.findIndex((item) => item.id === id)
         if (id === this.cursor) {
             this.cursor = at === -1 ? (items.at(-1)?.id ?? '') : (items[at - 1]?.id ?? '')
-            if (this.inFlight === 'older') {
-                this.generation += 1
-                this.inFlight = null
-                this.request('older')
-            }
         }
         if (at !== -1) this.set({ items: items.filter((item) => item.id !== id) })
     }

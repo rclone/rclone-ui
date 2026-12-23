@@ -329,30 +329,6 @@ describe('EndedList drop', () => {
         expect(seqs(list)).toEqual([2])
     })
 
-    it('asks again for an older page that was on its way from the row deleted', async () => {
-        const rows = Array.from({ length: 300 }, (_, i) => row(i + 1))
-        const { fetch } = core(rows)
-        const asked: string[] = []
-        const answers: (() => void)[] = []
-        const list = new EndedList((ask) => {
-            if (!ask.before) return fetch(ask)
-            asked.push(ask.before)
-            // The core reads the rows when it answers: after the delete, for the first one.
-            return new Promise((resolve) => answers.push(() => resolve(fetch(ask))))
-        })
-        list.setFilter({ state: '', search: '' })
-        await flush()
-        list.older()
-        await flush()
-        list.drop(forget(rows, 101))
-        for (const answer of answers) answer()
-        await flush()
-        await flush()
-        expect(asked).toEqual([row(101).id, row(102).id])
-        expect(list.snapshot()).toMatchObject({ hasOlder: false, loading: false, error: null })
-        expect(list.snapshot().items).toHaveLength(299)
-    })
-
     it('leaves the deleted row out of a page asked for before the delete', async () => {
         const rows = [row(1), row(2)]
         const { fetch } = core(rows)
