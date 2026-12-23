@@ -9,7 +9,6 @@ import (
 	"log/slog"
 	"net/url"
 	"os"
-	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -87,9 +86,6 @@ type Service struct {
 
 	mu      sync.Mutex
 	running map[string]*running
-	// telling holds the transfers whose end is written, or about to be, and not told yet
-	// (said), so that ClearEnded keeps them. A running transfer moves here from running.
-	telling map[string]struct{}
 	ticking bool
 	onEnded func(Transfer)
 	owners  map[string]Owner
@@ -137,7 +133,6 @@ func New(o Options) *Service {
 		db: o.DB, bus: o.Bus, notifier: o.Notifier, run: o.Run, now: o.Now, exe: o.Executable, onEnded: o.Ended,
 		log:      logs.Logger(logs.CompTransfers, ""),
 		running:  map[string]*running{},
-		telling:  map[string]struct{}{},
 		owners:   map[string]Owner{},
 		endWaits: endRetries,
 		shutdown: make(chan struct{}),
@@ -456,8 +451,6 @@ func (s *Service) markRunning(ctx context.Context, id string, startedMS int64) (
 }
 
 func (s *Service) refused(ctx context.Context, rw row, seq int64, cause error) {
-	s.tell(rw.id)
-	defer s.told(rw.id)
 	group := groupOf(rw.id)
 	ended, errText := stateOf(textOf(cause), outcome{})
 	var state State
@@ -523,7 +516,6 @@ func (s *Service) sleep(d time.Duration) {
 
 func (s *Service) finish(rn *running) {
 	defer s.ends.Done()
-	defer s.told(rn.id)
 	ctx := logs.With(context.Background(), logs.Transfer(rn.id), logs.StatsGroup(rn.group),
 		logs.Operation(string(rn.operation)), logs.Job(rn.job.ID))
 	job := rn.job // its fields are final, because OnFinish runs after the job's finish() sets them
@@ -570,7 +562,6 @@ func (s *Service) finish(rn *running) {
 	}
 	s.mu.Lock()
 	delete(s.running, rn.id)
-	s.telling[rn.id] = struct{}{}
 	s.mu.Unlock()
 	rclone.DeleteGroup(ctx, rn.group)
 
@@ -916,9 +907,9 @@ func (s *Service) retain(ctx context.Context) {
 }
 
 // ClearEnded deletes the record of every transfer that has ended in state, with its files, and
-// returns how many it deleted. As in EndedQuery, "" means any state. It keeps the transfers that are queued or running, the ones whose end is not
-// told yet, and the interrupted ones that the next start resumes. When it deleted any,
-// transfers.changed reports StateCleared with no ID.
+// returns how many it deleted. As in EndedQuery, "" means any state. It keeps the transfers that
+// are queued or running, and the interrupted ones that the next start resumes. When it deleted
+// any, transfers.changed reports StateCleared with no ID.
 func (s *Service) ClearEnded(ctx context.Context, state State) (int, error) {
 	where, args, err := whereEnded(state)
 	if err != nil {
@@ -926,17 +917,10 @@ func (s *Service) ClearEnded(ctx context.Context, state State) (int, error) {
 	}
 	var n int64
 	err = s.db.Write(ctx, func(tx *sql.Tx) error {
-		// The writer runs one transaction at a time. So a transfer's end is either written before
-		// this reads the open ones, which then still hold it, or after the delete.
-		keep := s.open()
 		if err := saveSeq(ctx, tx); err != nil {
 			return err
 		}
-		q := `DELETE FROM transfers WHERE ` + where + ` AND resume = 0`
-		if len(keep) > 0 {
-			q += ` AND id NOT IN (?` + strings.Repeat(`, ?`, len(keep)-1) + `)`
-		}
-		res, err := tx.ExecContext(ctx, q, slices.Concat(args, keep)...)
+		res, err := tx.ExecContext(ctx, `DELETE FROM transfers WHERE `+where+` AND resume = 0`, args...)
 		if err != nil {
 			return err
 		}
@@ -954,9 +938,9 @@ func (s *Service) ClearEnded(ctx context.Context, state State) (int, error) {
 }
 
 // DeleteEnded deletes the record of one transfer that has ended, with its files. It refuses a
-// transfer that is queued or running, one whose end is not told yet, and an interrupted one that
-// the next start resumes, with ErrStillOpen, and one that isn't in the record with ErrNotFound.
-// transfers.changed then reports StateDeleted with the transfer's ID.
+// transfer that is queued or running, and an interrupted one that the next start resumes, with
+// ErrStillOpen, and one that isn't in the record with ErrNotFound. transfers.changed then
+// reports StateDeleted with the transfer's ID.
 func (s *Service) DeleteEnded(ctx context.Context, id string) error {
 	err := s.db.Write(ctx, func(tx *sql.Tx) error {
 		var ended bool
@@ -968,9 +952,7 @@ func (s *Service) DeleteEnded(ctx context.Context, id string) error {
 		if err != nil {
 			return err
 		}
-		// As in ClearEnded: the writer runs one transaction at a time, so an end written before
-		// this is still among the open ones until it is told.
-		if !ended || slices.Contains(s.open(), any(id)) {
+		if !ended {
 			return ErrStillOpen
 		}
 		if err := saveSeq(ctx, tx); err != nil {
@@ -985,34 +967,6 @@ func (s *Service) DeleteEnded(ctx context.Context, id string) error {
 	s.log.InfoContext(ctx, "transfer deleted from the history", "transfer", id)
 	s.bus.Publish(bus.TransfersChanged, bus.TransfersChangedData{ID: id, State: string(StateDeleted), Sources: []string{}})
 	return nil
-}
-
-// open returns the ids of the transfers that run, and of the ones whose end is not told yet.
-func (s *Service) open() []any {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	ids := make([]any, 0, len(s.running)+len(s.telling))
-	for id := range s.running {
-		ids = append(ids, id)
-	}
-	for id := range s.telling {
-		ids = append(ids, id)
-	}
-	return ids
-}
-
-// tell marks a transfer whose end is about to be written, until told, so that ClearEnded keeps
-// it while its end is told.
-func (s *Service) tell(id string) {
-	s.mu.Lock()
-	s.telling[id] = struct{}{}
-	s.mu.Unlock()
-}
-
-func (s *Service) told(id string) {
-	s.mu.Lock()
-	delete(s.telling, id)
-	s.mu.Unlock()
 }
 
 func (s *Service) Stop(ctx context.Context, id string) error {

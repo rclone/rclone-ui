@@ -11,7 +11,6 @@ import (
 	"github.com/rclone/rclone-ui/core/bus"
 	"github.com/rclone/rclone-ui/core/errs"
 	"github.com/rclone/rclone-ui/core/internal/late"
-	"github.com/rclone/rclone-ui/core/notifications"
 	"github.com/rclone/rclone-ui/core/operations"
 )
 
@@ -104,14 +103,12 @@ func TestClearEndedInOneState(t *testing.T) {
 	f.seed("3-failed", 3, map[string]any{"state": "failed"})
 	f.seed("4-stopped", 4, map[string]any{"state": "stopped"})
 	f.seed("5-interrupted", 5, map[string]any{"state": "interrupted"})
-	f.seed("6-telling", 6, nil)
-	f.s.tell("6-telling")
 
 	if n, err := f.s.ClearEnded(f.ctx, StateCompleted); err != nil || n != 1 {
 		t.Fatalf("cleared %d: %v, want 1", n, err)
 	}
 	f.kept(map[string]bool{
-		"1-running": true, "2-done": false, "3-failed": true, "4-stopped": true, "5-interrupted": true, "6-telling": true,
+		"1-running": true, "2-done": false, "3-failed": true, "4-stopped": true, "5-interrupted": true,
 	})
 	f.settled()
 	if got := f.clearedEvents(); len(got) != 1 {
@@ -136,130 +133,6 @@ func TestClearEndedThroughTheAPI(t *testing.T) {
 		t.Errorf("listed %v (more %v): %v", idsOf(page.Items), page.More, err)
 	}
 	f.kept(map[string]bool{"1-done": false, "2-running": true})
-}
-
-// A transfer's end is written before it leaves s.running, and told after: ClearEnded keeps it until
-// then, so that the end is still read and told.
-func TestClearEndedKeepsAnEndNotToldYet(t *testing.T) {
-	f := newFixture(t)
-	f.seed("1-ending", 1, nil)
-	f.seed("2-telling", 2, nil)
-	f.seed("3-done", 3, nil)
-	f.s.mu.Lock()
-	f.s.running["1-ending"] = &running{id: "1-ending"}
-	f.s.mu.Unlock()
-	t.Cleanup(func() {
-		f.s.mu.Lock()
-		delete(f.s.running, "1-ending")
-		f.s.mu.Unlock()
-	})
-	f.s.tell("2-telling")
-
-	if n, err := f.s.ClearEnded(f.ctx, ""); err != nil || n != 1 {
-		t.Fatalf("cleared %d: %v, want 1", n, err)
-	}
-	f.kept(map[string]bool{"1-ending": true, "2-telling": true, "3-done": false})
-
-	f.s.mu.Lock()
-	delete(f.s.running, "1-ending")
-	f.s.mu.Unlock()
-	f.s.told("2-telling")
-	if n, err := f.s.ClearEnded(f.ctx, ""); err != nil || n != 2 {
-		t.Fatalf("once told: cleared %d: %v, want 2", n, err)
-	}
-	f.kept(map[string]bool{"1-ending": false, "2-telling": false})
-}
-
-// Each way a transfer ends (a job's end, a refused start, and an action recorded once done) keeps
-// it from a clear while its end is told, and lets the next clear take it: each clear below runs
-// while one end is told, and takes the transfer that ended before.
-func TestClearEndedWhileAnEndIsTold(t *testing.T) {
-	type heardClear struct {
-		id  string
-		n   int
-		err error
-	}
-	heard := make(chan heardClear, 3)
-	var f *fixture
-	f = newFixture(t, func(o *Options) {
-		o.Ended = func(tr Transfer) {
-			n, err := f.s.ClearEnded(context.Background(), "")
-			heard <- heardClear{tr.ID, n, err}
-		}
-	})
-	ctx := context.Background()
-	check := func(what, id string, before string) {
-		t.Helper()
-		want := 0
-		if before != "" {
-			want = 1
-		}
-		select {
-		case c := <-heard:
-			if c.id != id || c.n != want || c.err != nil {
-				t.Errorf("%s: a clear while its end was told: %+v, want %d cleared", what, c, want)
-			}
-		case <-time.After(30 * time.Second):
-			t.Fatalf("%s: its end was never told", what)
-		}
-		if tr := f.get(id); tr.EndedAt == nil {
-			t.Errorf("%s: not ended: %+v", what, tr)
-		}
-		if before != "" {
-			f.kept(map[string]bool{before: false})
-		}
-	}
-
-	src := t.TempDir()
-	writeFile(t, filepath.Join(src, "a.txt"), 10)
-	copied, err := f.s.Start(ctx, Spec{
-		Form:   formOf(t, "copy", operations.CopyArgs{Sources: []string{src}, Destination: t.TempDir()}),
-		Origin: page,
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	f.wait(copied.ID)
-	check("a copy", copied.ID, "")
-	if got := f.notes.events(copied.Seq); !slices.Contains(got, notifications.NotificationEventJobCompleted) {
-		t.Errorf("the copy's end was not notified: %v", got)
-	}
-
-	rw := row{
-		id: newID(time.Now()), operation: "delete", sources: []string{"/a"}, origin: page,
-		plan: *planOf(operations.Step{Op: operations.OpDelete, Src: "/a"}),
-	}
-	seq, err := f.s.insert(ctx, rw)
-	if err != nil {
-		t.Fatal(err)
-	}
-	f.s.refused(ctx, rw, seq, errors.New("the job could not start"))
-	check("a refused start", rw.id, copied.ID)
-
-	done, err := f.s.Done(ctx, DoneRequest{
-		Form: operations.DeleteArgs{Sources: []string{"gdrive:a/b.txt"}}.Form(), Origin: Origin{Kind: OriginCommander},
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	check("a recorded action", done.ID, rw.id)
-
-	f.settled()
-	for _, id := range []string{copied.ID, rw.id, done.ID} {
-		if !f.endPublished(id) {
-			t.Errorf("the end of %s was not said", id)
-		}
-	}
-	f.s.mu.Lock()
-	telling := len(f.s.telling)
-	f.s.mu.Unlock()
-	if telling != 0 {
-		t.Errorf("%d ends still marked as being told", telling)
-	}
-	if n, err := f.s.ClearEnded(ctx, ""); err != nil || n != 1 {
-		t.Fatalf("cleared %d: %v, want 1", n, err)
-	}
-	f.kept(map[string]bool{copied.ID: false, rw.id: false, done.ID: false})
 }
 
 func TestClearEndedKeepsARunningTransfer(t *testing.T) {
@@ -456,60 +329,4 @@ func TestDeleteEndedThroughTheAPI(t *testing.T) {
 		t.Errorf("after the delete, Get: %v, want ErrNotFound", err)
 	}
 	f.kept(map[string]bool{"1-done": false, "2-running": true})
-}
-
-func TestDeleteEndedKeepsAnEndNotToldYet(t *testing.T) {
-	f := newFixture(t)
-	f.seed("1-ending", 1, nil)
-	f.seed("2-telling", 2, nil)
-	f.s.mu.Lock()
-	f.s.running["1-ending"] = &running{id: "1-ending"}
-	f.s.mu.Unlock()
-	t.Cleanup(func() {
-		f.s.mu.Lock()
-		delete(f.s.running, "1-ending")
-		f.s.mu.Unlock()
-	})
-	f.s.tell("2-telling")
-	for _, id := range []string{"1-ending", "2-telling"} {
-		if err := f.s.DeleteEnded(f.ctx, id); !errors.Is(err, ErrStillOpen) {
-			t.Errorf("%s: %v, want ErrStillOpen", id, err)
-		}
-	}
-	f.kept(map[string]bool{"1-ending": true, "2-telling": true})
-
-	f.s.mu.Lock()
-	delete(f.s.running, "1-ending")
-	f.s.mu.Unlock()
-	f.s.told("2-telling")
-	for _, id := range []string{"1-ending", "2-telling"} {
-		if err := f.s.DeleteEnded(f.ctx, id); err != nil {
-			t.Errorf("once told, %s: %v", id, err)
-		}
-	}
-	f.kept(map[string]bool{"1-ending": false, "2-telling": false})
-}
-
-// A transfer's own end callback runs while its end is told, so a delete of it from there is refused,
-// and one once Done returns goes through.
-func TestDeleteEndedWhileItsEndIsTold(t *testing.T) {
-	heard := make(chan error, 1)
-	var f *fixture
-	f = newFixture(t, func(o *Options) {
-		o.Ended = func(tr Transfer) { heard <- f.s.DeleteEnded(context.Background(), tr.ID) }
-	})
-	done, err := f.s.Done(f.ctx, DoneRequest{
-		Form: operations.DeleteArgs{Sources: []string{"gdrive:a/b.txt"}}.Form(), Origin: Origin{Kind: OriginCommander},
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := <-heard; !errors.Is(err, ErrStillOpen) {
-		t.Errorf("a delete while its end was told: %v, want ErrStillOpen", err)
-	}
-	f.kept(map[string]bool{done.ID: true})
-	if err := f.s.DeleteEnded(f.ctx, done.ID); err != nil {
-		t.Fatal(err)
-	}
-	f.kept(map[string]bool{done.ID: false})
 }
