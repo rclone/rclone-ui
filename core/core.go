@@ -71,6 +71,7 @@ type Core struct {
 	dataDir   string
 	runDir    string
 	socketDir string
+	unclean   bool
 	crashed   bool
 
 	ctx    context.Context
@@ -138,11 +139,13 @@ func Start(opts Options) (*Core, error) {
 
 func (c *Core) DataDir() string { return c.dataDir }
 
+// Crashed reports whether the last run appears to have crashed and how many transfers
+// it left unfinished. A logout can interrupt transfers without a crash.
 func (c *Core) Crashed() (crashed bool, interrupted int) {
-	if !c.crashed {
+	if !c.unclean {
 		return false, 0
 	}
-	return true, c.transfers.Interrupted()
+	return c.crashed, c.transfers.Interrupted()
 }
 
 func executable() string {
@@ -174,7 +177,6 @@ func (c *Core) boot(ctx context.Context) error {
 	if c.socketDir, err = datadir.SocketDir(dir, c.opts.RunDir); err != nil {
 		return fmt.Errorf("the children's sockets' folder (set another with APP_RUN_DIR): %w", err)
 	}
-	c.crashed = markRunning(filepath.Join(c.runDir, runningFile))
 
 	c.logs = c.opts.Log
 	if c.logs == nil {
@@ -184,6 +186,7 @@ func (c *Core) boot(ctx context.Context) error {
 	}
 	slog.SetDefault(slog.New(c.logs.Handler()))
 	rclonelog.Install(c.logs)
+	c.unclean, c.crashed = markRunning(filepath.Join(c.runDir, runningFile), c.crashLogPath())
 
 	if c.db, err = db.Open(ctx, filepath.Join(dir, datadir.AppDB)); err != nil {
 		return fmt.Errorf("database: %w", err)
@@ -194,11 +197,24 @@ func (c *Core) boot(ctx context.Context) error {
 	return c.startServices(ctx)
 }
 
-func markRunning(path string) (crashed bool) {
-	_, err := os.Stat(path)
-	crashed = err == nil
+func (c *Core) crashLogPath() string {
+	return filepath.Join(filepath.Dir(c.logs.Path()), "crash.log")
+}
+
+// A leftover file always prevents schedules from resuming automatically. Linux can
+// end the session before Shutdown removes it, so only report a crash from an earlier
+// session if the runtime wrote a crash log during that run.
+func markRunning(path, crashLog string) (unclean, crashed bool) {
+	previous, statErr := os.Stat(path)
 	if err := os.WriteFile(path, nil, 0o600); err != nil {
 		logs.Logger(logs.CompApp, logs.SubStartup).Warn("writing the running file; a crash won't be noticed at the next start", "error", err)
 	}
-	return crashed
+	if statErr != nil {
+		return false, false
+	}
+	if !previousSession(previous.ModTime()) {
+		return true, true
+	}
+	trace, err := os.Stat(crashLog)
+	return true, err == nil && trace.Size() > 0 && !trace.ModTime().Before(previous.ModTime())
 }

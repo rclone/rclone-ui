@@ -4,7 +4,6 @@ import (
 	"context"
 	"maps"
 	"os"
-	"path/filepath"
 	"runtime"
 	"slices"
 	"strings"
@@ -77,8 +76,7 @@ func (c *Core) startTelemetry(ctx context.Context) {
 		c.telemetry.Apply(st.Telemetry)
 	}
 	if c.logs != nil && c.logs.Path() != "" {
-		crashLog := filepath.Join(filepath.Dir(c.logs.Path()), "crash.log")
-		c.GoOnce("telemetry.crash", func(context.Context) { c.telemetry.CrashLog(crashLog) })
+		c.GoOnce("telemetry.crash", func(context.Context) { c.telemetry.CrashLog(c.crashLogPath()) })
 	}
 	c.Subscribe(c.usageOf)
 }

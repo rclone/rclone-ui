@@ -48,8 +48,8 @@ func (u *ui) startCore() {
 	u.cores.mu.Unlock()
 	u.setCoreStatus(CoreStatus{State: CoreReady, Version: version.App})
 	u.coreReady()
-	if crashed, interrupted := c.Crashed(); crashed {
-		go u.crashNotice(interrupted)
+	if notice, ok := recoveryNotice(c.Crashed()); ok {
+		go u.notifier.show(notice)
 	}
 }
 
@@ -104,13 +104,21 @@ func (u *ui) coreReady() {
 	u.launcher.CoreReady()
 }
 
-func (u *ui) crashNotice(interrupted int) {
-	// i18n: The body of the notification that Rclone UI quit unexpectedly: it is running again.
-	body := i18n.T("It was started again.")
-	if interrupted > 0 {
-		body = i18n.N("%d transfer was interrupted.", "%d transfers were interrupted.", interrupted, interrupted)
+func recoveryNotice(crashed bool, interrupted int) (toast, bool) {
+	if !crashed && interrupted == 0 {
+		return toast{}, false
 	}
-	u.notifier.show(toast{title: i18n.T("Rclone UI quit unexpectedly"), body: body, route: "/history"})
+	notice := toast{title: "Rclone UI", route: "/history"}
+	if crashed {
+		notice.title = i18n.T("Rclone UI quit unexpectedly")
+	}
+	if interrupted > 0 {
+		notice.body = i18n.N("%d transfer was interrupted.", "%d transfers were interrupted.", interrupted, interrupted)
+	} else {
+		// i18n: The body of the notification that Rclone UI quit unexpectedly: it is running again.
+		notice.body = i18n.T("It was started again.")
+	}
+	return notice, true
 }
 
 func (u *ui) stopCore(ctx context.Context, restart bool) {

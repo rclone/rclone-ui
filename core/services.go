@@ -142,7 +142,7 @@ func (c *Core) build() error {
 	})
 	c.schedules = schedules.New(schedules.Options{
 		DB: c.db, Bus: c.bus, Transfers: c.transfers, Templates: c.templates, Watchers: c.watchers,
-		Notifier: c.notifications, Run: c, Crashed: c.crashed, Locked: c.configs.Locked,
+		Notifier: c.notifications, Run: c, Crashed: c.unclean, Locked: c.configs.Locked,
 	})
 	c.files = files.New(c.bus, lister, c.transfers)
 	c.media = media.NewSigner()

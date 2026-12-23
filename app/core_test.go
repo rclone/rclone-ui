@@ -10,6 +10,26 @@ import (
 	"github.com/rclone/rclone-ui/core/db"
 )
 
+func TestRecoveryNotice(t *testing.T) {
+	if notice, ok := recoveryNotice(false, 0); ok {
+		t.Fatalf("a session ended without interrupting any transfers: %+v", notice)
+	}
+	for _, c := range []struct {
+		crashed     bool
+		interrupted int
+		title, body string
+	}{
+		{false, 1, "Rclone UI", "1 transfer was interrupted."},
+		{true, 0, "Rclone UI quit unexpectedly", "It was started again."},
+		{true, 2, "Rclone UI quit unexpectedly", "2 transfers were interrupted."},
+	} {
+		got, ok := recoveryNotice(c.crashed, c.interrupted)
+		if !ok || got.title != c.title || got.body != c.body || got.route != "/history" {
+			t.Errorf("recoveryNotice(%v, %d) = %+v, %v", c.crashed, c.interrupted, got, ok)
+		}
+	}
+}
+
 func TestSchemaChangeOffersTheDataFolder(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "app.db")
 	d, err := db.Open(context.Background(), path)

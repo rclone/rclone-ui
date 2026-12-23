@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
@@ -27,6 +28,7 @@ import (
 	"github.com/rclone/rclone-ui/core/children/childenv"
 	"github.com/rclone/rclone-ui/core/config"
 	"github.com/rclone/rclone-ui/core/db"
+	"github.com/rclone/rclone-ui/core/internal/testdb"
 	"github.com/rclone/rclone-ui/core/internal/testutil"
 	"github.com/rclone/rclone-ui/core/operations"
 	"github.com/rclone/rclone-ui/core/rclone"
@@ -46,6 +48,49 @@ func TestMain(m *testing.M) {
 		os.Exit(0)
 	}
 	testutil.Main(m, nil)
+}
+
+func TestMarkRunning(t *testing.T) {
+	dir := t.TempDir()
+	path, trace := filepath.Join(dir, runningFile), filepath.Join(dir, "crash.log")
+	if unclean, crashed := markRunning(path, trace); unclean || crashed {
+		t.Fatalf("first start: unclean %v, crashed %v", unclean, crashed)
+	}
+	if unclean, crashed := markRunning(path, trace); !unclean || !crashed {
+		t.Fatalf("same session: unclean %v, crashed %v", unclean, crashed)
+	}
+
+	// Without a runtime directory Linux can still tell that the file predates boot.
+	t.Setenv("XDG_RUNTIME_DIR", "")
+	start := time.Unix(1_000_000_000, 0)
+	check := func(wantCrash bool) {
+		t.Helper()
+		testutil.Must(t, os.Chtimes(path, start, start))
+		if unclean, crashed := markRunning(path, trace); !unclean || crashed != wantCrash {
+			t.Errorf("previous boot: unclean %v, crashed %v, want true, %v", unclean, crashed, wantCrash)
+		}
+	}
+	check(runtime.GOOS != "linux")
+	testutil.Must(t, os.WriteFile(trace, nil, 0o600))
+	check(runtime.GOOS != "linux")
+	testutil.Must(t, os.WriteFile(trace, []byte("panic: old crash"), 0o600))
+	old := start.Add(-time.Hour)
+	testutil.Must(t, os.Chtimes(trace, old, old))
+	check(runtime.GOOS != "linux")
+	testutil.Must(t, os.WriteFile(trace, []byte("panic: new crash"), 0o600))
+	check(true)
+}
+
+func TestSessionEndReportsInterruptedTransfers(t *testing.T) {
+	d := testdb.Open(t)
+	_, err := d.W.Exec(`INSERT INTO transfers (id, seq, created_ms, state, operation, sources, origin_kind, request, stats_group)
+		VALUES ('t1', 1, 1, 'running', 'copy', '[]', 'page', '{}', 'g1')`)
+	testutil.Must(t, err)
+	c := &Core{unclean: true, transfers: transfers.New(transfers.Options{DB: d})}
+	testutil.Must(t, c.transfers.Recover(t.Context(), 0))
+	if crashed, n := c.Crashed(); crashed || n != 1 {
+		t.Errorf("session ended: crashed %v, interrupted %d", crashed, n)
+	}
 }
 
 func TestStartUnlockServeShutdown(t *testing.T) {
