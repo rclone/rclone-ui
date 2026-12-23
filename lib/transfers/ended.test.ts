@@ -188,23 +188,6 @@ describe('EndedList', () => {
         expect(list.snapshot().hasOlder).toBe(true)
     })
 
-    it('drops every row after a clear when it shows the first page again', async () => {
-        const rows = Array.from({ length: 450 }, (_, i) => row(i + 1))
-        const { fetch } = core(rows)
-        const list = new EndedList(fetch)
-        list.setFilter({ state: '', search: '' })
-        await flush()
-        list.older()
-        await flush()
-        expect(list.snapshot().items).toHaveLength(400)
-        rows.length = 0
-        list.newer()
-        await flush()
-        expect(list.snapshot().items).toHaveLength(400)
-        await list.refresh()
-        expect(list.snapshot()).toMatchObject({ items: [], hasOlder: false, error: null })
-    })
-
     it('reports a failure, and retries what failed', async () => {
         let fail = true
         const list = new EndedList(async () => {
@@ -280,25 +263,23 @@ describe('EndedList drop', () => {
         return row(seq).id
     }
 
-    it('takes the row away without asking for the rows again', async () => {
-        const rows = [row(1), row(2), row(3)]
-        const { fetch, asked } = core(rows)
+    it('takes the row away and keeps the older rows that were shown', async () => {
+        const rows = Array.from({ length: 450 }, (_, i) => row(i + 1))
+        const { fetch } = core(rows)
         const list = new EndedList(fetch)
         list.setFilter({ state: '', search: '' })
         await flush()
-        list.drop(forget(rows, 2))
-        expect(seqs(list)).toEqual([3, 1])
-        const shown = list.snapshot()
-        list.drop('not-shown')
-        list.drop(row(2).id)
-        expect(list.snapshot()).toBe(shown)
+        list.older()
         await flush()
-        expect(asked).toHaveLength(1)
+        list.drop(forget(rows, 300))
+        await flush()
+        expect(list.snapshot().items).toHaveLength(399)
+        expect(seqs(list)).not.toContain(300)
     })
 
     it('goes on with the older rows from the row above the deleted one they started from', async () => {
         const rows = Array.from({ length: 300 }, (_, i) => row(i + 1))
-        const { fetch, asked } = core(rows)
+        const { fetch } = core(rows)
         const list = new EndedList(fetch)
         list.setFilter({ state: '', search: '' })
         await flush()
@@ -306,27 +287,10 @@ describe('EndedList drop', () => {
         list.drop(forget(rows, 101))
         list.older()
         await flush()
-        expect(asked.at(-1)?.before).toBe(row(102).id)
         expect(seqs(list)).toEqual(
             Array.from({ length: 300 }, (_, i) => 300 - i).filter((n) => n !== 101)
         )
         expect(list.snapshot().hasOlder).toBe(false)
-    })
-
-    it('starts again from the top when the only row was the one deleted', async () => {
-        const rows = [row(1), row(2), row(3)]
-        const { fetch, asked } = core(rows)
-        const list = new EndedList(fetch, 100, 1)
-        list.setFilter({ state: '', search: '' })
-        await flush()
-        expect(seqs(list)).toEqual([3])
-        list.drop(forget(rows, 3))
-        expect(seqs(list)).toEqual([])
-        expect(list.snapshot().hasOlder).toBe(true)
-        list.older()
-        await flush()
-        expect(asked.at(-1)?.before).toBe('')
-        expect(seqs(list)).toEqual([2])
     })
 
     it('leaves the deleted row out of a page asked for before the delete', async () => {

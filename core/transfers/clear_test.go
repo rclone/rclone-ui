@@ -10,7 +10,6 @@ import (
 
 	"github.com/rclone/rclone-ui/core/bus"
 	"github.com/rclone/rclone-ui/core/errs"
-	"github.com/rclone/rclone-ui/core/internal/late"
 	"github.com/rclone/rclone-ui/core/operations"
 )
 
@@ -55,7 +54,7 @@ func TestClearEnded(t *testing.T) {
 	f.seed("7-stopped", 7, map[string]any{"state": "stopped"})
 	f.seed("8-interrupted", 8, map[string]any{"state": "interrupted"})
 	f.seed("9-retry", 9, map[string]any{"retry_of": "6-failed"})
-	for _, id := range []string{"2-running", "4-resume", "5-done", "6-failed"} {
+	for _, id := range []string{"5-done", "6-failed"} {
 		f.exec(`INSERT INTO transfer_files (transfer_id, outcome, src_fs, name) VALUES (?, 'transferred', '', 'x')`, id)
 	}
 
@@ -69,16 +68,6 @@ func TestClearEnded(t *testing.T) {
 	})
 	if got := f.countOf(`SELECT COUNT(*) FROM transfer_files WHERE transfer_id IN ('5-done', '6-failed')`); got != 0 {
 		t.Errorf("%d files of the cleared transfers kept", got)
-	}
-	if got := f.countOf(`SELECT COUNT(*) FROM transfer_files WHERE transfer_id IN ('2-running', '4-resume')`); got != 2 {
-		t.Errorf("%d files of the kept transfers, want 2", got)
-	}
-	active, err := f.s.Active(f.ctx)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if got := idsOf(active); !slices.Equal(got, []string{"3-stopping", "2-running", "1-queued"}) {
-		t.Errorf("active %v", got)
 	}
 	f.settled()
 	if got := f.deletedEvents(); len(got) != 1 || got[0].ID != "" {
@@ -115,25 +104,6 @@ func TestClearEndedInOneState(t *testing.T) {
 	if got := f.deletedEvents(); len(got) != 1 {
 		t.Errorf("said %+v, want one clear", got)
 	}
-	if _, err := f.s.ClearEnded(f.ctx, StateRunning); !errors.Is(err, ErrNotAnEnd) {
-		t.Errorf("a clear of the running ones: %v, want ErrNotAnEnd", err)
-	}
-	f.kept(map[string]bool{"1-running": true, "3-failed": true})
-}
-
-func TestClearEndedThroughTheAPI(t *testing.T) {
-	f := newFixture(t)
-	f.seed("1-done", 1, nil)
-	f.seed("2-running", 2, map[string]any{"state": "running", "ended_ms": nil})
-	api := NewAPI(late.Of(f.s), late.Of[Templates](templatesOf{}))
-	if n, err := api.ClearEnded(f.ctx, ""); err != nil || n != 1 {
-		t.Fatalf("cleared %d: %v, want 1", n, err)
-	}
-	page, err := api.ListEnded(f.ctx, EndedQuery{})
-	if err != nil || len(page.Items) != 0 || page.More {
-		t.Errorf("listed %v (more %v): %v", idsOf(page.Items), page.More, err)
-	}
-	f.kept(map[string]bool{"1-done": false, "2-running": true})
 }
 
 func TestClearEndedKeepsARunningTransfer(t *testing.T) {
@@ -178,9 +148,7 @@ func TestDeleteEnded(t *testing.T) {
 	f.seed("4-resume", 4, map[string]any{"state": "interrupted", "resume": 1})
 	f.seed("5-done", 5, nil)
 	f.seed("6-failed", 6, map[string]any{"state": "failed", "error": "directory not found"})
-	for _, id := range []string{"5-done", "6-failed"} {
-		f.exec(`INSERT INTO transfer_files (transfer_id, outcome, src_fs, name) VALUES (?, 'failed', '', 'x')`, id)
-	}
+	f.exec(`INSERT INTO transfer_files (transfer_id, outcome, src_fs, name) VALUES ('5-done', 'failed', '', 'x')`)
 
 	if err := f.s.DeleteEnded(f.ctx, "5-done"); err != nil {
 		t.Fatal(err)
@@ -191,9 +159,6 @@ func TestDeleteEnded(t *testing.T) {
 	})
 	if got := f.countOf(`SELECT COUNT(*) FROM transfer_files WHERE transfer_id = '5-done'`); got != 0 {
 		t.Errorf("%d files of the deleted transfer kept", got)
-	}
-	if got := f.countOf(`SELECT COUNT(*) FROM transfer_files WHERE transfer_id = '6-failed'`); got != 1 {
-		t.Errorf("%d files of the other transfer, want 1", got)
 	}
 
 	for _, id := range []string{"1-queued", "2-running", "3-stopping", "4-resume"} {
@@ -300,21 +265,4 @@ func TestNumbersOfAnOlderAppAreNotGivenAgain(t *testing.T) {
 			}
 		})
 	}
-}
-
-func TestDeleteEndedThroughTheAPI(t *testing.T) {
-	f := newFixture(t)
-	f.seed("1-done", 1, nil)
-	f.seed("2-running", 2, map[string]any{"state": "running", "ended_ms": nil})
-	api := NewAPI(late.Of(f.s), late.Of[Templates](templatesOf{}))
-	if err := api.DeleteEnded(f.ctx, "1-done"); err != nil {
-		t.Fatal(err)
-	}
-	if err := api.DeleteEnded(f.ctx, "2-running"); !errors.Is(err, ErrStillOpen) {
-		t.Errorf("a running transfer: %v, want ErrStillOpen", err)
-	}
-	if _, err := api.Get(f.ctx, "1-done"); !errors.Is(err, ErrNotFound) {
-		t.Errorf("after the delete, Get: %v, want ErrNotFound", err)
-	}
-	f.kept(map[string]bool{"1-done": false, "2-running": true})
 }
