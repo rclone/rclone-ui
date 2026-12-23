@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { transfers as api } from '../core/api'
 import { coreKey } from '../core/query'
 import type { Bus, Operations, Transfers } from '../core/types'
-import { coreError } from '../errors'
 import { onLive, onResync } from '../live'
 import type { OperationName } from '../operations'
 import { openWindow } from '../shell'
@@ -109,14 +108,8 @@ export async function clearHistory(scope: ClearScope): Promise<number> {
     return api.ClearEnded((scope === 'finished' ? 'completed' : '') as Transfers.State)
 }
 
-/** Deletes the record of one transfer that has ended. */
 export async function deleteTransfer(id: string): Promise<void> {
-    try {
-        await api.DeleteEnded(id)
-    } catch (error) {
-        // Another window deleted it first: it is gone all the same.
-        if (coreError(error)?.code !== 'not_found') throw error
-    }
+    await api.DeleteEnded(id)
 }
 
 const FILES_PAGE = 200

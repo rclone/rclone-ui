@@ -939,7 +939,7 @@ func (s *Service) ClearEnded(ctx context.Context, state State) (int, error) {
 
 // DeleteEnded deletes the record of one transfer that has ended, with its files. It refuses a
 // transfer that is queued or running, and an interrupted one that the next start resumes, with
-// ErrStillOpen, and one that isn't in the record with ErrNotFound. transfers.deleted then
+// ErrStillOpen. A transfer that isn't in the record counts as deleted. transfers.deleted then
 // reports it with the transfer's ID.
 func (s *Service) DeleteEnded(ctx context.Context, id string) error {
 	err := s.db.Write(ctx, func(tx *sql.Tx) error {
@@ -947,7 +947,7 @@ func (s *Service) DeleteEnded(ctx context.Context, id string) error {
 		err := tx.QueryRowContext(ctx, `SELECT ended_ms IS NOT NULL AND resume = 0 FROM transfers
 			WHERE id = ?`, id).Scan(&ended)
 		if errors.Is(err, sql.ErrNoRows) {
-			return ErrNotFound
+			return nil
 		}
 		if err != nil {
 			return err

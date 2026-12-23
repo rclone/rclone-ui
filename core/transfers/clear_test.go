@@ -205,20 +205,20 @@ func TestDeleteEnded(t *testing.T) {
 			t.Errorf("%s: %#v, want a precondition error", id, err)
 		}
 	}
-	for _, id := range []string{"5-done", "nope", ""} {
-		err := f.s.DeleteEnded(f.ctx, id)
-		if !errors.Is(err, ErrNotFound) {
-			t.Errorf("%q: %v, want ErrNotFound", id, err)
-		}
-		if e := errs.Of(err); e == nil || e.Code != errs.CodeNotFound {
-			t.Errorf("%q: %#v, want a not_found error", id, err)
+	for _, id := range []string{"5-done", "nope"} {
+		if err := f.s.DeleteEnded(f.ctx, id); err != nil {
+			t.Errorf("%s, not in the record: %v, want it counted as deleted", id, err)
 		}
 	}
 	f.kept(map[string]bool{"1-queued": true, "2-running": true, "3-stopping": true, "4-resume": true, "6-failed": true})
 
 	f.settled()
-	if got := f.deletedEvents(); len(got) != 1 || got[0].ID != "5-done" {
-		t.Fatalf("transfers.deleted said %+v, want one delete of 5-done", got)
+	var said []string
+	for _, d := range f.deletedEvents() {
+		said = append(said, d.ID)
+	}
+	if want := []string{"5-done", "5-done", "nope"}; !slices.Equal(said, want) {
+		t.Fatalf("transfers.deleted said %q, want %q", said, want)
 	}
 }
 
