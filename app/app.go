@@ -139,6 +139,7 @@ type ui struct {
 	quitMu        sync.Mutex
 	quitting      atomic.Bool
 	sessionEnding atomic.Bool
+	shutdownOnce  sync.Once
 
 	links links
 
@@ -164,7 +165,12 @@ func Run(args []string) int {
 		return 1
 	}
 	defer func() { _ = u.logs.Close() }()
-	if err := u.app.Run(); err != nil {
+	err = u.app.Run()
+	// On Linux, GTK quits the app when the desktop session ends. Wails then returns without
+	// calling OnShutdown. This call is a workaround until Wails fixes that:
+	// https://github.com/wailsapp/wails/issues/6774
+	u.onShutdown()
+	if err != nil {
 		u.log.Error("the app stopped", "error", err)
 		return 1
 	}

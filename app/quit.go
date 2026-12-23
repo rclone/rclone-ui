@@ -222,10 +222,12 @@ func (u *ui) resumeOnStop() bool {
 // inside WM_ENDSESSION on Windows. It must finish before the OS stops waiting for a slow app
 // (about 10 seconds).
 func (u *ui) onShutdown() {
-	u.quitting.Store(true)
-	u.agents.Close()
-	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
-	defer cancel()
-	u.stopCore(ctx, u.resumeOnStop())
-	u.log.Info("stopped")
+	u.shutdownOnce.Do(func() {
+		u.quitting.Store(true)
+		u.agents.Close()
+		ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
+		defer cancel()
+		u.stopCore(ctx, u.resumeOnStop())
+		u.log.Info("stopped")
+	})
 }
