@@ -90,6 +90,12 @@ type Core struct {
 	bus     *bus.Bus
 	logs    *logs.Log
 
+	// configPath is the open config file. configDB and cacheDir hold its data: the data folder's
+	// for rclone's default file, its folder in datadir.ConfigsDir for any other file.
+	configPath string
+	configDB   *db.DB
+	cacheDir   string
+
 	built bool
 
 	keychain      *keychain.Keychain
@@ -194,9 +200,37 @@ func (c *Core) boot(ctx context.Context) error {
 		return fmt.Errorf("database: %w", err)
 	}
 	c.Go("db.maintain", c.db.Maintain)
+	if err := c.openConfigData(ctx); err != nil {
+		return err
+	}
 
 	c.bus = bus.New()
 	return c.startServices(ctx)
+}
+
+func (c *Core) openConfigData(ctx context.Context) error {
+	def, err := rclone.DefaultConfigPath()
+	if err != nil {
+		return err
+	}
+	c.configPath = c.opts.ConfigPath
+	if c.configPath == "" {
+		c.configPath = def
+	}
+	dir := c.dataDir
+	c.configDB = c.db
+	if filepath.Clean(c.configPath) != filepath.Clean(def) {
+		dir = filepath.Join(c.dataDir, datadir.ConfigsDir, filepath.Base(c.configPath))
+		if err := os.MkdirAll(dir, 0o700); err != nil {
+			return fmt.Errorf("the config's data folder: %w", err)
+		}
+		if c.configDB, err = db.Open(ctx, filepath.Join(dir, datadir.AppDB)); err != nil {
+			return fmt.Errorf("the config's database: %w", err)
+		}
+		c.Go("config.db.maintain", c.configDB.Maintain)
+	}
+	c.cacheDir = filepath.Join(dir, datadir.CacheDir)
+	return nil
 }
 
 func (c *Core) crashLogPath() string {

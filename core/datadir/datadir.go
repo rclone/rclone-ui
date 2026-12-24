@@ -20,6 +20,9 @@ const (
 	LogsDir    = "logs"
 	RunDirName = "run"
 	CacheDir   = "cache"
+	// ConfigsDir holds a folder for each config file other than rclone's default, with that
+	// file's own AppDB and CacheDir.
+	ConfigsDir = "configs"
 )
 
 var ErrLocked = errors.New("the data directory is in use by another copy of Rclone UI")

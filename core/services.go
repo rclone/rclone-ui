@@ -3,7 +3,6 @@ package core
 import (
 	"context"
 	"fmt"
-	"path/filepath"
 	"runtime"
 	"strings"
 	"time"
@@ -14,7 +13,6 @@ import (
 	"github.com/rclone/rclone-ui/core/bus"
 	"github.com/rclone/rclone-ui/core/children"
 	"github.com/rclone/rclone-ui/core/config"
-	"github.com/rclone/rclone-ui/core/datadir"
 	"github.com/rclone/rclone-ui/core/favorites"
 	"github.com/rclone/rclone-ui/core/files"
 	"github.com/rclone/rclone-ui/core/httpx"
@@ -59,7 +57,7 @@ func (c *Core) openRclone(ctx context.Context) error {
 	c.keychain = keychain.New(c.dataDir)
 	c.settings = settings.New(c.db, c.bus)
 	c.prefs = prefs.New(c.db, c.bus)
-	c.configs = config.New(config.Options{DB: c.db, Bus: c.bus, Secrets: c.keychain, InUse: c.configUsers, Path: c.opts.ConfigPath, ManualUnlock: c.opts.ManualConfigUnlock})
+	c.configs = config.New(config.Options{DB: c.configDB, Bus: c.bus, Secrets: c.keychain, InUse: c.configUsers, Path: c.configPath, ManualUnlock: c.opts.ManualConfigUnlock})
 	path, password, err := c.configs.Prepare(ctx)
 	if err != nil {
 		return err
@@ -76,7 +74,7 @@ func (c *Core) openRclone(ctx context.Context) error {
 	store, err := rclone.Init(ctx, rclone.InitOptions{
 		ConfigPath:     path,
 		ConfigPassword: password,
-		CacheDir:       filepath.Join(c.dataDir, datadir.CacheDir),
+		CacheDir:       c.cacheDir,
 		LogLevel:       c.opts.LogLevel,
 		Proxy:          rclone.Proxy{URL: saved.Proxy.URL, IgnoredHosts: saved.Proxy.IgnoredHosts},
 		BwLimit:        limit,
@@ -97,20 +95,19 @@ func (c *Core) openRclone(ctx context.Context) error {
 
 func (c *Core) build() error {
 	c.telemetry = c.newTelemetry()
-	c.templates = templates.New(c.db, c.bus, c.exe)
-	c.favorites = favorites.New(c.db, c.bus)
+	c.templates = templates.New(c.configDB, c.bus, c.exe)
+	c.favorites = favorites.New(c.configDB, c.bus)
 	c.launcher = launcher.New(c.db)
 	c.links = linkresolve.New(httpx.New(linkresolve.Timeout), linkresolve.Service)
 	lister := browse.NewLister()
 	c.lister = lister
 	c.notifications = notifications.New(c.db, c.keychain, c.bus, httpx.New(notifyTimeout), c)
 
-	cacheDir := filepath.Join(c.dataDir, datadir.CacheDir)
 	sup, err := children.New(children.Options{
 		RunDir:      c.runDir,
 		SocketDir:   c.socketDir,
 		Exe:         c.exe,
-		CacheDir:    cacheDir,
+		CacheDir:    c.cacheDir,
 		Emit:        c.logs.Append,
 		LibraryPath: c.libraryPath,
 	})
@@ -119,8 +116,8 @@ func (c *Core) build() error {
 	}
 	c.children = sup
 	c.mounts = mounts.New(mounts.Options{
-		DB: c.db, Bus: c.bus, Notifier: c.notifications, Children: sup, Configs: c.configs,
-		RemoteNames: c.store.GetSectionList, CacheRoot: cacheDir, Executable: c.exe,
+		DB: c.configDB, Bus: c.bus, Notifier: c.notifications, Children: sup, Configs: c.configs,
+		RemoteNames: c.store.GetSectionList, CacheRoot: c.cacheDir, Executable: c.exe,
 		PointChanged: func(mountPoint string) { lister.InvalidatePaths(mountPoint) },
 	})
 	c.serves = serves.New(serves.Options{
@@ -131,24 +128,24 @@ func (c *Core) build() error {
 	c.tunnel = tunnel.New(tunnel.Options{DB: c.db, Bus: c.bus, Children: sup, Configs: c.configs})
 
 	c.transfers = transfers.New(transfers.Options{
-		DB: c.db, Bus: c.bus, Notifier: c.notifications, Run: c,
+		DB: c.configDB, Bus: c.bus, Notifier: c.notifications, Run: c,
 		Ended: func(t transfers.Transfer) {
 			lister.TransferEnded(t.Operation, t.Sources, t.Destination)
 			c.transferEnded(t)
 		},
 	})
 	c.watchers = watchers.New(watchers.Options{
-		DB: c.db, Bus: c.bus, Transfers: c.transfers, Notifier: c.notifications, Run: c,
+		DB: c.configDB, Bus: c.bus, Transfers: c.transfers, Notifier: c.notifications, Run: c,
 	})
 	c.schedules = schedules.New(schedules.Options{
-		DB: c.db, Bus: c.bus, Transfers: c.transfers, Templates: c.templates, Watchers: c.watchers,
+		DB: c.configDB, Bus: c.bus, Transfers: c.transfers, Templates: c.templates, Watchers: c.watchers,
 		Notifier: c.notifications, Run: c, Crashed: c.unclean, Locked: c.configs.Locked,
 	})
 	c.files = files.New(c.bus, lister, c.transfers)
 	c.media = media.NewSigner()
 
 	c.remotes = remotes.New(remotes.Options{
-		DB: c.db, Store: c.store, Bus: c.bus, Run: c, Config: c.configs, Invalidator: lister,
+		DB: c.configDB, Store: c.store, Bus: c.bus, Run: c, Config: c.configs, Invalidator: lister,
 		Followers: []remotes.Follower{c.favorites, c.templates, c.mounts, c.watchers, c.schedules},
 		Edited:    c.childRemotesChanged,
 	})
@@ -238,7 +235,7 @@ func (c *Core) configUsers() []i18n.Text {
 
 func (c *Core) startChildren(ctx context.Context) error {
 	log := logs.Logger(logs.CompChildren, logs.SubSupervisor)
-	points, err := mounts.AutomountPoints(ctx, c.db, runtime.GOOS)
+	points, err := mounts.AutomountPoints(ctx, c.configDB, runtime.GOOS)
 	if err != nil {
 		log.ErrorContext(ctx, "could not read the automounts; only the recorded mount points are checked", "error", err)
 	}

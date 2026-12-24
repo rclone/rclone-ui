@@ -35,6 +35,7 @@ func TestBuildStartsNothing(t *testing.T) {
 	t.Cleanup(func() { _ = l.Close() })
 
 	c := &Core{exe: executable(), dataDir: dataDir, runDir: runDir, socketDir: runDir, db: testdb.Open(t), bus: bus.New(), logs: l}
+	c.configDB = c.db
 	c.ctx, c.cancel = context.WithCancel(context.Background())
 	t.Cleanup(c.cancel)
 	c.keychain = keychain.New(dataDir)

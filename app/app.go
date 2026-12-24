@@ -193,10 +193,6 @@ func (u *ui) setup() error {
 		}
 		u.dataDir = defaultDir
 	}
-	if u.opts.vault {
-		sum := sha256.Sum256([]byte(u.opts.configPath))
-		u.dataDir += "-profile-" + hex.EncodeToString(sum[:8])
-	}
 	sharedDir := defaultDir
 	if _, portable := datadir.Portable(); portable {
 		sharedDir = ""

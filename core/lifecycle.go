@@ -46,6 +46,11 @@ func (c *Core) Shutdown(ctx context.Context, restart bool) {
 		if !syncx.Wait(context.Background(), &c.goes, goesWait) {
 			log.WarnContext(ctx, "some of the core's goroutines had not ended", "waited", goesWait)
 		}
+		if c.configDB != nil && c.configDB != c.db {
+			if err := c.configDB.Close(); err != nil {
+				log.Error("closing the config's database", "error", err)
+			}
+		}
 		if c.db != nil {
 			if err := c.db.Close(); err != nil {
 				log.Error("closing the database", "error", err)
