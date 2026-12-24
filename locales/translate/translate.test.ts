@@ -31,11 +31,15 @@ describe('files', () => {
         }
     })
 
-    it.each(['es', 'zh-CN'])('writes %s as the repository has it', (tag) => {
+    it.each(['ca', 'es', 'zh-CN'])('writes %s as the repository has it', (tag) => {
         const files = languageFiles(catalog, shipped(tag))
         expect(files[`locales/${tag}/app.po`]).toBe(file(`locales/${tag}/app.po`))
         expect(files[`locales/${tag}/core.po`]).toBe(file(`locales/${tag}/core.po`))
-        expect(files[`locales/${tag}/rclone.json`]).toBe(file(`locales/${tag}/rclone.json`))
+        if (tag === 'ca') {
+            expect(files[`locales/${tag}/rclone.json`]).toBeUndefined()
+        } else {
+            expect(files[`locales/${tag}/rclone.json`]).toBe(file(`locales/${tag}/rclone.json`))
+        }
     })
 
     it('reads back the zip that it makes', () => {
@@ -75,7 +79,7 @@ describe('files', () => {
         const names = JSON.parse(
             new TextDecoder().decode(files['locales/languages.json'])
         ) as object
-        expect(Object.keys(names)).toEqual(['en', 'es', 'fr', 'zh-CN'])
+        expect(Object.keys(names)).toEqual(['en', 'ca', 'es', 'fr', 'zh-CN'])
         expect(new TextDecoder().decode(files['TRANSLATION.md'])).toContain(
             '# Rclone UI in Français (fr)'
         )
