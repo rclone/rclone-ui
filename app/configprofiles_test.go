@@ -17,7 +17,7 @@ func TestConfigProfilesListOnlyAdjacentRegularConfigs(t *testing.T) {
 	if err := os.Mkdir(filepath.Join(dir, "folder.conf"), 0o700); err != nil {
 		t.Fatal(err)
 	}
-	u := &ui{opts: options{configPath: filepath.Join(dir, "vault.conf"), vault: true}}
+	u := &ui{opts: options{configPath: filepath.Join(dir, "vault.conf")}}
 	got, err := u.configFiles()
 	if err != nil {
 		t.Fatal(err)

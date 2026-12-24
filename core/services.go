@@ -57,7 +57,7 @@ func (c *Core) openRclone(ctx context.Context) error {
 	c.keychain = keychain.New(c.dataDir)
 	c.settings = settings.New(c.db, c.bus)
 	c.prefs = prefs.New(c.db, c.bus)
-	c.configs = config.New(config.Options{DB: c.configDB, Bus: c.bus, Secrets: c.keychain, InUse: c.configUsers, Path: c.configPath, ManualUnlock: c.opts.ManualConfigUnlock})
+	c.configs = config.New(config.Options{DB: c.configDB, Bus: c.bus, Secrets: c.keychain, InUse: c.configUsers, Path: c.configPath})
 	path, password, err := c.configs.Prepare(ctx)
 	if err != nil {
 		return err

@@ -45,22 +45,21 @@ type Service struct {
 
 	op sync.Mutex
 
-	mu           sync.Mutex
-	path         string
-	store        *rclone.Store
-	inUse        func() []i18n.Text
-	unlocked     []func()
-	password     string
-	manualUnlock bool
-	unsaved      string
+	mu       sync.Mutex
+	path     string
+	store    *rclone.Store
+	inUse    func() []i18n.Text
+	unlocked []func()
+	password string
+	unsaved  string
 }
 
 type Options struct {
-	DB           *db.DB
-	Path         string
-	ManualUnlock bool
-	Bus          *bus.Bus
-	Secrets      Secrets
+	DB *db.DB
+	// Path is the config file. "" means rclone's default file.
+	Path    string
+	Bus     *bus.Bus
+	Secrets Secrets
 	// InUse names the children (mounts, serves, the tunnel) that run on the file. While any run,
 	// its password can't be changed. It is called during a password change, so it must not call
 	// the service. nil means none.
@@ -68,7 +67,7 @@ type Options struct {
 }
 
 func New(o Options) *Service {
-	return &Service{db: o.DB, bus: o.Bus, secrets: o.Secrets, inUse: o.InUse, path: o.Path, manualUnlock: o.ManualUnlock}
+	return &Service{db: o.DB, bus: o.Bus, secrets: o.Secrets, inUse: o.InUse, path: o.Path}
 }
 
 // OnUnlocked adds fn to the functions called after Unlock opens the locked file.
@@ -91,9 +90,6 @@ func (s *Service) Prepare(ctx context.Context) (path, password string, err error
 	s.mu.Lock()
 	s.path = path
 	s.mu.Unlock()
-	if s.manualUnlock {
-		return path, "", nil
-	}
 	return path, s.knownPassword(ctx), nil
 }
 
@@ -279,7 +275,7 @@ func (s *Service) SetPasswordCommand(ctx context.Context, command string) (*Conf
 
 func (s *Service) rememberPassword(path, password string, keep bool, unsaved func(err error) i18n.Text) {
 	var why string
-	if keep && !s.manualUnlock {
+	if keep {
 		if err := s.secrets.Set(keychain.ConfigAccount(path), password); err != nil {
 			logs.Logger(logs.CompConfig, "").Error("saving the config's password to the keychain", "path", path, "error", err)
 			why = i18n.SaveText(unsaved(err))

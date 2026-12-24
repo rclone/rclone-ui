@@ -121,30 +121,6 @@ func TestTheDefaultFile(t *testing.T) {
 	}
 }
 
-func TestVaultRequiresManualUnlock(t *testing.T) {
-	ctx := context.Background()
-	path := writeConfig(t, "[vault]\ntype = memory\n", "fixture password")
-	account := keychain.ConfigAccount(path)
-	secrets := memSecrets{account: "fixture password"}
-	s := newService(t, defaultConf, secrets)
-	s.path = path
-	s.manualUnlock = true
-	start(t, s)
-	if !s.Locked() {
-		t.Fatal("vault unlocked using the saved password")
-	}
-	delete(secrets, account)
-	if _, err := s.Unlock(ctx, "fixture password", true); err != nil {
-		t.Fatal(err)
-	}
-	if _, saved := secrets[account]; saved {
-		t.Fatal("vault password was saved")
-	}
-	if !store.HasSection("vault") {
-		t.Fatal("vault config did not open")
-	}
-}
-
 func TestUnlockAndText(t *testing.T) {
 	ctx := context.Background()
 	path := writeConfig(t, "[aa]\ntype = memory\n", "s3cret")

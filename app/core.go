@@ -30,25 +30,18 @@ type coreHost struct {
 }
 
 func (u *ui) startCore() {
-	if u.opts.vault {
-		// The vault must ask for its password even if the shell has a saved unlock command.
-		for _, key := range []string{"RCLONE_CONFIG_PASS", "RCLONE_PASSWORD_COMMAND", "_RCLONE_CONFIG_KEY_FILE"} {
-			_ = os.Unsetenv(key)
-		}
-	}
 	u.setCoreStatus(CoreStatus{State: CoreStarting})
 	var hostEnv []string
 	if platform.AppDir() != "" {
 		hostEnv = platform.HostEnv()
 	}
 	c, err := core.Start(core.Options{
-		DataDir:            u.dataDir,
-		ConfigPath:         u.opts.configPath,
-		ManualConfigUnlock: u.opts.vault,
-		RunDir:             os.Getenv("APP_RUN_DIR"),
-		Log:                u.logs,
-		HostEnv:            hostEnv,
-		APIs:               u.apis,
+		DataDir:    u.opts.dataDir,
+		ConfigPath: u.opts.configPath,
+		RunDir:     os.Getenv("APP_RUN_DIR"),
+		Log:        u.logs,
+		HostEnv:    hostEnv,
+		APIs:       u.apis,
 	})
 	if err != nil {
 		u.coreFailed(err)
@@ -195,7 +188,7 @@ func (u *ui) coreEvent(ev bus.Event) {
 }
 
 func (u *ui) relaunch(open string) {
-	if u.startProfile(open, u.opts.configPath, u.opts.vault) == nil {
+	if u.startProfile(open, u.opts.configPath) == nil {
 		u.quit(true)
 	}
 }
@@ -245,22 +238,19 @@ func (u *ui) switchConfig(ctx context.Context, name string) error {
 	if target == current {
 		return nil
 	}
-	if err := u.startProfile("/remotes", target, name != "rclone.conf"); err != nil {
+	if err := u.startProfile("/remotes", target); err != nil {
 		return err
 	}
 	go u.quit(true)
 	return nil
 }
-func (u *ui) startProfile(open, configPath string, vault bool) error {
+func (u *ui) startProfile(open, configPath string) error {
 	args := []string{"ui", "--hidden", "--after", strconv.Itoa(os.Getpid())}
 	if u.opts.dataDir != "" {
 		args = append(args, "--data-dir", u.opts.dataDir)
 	}
 	if configPath != "" {
 		args = append(args, "--config-file", configPath)
-	}
-	if vault {
-		args = append(args, "--vault-config")
 	}
 	if open != "" {
 		args = append(args, "--open", open)

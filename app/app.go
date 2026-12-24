@@ -84,7 +84,6 @@ func uniqueID(dataDir, sharedDir string) string {
 type options struct {
 	dataDir    string
 	configPath string
-	vault      bool
 	hidden     bool
 	link       string
 	open       string
@@ -97,7 +96,6 @@ func parseOptions(args []string) (options, error) {
 	fs.SetOutput(io.Discard)
 	fs.StringVar(&o.dataDir, "data-dir", "", "the data directory (default: the core's)")
 	fs.StringVar(&o.configPath, "config-file", "", "the config file for this instance")
-	fs.BoolVar(&o.vault, "vault-config", false, "use a separate vault profile")
 	fs.BoolVar(&o.hidden, "hidden", false, "start without the startup window")
 	fs.StringVar(&o.open, "open", "", "open a window at this route")
 	fs.IntVar(&o.after, "after", 0, "wait for this process to exit first")
