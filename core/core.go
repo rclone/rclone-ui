@@ -77,6 +77,10 @@ type Core struct {
 	ctx    context.Context
 	cancel context.CancelFunc
 
+	// keepMu makes the transfers take the number of ended transfers that History keeps from the
+	// settings one change at a time (keepEnded).
+	keepMu sync.Mutex
+
 	mu       sync.Mutex
 	stopping bool
 	goes     sync.WaitGroup

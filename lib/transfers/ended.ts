@@ -30,6 +30,27 @@ export interface EndedSnapshot {
     askedAt: number
 }
 
+/** transfers.changed reports this state, with no transfer, when the ended transfers were deleted. */
+export const CLEARED = 'cleared'
+/** transfers.changed reports this state, with the transfer, when one ended transfer was deleted. */
+export const DELETED = 'deleted'
+
+/** Whether a transfers.changed state says that a record was deleted, not that a transfer changed. */
+export function isDeletion(state: string): boolean {
+    return state === CLEARED || state === DELETED
+}
+
+/**
+ * What a transfers.changed event asks of the ended list: nothing for a transfer that is still open
+ * or was dropped, the newer rows for one that ended, the transfer's row gone for one that was
+ * deleted, and all the rows again after a clear, which only a new first page drops.
+ */
+export function endedChange(state: string): 'none' | 'newer' | 'drop' | 'all' {
+    if (state === CLEARED) return 'all'
+    if (state === DELETED) return 'drop'
+    return state === 'queued' || state === 'running' || state === 'dropped' ? 'none' : 'newer'
+}
+
 export const newestFirst = (a: Transfer, b: Transfer) =>
     b.createdAt - a.createdAt || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0)
 
@@ -89,6 +110,10 @@ export class EndedList {
     private queue: Direction[] = []
     private generation = 0
     private cursor = ''
+    /** The transfers deleted since the first page was asked: a page asked before leaves them out. */
+    private readonly gone = new Set<string>()
+    /** The first page that afterClear asked for, while it is on its way. */
+    private clearing: Promise<void> | null = null
 
     constructor(
         private readonly fetch: EndedFetch,
@@ -114,6 +139,8 @@ export class EndedList {
         this.generation += 1
         this.inFlight = null
         this.queue = []
+        this.gone.clear()
+        this.clearing = null
         this.set({ ...INITIAL, askedAt: this.state.askedAt })
         this.request('first')
     }
@@ -122,7 +149,44 @@ export class EndedList {
         this.generation += 1
         this.inFlight = null
         this.queue = []
+        this.gone.clear()
+        this.clearing = null
         return this.request('first')
+    }
+
+    /**
+     * Shows the first page again after the ended transfers were cleared. The window that clears
+     * asks for it, and so does transfers.changed, in either order: both are asked once the
+     * delete is written, so the second waits for the page the first asked for instead of asking
+     * again. A plain refresh may have been asked before the delete, so it is never joined.
+     */
+    afterClear = () => {
+        if (this.clearing) return this.clearing
+        const done = this.refresh().finally(() => {
+            if (this.clearing === done) this.clearing = null
+        })
+        this.clearing = done
+        return done
+    }
+
+    /**
+     * Takes away the row of a transfer whose record was deleted, without asking for the rows
+     * again. The older rows go on from the row above it when it was the one they started from:
+     * the core no longer knows where it was.
+     */
+    drop = (id: string) => {
+        this.gone.add(id)
+        const { items } = this.state
+        const at = items.findIndex((item) => item.id === id)
+        if (id === this.cursor) {
+            this.cursor = at === -1 ? (items.at(-1)?.id ?? '') : (items[at - 1]?.id ?? '')
+            if (this.inFlight === 'older') {
+                this.generation += 1
+                this.inFlight = null
+                this.request('older')
+            }
+        }
+        if (at !== -1) this.set({ items: items.filter((item) => item.id !== id) })
     }
 
     older = () => {
@@ -182,8 +246,9 @@ export class EndedList {
         }
     }
 
-    private take(direction: Direction, fresh: Transfer[], more: boolean, askedAt: number) {
+    private take(direction: Direction, page: Transfer[], more: boolean, askedAt: number) {
         const held = this.state
+        const fresh = this.gone.size > 0 ? page.filter((item) => !this.gone.has(item.id)) : page
         const answered = { error: null, olderFailed: false, settled: true, askedAt }
         if (direction === 'first') {
             const items = fresh.slice(0, this.cap)

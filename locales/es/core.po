@@ -1557,6 +1557,10 @@ msgstr "Historial (%d en curso · %d%%)"
 msgid "History (%d running)"
 msgstr "Historial (%d en curso)"
 
+#: core/settings/service.go
+msgid "History keeps from %d to %d transfers."
+msgstr "El historial conserva de %d a %d transferencias."
+
 #: core/operations/builders.go
 msgid "Include rules are not supported with multiple sources"
 msgstr "Las reglas de inclusión no se admiten con varios orígenes"
@@ -1873,6 +1877,10 @@ msgstr "Solo se pueden combinar las carpetas de un Bisync."
 #: core/transfers/api.go
 msgid "Only a copy or a move has landings."
 msgstr "Solo la copia y el movimiento muestran dónde quedará cada elemento."
+
+#: core/transfers/service.go
+msgid "Only a transfer that has ended can be deleted"
+msgstr "Solo se puede eliminar una transferencia que haya terminado"
 
 #: core/transfers/api.go
 msgid "Only an operation page's form has a command."

@@ -1524,6 +1524,10 @@ msgstr "历史记录（%d 个进行中 · %d%%）"
 msgid "History (%d running)"
 msgstr "历史记录（%d 个进行中）"
 
+#: core/settings/service.go
+msgid "History keeps from %d to %d transfers."
+msgstr "历史记录可保留 %d 到 %d 个传输。"
+
 #: core/operations/builders.go
 msgid "Include rules are not supported with multiple sources"
 msgstr "有多个源时不支持包含规则"
@@ -1840,6 +1844,10 @@ msgstr "只有双向同步的文件夹才能合并。"
 #: core/transfers/api.go
 msgid "Only a copy or a move has landings."
 msgstr "只有复制和移动会显示内容将放在哪里。"
+
+#: core/transfers/service.go
+msgid "Only a transfer that has ended can be deleted"
+msgstr "只能删除已结束的传输"
 
 #: core/transfers/api.go
 msgid "Only an operation page's form has a command."

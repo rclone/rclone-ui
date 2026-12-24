@@ -18,6 +18,7 @@ import {
     ArrowsRotate as ArrowsRotateIcon,
     Plus as PlusIcon,
     Search as SearchIcon,
+    Trash as TrashIcon,
 } from '@zappicon/react'
 import {
     type ReactNode,
@@ -45,6 +46,7 @@ import { SectionTitle } from '../../components/look/SectionTitle'
 import { StatusDot } from '../../components/look/Status'
 import { WindowHeader } from '../../components/look/WindowHeader'
 import { WINDOWS } from '../../routes'
+import { askWhatToClear, clearAndTell } from './clear'
 import { byDay, operationLabel } from './describe'
 import { type Handoff, nextHandoff } from './handoff'
 import { EndedRow, RunningCard, toRow } from './rows'
@@ -135,6 +137,8 @@ export default function HistoryList({
     const nothing = runningRows.length === 0 && endedRows.length === 0
     const error = activeQuery.error ?? ended.error
     const count = active.length
+    const nothingEnded =
+        !filtered && ended.settled && !ended.error && ended.items.length === 0 && !ended.hasOlder
 
     const header = (
         <WindowHeader
@@ -150,17 +154,22 @@ export default function HistoryList({
                 </span>
             }
             actions={
-                <Tooltip content={t`Refresh`} color="foreground">
-                    <Button
-                        isIconOnly={true}
-                        variant="flat"
-                        aria-label={t`Refresh`}
-                        onPress={refresh}
-                        data-focus-visible="false"
-                    >
-                        <ArrowsRotateIcon className={cn('size-4', refreshing && 'animate-spin')} />
-                    </Button>
-                </Tooltip>
+                <>
+                    <ClearHistory isDisabled={nothingEnded} onCleared={list.afterClear} />
+                    <Tooltip content={t`Refresh`} color="foreground">
+                        <Button
+                            isIconOnly={true}
+                            variant="flat"
+                            aria-label={t`Refresh`}
+                            onPress={refresh}
+                            data-focus-visible="false"
+                        >
+                            <ArrowsRotateIcon
+                                className={cn('size-4', refreshing && 'animate-spin')}
+                            />
+                        </Button>
+                    </Tooltip>
+                </>
             }
         />
     )
@@ -225,6 +234,9 @@ export default function HistoryList({
         <div className="flex flex-col flex-1 min-h-0">
             <div className="flex flex-col gap-4 px-6 pt-5 pb-4 shrink-0">
                 {header}
+                {/* The search bar gives way first as the window narrows, so the tabs stay beside it
+                    at the narrowest window, even with a running count or a longer language. The
+                    tabs only wrap below that, where the search would be too small to use. */}
                 <div className="flex flex-wrap items-center gap-3">
                     <Input
                         aria-label={t`Search transfers`}
@@ -234,7 +246,8 @@ export default function HistoryList({
                         isClearable={true}
                         onClear={() => setSearch('')}
                         startContent={<SearchIcon className="size-4 shrink-0 text-default-400" />}
-                        className="flex-1 min-w-56 max-w-sm"
+                        className="flex-1 min-w-32 max-w-sm"
+                        classNames={{ input: 'text-ellipsis' }}
                         autoCapitalize="off"
                         autoComplete="off"
                         autoCorrect="off"
@@ -345,6 +358,15 @@ export default function HistoryList({
                                 refresh()
                             }}
                         />
+                    ) : !filtered && !asked ? (
+                        <EmptyState
+                            icon={LOOK.icon}
+                            tone={LOOK.tone}
+                            title={tab.empty}
+                            description={t`Every operation you start shows up here. Your history stays after a restart.`}
+                            className="flex-1 min-h-0"
+                            actions={<StartTransfer />}
+                        />
                     ) : (
                         <EmptyState
                             icon={SearchIcon}
@@ -411,6 +433,50 @@ function StartTransfer() {
                 })}
             </DropdownMenu>
         </Dropdown>
+    )
+}
+
+/**
+ * Deletes the record of every transfer that has ended, or of the finished ones only, as the user
+ * chooses. The running and queued transfers stay. onCleared shows the list again, and the button waits for it.
+ */
+function ClearHistory({
+    isDisabled,
+    onCleared,
+}: {
+    isDisabled: boolean
+    onCleared: () => Promise<void>
+}) {
+    const busy = useRef(false)
+    const [clearing, setClearing] = useState(false)
+    const clear = async () => {
+        // A second press before the first is answered would ask, and clear, twice.
+        if (busy.current) return
+        busy.current = true
+        try {
+            const scope = await askWhatToClear()
+            if (!scope) return
+            setClearing(true)
+            await clearAndTell(scope, onCleared)
+        } finally {
+            busy.current = false
+            setClearing(false)
+        }
+    }
+    return (
+        <Button
+            variant="flat"
+            color="danger"
+            startContent={clearing ? undefined : <TrashIcon className="size-4" />}
+            isDisabled={isDisabled}
+            isLoading={clearing}
+            onPress={clear}
+            data-focus-visible="false"
+        >
+            <Trans comment="Button: asks which of the ended transfers' records to delete.">
+                Clear history
+            </Trans>
+        </Button>
     )
 }
 

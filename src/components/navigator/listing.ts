@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro'
 import type { Browse } from '../../../lib/core/types'
 import { compareText } from '../../../lib/format'
 import { onLive } from '../../../lib/live'
+import { isDeletion } from '../../../lib/transfers/ended'
 import { isShown } from './hiddenFiles'
 import {
     isListingUnder,
@@ -122,7 +123,7 @@ export function transferEnded(operation: string, sources: readonly string[], des
 }
 
 onLive('transfers.changed', (event) => {
-    if (event.state === 'running' || event.state === 'queued') return
+    if (event.state === 'running' || event.state === 'queued' || isDeletion(event.state)) return
     transferEnded(event.operation, event.sources ?? [], event.destination ?? '')
 })
 

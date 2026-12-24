@@ -219,6 +219,28 @@ func TestStartUnlockServeShutdown(t *testing.T) {
 	})
 	hasSent("transfer_ended", 1)
 
+	// History keeps what the settings say, and of changes saved at once, the last one saved.
+	if n := c.transfers.KeepEnded(); n != settings.DefaultKeepEnded {
+		t.Errorf("the transfers keep %d at the start, want %d", n, settings.DefaultKeepEnded)
+	}
+	var saving sync.WaitGroup
+	for _, n := range []int{1000, 5000, 100, 2000, 500, 100} {
+		saving.Go(func() {
+			if _, err := apis.Settings.Update(ctx, settings.Patch{KeepEnded: &n}); err != nil {
+				t.Error(err)
+			}
+		})
+	}
+	saving.Wait()
+	saved, err := apis.Settings.Get(ctx)
+	testutil.Must(t, err)
+	if n := c.transfers.KeepEnded(); n != saved.Transfers.KeepEnded {
+		t.Errorf("the transfers keep %d, and the settings say %d", n, saved.Transfers.KeepEnded)
+	}
+	if d, err := apis.Transfers.Get(ctx, started.ID); err != nil || d.Transfer.EndedAt == nil {
+		t.Errorf("the copy after the limit changed: %v", err)
+	}
+
 	var rows []string
 	testutil.Must(t, c.db.Read(ctx, func(tx *sql.Tx) error {
 		r, err := tx.QueryContext(ctx, `SELECT remote FROM remote_fsinfo`)

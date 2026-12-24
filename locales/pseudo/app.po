@@ -11,6 +11,12 @@ msgstr ""
 msgid "‘{name}’ cannot be a remote name. A name may contain letters, digits, spaces and _ - . + @, and cannot start with - or a space."
 msgstr ""
 
+#: src/pages/History/clear.ts
+msgid "“{all}” deletes the record of every transfer that has ended, including any that the current tab or search hides. “{finished}” keeps the ones that failed or were stopped.\n"
+"\n"
+"This can't be undone. Your files and the running transfers stay as they are."
+msgstr ""
+
 #: src/components/navigator/selection.ts
 msgid "“{name}” is selected, so its contents are included already. Unselect it to choose items inside it."
 msgstr ""
@@ -134,6 +140,14 @@ msgstr ""
 #. How many files a transfer compared, when it moved nothing: "30 checked".
 #: src/pages/History/describe.ts
 msgid "{checks, plural, one {# checked} other {# checked}}"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "{cleared, plural, one {Cleared # finished transfer from History} other {Cleared # finished transfers from History}}"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "{cleared, plural, one {Cleared # transfer from History} other {Cleared # transfers from History}}"
 msgstr ""
 
 #. A column header for a screen reader. {column} is its name, such as Size.
@@ -1509,12 +1523,14 @@ msgstr ""
 #: src/pages/Bisync.tsx
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
+#: src/pages/History/clear.ts
 #: src/pages/History/TransferRetry.tsx
 #: src/pages/Notifications/NotificationTargetDrawer.tsx
 #: src/pages/Notifications/SmtpDrawer.tsx
 #: src/pages/Remotes/Config/ConfigPanel.tsx
 #: src/pages/Remotes/RemoteCreateDrawer.tsx
 #: src/pages/Schedules/index.tsx
+#: src/pages/Settings/historyKeep.ts
 #: src/pages/Settings/ProxyRows.tsx
 #: src/pages/Templates/index.tsx
 #: src/pages/Templates/TemplateDrawer.tsx
@@ -1695,6 +1711,25 @@ msgstr ""
 msgid "Cleanup"
 msgstr ""
 
+#. Button: clears all of History.
+#: src/pages/History/clear.ts
+msgid "Clear all"
+msgstr ""
+
+#. Button: clears the finished transfers from History, and keeps the failed ones.
+#: src/pages/History/clear.ts
+msgid "Clear finished only"
+msgstr ""
+
+#. Button: asks which of the ended transfers' records to delete.
+#: src/pages/History/HistoryList.tsx
+msgid "Clear history"
+msgstr ""
+
+#: src/pages/Settings/LauncherGroup.tsx
+msgid "Clear launcher history"
+msgstr ""
+
 #: src/pages/Wizard/flow.ts
 msgid "Clear out {somewhere}."
 msgstr ""
@@ -1703,6 +1738,10 @@ msgstr ""
 #: src/pages/History/HistoryList.tsx
 #: src/pages/Remotes/index.tsx
 msgid "Clear search"
+msgstr ""
+
+#: src/pages/Settings/LauncherGroup.tsx
+msgid "Clear the launcher history? The launcher forgets what you picked and what you typed to find it."
 msgstr ""
 
 #: src/components/PathFinder.tsx
@@ -2102,7 +2141,7 @@ msgid "Couldn't check the remotes"
 msgstr ""
 
 #: src/pages/Settings/LauncherGroup.tsx
-msgid "Couldn't delete the launcher history: {reason}"
+msgid "Couldn't clear the launcher history: {reason}"
 msgstr ""
 
 #: src/pages/Templates/TemplateDrawer.tsx
@@ -2277,6 +2316,7 @@ msgstr ""
 #: src/pages/Automounts/AutomountRow.tsx
 #: src/pages/Automounts/index.tsx
 #: src/pages/Delete.tsx
+#: src/pages/History/clear.ts
 #: src/pages/Notifications/TargetRow.tsx
 #: src/pages/Remotes/RemoteCard.tsx
 #: src/pages/Schedules/ScheduleRow.tsx
@@ -2322,6 +2362,15 @@ msgstr ""
 msgid "Delete {remote}? The connection settings are removed. The files stored on it stay where they are."
 msgstr ""
 
+#: src/pages/History/rows.tsx
+#: src/pages/History/TransferDetails.tsx
+msgid "Delete #{seq} from History"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "Delete #{seq} from History? Its record is deleted, and this can't be undone. Your files stay as they are."
+msgstr ""
+
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
 msgid "Delete after transfer"
@@ -2351,8 +2400,10 @@ msgstr ""
 msgid "Delete folder"
 msgstr ""
 
-#: src/pages/Settings/LauncherGroup.tsx
-msgid "Delete history"
+#: src/pages/History/clear.ts
+#: src/pages/History/rows.tsx
+#: src/pages/History/TransferDetails.tsx
+msgid "Delete from History"
 msgstr ""
 
 #: src/pages/Wizard/flow.ts
@@ -2395,10 +2446,6 @@ msgstr ""
 msgid "Delete the files in {what}"
 msgstr ""
 
-#: src/pages/Settings/LauncherGroup.tsx
-msgid "Delete the launcher history? The launcher forgets what you picked and what you typed to find it."
-msgstr ""
-
 #: src/pages/Watchers/status.ts
 msgid "Delete the same files in {other}? This can't be undone."
 msgstr ""
@@ -2439,6 +2486,10 @@ msgstr ""
 #: src/pages/Schedules/index.tsx
 #: src/pages/Watchers/index.tsx
 msgid "Deleted {name}"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "Deleted #{seq} from History"
 msgstr ""
 
 #: src/pages/Automounts/index.tsx
@@ -3796,12 +3847,29 @@ msgstr ""
 msgid "Hide value"
 msgstr ""
 
+#: src/pages/Settings/sections.tsx
 #: src/routes.ts
 msgid "History"
 msgstr ""
 
 #: src/pages/Guides/guides.ts
 msgid "History and retries"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "History had no finished transfers to clear"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "History had nothing to clear"
+msgstr ""
+
+#: src/pages/Settings/HistoryGroup.tsx
+msgid "History keeps the transfers that ended last, up to this number, and deletes the oldest as new ones end. Running transfers always stay."
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "History not cleared"
 msgstr ""
 
 #: src/pages/Settings/LauncherGroup.tsx
@@ -3859,6 +3927,10 @@ msgstr ""
 
 #: src/pages/Guides/guides.ts
 msgid "How it works"
+msgstr ""
+
+#: src/pages/Settings/sections.tsx
+msgid "How many of your past transfers History keeps."
 msgstr ""
 
 #: src/pages/Wizard/flow.ts
@@ -4095,12 +4167,21 @@ msgstr ""
 msgid "Keep"
 msgstr ""
 
+#. Button: keeps this many transfers.
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep {shown}"
+msgstr ""
+
 #: src/pages/Wizard/flow.ts
 msgid "Keep {somewhere} and {somewhere} the same."
 msgstr ""
 
 #: src/pages/Wizard/flow.ts
 msgid "Keep {source} and {destination} in sync."
+msgstr ""
+
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep fewer transfers"
 msgstr ""
 
 #: src/components/MetadataMapper.tsx
@@ -4122,6 +4203,7 @@ msgid "keep in sync"
 msgstr ""
 
 #. Button: keeps the remote instead of deleting it.
+#: src/pages/History/clear.ts
 #: src/pages/Remotes/index.tsx
 #: src/pages/Schedules/index.tsx
 #: src/pages/Watchers/index.tsx
@@ -4134,6 +4216,10 @@ msgstr ""
 
 #: src/pages/Guides/guides.ts
 msgid "Keep it working"
+msgstr ""
+
+#: src/pages/Settings/historyKeep.ts
+msgid "Keep only the latest {shown} transfers? The older ones that have ended are deleted from History now, and this can't be undone. Your files stay as they are."
 msgstr ""
 
 #: src/pages/Commander/introScenes.tsx
@@ -7668,6 +7754,7 @@ msgid "Settings kept as the template ‘{name}’."
 msgstr ""
 
 #: lib/settings.ts
+#: src/pages/Settings/HistoryGroup.tsx
 msgid "Settings not saved"
 msgstr ""
 
@@ -8464,7 +8551,7 @@ msgid "The launcher"
 msgstr ""
 
 #: src/pages/Settings/LauncherGroup.tsx
-msgid "The launcher history was deleted."
+msgid "The launcher history was cleared."
 msgstr ""
 
 #: src/pages/Guides/guides.ts
@@ -9023,6 +9110,10 @@ msgstr ""
 msgid "transfer"
 msgstr ""
 
+#: src/pages/History/clear.ts
+msgid "Transfer not deleted"
+msgstr ""
+
 #: src/pages/Commander/TransfersBar.tsx
 msgid "Transfer progress"
 msgstr ""
@@ -9051,6 +9142,10 @@ msgstr ""
 
 #: src/pages/Guides/guides.ts
 msgid "transfers"
+msgstr ""
+
+#: src/pages/Settings/HistoryGroup.tsx
+msgid "Transfers to keep"
 msgstr ""
 
 #: src/pages/Guides/guides.ts
@@ -9424,6 +9519,10 @@ msgstr ""
 
 #: src/components/operation/summary.ts
 msgid "What changes on either side is copied to the other."
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "What do you want to clear?"
 msgstr ""
 
 #: src/pages/Wizard/flow.ts

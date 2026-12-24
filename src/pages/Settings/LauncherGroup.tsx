@@ -213,12 +213,12 @@ export default function LauncherGroup() {
                     isDisabled={forgetHistory.isPending}
                     onPress={async () => {
                         const yes = await ask(
-                            t`Delete the launcher history? The launcher forgets what you picked and what you typed to find it.`,
+                            t`Clear the launcher history? The launcher forgets what you picked and what you typed to find it.`,
                             {
-                                title: t`Delete history`,
+                                title: t`Clear launcher history`,
                                 kind: 'warning',
                                 destructive: true,
-                                okLabel: t`Delete history`,
+                                okLabel: t`Clear launcher history`,
                             }
                         )
                         if (!yes) {
@@ -226,15 +226,15 @@ export default function LauncherGroup() {
                         }
                         try {
                             await forgetHistory.mutateAsync()
-                            setFeedback(t`The launcher history was deleted.`)
+                            setFeedback(t`The launcher history was cleared.`)
                         } catch (error) {
                             const reason = formatErrorMessage(error)
-                            setFeedback(t`Couldn't delete the launcher history: ${reason}`)
+                            setFeedback(t`Couldn't clear the launcher history: ${reason}`)
                         }
                     }}
                     data-focus-visible="false"
                 >
-                    <Trans>Delete history</Trans>
+                    <Trans>Clear launcher history</Trans>
                 </Button>
             </SettingRow>
         </SettingsGroup>

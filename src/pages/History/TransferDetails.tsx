@@ -8,9 +8,10 @@ import {
     Search as SearchIcon,
     SlidersSimple as SlidersSimpleIcon,
     Stop as StopIcon,
+    Trash as TrashIcon,
 } from '@zappicon/react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { type ReactNode, useId, useMemo, useState } from 'react'
+import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { Bus, Transfers } from '../../../lib/core/types'
 import { coreError, formatErrorMessage } from '../../../lib/errors'
 import { formatBytes, formatDate, formatNumber } from '../../../lib/format'
@@ -36,6 +37,7 @@ import type { Tone } from '../../components/look/tones'
 import { RouteLink, RoutePanel, RouteRow } from '../../components/PathFinder'
 import { toastSuccess } from '../../components/toast'
 import { WINDOWS, type WindowLook } from '../../routes'
+import { confirmDeleteTransfer, deleteAndTell } from './clear'
 import { bytesOf, formatWhen, operationLabel, originOf, standingOf, timingOf } from './describe'
 import { ArrowRotateLeftIcon, lookOfOperation, ORIGINS, STANDING_KIND } from './rows'
 
@@ -70,11 +72,11 @@ export default function TransferDetails({
     onRetry: () => void
 }) {
     const { transfer: detail, query } = useTransfer(id)
+    // The query still holds a transfer that was read before its record was deleted.
+    if (coreError(query.error)?.code === 'not_found') return <TransferNotFound onBack={onBack} />
     if (!detail) {
         if (query.isError) {
-            return coreError(query.error)?.code === 'not_found' ? (
-                <TransferNotFound onBack={onBack} />
-            ) : (
+            return (
                 <>
                     <BackBar label={WINDOWS.history.title} onBack={onBack} />
                     <EmptyState
@@ -579,6 +581,31 @@ function Details({
         }
     }
 
+    const seq = transfer.seq
+    const busy = useRef(false)
+    const shown = useRef(true)
+    useEffect(() => {
+        shown.current = true
+        return () => {
+            shown.current = false
+        }
+    }, [])
+    const [deleting, setDeleting] = useState(false)
+    const remove = async () => {
+        // A second press before the first is answered would ask, and delete, twice.
+        if (busy.current) return
+        busy.current = true
+        try {
+            if (!(await confirmDeleteTransfer(seq))) return
+            setDeleting(true)
+            // Back to the list, unless another transfer was opened meanwhile.
+            if ((await deleteAndTell(transfer.id, seq)) && shown.current) onBack()
+        } finally {
+            busy.current = false
+            setDeleting(false)
+        }
+    }
+
     const files = useMemo(() => {
         const newest = numbers?.transferred ?? []
         return {
@@ -662,6 +689,20 @@ function Details({
                         onPress={() => openOperation(preset)}
                     >
                         <Trans>Reuse settings</Trans>
+                    </Button>
+                </Tooltip>
+            )}
+            {!open && (
+                <Tooltip content={t`Delete from History`} placement="bottom" color="foreground">
+                    <Button
+                        isIconOnly={true}
+                        variant="flat"
+                        color="danger"
+                        aria-label={t`Delete #${seq} from History`}
+                        isLoading={deleting}
+                        onPress={remove}
+                    >
+                        <TrashIcon className="size-4" />
                     </Button>
                 </Tooltip>
             )}

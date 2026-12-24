@@ -9,6 +9,8 @@ import (
 	"log/slog"
 	"net/url"
 	"os"
+	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -38,6 +40,7 @@ const (
 	// rclone's signal handling off (core.Start), so that shutdown never runs here, and each tick
 	// puts the cap back (capCompleted).
 	maxCompleted = 2000
+	// keepEnded is how many ended transfers the record keeps when Options.KeepEnded is not set.
 	keepEnded    = 500
 	shutdownWait = 5 * time.Second
 )
@@ -52,6 +55,7 @@ var (
 	ErrNotRunning   = errs.New("This transfer is not running")
 	ErrNotEnded     = errs.New("Only the failed items of a transfer that has ended can be retried")
 	ErrNoRetry      = errs.New("Nothing to retry")
+	ErrStillOpen    = errs.Precondition("Only a transfer that has ended can be deleted")
 )
 
 type Options struct {
@@ -62,6 +66,9 @@ type Options struct {
 	Now        func() time.Time
 	Executable string
 	Ended      func(Transfer)
+	// KeepEnded is how many ended transfers the record keeps: the ones that ended last. 0 keeps
+	// 500. SetKeepEnded changes it.
+	KeepEnded int
 }
 
 type Service struct {
@@ -74,6 +81,7 @@ type Service struct {
 	log      *slog.Logger
 
 	interrupted atomic.Int64
+	keep        atomic.Int64
 
 	startMu  sync.RWMutex
 	stopping atomic.Bool
@@ -84,6 +92,9 @@ type Service struct {
 
 	mu      sync.Mutex
 	running map[string]*running
+	// telling holds the transfers whose end is written, or about to be, and not told yet
+	// (said), so that ClearEnded keeps them. A running transfer moves here from running.
+	telling map[string]struct{}
 	ticking bool
 	onEnded func(Transfer)
 	owners  map[string]Owner
@@ -131,12 +142,17 @@ func New(o Options) *Service {
 		db: o.DB, bus: o.Bus, notifier: o.Notifier, run: o.Run, now: o.Now, exe: o.Executable, onEnded: o.Ended,
 		log:      logs.Logger(logs.CompTransfers, ""),
 		running:  map[string]*running{},
+		telling:  map[string]struct{}{},
 		owners:   map[string]Owner{},
 		endWaits: endRetries,
 		shutdown: make(chan struct{}),
 	}
 	if s.now == nil {
 		s.now = time.Now
+	}
+	s.keep.Store(keepEnded)
+	if o.KeepEnded > 0 {
+		s.keep.Store(int64(o.KeepEnded))
 	}
 	if s.exe == "" {
 		s.exe, _ = os.Executable()
@@ -383,6 +399,33 @@ func nullable[T ~string | ~[]byte](v T) any {
 	return string(v)
 }
 
+// seqKey is the meta key that holds the highest number given to a transfer. The record can lose
+// its newest transfers (a clear, a delete, a run with nothing to do), and a number from their
+// rows alone would then be given again, to a different transfer than the one that History, a
+// toast or a notification already named with it.
+const seqKey = "transfers.seq"
+
+// nextSeq is the SQL for a new transfer's number: one more than the highest given so far, from
+// the record or from seqKey. givenSeq then saves the number in the same transaction.
+const nextSeq = `(SELECT MAX(
+	COALESCE((SELECT MAX(seq) FROM transfers), 0),
+	COALESCE((SELECT CAST(value AS INTEGER) FROM meta WHERE key = '` + seqKey + `'), 0)) + 1)`
+
+func givenSeq(ctx context.Context, tx *sql.Tx, seq int64) error {
+	return db.SetMeta(ctx, tx, seqKey, strconv.FormatInt(seq, 10))
+}
+
+// saveSeq saves the highest number given so far. A delete of rows calls it first, in the same
+// transaction: 4.0.1 and earlier didn't save the number, so their transfers' numbers are only in
+// their rows.
+func saveSeq(ctx context.Context, tx *sql.Tx) error {
+	var next int64
+	if err := tx.QueryRowContext(ctx, `SELECT `+nextSeq).Scan(&next); err != nil {
+		return err
+	}
+	return givenSeq(ctx, tx, next-1)
+}
+
 func (s *Service) insert(ctx context.Context, rw row) (int64, error) {
 	sources, err := json.Marshal(rw.sources)
 	if err != nil {
@@ -394,15 +437,19 @@ func (s *Service) insert(ctx context.Context, rw row) (int64, error) {
 	}
 	var seq int64
 	err = s.db.Write(ctx, func(tx *sql.Tx) error {
-		return tx.QueryRowContext(ctx, `INSERT INTO transfers (id, seq, created_ms, state,
+		err := tx.QueryRowContext(ctx, `INSERT INTO transfers (id, seq, created_ms, state,
 			operation, sources, destination, is_dry_run, origin_kind, origin_id, origin_name, args,
 			preset, request, stats_group, retry_of)
-			VALUES (?, (SELECT COALESCE(MAX(seq), 0) + 1 FROM transfers), ?, 'queued', ?, ?, ?, ?,
+			VALUES (?, `+nextSeq+`, ?, 'queued', ?, ?, ?, ?,
 			?, ?, ?, ?, ?, ?, ?, ?) RETURNING seq`,
 			rw.id, s.now().UnixMilli(), rw.operation, string(sources), nullable(rw.destination),
 			rw.dryRun, rw.origin.Kind, nullable(rw.origin.ID), nullable(rw.origin.Name),
 			nullable(rw.args), nullable(rw.preset), string(request), groupOf(rw.id),
 			nullable(rw.retryOf)).Scan(&seq)
+		if err != nil {
+			return err
+		}
+		return givenSeq(ctx, tx, seq)
 	})
 	return seq, err
 }
@@ -418,6 +465,8 @@ func (s *Service) markRunning(ctx context.Context, id string, startedMS int64) (
 }
 
 func (s *Service) refused(ctx context.Context, rw row, seq int64, cause error) {
+	s.tell(rw.id)
+	defer s.told(rw.id)
 	group := groupOf(rw.id)
 	ended, errText := stateOf(textOf(cause), outcome{})
 	var state State
@@ -483,6 +532,7 @@ func (s *Service) sleep(d time.Duration) {
 
 func (s *Service) finish(rn *running) {
 	defer s.ends.Done()
+	defer s.told(rn.id)
 	ctx := logs.With(context.Background(), logs.Transfer(rn.id), logs.StatsGroup(rn.group),
 		logs.Operation(string(rn.operation)), logs.Job(rn.job.ID))
 	job := rn.job // its fields are final, because OnFinish runs after the job's finish() sets them
@@ -529,6 +579,7 @@ func (s *Service) finish(rn *running) {
 	}
 	s.mu.Lock()
 	delete(s.running, rn.id)
+	s.telling[rn.id] = struct{}{}
 	s.mu.Unlock()
 	rclone.DeleteGroup(ctx, rn.group)
 
@@ -861,16 +912,173 @@ func (s *Service) changed(id string, state State, operation operations.Operation
 	})
 }
 
-func (s *Service) retain(ctx context.Context) {
+// maxTrimSaid is the most transfers that one trim reports one by one, with StateDeleted. A trim of
+// more reports StateCleared once, and the lists show their first page again.
+const maxTrimSaid = 20
+
+// trim deletes the ended transfers beyond the ones that ended last, and returns their IDs. Like
+// ClearEnded, it keeps the ones whose end is not told yet.
+func (s *Service) trim(ctx context.Context) []string {
+	var gone []string
 	err := s.db.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.ExecContext(ctx, `DELETE FROM transfers WHERE id IN (
+		if err := saveSeq(ctx, tx); err != nil {
+			return err
+		}
+		open := s.open()
+		q := `DELETE FROM transfers WHERE id IN (
 			SELECT id FROM transfers WHERE ended_ms IS NOT NULL AND resume = 0
-			ORDER BY ended_ms DESC, id DESC LIMIT -1 OFFSET ?)`, keepEnded)
+			ORDER BY ended_ms DESC, id DESC LIMIT -1 OFFSET ?)`
+		args := append([]any{s.keep.Load()}, open...)
+		if len(open) > 0 {
+			q += ` AND id NOT IN (?` + strings.Repeat(`, ?`, len(open)-1) + `)`
+		}
+		rows, err := tx.QueryContext(ctx, q+` RETURNING id`, args...)
+		if err != nil {
+			return err
+		}
+		gone, err = db.Collect(rows, func(r db.Scanner) (string, error) {
+			var id string
+			return id, r.Scan(&id)
+		})
 		return err
 	})
 	if err != nil {
 		s.log.ErrorContext(ctx, "trimming the transfer ledger", "error", err)
+		return nil
 	}
+	return gone
+}
+
+// retain trims the record after a transfer ended, and says which transfers went, so that the
+// lists drop their rows.
+func (s *Service) retain(ctx context.Context) { s.saidTrimmed(s.trim(ctx)) }
+
+func (s *Service) saidTrimmed(gone []string) {
+	switch {
+	case len(gone) == 0:
+	case len(gone) > maxTrimSaid:
+		s.bus.Publish(bus.TransfersChanged, bus.TransfersChangedData{State: string(StateCleared), Sources: []string{}})
+	default:
+		for _, id := range gone {
+			s.bus.Publish(bus.TransfersChanged, bus.TransfersChangedData{ID: id, State: string(StateDeleted), Sources: []string{}})
+		}
+	}
+}
+
+// KeepEnded returns how many ended transfers the record keeps.
+func (s *Service) KeepEnded() int { return int(s.keep.Load()) }
+
+// SetKeepEnded sets how many ended transfers the record keeps, and deletes the older ones beyond
+// it at once, even when ctx ends first. transfers.changed reports StateDeleted for each, or
+// StateCleared once, with no ID, when there are many.
+func (s *Service) SetKeepEnded(ctx context.Context, n int) {
+	if n <= 0 || s.keep.Swap(int64(n)) == int64(n) {
+		return
+	}
+	ctx = context.WithoutCancel(ctx)
+	gone := s.trim(ctx)
+	s.log.InfoContext(ctx, "transfer history limit set", "keep", n, "deleted", len(gone))
+	s.saidTrimmed(gone)
+}
+
+// ClearEnded deletes the record of every transfer that has ended in state, with its files, and
+// returns how many it deleted. As in EndedQuery, "" means any state. It keeps the transfers that are queued or running, the ones whose end is not
+// told yet, and the interrupted ones that the next start resumes. When it deleted any,
+// transfers.changed reports StateCleared with no ID.
+func (s *Service) ClearEnded(ctx context.Context, state State) (int, error) {
+	where, args, err := whereEnded(state)
+	if err != nil {
+		return 0, err
+	}
+	var n int64
+	err = s.db.Write(ctx, func(tx *sql.Tx) error {
+		// The writer runs one transaction at a time. So a transfer's end is either written before
+		// this reads the open ones, which then still hold it, or after the delete.
+		keep := s.open()
+		if err := saveSeq(ctx, tx); err != nil {
+			return err
+		}
+		q := `DELETE FROM transfers WHERE ` + where + ` AND resume = 0`
+		if len(keep) > 0 {
+			q += ` AND id NOT IN (?` + strings.Repeat(`, ?`, len(keep)-1) + `)`
+		}
+		res, err := tx.ExecContext(ctx, q, slices.Concat(args, keep)...)
+		if err != nil {
+			return err
+		}
+		n, err = res.RowsAffected()
+		return err
+	})
+	if err != nil {
+		return 0, err
+	}
+	s.log.InfoContext(ctx, "transfer history cleared", "state", string(state), "deleted", n)
+	if n > 0 {
+		s.bus.Publish(bus.TransfersChanged, bus.TransfersChangedData{State: string(StateCleared), Sources: []string{}})
+	}
+	return int(n), nil
+}
+
+// DeleteEnded deletes the record of one transfer that has ended, with its files. It refuses a
+// transfer that is queued or running, one whose end is not told yet, and an interrupted one that
+// the next start resumes, with ErrStillOpen, and one that isn't in the record with ErrNotFound.
+// transfers.changed then reports StateDeleted with the transfer's ID.
+func (s *Service) DeleteEnded(ctx context.Context, id string) error {
+	err := s.db.Write(ctx, func(tx *sql.Tx) error {
+		var ended bool
+		err := tx.QueryRowContext(ctx, `SELECT ended_ms IS NOT NULL AND resume = 0 FROM transfers
+			WHERE id = ?`, id).Scan(&ended)
+		if errors.Is(err, sql.ErrNoRows) {
+			return ErrNotFound
+		}
+		if err != nil {
+			return err
+		}
+		// As in ClearEnded: the writer runs one transaction at a time, so an end written before
+		// this is still among the open ones until it is told.
+		if !ended || slices.Contains(s.open(), any(id)) {
+			return ErrStillOpen
+		}
+		if err := saveSeq(ctx, tx); err != nil {
+			return err
+		}
+		_, err = tx.ExecContext(ctx, `DELETE FROM transfers WHERE id = ?`, id)
+		return err
+	})
+	if err != nil {
+		return err
+	}
+	s.log.InfoContext(ctx, "transfer deleted from the history", "transfer", id)
+	s.bus.Publish(bus.TransfersChanged, bus.TransfersChangedData{ID: id, State: string(StateDeleted), Sources: []string{}})
+	return nil
+}
+
+// open returns the ids of the transfers that run, and of the ones whose end is not told yet.
+func (s *Service) open() []any {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	ids := make([]any, 0, len(s.running)+len(s.telling))
+	for id := range s.running {
+		ids = append(ids, id)
+	}
+	for id := range s.telling {
+		ids = append(ids, id)
+	}
+	return ids
+}
+
+// tell marks a transfer whose end is about to be written, until told, so that ClearEnded keeps
+// it while its end is told.
+func (s *Service) tell(id string) {
+	s.mu.Lock()
+	s.telling[id] = struct{}{}
+	s.mu.Unlock()
+}
+
+func (s *Service) told(id string) {
+	s.mu.Lock()
+	delete(s.telling, id)
+	s.mu.Unlock()
 }
 
 func (s *Service) Stop(ctx context.Context, id string) error {
