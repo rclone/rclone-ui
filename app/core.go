@@ -8,13 +8,13 @@ import (
 	"path/filepath"
 	"slices"
 	"strconv"
-	"strings"
 	"sync"
 
 	"github.com/rclone/rclone-ui/app/interaction"
 	"github.com/rclone/rclone-ui/app/platform"
 	"github.com/rclone/rclone-ui/core"
 	"github.com/rclone/rclone-ui/core/bus"
+	"github.com/rclone/rclone-ui/core/config"
 	"github.com/rclone/rclone-ui/core/db"
 	"github.com/rclone/rclone-ui/core/i18n"
 	"github.com/rclone/rclone-ui/core/rclone"
@@ -193,57 +193,33 @@ func (u *ui) relaunch(open string) {
 	}
 }
 
-func (u *ui) configPath() (string, error) {
-	if u.opts.configPath != "" {
-		return u.opts.configPath, nil
-	}
-	return rclone.DefaultConfigPath()
-}
-
-func (u *ui) configFiles() ([]string, error) {
-	current, err := u.configPath()
-	if err != nil {
-		return nil, err
-	}
-	entries, err := os.ReadDir(filepath.Dir(current))
-	if err != nil {
-		return nil, err
-	}
-	files := make([]string, 0, len(entries))
-	for _, entry := range entries {
-		if entry.Type().IsRegular() && strings.EqualFold(filepath.Ext(entry.Name()), ".conf") {
-			files = append(files, entry.Name())
-		}
-	}
-	return files, nil
-}
-
 func (u *ui) switchConfig(ctx context.Context, name string) error {
 	c := u.theCore()
 	if c == nil || len(c.Busy(ctx).Items) != 0 {
 		return errors.New("finish active transfers, mounts and servers before switching config files")
 	}
-	current, err := u.configPath()
+	files, err := u.apis.Config.Files(ctx)
 	if err != nil {
 		return err
 	}
-	files, err := u.configFiles()
-	if err != nil {
-		return err
-	}
-	if !slices.Contains(files, name) {
+	i := slices.IndexFunc(files, func(f config.File) bool { return f.Name == name })
+	if i < 0 {
 		return errors.New("select an existing .conf file from the list")
 	}
-	target := filepath.Join(filepath.Dir(current), name)
-	if target == current {
+	if files[i].Open {
 		return nil
 	}
-	if err := u.startProfile("/remotes", target); err != nil {
+	def, err := rclone.DefaultConfigPath()
+	if err != nil {
+		return err
+	}
+	if err := u.startProfile("/remotes", filepath.Join(filepath.Dir(def), name)); err != nil {
 		return err
 	}
 	go u.quit(true)
 	return nil
 }
+
 func (u *ui) startProfile(open, configPath string) error {
 	args := []string{"ui", "--hidden", "--after", strconv.Itoa(os.Getpid())}
 	if u.opts.dataDir != "" {

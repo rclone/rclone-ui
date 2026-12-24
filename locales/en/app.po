@@ -445,6 +445,11 @@ msgstr "{more, plural, one {{first} and # more} other {{first} and # more}}"
 msgid "{mounted, plural, one {# of {total} mounted.} other {# of {total} mounted.}}"
 msgstr "{mounted, plural, one {# of {total} mounted.} other {# of {total} mounted.}}"
 
+#. A config file in the list of files: rclone's default file, which rclone uses when it is given no other.
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "{name} (default)"
+msgstr "{name} (default)"
+
 #. The name of a duplicated template: "Backup copy".
 #: src/pages/Templates/TemplateDrawer.tsx
 msgid "{name} copy"
@@ -940,6 +945,10 @@ msgstr "Actions for {source}"
 #: src/pages/Watchers/status.ts
 msgid "Active"
 msgstr "Active"
+
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "Active file"
+msgstr "Active file"
 
 #: src/pages/Guides/guides.ts
 msgid "add"
@@ -2119,6 +2128,10 @@ msgstr "Could not generate API key"
 msgid "Could not get a download link for this file."
 msgstr "Could not get a download link for this file."
 
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "Could not list the config files"
+msgstr "Could not list the config files"
+
 #: src/components/navigator/preview/previewStates.tsx
 msgid "Could not load preview"
 msgstr "Could not load preview"
@@ -2134,6 +2147,10 @@ msgstr "Could not save config"
 #: src/pages/History/TransferDetails.tsx
 msgid "Could not stop the transfer"
 msgstr "Could not stop the transfer"
+
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "Could not switch config files"
+msgstr "Could not switch config files"
 
 #: src/pages/Remotes/RemoteEditDrawer.tsx
 msgid "Could not update remote"

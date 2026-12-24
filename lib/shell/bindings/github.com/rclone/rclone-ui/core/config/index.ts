@@ -8,5 +8,6 @@ export {
 
 export {
     ConfigFile,
+    File,
     Status
 } from "./models.js";

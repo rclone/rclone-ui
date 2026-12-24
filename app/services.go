@@ -207,8 +207,6 @@ func (s *SystemService) SwitchConfig(ctx context.Context, name string) error {
 	return s.u.switchConfig(ctx, name)
 }
 
-func (s *SystemService) ConfigFiles() ([]string, error) { return s.u.configFiles() }
-
 // DialogService saves the text that a page exports.
 type DialogService struct{ u *ui }
 

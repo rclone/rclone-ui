@@ -13,15 +13,21 @@ export function Export(path: string): $CancellablePromise<void> {
     return $Call.ByID(2641944179, path);
 }
 
+export function Files(): $CancellablePromise<$models.File[]> {
+    return $Call.ByID(4163410000).then(($result: any) => {
+        return $$createType1($result);
+    });
+}
+
 export function ForgetPassword(): $CancellablePromise<$models.ConfigFile> {
     return $Call.ByID(3688482749).then(($result: any) => {
-        return $$createType0($result);
+        return $$createType2($result);
     });
 }
 
 export function Get(): $CancellablePromise<$models.ConfigFile> {
     return $Call.ByID(3738729239).then(($result: any) => {
-        return $$createType0($result);
+        return $$createType2($result);
     });
 }
 
@@ -31,13 +37,13 @@ export function ReadText(): $CancellablePromise<string> {
 
 export function RemovePassword(): $CancellablePromise<$models.ConfigFile> {
     return $Call.ByID(1818592224).then(($result: any) => {
-        return $$createType0($result);
+        return $$createType2($result);
     });
 }
 
 export function SetPassword(password: string, remember: boolean): $CancellablePromise<$models.ConfigFile> {
     return $Call.ByID(3968093266, password, remember).then(($result: any) => {
-        return $$createType0($result);
+        return $$createType2($result);
     });
 }
 
@@ -47,13 +53,13 @@ export function SetPassword(password: string, remember: boolean): $CancellablePr
  */
 export function SetPasswordCommand(command: string): $CancellablePromise<$models.ConfigFile> {
     return $Call.ByID(1835094227, command).then(($result: any) => {
-        return $$createType0($result);
+        return $$createType2($result);
     });
 }
 
 export function Unlock(password: string, remember: boolean): $CancellablePromise<$models.ConfigFile> {
     return $Call.ByID(1326761237, password, remember).then(($result: any) => {
-        return $$createType0($result);
+        return $$createType2($result);
     });
 }
 
@@ -62,4 +68,6 @@ export function WriteText(text: string): $CancellablePromise<void> {
 }
 
 // Private type creation functions
-const $$createType0 = $models.ConfigFile.createFrom;
+const $$createType0 = $models.File.createFrom;
+const $$createType1 = $Create.Array($$createType0);
+const $$createType2 = $models.ConfigFile.createFrom;

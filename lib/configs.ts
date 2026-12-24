@@ -85,6 +85,14 @@ export function useConfigText(enabled: boolean) {
     })
 }
 
+/**
+ * The config files that the app can switch to: rclone's default file first, then the other .conf
+ * files in its folder.
+ */
+export function useConfigFiles() {
+    return useQuery({ queryKey: coreKey('config', 'Files'), queryFn: () => api.Files() })
+}
+
 export function readConfigText(): Promise<string> {
     return api.ReadText()
 }

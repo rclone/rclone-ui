@@ -49,3 +49,7 @@ func (a *API) WriteText(ctx context.Context, text string) error {
 func (a *API) Export(ctx context.Context, path string) error {
 	return a.s.Do(ctx, func(s *Service) error { return s.Export(ctx, path) })
 }
+
+func (a *API) Files(ctx context.Context) ([]File, error) {
+	return late.Call(ctx, a.s, func(s *Service) ([]File, error) { return s.Files() })
+}

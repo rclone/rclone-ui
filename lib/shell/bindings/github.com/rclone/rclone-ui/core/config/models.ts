@@ -63,6 +63,46 @@ export class ConfigFile {
     }
 }
 
+/**
+ * File is a config file that the app can open.
+ */
+export class File {
+    "name": string;
+
+    /**
+     * Default is rclone's default file.
+     */
+    "default": boolean;
+
+    /**
+     * Open is the file that the app has open.
+     */
+    "open": boolean;
+
+    /** Creates a new File instance. */
+    constructor($$source: Partial<File> = {}) {
+        if (!("name" in $$source)) {
+            this["name"] = "";
+        }
+        if (!("default" in $$source)) {
+            this["default"] = false;
+        }
+        if (!("open" in $$source)) {
+            this["open"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new File instance from a string or object.
+     */
+    static createFrom($$source: any = {}): File {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new File($$parsedSource as Partial<File>);
+    }
+}
+
 export enum Status {
     /**
      * The Go zero value for the underlying type of the enum.

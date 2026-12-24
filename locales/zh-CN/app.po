@@ -445,6 +445,11 @@ msgstr "{more, plural, other {{first} 及另外 # 个}}"
 msgid "{mounted, plural, one {# of {total} mounted.} other {# of {total} mounted.}}"
 msgstr "{mounted, plural, other {已挂载 # 个，共 {total} 个。}}"
 
+#. A config file in the list of files: rclone's default file, which rclone uses when it is given no other.
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "{name} (default)"
+msgstr "{name}（默认）"
+
 #. The name of a duplicated template: "Backup copy".
 #: src/pages/Templates/TemplateDrawer.tsx
 msgid "{name} copy"
@@ -940,6 +945,10 @@ msgstr "{source} 的操作"
 #: src/pages/Watchers/status.ts
 msgid "Active"
 msgstr "监视中"
+
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "Active file"
+msgstr "当前文件"
 
 #: src/pages/Guides/guides.ts
 msgid "add"
@@ -2119,6 +2128,10 @@ msgstr "无法生成 API 密钥"
 msgid "Could not get a download link for this file."
 msgstr "无法获取此文件的下载链接。"
 
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "Could not list the config files"
+msgstr "无法列出配置文件"
+
 #: src/components/navigator/preview/previewStates.tsx
 msgid "Could not load preview"
 msgstr "无法加载预览"
@@ -2134,6 +2147,10 @@ msgstr "无法保存配置"
 #: src/pages/History/TransferDetails.tsx
 msgid "Could not stop the transfer"
 msgstr "无法停止传输"
+
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "Could not switch config files"
+msgstr "无法切换配置文件"
 
 #: src/pages/Remotes/RemoteEditDrawer.tsx
 msgid "Could not update remote"

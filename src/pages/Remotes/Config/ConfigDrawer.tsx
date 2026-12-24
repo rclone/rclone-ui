@@ -4,24 +4,25 @@ import {
     Drawer,
     DrawerBody,
     DrawerContent,
-    Textarea,
     Select,
     SelectItem,
+    Textarea,
 } from '@heroui/react'
 import { t } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 import { FileText as FileTextIcon } from '@zappicon/react'
 import { useEffect, useState } from 'react'
 import {
     type ConfigFile,
     ConfigStatus,
     readConfigText,
+    useConfigFiles,
     useConfigText,
     writeConfigText,
 } from '../../../../lib/configs'
-import { SystemService } from '../../../../lib/shell/bindings/github.com/rclone/rclone-ui/app'
 import { formatErrorMessage, onErrorDialog, refusedFields } from '../../../../lib/errors'
+import { SystemService } from '../../../../lib/shell/bindings/github.com/rclone/rclone-ui/app'
 import Alert from '../../../components/Alert'
 import { toneButton } from '../../../components/look/buttons'
 import { IconTile } from '../../../components/look/IconTile'
@@ -112,15 +113,11 @@ function EditForm({
     }, [edited, onEdited])
     useEffect(() => () => onEdited(false), [onEdited])
 
-    const files = useQuery({
-        queryKey: ['local-config-files', config.path],
-        queryFn: () => SystemService.ConfigFiles(),
-        staleTime: 0,
-    })
-    const activeFile = config.path.split(/[\\/]/).pop() ?? ''
-    const switchProfile = useMutation({
+    const files = useConfigFiles()
+    const open = files.data?.find((f) => f.open)?.name
+    const switchFile = useMutation({
         mutationFn: (name: string) => SystemService.SwitchConfig(name),
-        onError: onErrorDialog('Could not switch config files'),
+        onError: onErrorDialog(t`Could not switch config files`),
     })
 
     const saveMutation = useMutation({
@@ -156,25 +153,28 @@ function EditForm({
                 <div className={cn(SHEET_COLUMN, 'flex flex-col gap-6 py-2')}>
                     <ConfigPanel />
                     <Select
-                        label="Config profile"
-                        placeholder={activeFile}
-                        selectedKeys={files.data?.includes(activeFile) ? [activeFile] : []}
-                        isDisabled={edited || saveMutation.isPending || switchProfile.isPending}
+                        label={t`Active file`}
+                        selectedKeys={open ? [open] : []}
+                        isDisabled={edited || saveMutation.isPending || switchFile.isPending}
                         isLoading={files.isFetching}
                         isInvalid={files.isError}
-                        errorMessage="Could not list config files"
-                        onOpenChange={(open) => {
-                            if (open) void files.refetch()
-                        }}
+                        errorMessage={t`Could not list the config files`}
                         onSelectionChange={(keys) => {
                             if (keys === 'all') return
-                            const name = Array.from(keys)[0]
-                            if (typeof name === 'string' && name !== activeFile)
-                                switchProfile.mutate(name)
+                            const [name] = keys
+                            if (typeof name === 'string' && name !== open) switchFile.mutate(name)
                         }}
                     >
-                        {(files.data ?? []).map((name) => (
-                            <SelectItem key={name}>{name}</SelectItem>
+                        {(files.data ?? []).map(({ name, default: isDefault }) => (
+                            <SelectItem key={name}>
+                                {isDefault
+                                    ? t({
+                                          message: `${name} (default)`,
+                                          comment:
+                                              "A config file in the list of files: rclone's default file, which rclone uses when it is given no other.",
+                                      })
+                                    : name}
+                            </SelectItem>
                         ))}
                     </Select>
                     <section aria-labelledby="config-text" className="flex flex-col gap-3">
