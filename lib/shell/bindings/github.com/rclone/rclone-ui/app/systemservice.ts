@@ -62,7 +62,8 @@ export function SetAutostart(enabled: boolean): $CancellablePromise<void> {
 }
 
 /**
- * SwitchConfig restarts the app with the other config profile.
+ * SwitchConfig restarts the app with the config file name, one of config.API's Files. It asks
+ * first when the switch stops what is running.
  */
 export function SwitchConfig(name: string): $CancellablePromise<void> {
     return $Call.ByID(2679416180, name);

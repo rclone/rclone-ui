@@ -202,7 +202,8 @@ func (s *SystemService) Relaunch(ctx context.Context, open string) bool {
 	return true
 }
 
-// SwitchConfig restarts the app with the other config profile.
+// SwitchConfig restarts the app with the config file name, one of config.API's Files. It asks
+// first when the switch stops what is running.
 func (s *SystemService) SwitchConfig(ctx context.Context, name string) error {
 	return s.u.switchConfig(ctx, name)
 }

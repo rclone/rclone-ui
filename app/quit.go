@@ -114,6 +114,36 @@ func (u *ui) confirmStop(ctx context.Context, title, action string) bool {
 	return interaction.Ask(interaction.Warning, title, busyMessage(b), action, i18n.T("Cancel"))
 }
 
+// confirmSwitch asks before a switch to the config file name stops what is running, or leaves
+// the open file's watchers and schedules idle.
+func (u *ui) confirmSwitch(ctx context.Context, c *core.Core, name string) bool {
+	k := c.KeepsRunning(ctx)
+	text := switchMessage(c.Busy(ctx), k.Watchers, k.Schedules)
+	if text == "" {
+		return true
+	}
+	// i18n: The title of the dialog that asks before the app opens another config file, as in "Switch to work.conf".
+	title := i18n.T("Switch to %s", name)
+	// i18n: The button that opens the other config file.
+	return interaction.Ask(interaction.Warning, title, text, i18n.T("Switch"), i18n.T("Cancel"))
+}
+
+func switchMessage(b core.BusyList, watchers, schedules int) string {
+	var parts []string
+	if len(b.Items) > 0 {
+		parts = append(parts, busyMessage(b))
+	}
+	switch {
+	case watchers > 0 && schedules > 0:
+		parts = append(parts, i18n.T("This config file's watchers and schedules don't run while another one is open. They start again when you switch back."))
+	case watchers > 0:
+		parts = append(parts, i18n.T("This config file's watchers don't run while another one is open. They start again when you switch back."))
+	case schedules > 0:
+		parts = append(parts, i18n.T("This config file's schedules don't run while another one is open. They start again when you switch back."))
+	}
+	return strings.Join(parts, "\n\n")
+}
+
 func (u *ui) confirmQuit(ctx context.Context) bool {
 	c := u.theCore()
 	if c == nil {

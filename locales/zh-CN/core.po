@@ -2177,6 +2177,10 @@ msgstr "这个 Rclone UI 没有附带 WinFsp 安装程序。请从 %s 下载。"
 msgid "Rclone UI is up to date."
 msgstr "Rclone UI 已是最新版本。"
 
+#: app/core.go
+msgid "Rclone UI isn't ready yet. Try again in a moment."
+msgstr "Rclone UI 尚未就绪。请稍后再试。"
+
 #. Followed by a list of the permissions that the Flatpak needs.
 #: app/app.go
 msgid "Rclone UI needs:"
@@ -2668,6 +2672,16 @@ msgstr "正在停止 %s 上的服务…"
 msgid "Suggested"
 msgstr "建议"
 
+#. The button that opens the other config file.
+#: app/quit.go
+msgid "Switch"
+msgstr "切换"
+
+#. The title of the dialog that asks before the app opens another config file, as in "Switch to work.conf".
+#: app/quit.go
+msgid "Switch to %s"
+msgstr "切换到 %s"
+
 #. An operation's name, as History shows it.
 #: app/launcher/engine/providers/dropped.go
 #: app/launcher/engine/providers/operations.go
@@ -3035,6 +3049,18 @@ msgstr "此机器人已在向这个聊天发送消息。"
 #: core/mounts/mounts.go
 msgid "This computer cannot mount: %s"
 msgstr "这台电脑无法挂载：%s"
+
+#: app/quit.go
+msgid "This config file's schedules don't run while another one is open. They start again when you switch back."
+msgstr "打开其他配置文件期间，此配置文件的定时任务不会运行。切换回来后会恢复运行。"
+
+#: app/quit.go
+msgid "This config file's watchers and schedules don't run while another one is open. They start again when you switch back."
+msgstr "打开其他配置文件期间，此配置文件的监视器和定时任务不会运行。切换回来后会恢复运行。"
+
+#: app/quit.go
+msgid "This config file's watchers don't run while another one is open. They start again when you switch back."
+msgstr "打开其他配置文件期间，此配置文件的监视器不会运行。切换回来后会恢复运行。"
 
 #: app/pathlink/link_windows.go
 msgid "This copy of Rclone UI has no bin\\rclone.exe next to it. The installer and the portable zip bring that rclone command."

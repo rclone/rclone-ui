@@ -13,6 +13,7 @@ import (
 	"github.com/rclone/rclone-ui/core"
 	"github.com/rclone/rclone-ui/core/bus"
 	"github.com/rclone/rclone-ui/core/db"
+	"github.com/rclone/rclone-ui/core/errs"
 	"github.com/rclone/rclone-ui/core/i18n"
 	"github.com/rclone/rclone-ui/core/version"
 )
@@ -203,8 +204,11 @@ func (u *ui) relaunch(open string) {
 
 func (u *ui) switchConfig(ctx context.Context, name string) error {
 	c := u.theCore()
-	if c == nil || len(c.Busy(ctx).Items) != 0 {
-		return errors.New("finish active transfers, mounts and servers before switching config files")
+	if c == nil {
+		return errs.New("Rclone UI isn't ready yet. Try again in a moment.")
+	}
+	if !u.confirmSwitch(ctx, c, name) {
+		return nil
 	}
 	changed, err := c.ChooseConfigFile(ctx, name)
 	if err != nil || !changed {
