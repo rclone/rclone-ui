@@ -182,6 +182,7 @@ export default function RemoteSidebar({
     onRemoteSelect,
     allowedKeys,
     remotes,
+    top,
 }: {
     position: 'left' | 'right'
     selectedRemote: RemoteString
@@ -189,7 +190,10 @@ export default function RemoteSidebar({
     onRemoteSelect: (remote: string | 'UI_LOCAL_FS' | 'UI_FAVORITES', initialPath?: string) => void
     allowedKeys: AllowedKey[]
     remotes: string[]
+    /** Shown on macOS in the space that the sidebars keep free for the window buttons. */
+    top?: ReactNode
 }) {
+    const macos = platform() === 'macos'
     const canShowFavorites = allowedKeys.includes('FAVORITES')
     const canShowLocal = allowedKeys.includes('LOCAL_FS')
     const canShowRemotes = allowedKeys.includes('REMOTES')
@@ -223,11 +227,14 @@ export default function RemoteSidebar({
                 position === 'right' ? 'order-last' : 'order-first'
             )}
         >
+            {macos && top && (
+                <div className="flex items-center justify-center h-9 shrink-0">{top}</div>
+            )}
             <ScrollShadow
                 data-peek-clip={true}
                 className={cn(
                     'flex flex-col items-center w-full h-full gap-1 pb-3 overflow-y-auto',
-                    platform() === 'macos' ? 'pt-9' : 'pt-0.5'
+                    macos ? (top ? 'pt-0' : 'pt-9') : 'pt-0.5'
                 )}
                 size={40}
             >

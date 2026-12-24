@@ -161,6 +161,7 @@ const FilePanel = forwardRef<
     FilePanelHandle,
     {
         sidebarPosition?: 'left' | 'right'
+        sidebarTop?: ReactNode
         initialRemote?: string | 'UI_LOCAL_FS'
         initialPath?: string
         startAtFirstRemote?: boolean
@@ -190,6 +191,7 @@ const FilePanel = forwardRef<
 >(function FilePanel(
     {
         sidebarPosition = 'left',
+        sidebarTop,
         initialRemote,
         initialPath,
         startAtFirstRemote,
@@ -502,6 +504,7 @@ const FilePanel = forwardRef<
             onRemoteSelect={nav.selectRemote}
             allowedKeys={allowedKeys}
             remotes={nav.remotes}
+            top={sidebarTop}
         />
     )
 

@@ -570,7 +570,7 @@ export default function FileList({
                                     )}
                                 >
                                     {typeof entry.size === 'number' && entry.size >= 0
-                                        ? formatBytes(entry.size)
+                                        ? formatBytes(entry.size, { maximumFractionDigits: 1 })
                                         : '—'}
                                 </div>
 

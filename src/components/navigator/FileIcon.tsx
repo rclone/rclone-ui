@@ -184,9 +184,10 @@ export type FileType =
 
 export function getFileType(entry: Entry): FileType {
     if (entry.isDir) return 'folder'
+    return extensionType(getFileExtension(entry.name))
+}
 
-    const ext = getFileExtension(entry.name)
-
+export function extensionType(ext: string): Exclude<FileType, 'folder'> {
     if (IMAGE_EXTENSIONS.has(ext)) return 'image'
     if (VIDEO_EXTENSIONS.has(ext)) return 'video'
     if (AUDIO_EXTENSIONS.has(ext)) return 'audio'
@@ -242,21 +243,6 @@ export function fileTypeName(type: FileType): string {
     }
 }
 
-export function isPreviewable(entry: Entry): boolean {
-    const type = getFileType(entry)
-    return (
-        type === 'image' ||
-        type === 'video' ||
-        type === 'audio' ||
-        type === 'text' ||
-        type === 'code' ||
-        type === 'config' ||
-        type === 'document' ||
-        type === 'spreadsheet' ||
-        type === 'presentation'
-    )
-}
-
 const ICON_SIZE_MAP = {
     sm: 'size-4',
     md: 'size-5',
@@ -282,13 +268,14 @@ const KIND: Record<
 
 export default function FileIcon({
     entry,
+    type = getFileType(entry),
     size = 'md',
 }: {
     entry: Entry
+    type?: FileType
     size?: 'sm' | 'md' | 'lg'
 }) {
     const sizeClass = ICON_SIZE_MAP[size]
-    const type = getFileType(entry)
     if (type === 'folder') {
         return (
             <FolderIcon

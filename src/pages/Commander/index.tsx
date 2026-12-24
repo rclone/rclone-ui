@@ -26,7 +26,7 @@ import type { Entry, SelectItem, Sort } from '../../components/navigator/types'
 import { BY_NAME, panelFolder, placeOf } from '../../components/navigator/utils'
 import { toastSuccess } from '../../components/toast'
 import { usePageQuery } from '../../route'
-import Intro from './Intro'
+import Intro, { IntroButton } from './Intro'
 import OperationDialog from './OperationDialog'
 import {
     loadSnapshot,
@@ -210,6 +210,8 @@ export default function Commander() {
     const handleRightSort = useCallback((sort: Sort) => sorted('right', sort), [sorted])
     const handleLeftScroll = useCallback((top: number) => scrolled('left', top), [scrolled])
     const handleRightScroll = useCallback((top: number) => scrolled('right', top), [scrolled])
+
+    const [introReplays, setIntroReplays] = useState(0)
 
     const [compareOpen, setCompareOpen] = useState(false)
     const compareDisabledReason = [leftLoc, rightLoc].every(
@@ -407,6 +409,11 @@ export default function Commander() {
                 <FilePanel
                     ref={side === 'left' ? leftPanelRef : rightPanelRef}
                     sidebarPosition={side}
+                    sidebarTop={
+                        side === 'right' && (
+                            <IntroButton onPress={() => setIntroReplays((n) => n + 1)} />
+                        )
+                    }
                     initialRemote={opening[side].place?.remote}
                     initialPath={opening[side].place?.path}
                     startAtFirstRemote={side === 'right'}
@@ -469,7 +476,6 @@ export default function Commander() {
                 compareDisabledReason={compareDisabledReason}
                 onOpenBatchRename={handleOpenBatchRename}
                 renameDisabledReason={renameDisabledReason}
-                renameCount={renameSel.length}
             />
 
             <CompareDrawer
@@ -501,7 +507,7 @@ export default function Commander() {
                 onMoved={handleMoved}
             />
 
-            <Intro />
+            <Intro replays={introReplays} />
         </div>
     )
 }

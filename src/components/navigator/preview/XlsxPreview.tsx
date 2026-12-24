@@ -24,6 +24,7 @@ export default function XlsxPreview({ url, name, onDownload }: PreviewViewerProp
                 readOnly={true}
                 locale={locale()}
                 isDark={false}
+                rounded={false}
                 showDefaultToolbar={false}
                 height="100%"
                 loadingState={<PreviewLoading />}

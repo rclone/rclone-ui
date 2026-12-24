@@ -32,13 +32,11 @@ import { onTransferEnd, PlacesMenu } from '../../components/navigator'
 function BarAction({
     label,
     icon: Icon,
-    count,
     disabledReason,
     onPress,
 }: {
     label: string
     icon: ComponentType<{ className?: string }>
-    count?: number
     disabledReason?: string
     onPress: () => void
 }) {
@@ -56,11 +54,6 @@ function BarAction({
                     className="gap-1.5 px-2 min-w-0 text-[13px] text-default-700 data-[disabled=true]:opacity-45"
                 >
                     <span className="hidden lg:inline">{label}</span>
-                    {count !== undefined && count > 0 && !disabledReason && (
-                        <span className="px-1.5 rounded-full bg-primary/15 text-primary text-[11px] font-semibold tabular-nums">
-                            {formatNumber(count)}
-                        </span>
-                    )}
                 </Button>
             </div>
         </Tooltip>
@@ -178,7 +171,6 @@ export default function TransfersBar({
     compareDisabledReason,
     onOpenBatchRename,
     renameDisabledReason,
-    renameCount,
 }: {
     trackedIds: string[]
     isExpanded: boolean
@@ -187,7 +179,6 @@ export default function TransfersBar({
     compareDisabledReason?: string
     onOpenBatchRename: () => void
     renameDisabledReason?: string
-    renameCount?: number
 }) {
     const [, markTipSeen] = useActivityTipSeen()
     const reduceMotion = useReducedMotion()
@@ -258,7 +249,6 @@ export default function TransfersBar({
                     <BarAction
                         label={t`Batch Rename`}
                         icon={PenIcon}
-                        count={renameCount}
                         disabledReason={renameDisabledReason}
                         onPress={onOpenBatchRename}
                     />

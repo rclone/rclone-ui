@@ -123,6 +123,10 @@ msgstr "{attention, plural, other {# 个需要你处理。}}"
 msgid "{backend} options"
 msgstr "{backend} 选项"
 
+#: lib/format.ts
+msgid "{bytes, plural, one {# byte} other {# bytes}}"
+msgstr "{bytes, plural, other {# 字节}}"
+
 #: src/pages/History/describe.ts
 msgid "{checking, plural, one {Checking # file} other {Checking # files}}"
 msgstr "{checking, plural, other {正在检查 # 个文件}}"
@@ -321,6 +325,7 @@ msgid "{failing, plural, one {# needs attention.} other {# need attention.}}"
 msgstr "{failing, plural, other {# 个需要处理。}}"
 
 #: src/components/navigator/FilePanel.tsx
+#: src/components/navigator/preview/ZipPreview.tsx
 #: src/components/navigator/usage.ts
 #: src/pages/History/describe.ts
 msgid "{files, plural, one {# file} other {# files}}"
@@ -605,6 +610,11 @@ msgstr "{total, plural, other {全部 # 个都已开启。}}"
 #: src/components/navigator/DiskUsageDrawer.tsx
 msgid "{unknown, plural, one {# file has no known size, so it counts as empty.} other {# files have no known size, so they count as empty.}}"
 msgstr "{unknown, plural, other {# 个文件大小未知，按空文件计算。}}"
+
+#. The total size of the files in a ZIP archive once they are extracted.
+#: src/components/navigator/preview/ZipPreview.tsx
+msgid "{unpacked} uncompressed"
+msgstr "解压后 {unpacked}"
 
 #: src/components/navigator/DiskUsageDrawer.tsx
 msgid "{unread, plural, one {# folder couldn't be read, so its content isn't counted.} other {# folders couldn't be read, so their content isn't counted.}}"
@@ -7790,6 +7800,11 @@ msgstr "显示欢迎界面"
 msgid "Show the token"
 msgstr "显示令牌"
 
+#. Button: shows again the steps that explain the Commander when it first opens.
+#: src/pages/Commander/Intro.tsx
+msgid "Show the tour"
+msgstr "显示导览"
+
 #: src/components/navigator/useEntryActions.ts
 #: src/components/operation/useOperationSubmission.tsx
 #: src/pages/Templates/index.tsx
@@ -8789,6 +8804,10 @@ msgstr "这些命令使用 PATH 中的 rclone。不包含整个应用的设置�
 #: src/pages/Settings/Licenses.tsx
 msgid "Third-party licenses"
 msgstr "第三方许可证"
+
+#: src/components/navigator/preview/ZipPreview.tsx
+msgid "This archive is empty."
+msgstr "此压缩包是空的。"
 
 #: src/components/navigator/preview/PreviewDrawer.tsx
 msgid "This audio can’t be played here."

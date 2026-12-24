@@ -75,3 +75,20 @@ export function useMediaUrl(path: string | undefined, inline = true): MediaUrl {
     const { data, error } = useQuery(mediaQuery(path, inline))
     return { url: data?.url, error: error ?? null }
 }
+
+/** The MIME type that rclone gives the file at a media URL, without parameters such as the charset. */
+export function useMimeType(url: string | undefined): string | undefined {
+    const { data } = useQuery({
+        queryKey: ['media', 'mimeType', url],
+        queryFn: async () => {
+            const response = await fetch(url ?? '', { method: 'HEAD' })
+            if (!response.ok) throw new Error(`HTTP ${response.status}`)
+            return response.headers.get('Content-Type')?.split(';')[0].trim() || null
+        },
+        enabled: !!url,
+        retry: false,
+        refetchOnWindowFocus: false,
+        refetchOnReconnect: false,
+    })
+    return data ?? undefined
+}

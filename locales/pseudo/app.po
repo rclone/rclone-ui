@@ -123,6 +123,10 @@ msgstr ""
 msgid "{backend} options"
 msgstr ""
 
+#: lib/format.ts
+msgid "{bytes, plural, one {# byte} other {# bytes}}"
+msgstr ""
+
 #: src/pages/History/describe.ts
 msgid "{checking, plural, one {Checking # file} other {Checking # files}}"
 msgstr ""
@@ -321,6 +325,7 @@ msgid "{failing, plural, one {# needs attention.} other {# need attention.}}"
 msgstr ""
 
 #: src/components/navigator/FilePanel.tsx
+#: src/components/navigator/preview/ZipPreview.tsx
 #: src/components/navigator/usage.ts
 #: src/pages/History/describe.ts
 msgid "{files, plural, one {# file} other {# files}}"
@@ -602,6 +607,11 @@ msgstr ""
 
 #: src/components/navigator/DiskUsageDrawer.tsx
 msgid "{unknown, plural, one {# file has no known size, so it counts as empty.} other {# files have no known size, so they count as empty.}}"
+msgstr ""
+
+#. The total size of the files in a ZIP archive once they are extracted.
+#: src/components/navigator/preview/ZipPreview.tsx
+msgid "{unpacked} uncompressed"
 msgstr ""
 
 #: src/components/navigator/DiskUsageDrawer.tsx
@@ -7786,6 +7796,11 @@ msgstr ""
 msgid "Show the token"
 msgstr ""
 
+#. Button: shows again the steps that explain the Commander when it first opens.
+#: src/pages/Commander/Intro.tsx
+msgid "Show the tour"
+msgstr ""
+
 #: src/components/navigator/useEntryActions.ts
 #: src/components/operation/useOperationSubmission.tsx
 #: src/pages/Templates/index.tsx
@@ -8780,6 +8795,10 @@ msgstr ""
 
 #: src/pages/Settings/Licenses.tsx
 msgid "Third-party licenses"
+msgstr ""
+
+#: src/components/navigator/preview/ZipPreview.tsx
+msgid "This archive is empty."
 msgstr ""
 
 #: src/components/navigator/preview/PreviewDrawer.tsx

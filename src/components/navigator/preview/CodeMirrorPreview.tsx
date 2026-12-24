@@ -120,8 +120,16 @@ function editorPhrases(): Extension {
     })
 }
 
-export default function CodeMirrorPreview({ url, name, onDownload }: PreviewViewerProps) {
-    const { text, error, progress, truncated } = usePreviewText(url, { maxBytes: TEXT_HEAD })
+export default function CodeMirrorPreview({
+    url,
+    name,
+    decode,
+    onDownload,
+}: PreviewViewerProps & { decode?: (bytes: Uint8Array) => string }) {
+    const { text, error, progress, truncated } = usePreviewText(url, {
+        maxBytes: TEXT_HEAD,
+        decode,
+    })
 
     const [language, setLanguage] = useState<{ name: string; extension: Extension | null }>()
     useEffect(() => {

@@ -47,7 +47,7 @@ export function foldCase(text: string): string {
     return text.toLocaleLowerCase(locale())
 }
 
-export function formatBytes(bytes: number) {
+export function formatBytes(bytes: number, { maximumFractionDigits = 2 } = {}) {
     if (!Number.isFinite(bytes)) return '0 B'
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'] as const
     let value = bytes
@@ -56,9 +56,13 @@ export function formatBytes(bytes: number) {
         value /= 1024
         unit++
     }
-    const digits = unit === 0 ? 0 : 2
+    const digits = unit === 0 ? 0 : maximumFractionDigits
     const number = formatNumber(value, { maximumFractionDigits: digits, useGrouping: false })
     return `${number} ${units[unit]}`
+}
+
+export function formatExactBytes(bytes: number): string {
+    return plural(bytes, { one: '# byte', other: '# bytes' })
 }
 
 type Unit = 'day' | 'hour' | 'minute' | 'second'

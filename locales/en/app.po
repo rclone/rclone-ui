@@ -123,6 +123,10 @@ msgstr "{attention, plural, one {# needs you.} other {# need you.}}"
 msgid "{backend} options"
 msgstr "{backend} options"
 
+#: lib/format.ts
+msgid "{bytes, plural, one {# byte} other {# bytes}}"
+msgstr "{bytes, plural, one {# byte} other {# bytes}}"
+
 #: src/pages/History/describe.ts
 msgid "{checking, plural, one {Checking # file} other {Checking # files}}"
 msgstr "{checking, plural, one {Checking # file} other {Checking # files}}"
@@ -321,6 +325,7 @@ msgid "{failing, plural, one {# needs attention.} other {# need attention.}}"
 msgstr "{failing, plural, one {# needs attention.} other {# need attention.}}"
 
 #: src/components/navigator/FilePanel.tsx
+#: src/components/navigator/preview/ZipPreview.tsx
 #: src/components/navigator/usage.ts
 #: src/pages/History/describe.ts
 msgid "{files, plural, one {# file} other {# files}}"
@@ -605,6 +610,11 @@ msgstr "{total, plural, one {It is on.} other {All # are on.}}"
 #: src/components/navigator/DiskUsageDrawer.tsx
 msgid "{unknown, plural, one {# file has no known size, so it counts as empty.} other {# files have no known size, so they count as empty.}}"
 msgstr "{unknown, plural, one {# file has no known size, so it counts as empty.} other {# files have no known size, so they count as empty.}}"
+
+#. The total size of the files in a ZIP archive once they are extracted.
+#: src/components/navigator/preview/ZipPreview.tsx
+msgid "{unpacked} uncompressed"
+msgstr "{unpacked} uncompressed"
 
 #: src/components/navigator/DiskUsageDrawer.tsx
 msgid "{unread, plural, one {# folder couldn't be read, so its content isn't counted.} other {# folders couldn't be read, so their content isn't counted.}}"
@@ -7790,6 +7800,11 @@ msgstr "Show the startup screen"
 msgid "Show the token"
 msgstr "Show the token"
 
+#. Button: shows again the steps that explain the Commander when it first opens.
+#: src/pages/Commander/Intro.tsx
+msgid "Show the tour"
+msgstr "Show the tour"
+
 #: src/components/navigator/useEntryActions.ts
 #: src/components/operation/useOperationSubmission.tsx
 #: src/pages/Templates/index.tsx
@@ -8789,6 +8804,10 @@ msgstr "They use the rclone on your PATH. Settings for the whole app, such as th
 #: src/pages/Settings/Licenses.tsx
 msgid "Third-party licenses"
 msgstr "Third-party licenses"
+
+#: src/components/navigator/preview/ZipPreview.tsx
+msgid "This archive is empty."
+msgstr "This archive is empty."
 
 #: src/components/navigator/preview/PreviewDrawer.tsx
 msgid "This audio can’t be played here."

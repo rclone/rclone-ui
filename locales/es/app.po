@@ -123,6 +123,10 @@ msgstr "{attention, plural, one {# necesita tu atención.} other {# necesitan tu
 msgid "{backend} options"
 msgstr "Opciones de {backend}"
 
+#: lib/format.ts
+msgid "{bytes, plural, one {# byte} other {# bytes}}"
+msgstr "{bytes, plural, one {# byte} other {# bytes}}"
+
 #: src/pages/History/describe.ts
 msgid "{checking, plural, one {Checking # file} other {Checking # files}}"
 msgstr "{checking, plural, one {Comprobando # archivo} other {Comprobando # archivos}}"
@@ -321,6 +325,7 @@ msgid "{failing, plural, one {# needs attention.} other {# need attention.}}"
 msgstr "{failing, plural, one {# necesita atención.} other {# necesitan atención.}}"
 
 #: src/components/navigator/FilePanel.tsx
+#: src/components/navigator/preview/ZipPreview.tsx
 #: src/components/navigator/usage.ts
 #: src/pages/History/describe.ts
 msgid "{files, plural, one {# file} other {# files}}"
@@ -605,6 +610,11 @@ msgstr "{total, plural, one {Está activado.} other {Los # están activados.}}"
 #: src/components/navigator/DiskUsageDrawer.tsx
 msgid "{unknown, plural, one {# file has no known size, so it counts as empty.} other {# files have no known size, so they count as empty.}}"
 msgstr "{unknown, plural, one {# archivo no tiene un tamaño conocido, así que cuenta como vacío.} other {# archivos no tienen un tamaño conocido, así que cuentan como vacíos.}}"
+
+#. The total size of the files in a ZIP archive once they are extracted.
+#: src/components/navigator/preview/ZipPreview.tsx
+msgid "{unpacked} uncompressed"
+msgstr "{unpacked} sin comprimir"
 
 #: src/components/navigator/DiskUsageDrawer.tsx
 msgid "{unread, plural, one {# folder couldn't be read, so its content isn't counted.} other {# folders couldn't be read, so their content isn't counted.}}"
@@ -7790,6 +7800,11 @@ msgstr "Mostrar la pantalla de bienvenida"
 msgid "Show the token"
 msgstr "Mostrar el token"
 
+#. Button: shows again the steps that explain the Commander when it first opens.
+#: src/pages/Commander/Intro.tsx
+msgid "Show the tour"
+msgstr "Mostrar el recorrido"
+
 #: src/components/navigator/useEntryActions.ts
 #: src/components/operation/useOperationSubmission.tsx
 #: src/pages/Templates/index.tsx
@@ -8789,6 +8804,10 @@ msgstr "Usan el rclone de tu PATH. No incluyen la configuración general de la a
 #: src/pages/Settings/Licenses.tsx
 msgid "Third-party licenses"
 msgstr "Licencias de terceros"
+
+#: src/components/navigator/preview/ZipPreview.tsx
+msgid "This archive is empty."
+msgstr "Este archivo comprimido está vacío."
 
 #: src/components/navigator/preview/PreviewDrawer.tsx
 msgid "This audio can’t be played here."
