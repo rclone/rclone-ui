@@ -5,8 +5,6 @@ import (
 	"errors"
 	"os"
 	"os/exec"
-	"path/filepath"
-	"slices"
 	"strconv"
 	"sync"
 
@@ -14,10 +12,8 @@ import (
 	"github.com/rclone/rclone-ui/app/platform"
 	"github.com/rclone/rclone-ui/core"
 	"github.com/rclone/rclone-ui/core/bus"
-	"github.com/rclone/rclone-ui/core/config"
 	"github.com/rclone/rclone-ui/core/db"
 	"github.com/rclone/rclone-ui/core/i18n"
-	"github.com/rclone/rclone-ui/core/rclone"
 	"github.com/rclone/rclone-ui/core/version"
 )
 
@@ -36,12 +32,11 @@ func (u *ui) startCore() {
 		hostEnv = platform.HostEnv()
 	}
 	c, err := core.Start(core.Options{
-		DataDir:    u.opts.dataDir,
-		ConfigPath: u.opts.configPath,
-		RunDir:     os.Getenv("APP_RUN_DIR"),
-		Log:        u.logs,
-		HostEnv:    hostEnv,
-		APIs:       u.apis,
+		DataDir: u.opts.dataDir,
+		RunDir:  os.Getenv("APP_RUN_DIR"),
+		Log:     u.logs,
+		HostEnv: hostEnv,
+		APIs:    u.apis,
 	})
 	if err != nil {
 		u.coreFailed(err)
@@ -188,45 +183,9 @@ func (u *ui) coreEvent(ev bus.Event) {
 }
 
 func (u *ui) relaunch(open string) {
-	if u.startProfile(open, u.opts.configPath) == nil {
-		u.quit(true)
-	}
-}
-
-func (u *ui) switchConfig(ctx context.Context, name string) error {
-	c := u.theCore()
-	if c == nil || len(c.Busy(ctx).Items) != 0 {
-		return errors.New("finish active transfers, mounts and servers before switching config files")
-	}
-	files, err := u.apis.Config.Files(ctx)
-	if err != nil {
-		return err
-	}
-	i := slices.IndexFunc(files, func(f config.File) bool { return f.Name == name })
-	if i < 0 {
-		return errors.New("select an existing .conf file from the list")
-	}
-	if files[i].Open {
-		return nil
-	}
-	def, err := rclone.DefaultConfigPath()
-	if err != nil {
-		return err
-	}
-	if err := u.startProfile("/remotes", filepath.Join(filepath.Dir(def), name)); err != nil {
-		return err
-	}
-	go u.quit(true)
-	return nil
-}
-
-func (u *ui) startProfile(open, configPath string) error {
 	args := []string{"ui", "--hidden", "--after", strconv.Itoa(os.Getpid())}
 	if u.opts.dataDir != "" {
 		args = append(args, "--data-dir", u.opts.dataDir)
-	}
-	if configPath != "" {
-		args = append(args, "--config-file", configPath)
 	}
 	if open != "" {
 		args = append(args, "--open", open)
@@ -236,8 +195,21 @@ func (u *ui) startProfile(open, configPath string) error {
 	if err := cmd.Start(); err != nil {
 		u.log.Error("could not start the app again", "error", err)
 		interaction.Message(interaction.Error, "Rclone UI", i18n.T("Rclone UI could not start again: %v. Start it yourself.", err))
+	} else {
+		_ = cmd.Process.Release()
+	}
+	u.quit(true)
+}
+
+func (u *ui) switchConfig(ctx context.Context, name string) error {
+	c := u.theCore()
+	if c == nil || len(c.Busy(ctx).Items) != 0 {
+		return errors.New("finish active transfers, mounts and servers before switching config files")
+	}
+	changed, err := c.ChooseConfigFile(ctx, name)
+	if err != nil || !changed {
 		return err
 	}
-	_ = cmd.Process.Release()
+	go u.relaunch("/remotes")
 	return nil
 }

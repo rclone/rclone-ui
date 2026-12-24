@@ -2,10 +2,12 @@ package core
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 	"log/slog"
 	"os"
 	"path/filepath"
+	"slices"
 	"sync"
 	"time"
 
@@ -17,6 +19,7 @@ import (
 	"github.com/rclone/rclone-ui/core/config"
 	"github.com/rclone/rclone-ui/core/datadir"
 	"github.com/rclone/rclone-ui/core/db"
+	"github.com/rclone/rclone-ui/core/errs"
 	"github.com/rclone/rclone-ui/core/favorites"
 	"github.com/rclone/rclone-ui/core/files"
 	"github.com/rclone/rclone-ui/core/internal/hostenv"
@@ -48,8 +51,7 @@ const runningFile = "running"
 
 type Options struct {
 	// DataDir is the app's data folder. "" means the OS's default app data folder.
-	DataDir    string
-	ConfigPath string
+	DataDir string
 	// RunDir is the folder for the children's sockets ($APP_RUN_DIR). It is useful when the temp
 	// folder's path would make a socket path too long. "" means datadir.SocketDir's default.
 	RunDir string
@@ -207,14 +209,29 @@ func (c *Core) boot(ctx context.Context) error {
 	return c.startServices(ctx)
 }
 
+// configFileKey is the meta key that holds the config file that the app opens: a name from
+// config.Files, or "" for rclone's default file.
+const configFileKey = "config.file"
+
+// openConfigData opens the chosen config file's data. A chosen file that is gone gives way to
+// rclone's default file.
 func (c *Core) openConfigData(ctx context.Context) error {
 	def, err := rclone.DefaultConfigPath()
 	if err != nil {
 		return err
 	}
-	c.configPath = c.opts.ConfigPath
-	if c.configPath == "" {
-		c.configPath = def
+	c.configPath = def
+	name, _, err := c.db.GetMeta(ctx, configFileKey)
+	if err != nil {
+		return err
+	}
+	if name != "" {
+		path := filepath.Join(filepath.Dir(def), name)
+		if fi, err := os.Stat(path); err == nil && fi.Mode().IsRegular() {
+			c.configPath = path
+		} else {
+			logs.Logger(logs.CompConfig, "").WarnContext(ctx, "the chosen config file can't be opened; opening rclone's default file", "path", path, "error", err)
+		}
 	}
 	dir := c.dataDir
 	c.configDB = c.db
@@ -230,6 +247,26 @@ func (c *Core) openConfigData(ctx context.Context) error {
 	}
 	c.cacheDir = filepath.Join(dir, datadir.CacheDir)
 	return nil
+}
+
+// ChooseConfigFile makes name, a file from config.Files, the config file that the app opens from
+// its next start. It reports false when name is open already.
+func (c *Core) ChooseConfigFile(ctx context.Context, name string) (bool, error) {
+	files, err := c.configs.Files()
+	if err != nil {
+		return false, err
+	}
+	i := slices.IndexFunc(files, func(f config.File) bool { return f.Name == name })
+	if i < 0 {
+		return false, errs.NotFound("config file", "%s isn't in rclone's config folder anymore.", name)
+	}
+	if files[i].Open {
+		return false, nil
+	}
+	if files[i].Default {
+		name = ""
+	}
+	return true, c.db.Write(ctx, func(tx *sql.Tx) error { return db.SetMeta(ctx, tx, configFileKey, name) })
 }
 
 func (c *Core) crashLogPath() string {
