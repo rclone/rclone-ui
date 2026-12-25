@@ -4833,6 +4833,10 @@ msgstr "Moves files from the source to the destination: each is copied, then rem
 msgid "Moving files"
 msgstr "Moving files"
 
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "Multiple config files are supported, but currently in beta. To add one, create an empty <0>.conf</0> file in <1>{folder}</1>."
+msgstr "Multiple config files are supported, but currently in beta. To add one, create an empty <0>.conf</0> file in <1>{folder}</1>."
+
 #. An example of a template's name.
 #: src/pages/Templates/TemplateDrawer.tsx
 msgid "My template"

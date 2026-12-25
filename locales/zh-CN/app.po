@@ -4833,6 +4833,10 @@ msgstr "将文件从源移动到目标：每个文件先复制，再从源中移
 msgid "Moving files"
 msgstr "文件传输"
 
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "Multiple config files are supported, but currently in beta. To add one, create an empty <0>.conf</0> file in <1>{folder}</1>."
+msgstr "支持多个配置文件，但此功能目前为测试版。要添加一个，请在 <1>{folder}</1> 中创建一个空的 <0>.conf</0> 文件。"
+
 #. An example of a template's name.
 #: src/pages/Templates/TemplateDrawer.tsx
 msgid "My template"

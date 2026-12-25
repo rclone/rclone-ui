@@ -22,6 +22,7 @@ import {
     writeConfigText,
 } from '../../../../lib/configs'
 import { formatErrorMessage, onErrorDialog, refusedFields } from '../../../../lib/errors'
+import { localParentDir } from '../../../../lib/paths'
 import { SystemService } from '../../../../lib/shell/bindings/github.com/rclone/rclone-ui/app'
 import Alert from '../../../components/Alert'
 import { toneButton } from '../../../components/look/buttons'
@@ -98,6 +99,7 @@ function EditForm({
         config.status !== ConfigStatus.StatusNeedsPassword &&
         config.status !== ConfigStatus.StatusMissing
     const textQuery = useConfigText(readable)
+    const folder = localParentDir(config.path)
     const shownText = text ?? textQuery.data ?? ''
     const [textError, setTextError] = useState<string>()
 
@@ -223,6 +225,15 @@ function EditForm({
                                     : t`Unlock the config to edit its text.`}
                             </p>
                         )}
+                        <p className="text-small text-default-500 text-pretty">
+                            <Trans>
+                                Multiple config files are supported, but currently in beta. To add
+                                one, create an empty <span className="font-mono">.conf</span> file
+                                in{' '}
+                                <span className="font-mono [overflow-wrap:anywhere]">{folder}</span>
+                                .
+                            </Trans>
+                        </p>
                     </section>
                 </div>
             </DrawerBody>
