@@ -246,7 +246,7 @@ function EditForm({
 
 function Header() {
     const files = useConfigFiles()
-    const other = files.data?.some((f) => f.open && !f.isDefault)
+    const other = files.isSuccess && !files.data.find((f) => f.open)?.isDefault
     return (
         <SheetHeader
             tile={<IconTile icon={FileTextIcon} tone={WINDOWS.remotes.tone} size="xl" />}
