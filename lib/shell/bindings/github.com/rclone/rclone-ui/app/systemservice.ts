@@ -16,9 +16,15 @@ export function Autostart(): $CancellablePromise<boolean> {
     return $Call.ByID(926101127);
 }
 
+export function ConfigFiles(): $CancellablePromise<string[]> {
+    return $Call.ByID(4185798555).then(($result: any) => {
+        return $$createType0($result);
+    });
+}
+
 export function Info(): $CancellablePromise<$models.SystemInfo> {
     return $Call.ByID(166006122).then(($result: any) => {
-        return $$createType0($result);
+        return $$createType1($result);
     });
 }
 
@@ -61,5 +67,13 @@ export function SetAutostart(enabled: boolean): $CancellablePromise<void> {
     return $Call.ByID(3538267287, enabled);
 }
 
+/**
+ * SwitchConfig restarts the app with the other config profile.
+ */
+export function SwitchConfig(name: string): $CancellablePromise<void> {
+    return $Call.ByID(2679416180, name);
+}
+
 // Private type creation functions
-const $$createType0 = $models.SystemInfo.createFrom;
+const $$createType0 = $Create.Array($Create.Any);
+const $$createType1 = $models.SystemInfo.createFrom;

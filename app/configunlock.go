@@ -36,6 +36,9 @@ func (u *ui) unlockConfig(ctx context.Context) {
 			message = rclone.ErrorOf(err).Localized().Message
 			continue
 		}
+		if u.opts.vault {
+			return
+		}
 		// i18n: Asked after the config was unlocked. The buttons are "Save" and "Don't save".
 		save := i18n.T("Save the password in the system keychain?")
 		if interaction.Ask(interaction.Question, title, save, i18n.T("Save"), i18n.T("Don't save")) {

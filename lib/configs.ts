@@ -42,7 +42,7 @@ export async function promptPassword(
  * the user gives up. After a wrong password, the core's reason shows above the question. Returns
  * true when the config was unlocked.
  */
-export async function unlockConfig(): Promise<boolean> {
+export async function unlockConfig(offerToRemember = true): Promise<boolean> {
     const question = t`Your rclone config is encrypted. Enter the password to access it.`
     let refusal = ''
     while (true) {
@@ -56,7 +56,7 @@ export async function unlockConfig(): Promise<boolean> {
             refusal = formatErrorMessage(error)
             continue
         }
-        if (await askToRemember()) await api.Unlock(password, true)
+        if (offerToRemember && (await askToRemember())) await api.Unlock(password, true)
         return true
     }
 }

@@ -48,7 +48,9 @@ const runningFile = "running"
 
 type Options struct {
 	// DataDir is the app's data folder. "" means the OS's default app data folder.
-	DataDir string
+	DataDir            string
+	ConfigPath         string
+	ManualConfigUnlock bool
 	// RunDir is the folder for the children's sockets ($APP_RUN_DIR). It is useful when the temp
 	// folder's path would make a socket path too long. "" means datadir.SocketDir's default.
 	RunDir string
