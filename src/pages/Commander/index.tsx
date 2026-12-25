@@ -2,10 +2,10 @@ import { cn } from '@heroui/react'
 import { t } from '@lingui/core/macro'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Group, Panel, Separator } from 'react-resizable-panels'
-import { useConfigFiles } from '../../../lib/configs'
+import { useStorageScope } from '../../../lib/configs'
 import { coreError, reportError } from '../../../lib/errors'
 import { formOf } from '../../../lib/operations'
-import { clipboard, dataDir, openWindow, platform, save } from '../../../lib/shell'
+import { clipboard, openWindow, platform, save } from '../../../lib/shell'
 import { track } from '../../../lib/telemetry'
 import { startTransfer } from '../../../lib/transfers'
 import {
@@ -55,8 +55,8 @@ function parsePanelTarget(raw: string | null): Place | undefined {
     return { remote: place.remote, path: place.cwd }
 }
 
-function useSnapshot(configFile: string | undefined) {
-    const [key] = useState(() => snapshotKey(dataDir(), configFile))
+function useSnapshot(scope: string) {
+    const [key] = useState(() => snapshotKey(scope))
     const query = usePageQuery()
     const [opening] = useState(() => {
         const snapshot = loadSnapshot(key)
@@ -150,15 +150,14 @@ function useSnapshot(configFile: string | undefined) {
 }
 
 export default function Commander() {
-    const files = useConfigFiles()
-    if (files.isPending) return null
-    return <Panels configFile={files.data?.find((f) => f.open && !f.isDefault)?.name} />
+    const scope = useStorageScope()
+    return scope === undefined ? null : <Panels scope={scope} />
 }
 
-function Panels({ configFile }: { configFile: string | undefined }) {
+function Panels({ scope }: { scope: string }) {
     const leftPanelRef = useRef<FilePanelHandle>(null)
     const rightPanelRef = useRef<FilePanelHandle>(null)
-    const memory = useSnapshot(configFile)
+    const memory = useSnapshot(scope)
     const { opening, moved, sorted, selected, scrolled } = memory
 
     const [dropOperation, setDropOperation] = useState<{

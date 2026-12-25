@@ -15,11 +15,11 @@ import {
     useState,
 } from 'react'
 import { useFlags } from '../../../lib/catalog'
-import { useConfigFiles } from '../../../lib/configs'
+import { useStorageScope } from '../../../lib/configs'
 import { reportError } from '../../../lib/errors'
 import { pathProblem } from '../../../lib/paths'
 import { useWhenDescription } from '../../../lib/schedules'
-import { currentWindow, dataDir, openWindow, platform } from '../../../lib/shell'
+import { currentWindow, openWindow, platform } from '../../../lib/shell'
 import { saveTemplate } from '../../../lib/templates'
 import { toneButton } from '../../components/look/buttons'
 import { IconTile } from '../../components/look/IconTile'
@@ -150,13 +150,12 @@ function reducer(state: WizardState, action: Action): WizardState {
 }
 
 export default function Wizard() {
-    const files = useConfigFiles()
-    if (files.isPending) return null
-    return <Questions configFile={files.data?.find((f) => f.open && !f.isDefault)?.name} />
+    const scope = useStorageScope()
+    return scope === undefined ? null : <Questions scope={scope} />
 }
 
-function Questions({ configFile }: { configFile: string | undefined }) {
-    const [key] = useState(() => stateKey(dataDir(), configFile))
+function Questions({ scope }: { scope: string }) {
+    const [key] = useState(() => stateKey(scope))
     const [state, dispatch] = useReducer(reducer, key, loadState)
     useEffect(() => saveState(key, state), [key, state])
     const { answers, cursor, editing } = state

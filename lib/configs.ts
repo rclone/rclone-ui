@@ -4,7 +4,7 @@ import { config as api } from './core/api'
 import { coreKey } from './core/query'
 import { formatErrorMessage } from './errors'
 import { compareText } from './format'
-import { ask, message, prompt } from './shell'
+import { ask, dataDir, message, prompt } from './shell'
 import {
     type ConfigFile,
     Status as ConfigStatus,
@@ -99,6 +99,18 @@ export function useConfigFiles() {
                 (a, b) => Number(b.isDefault) - Number(a.isDefault) || compareText(a.name, b.name)
             ),
     })
+}
+
+/**
+ * The scope of what a page saves in local storage: the data folder, then the open config file, so
+ * that each file keeps its own. rclone's default file adds nothing, so what was saved before files
+ * could be switched still loads. It is undefined until the list of files is known.
+ */
+export function useStorageScope(): string | undefined {
+    const files = useConfigFiles()
+    if (files.isPending) return undefined
+    const file = files.data?.find((f) => f.open && !f.isDefault)?.name
+    return file ? `${dataDir()}:${file}` : dataDir()
 }
 
 export function readConfigText(): Promise<string> {

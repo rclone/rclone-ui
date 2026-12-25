@@ -85,9 +85,8 @@ export function readSnapshot(stored: unknown): CommanderSnapshot {
     }
 }
 
-/** The default file passes no configFile, so its saved panels keep their old key. */
-export function snapshotKey(dataDir: string, configFile?: string): string {
-    return configFile ? `commander:${dataDir}:${configFile}` : `commander:${dataDir}`
+export function snapshotKey(scope: string): string {
+    return `commander:${scope}`
 }
 
 export function loadSnapshot(key: string, storage: Storage | undefined = globalThis.localStorage) {
