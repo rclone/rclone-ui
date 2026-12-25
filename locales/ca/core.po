@@ -1874,6 +1874,10 @@ msgstr ""
 msgid "Only a copy or a move has landings."
 msgstr ""
 
+#: core/transfers/service.go
+msgid "Only a transfer that has ended can be deleted"
+msgstr ""
+
 #: core/transfers/api.go
 msgid "Only an operation page's form has a command."
 msgstr ""
@@ -2201,6 +2205,10 @@ msgstr ""
 
 #: app/updateflow.go
 msgid "Rclone UI is up to date."
+msgstr ""
+
+#: app/core.go
+msgid "Rclone UI isn't ready yet. Try again in a moment."
 msgstr ""
 
 #. Followed by a list of the permissions that the Flatpak needs.
@@ -2700,6 +2708,16 @@ msgstr ""
 msgid "Suggested"
 msgstr ""
 
+#. The button that opens the other config file.
+#: app/quit.go
+msgid "Switch"
+msgstr ""
+
+#. The title of the dialog that asks before the app opens another config file, as in "Switch to work.conf".
+#: app/quit.go
+msgid "Switch to %s"
+msgstr ""
+
 #. An operation's name, as History shows it.
 #: app/launcher/engine/providers/dropped.go
 #: app/launcher/engine/providers/operations.go
@@ -3066,6 +3084,18 @@ msgstr ""
 #. The value is the reason, a sentence such as "WinFsp is not installed."
 #: core/mounts/mounts.go
 msgid "This computer cannot mount: %s"
+msgstr ""
+
+#: app/quit.go
+msgid "This config file's schedules don't run while another one is open. They start again when you switch back."
+msgstr ""
+
+#: app/quit.go
+msgid "This config file's watchers and schedules don't run while another one is open. They start again when you switch back."
+msgstr ""
+
+#: app/quit.go
+msgid "This config file's watchers don't run while another one is open. They start again when you switch back."
 msgstr ""
 
 #: app/pathlink/link_windows.go
@@ -4179,6 +4209,10 @@ msgstr ""
 #: core/operations/flags.go
 #: core/operations/sdk.go
 msgid "‘%s’ is not one of the %s options"
+msgstr ""
+
+#: core/core.go
+msgid "‘%s’ isn't in rclone's config folder anymore."
 msgstr ""
 
 #: core/operations/connstr.go

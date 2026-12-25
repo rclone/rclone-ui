@@ -11,6 +11,12 @@ msgstr ""
 msgid "‘{name}’ cannot be a remote name. A name may contain letters, digits, spaces and _ - . + @, and cannot start with - or a space."
 msgstr ""
 
+#: src/pages/History/clear.ts
+msgid "“{all}” deletes the record of every transfer that has ended, including any that the current tab or search hides. “{finished}” keeps the ones that failed or were stopped.\n"
+"\n"
+"This can't be undone. Your files and the running transfers stay as they are."
+msgstr ""
+
 #: src/components/navigator/selection.ts
 msgid "“{name}” is selected, so its contents are included already. Unselect it to choose items inside it."
 msgstr ""
@@ -123,6 +129,10 @@ msgstr ""
 msgid "{backend} options"
 msgstr ""
 
+#: lib/format.ts
+msgid "{bytes, plural, one {# byte} other {# bytes}}"
+msgstr ""
+
 #: src/pages/History/describe.ts
 msgid "{checking, plural, one {Checking # file} other {Checking # files}}"
 msgstr ""
@@ -130,6 +140,14 @@ msgstr ""
 #. How many files a transfer compared, when it moved nothing: "30 checked".
 #: src/pages/History/describe.ts
 msgid "{checks, plural, one {# checked} other {# checked}}"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "{cleared, plural, one {Cleared # finished transfer from History} other {Cleared # finished transfers from History}}"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "{cleared, plural, one {Cleared # transfer from History} other {Cleared # transfers from History}}"
 msgstr ""
 
 #. A column header for a screen reader. {column} is its name, such as Size.
@@ -321,6 +339,7 @@ msgid "{failing, plural, one {# needs attention.} other {# need attention.}}"
 msgstr ""
 
 #: src/components/navigator/FilePanel.tsx
+#: src/components/navigator/preview/ZipPreview.tsx
 #: src/components/navigator/usage.ts
 #: src/pages/History/describe.ts
 msgid "{files, plural, one {# file} other {# files}}"
@@ -422,6 +441,11 @@ msgstr ""
 
 #: src/pages/Automounts/status.ts
 msgid "{mounted, plural, one {# of {total} mounted.} other {# of {total} mounted.}}"
+msgstr ""
+
+#. A config file in the list of files: rclone's default file, which rclone uses when it is given no other.
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "{name} (default)"
 msgstr ""
 
 #. The name of a duplicated template: "Backup copy".
@@ -604,6 +628,11 @@ msgstr ""
 msgid "{unknown, plural, one {# file has no known size, so it counts as empty.} other {# files have no known size, so they count as empty.}}"
 msgstr ""
 
+#. The total size of the files in a ZIP archive once they are extracted.
+#: src/components/navigator/preview/ZipPreview.tsx
+msgid "{unpacked} uncompressed"
+msgstr ""
+
 #: src/components/navigator/DiskUsageDrawer.tsx
 msgid "{unread, plural, one {# folder couldn't be read, so its content isn't counted.} other {# folders couldn't be read, so their content isn't counted.}}"
 msgstr ""
@@ -732,6 +761,11 @@ msgstr ""
 
 #: src/components/operation/OperationFooter.tsx
 msgid "A dry run simulates the operation without changing anything."
+msgstr ""
+
+#. --config is the rclone command's option. Keep it as it is.
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "A file in rclone's config folder. The rclone command in your terminal uses it only with --config."
 msgstr ""
 
 #: src/pages/Wizard/flow.ts
@@ -911,6 +945,10 @@ msgstr ""
 #. State of a watcher.
 #: src/pages/Watchers/status.ts
 msgid "Active"
+msgstr ""
+
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "Active file"
 msgstr ""
 
 #: src/pages/Guides/guides.ts
@@ -1499,6 +1537,7 @@ msgstr ""
 #: src/pages/Bisync.tsx
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
+#: src/pages/History/clear.ts
 #: src/pages/History/TransferRetry.tsx
 #: src/pages/Notifications/NotificationTargetDrawer.tsx
 #: src/pages/Notifications/SmtpDrawer.tsx
@@ -1685,6 +1724,25 @@ msgstr "Claude Desktop, Cursor"
 msgid "Cleanup"
 msgstr ""
 
+#. Button: clears all of History.
+#: src/pages/History/clear.ts
+msgid "Clear all"
+msgstr ""
+
+#. Button: clears the finished transfers from History, and keeps the failed ones.
+#: src/pages/History/clear.ts
+msgid "Clear finished only"
+msgstr ""
+
+#. Button: asks which of the ended transfers' records to delete.
+#: src/pages/History/HistoryList.tsx
+msgid "Clear history"
+msgstr ""
+
+#: src/pages/Settings/LauncherGroup.tsx
+msgid "Clear launcher history"
+msgstr "Esborra l'historial del llançador"
+
 #: src/pages/Wizard/flow.ts
 msgid "Clear out {somewhere}."
 msgstr ""
@@ -1694,6 +1752,10 @@ msgstr ""
 #: src/pages/Remotes/index.tsx
 msgid "Clear search"
 msgstr ""
+
+#: src/pages/Settings/LauncherGroup.tsx
+msgid "Clear the launcher history? The launcher forgets what you picked and what you typed to find it."
+msgstr "Vols esborrar l'historial del llançador? El llançador oblidarà què has triat i què has escrit per trobar-ho."
 
 #: src/components/PathFinder.tsx
 msgid "Clear the paths"
@@ -2067,6 +2129,10 @@ msgstr ""
 msgid "Could not get a download link for this file."
 msgstr ""
 
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "Could not list the config files"
+msgstr ""
+
 #: src/components/navigator/preview/previewStates.tsx
 msgid "Could not load preview"
 msgstr ""
@@ -2083,6 +2149,10 @@ msgstr ""
 msgid "Could not stop the transfer"
 msgstr ""
 
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "Could not switch config files"
+msgstr ""
+
 #: src/pages/Remotes/RemoteEditDrawer.tsx
 msgid "Could not update remote"
 msgstr ""
@@ -2092,8 +2162,8 @@ msgid "Couldn't check the remotes"
 msgstr ""
 
 #: src/pages/Settings/LauncherGroup.tsx
-msgid "Couldn't delete the launcher history: {reason}"
-msgstr "No s'ha pogut suprimir l'historial del llançador: {reason}"
+msgid "Couldn't clear the launcher history: {reason}"
+msgstr "No s'ha pogut esborrar l'historial del llançador: {reason}"
 
 #: src/pages/Templates/TemplateDrawer.tsx
 msgid "Couldn't load rclone's options"
@@ -2267,6 +2337,7 @@ msgstr ""
 #: src/pages/Automounts/AutomountRow.tsx
 #: src/pages/Automounts/index.tsx
 #: src/pages/Delete.tsx
+#: src/pages/History/clear.ts
 #: src/pages/Notifications/TargetRow.tsx
 #: src/pages/Remotes/RemoteCard.tsx
 #: src/pages/Schedules/ScheduleRow.tsx
@@ -2312,6 +2383,14 @@ msgstr ""
 msgid "Delete {remote}? The connection settings are removed. The files stored on it stay where they are."
 msgstr ""
 
+#: src/pages/History/TransferDetails.tsx
+msgid "Delete #{seq} from History"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "Delete #{seq} from History? Its record is deleted, and this can't be undone. Your files stay as they are."
+msgstr ""
+
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
 msgid "Delete after transfer"
@@ -2341,9 +2420,10 @@ msgstr ""
 msgid "Delete folder"
 msgstr ""
 
-#: src/pages/Settings/LauncherGroup.tsx
-msgid "Delete history"
-msgstr "Suprimeix l'historial"
+#: src/pages/History/clear.ts
+#: src/pages/History/TransferDetails.tsx
+msgid "Delete from History"
+msgstr ""
 
 #: src/pages/Wizard/flow.ts
 msgid "Delete in the rclone docs"
@@ -2385,10 +2465,6 @@ msgstr ""
 msgid "Delete the files in {what}"
 msgstr ""
 
-#: src/pages/Settings/LauncherGroup.tsx
-msgid "Delete the launcher history? The launcher forgets what you picked and what you typed to find it."
-msgstr "Vols suprimir l'historial del llançador? El llançador oblidarà què has triat i què has escrit per trobar-ho."
-
 #: src/pages/Watchers/status.ts
 msgid "Delete the same files in {other}? This can't be undone."
 msgstr ""
@@ -2429,6 +2505,10 @@ msgstr ""
 #: src/pages/Schedules/index.tsx
 #: src/pages/Watchers/index.tsx
 msgid "Deleted {name}"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "Deleted #{seq} from History"
 msgstr ""
 
 #: src/pages/Automounts/index.tsx
@@ -3794,6 +3874,18 @@ msgstr "Historial"
 msgid "History and retries"
 msgstr ""
 
+#: src/pages/History/clear.ts
+msgid "History had no finished transfers to clear"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "History had nothing to clear"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "History not cleared"
+msgstr ""
+
 #: src/pages/Settings/LauncherGroup.tsx
 msgid "Hold Command, Control or Option with {shortcut}."
 msgstr "Mantén premuda la tecla d'ordre, de control o d'opció juntament amb {shortcut}."
@@ -4112,6 +4204,7 @@ msgid "keep in sync"
 msgstr ""
 
 #. Button: keeps the remote instead of deleting it.
+#: src/pages/History/clear.ts
 #: src/pages/Remotes/index.tsx
 #: src/pages/Schedules/index.tsx
 #: src/pages/Watchers/index.tsx
@@ -4734,6 +4827,10 @@ msgstr ""
 
 #: src/pages/Guides/types.ts
 msgid "Moving files"
+msgstr ""
+
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "Multiple config files are supported, but currently in beta. To add one, create an empty <0>.conf</0> file in <1>{folder}</1>."
 msgstr ""
 
 #. An example of a template's name.
@@ -6373,7 +6470,7 @@ msgid "rclone-sdk is a typed client for rclone's API, in TypeScript and Rust."
 msgstr ""
 
 #: src/pages/Remotes/Config/ConfigDrawer.tsx
-msgid "Rclone's own config file, which the rclone command in your terminal uses too."
+msgid "Rclone's config file, which the rclone command in your terminal uses too."
 msgstr ""
 
 #: lib/mounts.ts
@@ -7786,6 +7883,11 @@ msgstr "Mostra la pantalla d'inici"
 msgid "Show the token"
 msgstr "Mostra el testimoni"
 
+#. Button: shows again the steps that explain the Commander when it first opens.
+#: src/pages/Commander/Intro.tsx
+msgid "Show the tour"
+msgstr ""
+
 #: src/components/navigator/useEntryActions.ts
 #: src/components/operation/useOperationSubmission.tsx
 #: src/pages/Templates/index.tsx
@@ -8449,8 +8551,8 @@ msgid "The launcher"
 msgstr ""
 
 #: src/pages/Settings/LauncherGroup.tsx
-msgid "The launcher history was deleted."
-msgstr "S'ha suprimit l'historial del llançador."
+msgid "The launcher history was cleared."
+msgstr "S'ha esborrat l'historial del llançador."
 
 #: src/pages/Guides/guides.ts
 msgid "The launcher is the fastest way around Rclone UI. It opens over whatever you are doing, and closes again when you pick something."
@@ -8782,6 +8884,10 @@ msgstr ""
 msgid "Third-party licenses"
 msgstr "Llicències de tercers"
 
+#: src/components/navigator/preview/ZipPreview.tsx
+msgid "This archive is empty."
+msgstr ""
+
 #: src/components/navigator/preview/PreviewDrawer.tsx
 msgid "This audio can’t be played here."
 msgstr ""
@@ -9002,6 +9108,10 @@ msgstr ""
 
 #: src/pages/Guides/guides.ts
 msgid "transfer"
+msgstr ""
+
+#: src/pages/History/clear.ts
+msgid "Transfer not deleted"
 msgstr ""
 
 #: src/pages/Commander/TransfersBar.tsx
@@ -9407,6 +9517,10 @@ msgstr ""
 msgid "What changes on either side is copied to the other."
 msgstr ""
 
+#: src/pages/History/clear.ts
+msgid "What do you want to clear?"
+msgstr ""
+
 #: src/pages/Wizard/flow.ts
 msgid "What do you want to do?"
 msgstr ""
@@ -9692,7 +9806,7 @@ msgid "You start it yourself."
 msgstr ""
 
 #: src/pages/Remotes/index.tsx
-msgid "Your connected storage, and how full it is."
+msgid "Your connected storage and how full it is."
 msgstr ""
 
 #: src/pages/Settings/PrivacyGroup.tsx
