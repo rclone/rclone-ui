@@ -152,7 +152,7 @@ function useSnapshot(configFile: string | undefined) {
 export default function Commander() {
     const files = useConfigFiles()
     if (files.isPending) return null
-    return <Panels configFile={files.data?.find((f) => f.open && !f.default)?.name} />
+    return <Panels configFile={files.data?.find((f) => f.open && !f.isDefault)?.name} />
 }
 
 function Panels({ configFile }: { configFile: string | undefined }) {

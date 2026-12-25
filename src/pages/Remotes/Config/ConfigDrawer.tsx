@@ -165,7 +165,7 @@ function EditForm({
                             if (typeof name === 'string' && name !== open) switchFile.mutate(name)
                         }}
                     >
-                        {(files.data ?? []).map(({ name, default: isDefault }) => (
+                        {(files.data ?? []).map(({ name, isDefault }) => (
                             <SelectItem key={name}>
                                 {isDefault
                                     ? t({
@@ -243,7 +243,7 @@ function EditForm({
 
 function Header() {
     const files = useConfigFiles()
-    const other = files.data?.some((f) => f.open && !f.default)
+    const other = files.data?.some((f) => f.open && !f.isDefault)
     return (
         <SheetHeader
             tile={<IconTile icon={FileTextIcon} tone={WINDOWS.remotes.tone} size="xl" />}

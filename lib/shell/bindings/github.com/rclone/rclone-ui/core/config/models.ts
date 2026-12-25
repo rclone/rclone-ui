@@ -70,9 +70,9 @@ export class FileChoice {
     "name": string;
 
     /**
-     * Default is rclone's default file.
+     * IsDefault marks rclone's default file.
      */
-    "default": boolean;
+    "isDefault": boolean;
 
     /**
      * Open is the file that the app has open.
@@ -84,8 +84,8 @@ export class FileChoice {
         if (!("name" in $$source)) {
             this["name"] = "";
         }
-        if (!("default" in $$source)) {
-            this["default"] = false;
+        if (!("isDefault" in $$source)) {
+            this["isDefault"] = false;
         }
         if (!("open" in $$source)) {
             this["open"] = false;

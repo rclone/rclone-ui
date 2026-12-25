@@ -96,7 +96,7 @@ export function useConfigFiles() {
         queryFn: () => api.Files(),
         select: (files) =>
             [...files].sort(
-                (a, b) => Number(b.default) - Number(a.default) || compareText(a.name, b.name)
+                (a, b) => Number(b.isDefault) - Number(a.isDefault) || compareText(a.name, b.name)
             ),
     })
 }

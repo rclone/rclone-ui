@@ -9,8 +9,8 @@ import (
 // FileChoice is a config file that the app can open.
 type FileChoice struct {
 	Name string `json:"name"`
-	// Default is rclone's default file.
-	Default bool `json:"default"`
+	// IsDefault marks rclone's default file.
+	IsDefault bool `json:"isDefault"`
 	// Open is the file that the app has open.
 	Open bool `json:"open"`
 }
@@ -26,7 +26,7 @@ func (s *Service) Files() ([]FileChoice, error) {
 	}
 	open := filepath.Clean(s.Path())
 	dir, name := filepath.Split(def)
-	out := []FileChoice{{Name: name, Default: true, Open: filepath.Clean(def) == open}}
+	out := []FileChoice{{Name: name, IsDefault: true, Open: filepath.Clean(def) == open}}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return nil, err

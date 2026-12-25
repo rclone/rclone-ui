@@ -263,7 +263,7 @@ func (c *Core) ChooseConfigFile(ctx context.Context, name string) (bool, error) 
 	if files[i].Open {
 		return false, nil
 	}
-	if files[i].Default {
+	if files[i].IsDefault {
 		name = ""
 	}
 	return true, c.db.Write(ctx, func(tx *sql.Tx) error { return db.SetMeta(ctx, tx, configFileKey, name) })
