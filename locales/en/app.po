@@ -767,6 +767,11 @@ msgstr "A dry run simulates the operation without changing anything"
 msgid "A dry run simulates the operation without changing anything."
 msgstr "A dry run simulates the operation without changing anything."
 
+#. --config is the rclone command's option. Keep it as it is.
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "A file in rclone's config folder. The rclone command in your terminal uses it only with --config."
+msgstr "A file in rclone's config folder. The rclone command in your terminal uses it only with --config."
+
 #: src/pages/Wizard/flow.ts
 msgid "A file is deleted. From a folder, only the files inside are deleted, and the folders stay."
 msgstr "A file is deleted. From a folder, only the files inside are deleted, and the folders stay."

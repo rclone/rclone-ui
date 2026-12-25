@@ -767,6 +767,11 @@ msgstr "试运行会模拟操作，不更改任何内容"
 msgid "A dry run simulates the operation without changing anything."
 msgstr "试运行会模拟操作，不更改任何内容。"
 
+#. --config is the rclone command's option. Keep it as it is.
+#: src/pages/Remotes/Config/ConfigDrawer.tsx
+msgid "A file in rclone's config folder. The rclone command in your terminal uses it only with --config."
+msgstr "rclone 配置文件夹中的一个文件。终端里的 rclone 命令只有加上 --config 时才使用它。"
+
 #: src/pages/Wizard/flow.ts
 msgid "A file is deleted. From a folder, only the files inside are deleted, and the folders stay."
 msgstr "选择文件时，删除该文件；选择文件夹时，只删除其中的文件，文件夹会保留。"

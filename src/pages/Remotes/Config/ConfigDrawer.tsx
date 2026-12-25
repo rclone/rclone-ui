@@ -242,11 +242,21 @@ function EditForm({
 }
 
 function Header() {
+    const files = useConfigFiles()
+    const other = files.data?.some((f) => f.open && !f.default)
     return (
         <SheetHeader
             tile={<IconTile icon={FileTextIcon} tone={WINDOWS.remotes.tone} size="xl" />}
             title={t`Config file`}
-            description={t`Rclone's own config file, which the rclone command in your terminal uses too.`}
+            description={
+                other
+                    ? t({
+                          message:
+                              "A file in rclone's config folder. The rclone command in your terminal uses it only with --config.",
+                          comment: "--config is the rclone command's option. Keep it as it is.",
+                      })
+                    : t`Rclone's own config file, which the rclone command in your terminal uses too.`
+            }
         />
     )
 }
