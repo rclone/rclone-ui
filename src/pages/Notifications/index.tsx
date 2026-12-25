@@ -83,8 +83,6 @@ export default function Notifications() {
     if (targetsQuery.isError) {
         content = (
             <EmptyState
-                icon={LOOK.icon}
-                tone={LOOK.tone}
                 title={t`Couldn't load the notifications`}
                 description={formatErrorMessage(targetsQuery.error)}
                 className="min-h-[50vh] py-10"
