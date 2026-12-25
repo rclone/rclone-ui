@@ -16,7 +16,7 @@ msgstr ""
 #. The time a transfer has left, in hours (%[1]d) and minutes (%[2]d).
 #: app/launcher/engine/providers/progress.go
 msgid "%[1]d h %[2]d min left"
-msgstr ""
+msgstr "queden %[1]d h %[2]d min"
 
 #. How many transfers run, and how many wait for their turn.
 #: app/launcher/engine/providers/running.go
@@ -26,7 +26,7 @@ msgstr ""
 #. A running transfer in a list: its operation's name ("Sync"), its sources, and where they go.
 #: core/services.go
 msgid "%[1]s %[2]s → %[3]s"
-msgstr ""
+msgstr "%[1]s %[2]s → %[3]s"
 
 #. A failed transfer. %[1]s is its operation, such as "Sync", and %[2]s its paths.
 #. The launcher's status when an action failed. %[1]s is the action's name, such as "Unmount", and %[2]s the error.
@@ -100,8 +100,8 @@ msgstr[1] ""
 #: core/services.go
 msgid "%d file not uploaded yet"
 msgid_plural "%d files not uploaded yet"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d fitxer encara per pujar"
+msgstr[1] "%d fitxers encara per pujar"
 
 #: app/launcher/engine/providers/progress.go
 msgid "%d h ago"
@@ -113,8 +113,8 @@ msgstr[1] ""
 #: app/launcher/engine/providers/progress.go
 msgid "%d h left"
 msgid_plural "%d h left"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "queda %d h"
+msgstr[1] "queden %d h"
 
 #. What was dropped on the launcher, inside a longer line such as "Copy 3 items to gdrive:".
 #: app/launcher/engine/providers/dropped.go
@@ -140,8 +140,8 @@ msgstr[1] ""
 #: app/launcher/engine/providers/progress.go
 msgid "%d min left"
 msgid_plural "%d min left"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "queda %d min"
+msgstr[1] "queden %d min"
 
 #: app/launcher/engine/providers/running.go
 msgid "%d more running."
@@ -171,8 +171,8 @@ msgstr[1] ""
 #: app/quit.go
 msgid "%d schedule"
 msgid_plural "%d schedules"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "la teva tasca programada"
+msgstr[1] "les teves %d tasques programades"
 
 #: app/core.go
 msgid "%d transfer was interrupted."
@@ -183,8 +183,8 @@ msgstr[1] ""
 #: app/quit.go
 msgid "%d watcher"
 msgid_plural "%d watchers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "la teva vigilància"
+msgstr[1] "les teves %d vigilàncies"
 
 #: core/files/service.go
 #: core/operations/rename.go
@@ -252,13 +252,13 @@ msgstr ""
 #: core/transfers/service.go
 msgid "%s and %d more"
 msgid_plural "%s and %d more"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s i %d més"
+msgstr[1] "%s i %d més"
 
 #. Joins the last item of a list: "2 transfers and a serve".
 #: core/i18n/i18n.go
 msgid "%s and %s"
-msgstr ""
+msgstr "%s i %s"
 
 #. Two sources, then the path in the destination that both would get.
 #: core/operations/builders.go
@@ -299,7 +299,7 @@ msgstr ""
 #: app/launcher/engine/providers/running.go
 #: app/trayrunning.go
 msgid "%s copied to clipboard"
-msgstr ""
+msgstr "S'ha copiat %s al porta-retalls"
 
 #. The name of a duplicated schedule. "copy" means a duplicate here, not the operation.
 #: core/schedules/service.go
@@ -446,7 +446,7 @@ msgstr ""
 #. The start of the quit dialog, followed by a list. %s names what is running: "2 transfers, a serve and 3 mounts".
 #: app/quit.go
 msgid "%s will be stopped:"
-msgstr ""
+msgstr "Això aturarà %s:"
 
 #. A failed transfer's notification: its sources and destination, and the error.
 #. A failed transfer's notification: what ran, and the error it failed with.
@@ -460,7 +460,7 @@ msgstr ""
 #: core/config/service.go
 #: core/i18n/i18n.go
 msgid "%s, %s"
-msgstr ""
+msgstr "%s, %s"
 
 #: core/mounts/mounts.go
 msgid "%s, a mount of Rclone UI, is inside %s. Stop that mount first, or choose another folder."
@@ -602,7 +602,7 @@ msgstr ""
 
 #: core/services.go
 msgid "A paired phone loses its connection"
-msgstr ""
+msgstr "El telèfon vinculat perd la connexió"
 
 #: core/operations/builders.go
 msgid "A path is missing"
@@ -761,7 +761,7 @@ msgstr ""
 #: app/launcher/engine/providers/running.go
 #: app/trayrunning.go
 msgid "Address Copied"
-msgstr ""
+msgstr "S'ha copiat l'adreça"
 
 #: core/notifications/validate.go
 msgid "An email notification to these addresses is already configured."
@@ -874,7 +874,7 @@ msgstr "Bisync"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Bisync %s"
-msgstr ""
+msgstr "Bisync %s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Bisync %s ↔ %s"
@@ -950,7 +950,7 @@ msgstr ""
 #: app/quit.go
 #: app/updateflow.go
 msgid "Cancel"
-msgstr ""
+msgstr "Cancel·la"
 
 #. The value is why the remote's top folder couldn't be listed.
 #: core/remotes/health.go
@@ -991,7 +991,7 @@ msgstr ""
 #: app/launcher/engine/providers/operations.go
 #: app/launcher/engine/providers/running.go
 msgid "Clean up %s"
-msgstr ""
+msgstr "Neteja %s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Clean up %s? Trash and old file versions will be removed for good."
@@ -1007,7 +1007,7 @@ msgstr ""
 #: app/launcher/engine/providers/running.go
 #: core/transfers/names.go
 msgid "Cleanup"
-msgstr ""
+msgstr "Neteja"
 
 #. Why a cleanup (emptying a remote's trash) can't be retried. The value is the reason.
 #: core/transfers/retry.go
@@ -1089,7 +1089,7 @@ msgstr ""
 
 #: app/launcher/engine/providers/operations.go
 msgid "Copy %s"
-msgstr ""
+msgstr "Copia %s"
 
 #. Under a folder, as a place for what was dropped on the launcher. %s is a file's name, or "3 items".
 #: app/launcher/engine/providers/completion.go
@@ -1108,7 +1108,7 @@ msgstr ""
 #: app/launcher/engine/providers/running.go
 #: app/trayrunning.go
 msgid "Copy Address"
-msgstr ""
+msgstr "Copia l'adreça"
 
 #. A button that copies the command that grants the Flatpak's permissions, then quits the app.
 #: app/app.go
@@ -1219,17 +1219,17 @@ msgstr "Suprimeix"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Delete %s"
-msgstr ""
+msgstr "Suprimeix %s"
 
 #. An operation's name, as History shows it.
 #: app/launcher/engine/providers/running.go
 #: core/transfers/names.go
 msgid "Delete Folder"
-msgstr ""
+msgstr "Suprimeix la carpeta"
 
 #: app/launcher/engine/providers/running.go
 msgid "Delete Folder %s"
-msgstr ""
+msgstr "Suprimeix la carpeta %s"
 
 #: core/transfers/retry.go
 msgid "Delete can't run: %v"
@@ -1286,7 +1286,7 @@ msgstr ""
 
 #: app/launcher/engine/providers/operations.go
 msgid "Download %s"
-msgstr ""
+msgstr "Baixa %s"
 
 #. An action on a folder, which opens the Download window with the folder as where the file goes.
 #: app/launcher/engine/providers/paths.go
@@ -1398,7 +1398,7 @@ msgstr ""
 #: app/settings.go
 #: app/updateflow.go
 msgid "Exit"
-msgstr ""
+msgstr "Surt"
 
 #. When a transfer failed, and why. %[1]s is how long ago, such as "10 min ago", and %[2]s the error.
 #: app/launcher/engine/providers/running.go
@@ -1625,7 +1625,7 @@ msgstr "Munta"
 #. A running mount in a list: its source, and its mount point.
 #: core/services.go
 msgid "Mount %[1]s at %[2]s"
-msgstr ""
+msgstr "Muntatge de %[1]s a %[2]s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Mount %s"
@@ -1684,7 +1684,7 @@ msgstr ""
 
 #: app/launcher/engine/providers/operations.go
 msgid "Move %s"
-msgstr ""
+msgstr "Mou %s"
 
 #: app/launcher/engine/providers/dropped.go
 msgid "Move %s to…"
@@ -1844,7 +1844,7 @@ msgstr ""
 
 #: core/services.go
 msgid "Nothing was running."
-msgstr ""
+msgstr "No hi havia res en marxa."
 
 #: core/notifications/targets.go
 msgid "Notification target not found."
@@ -1895,7 +1895,7 @@ msgstr ""
 #: app/tray/tray.go
 #: app/trayrunning.go
 msgid "Open"
-msgstr ""
+msgstr "Obre"
 
 #. An action that opens a window. %s is the window's name, for a window that has no message of its own.
 #: app/launcher/engine/providers/common.go
@@ -1937,7 +1937,7 @@ msgstr ""
 #: app/launcher/engine/providers/common.go
 #: app/tray/tray.go
 msgid "Open History"
-msgstr ""
+msgstr "Obre l'historial"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Mount"
@@ -2107,7 +2107,7 @@ msgstr "Purga"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Purge %s"
-msgstr ""
+msgstr "Purga %s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Purge an entire path from a remote, deleting everything."
@@ -2142,7 +2142,7 @@ msgstr ""
 #: app/tray/tray.go
 #: app/webview2_windows.go
 msgid "Quit"
-msgstr ""
+msgstr "Surt"
 
 #. A menu item that quits the app. %s is the app's name.
 #: app/menus/menus.go
@@ -2338,16 +2338,16 @@ msgstr "Remots"
 #: app/launcher/engine/providers/running.go
 #: core/transfers/names.go
 msgid "Rename"
-msgstr ""
+msgstr "Canvia el nom"
 
 #: app/launcher/engine/providers/running.go
 msgid "Rename %s"
-msgstr ""
+msgstr "Canvia el nom de %s"
 
 #. The title and the button of the dialog that asks before a restart stops what is running.
 #: app/services.go
 msgid "Restart"
-msgstr ""
+msgstr "Reinicia"
 
 #: app/app.go
 msgid "Restart Rclone UI afterwards."
@@ -2387,7 +2387,7 @@ msgstr ""
 
 #: core/services.go
 msgid "Runs again when Rclone UI starts."
-msgstr ""
+msgstr "Es torna a executar quan s'obre Rclone UI."
 
 #: core/notifications/smtp.go
 msgid "SMTP is not set up. Save the mail server in the Notifications window first."
@@ -2399,11 +2399,11 @@ msgstr ""
 #: app/launcher/engine/providers/running.go
 #: core/transfers/names.go
 msgid "Save"
-msgstr ""
+msgstr "Desa"
 
 #: app/launcher/engine/providers/running.go
 msgid "Save %s"
-msgstr ""
+msgstr "Desa %s"
 
 #. Asked after the config was unlocked. The buttons are "Save" and "Don't save".
 #: app/configunlock.go
@@ -2462,7 +2462,7 @@ msgstr ""
 #. A running serve in a list: its source, its protocol (HTTP, WebDAV…) and its address.
 #: core/services.go
 msgid "Serve %[1]s over %[2]s at %[3]s"
-msgstr ""
+msgstr "Servidor de %[1]s per %[2]s a %[3]s"
 
 #. %s is the name of the folder that was dropped on the launcher.
 #: app/launcher/engine/providers/dropped.go
@@ -2582,13 +2582,13 @@ msgstr ""
 
 #: core/services.go
 msgid "Starts again after an update."
-msgstr ""
+msgstr "Es reprèn després de l'actualització."
 
 #. The action that stops a serve.
 #: app/launcher/engine/providers/running.go
 #: app/trayrunning.go
 msgid "Stop"
-msgstr ""
+msgstr "Atura"
 
 #: app/launcher/engine/providers/running.go
 msgid "Stop %d transfer?"
@@ -2604,13 +2604,13 @@ msgstr ""
 #. %s names what is running: "2 transfers, a serve and 3 mounts".
 #: app/launcher/engine/providers/running.go
 msgid "Stop %s."
-msgstr ""
+msgstr "Atura %s."
 
 #. %s is a transfer, such as "Copy gdrive:Photos → /Users/me/Photos".
 #. %s names what is running: "2 transfers, a serve and 3 mounts".
 #: app/launcher/engine/providers/running.go
 msgid "Stop %s?"
-msgstr ""
+msgstr "Vols aturar %s?"
 
 #: app/trayrunning.go
 msgid "Stop All"
@@ -2627,7 +2627,7 @@ msgstr ""
 #. The launcher's row and action that stop everything that is running.
 #: app/launcher/engine/providers/running.go
 msgid "Stop Everything"
-msgstr ""
+msgstr "Atura-ho tot"
 
 #: app/menus/menus.go
 msgid "Stop Speaking"
@@ -2670,7 +2670,7 @@ msgstr[1] ""
 #. %s names what was stopped: "2 transfers, a serve and 3 mounts".
 #: core/services.go
 msgid "Stopped %s."
-msgstr ""
+msgstr "S'ha aturat tot: %s."
 
 #: app/launcher/engine/providers/running.go
 msgid "Stopped a transfer."
@@ -2696,7 +2696,7 @@ msgstr ""
 
 #: app/launcher/engine/providers/running.go
 msgid "Stopping everything…"
-msgstr ""
+msgstr "S'està aturant tot…"
 
 #. %s is the address that a serve listens at, such as 127.0.0.1:8080.
 #: app/launcher/engine/providers/running.go
@@ -2711,12 +2711,12 @@ msgstr ""
 #. The button that opens the other config file.
 #: app/quit.go
 msgid "Switch"
-msgstr ""
+msgstr "Canvia"
 
 #. The title of the dialog that asks before the app opens another config file, as in "Switch to work.conf".
 #: app/quit.go
 msgid "Switch to %s"
-msgstr ""
+msgstr "Canvia a %s"
 
 #. An operation's name, as History shows it.
 #: app/launcher/engine/providers/dropped.go
@@ -2732,7 +2732,7 @@ msgstr ""
 
 #: app/launcher/engine/providers/operations.go
 msgid "Sync %s"
-msgstr ""
+msgstr "Sincronitza %s"
 
 #: app/launcher/engine/providers/dropped.go
 msgid "Sync %s to…"
@@ -2977,7 +2977,7 @@ msgstr ""
 
 #: core/services.go
 msgid "The remote tunnel"
-msgstr ""
+msgstr "El túnel remot"
 
 #: core/browse/api.go
 msgid "The scan has no folder %s."
@@ -3067,7 +3067,7 @@ msgstr ""
 #. The start of the quit dialog, followed by a list of what is running.
 #: app/quit.go
 msgid "These will be stopped:"
-msgstr ""
+msgstr "S'aturarà el següent:"
 
 #: core/filen/filen.go
 msgid "This Filen account uses two-factor authentication: enter the code from your authenticator app."
@@ -3088,15 +3088,15 @@ msgstr ""
 
 #: app/quit.go
 msgid "This config file's schedules don't run while another one is open. They start again when you switch back."
-msgstr ""
+msgstr "Les tasques programades d'aquest fitxer de configuració no s'executen mentre n'hi hagi un altre d'obert. Es reprendran quan hi tornis."
 
 #: app/quit.go
 msgid "This config file's watchers and schedules don't run while another one is open. They start again when you switch back."
-msgstr ""
+msgstr "Les vigilàncies i les tasques programades d'aquest fitxer de configuració no s'executen mentre n'hi hagi un altre d'obert. Es reprendran quan hi tornis."
 
 #: app/quit.go
 msgid "This config file's watchers don't run while another one is open. They start again when you switch back."
-msgstr ""
+msgstr "Les vigilàncies d'aquest fitxer de configuració no s'executen mentre n'hi hagi un altre d'obert. Es reprendran quan hi tornis."
 
 #: app/pathlink/link_windows.go
 msgid "This copy of Rclone UI has no bin\\rclone.exe next to it. The installer and the portable zip bring that rclone command."
@@ -3255,7 +3255,7 @@ msgstr ""
 #. A transfer whose operation has no name. %s is its paths.
 #: app/launcher/engine/providers/running.go
 msgid "Transfer %s"
-msgstr ""
+msgstr "Transfereix %s"
 
 #. A notification event, and the title of its notification.
 #: core/notifications/catalog.go
@@ -3303,7 +3303,7 @@ msgstr ""
 #: app/launcher/engine/providers/running.go
 #: app/trayrunning.go
 msgid "Unmount"
-msgstr ""
+msgstr "Desmunta"
 
 #. %s is the folder or drive that a remote is mounted at.
 #: app/launcher/engine/providers/running.go
@@ -3318,7 +3318,7 @@ msgstr ""
 #: app/launcher/engine/providers/running.go
 #: app/trayrunning.go
 msgid "Unmount All"
-msgstr ""
+msgstr "Desmunta-ho tot"
 
 #: app/launcher/engine/providers/running.go
 msgid "Unmount all %d mounts?"
@@ -3342,7 +3342,7 @@ msgstr ""
 #. The title of the dialog that asks before an update stops what is running.
 #: app/updateflow.go
 msgid "Update"
-msgstr ""
+msgstr "Actualitza"
 
 #: app/updateflow.go
 msgid "Update Available"
@@ -3363,7 +3363,7 @@ msgstr ""
 
 #: app/updateflow.go
 msgid "Update and Restart"
-msgstr ""
+msgstr "Actualitza i reinicia"
 
 #. A notification event, and the title of its notification.
 #. The values are the new version and the version that runs now.
@@ -3418,27 +3418,27 @@ msgstr ""
 #: app/quit.go
 msgid "While Rclone UI is closed, your %d schedule won't run. It starts again when you open it."
 msgid_plural "While Rclone UI is closed, your %d schedules won't run. They start again when you open it."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Mentre Rclone UI estigui tancat, la teva tasca programada no s'executarà. Es reprendrà quan el tornis a obrir."
+msgstr[1] "Mentre Rclone UI estigui tancat, les teves %d tasques programades no s'executaran. Es reprendran quan el tornis a obrir."
 
 #: app/quit.go
 msgid "While Rclone UI is closed, your %d watcher won't run. It starts again when you open it."
 msgid_plural "While Rclone UI is closed, your %d watchers won't run. They start again when you open it."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Mentre Rclone UI estigui tancat, la teva vigilància no funcionarà. Es reprendrà quan el tornis a obrir."
+msgstr[1] "Mentre Rclone UI estigui tancat, les teves %d vigilàncies no funcionaran. Es reprendran quan el tornis a obrir."
 
 #. The quit dialog's last line, when watchers and schedules won't run: "your watcher and 2 schedules", "your 2 watchers and 1 schedule".
 #: app/quit.go
 msgid "While Rclone UI is closed, your %s and %s won't run. They start again when you open it."
-msgstr ""
+msgstr "Mentre Rclone UI estigui tancat, %s i %s no s'executaran. Es reprendran quan el tornis a obrir."
 
 #: app/quit.go
 msgid "While Rclone UI is closed, your schedule won't run. It starts again when you open it."
-msgstr ""
+msgstr "Mentre Rclone UI estigui tancat, la teva tasca programada no s'executarà. Es reprendrà quan el tornis a obrir."
 
 #: app/quit.go
 msgid "While Rclone UI is closed, your watcher won't run. It starts again when you open it."
-msgstr ""
+msgstr "Mentre Rclone UI estigui tancat, la teva vigilància no funcionarà. Es reprendrà quan el tornis a obrir."
 
 #: core/mounts/support.go
 msgid "WinFsp is not installed."
@@ -3510,8 +3510,8 @@ msgstr ""
 #: core/services.go
 msgid "a mount"
 msgid_plural "%d mounts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "un muntatge"
+msgstr[1] "%d muntatges"
 
 #: core/browse/api.go
 msgid "a root"
@@ -3521,15 +3521,15 @@ msgstr ""
 #: core/services.go
 msgid "a serve"
 msgid_plural "%d serves"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "un servidor"
+msgstr[1] "%d servidors"
 
 #. Part of a list of what is running, as in "Stop 2 transfers and a mount?".
 #: core/services.go
 msgid "a transfer"
 msgid_plural "%d transfers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "una transferència"
+msgstr[1] "%d transferències"
 
 #. Words that, typed in the launcher, list everything that is running, separated by commas. The launcher types the first one itself, so it must be one word.
 #: app/launcher/engine/providers/running.go
@@ -3752,7 +3752,7 @@ msgstr ""
 
 #: app/launcher/engine/providers/progress.go
 msgid "less than a minute left"
-msgstr ""
+msgstr "queda menys d'un minut"
 
 #. A line of the config file, the remote's name on it, and why that name can't be used.
 #: core/config/text.go
@@ -3953,7 +3953,7 @@ msgstr ""
 #. Search words for the launcher's Stop Everything row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/running.go
 msgid "stop, everything, all, emergency, panic, kill"
-msgstr ""
+msgstr "atura, aturar, tot, emergència, pànic, mata, cancel·la"
 
 #. Search words for the launcher's Stop All Serves row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/running.go
@@ -4043,7 +4043,7 @@ msgstr ""
 #: app/launcher/engine/providers/completion.go
 #: app/trayrunning.go
 msgid "the core is not ready"
-msgstr ""
+msgstr "el nucli encara no està a punt"
 
 #. %s is a keyboard shortcut, in the desktop's syntax.
 #: app/launcher/shortcut_linux.go
@@ -4069,7 +4069,7 @@ msgstr ""
 #. Part of a list of what is running, as in "Stop a mount and the remote tunnel?".
 #: core/services.go
 msgid "the remote tunnel"
-msgstr ""
+msgstr "el túnel remot"
 
 #: app/update/download.go
 msgid "the server sent nothing for a minute"
@@ -4163,7 +4163,7 @@ msgstr ""
 #. The one watcher in "your watcher and 2 schedules".
 #: app/quit.go
 msgid "watcher"
-msgstr ""
+msgstr "la teva vigilància"
 
 #. Search words for the launcher's Watchers row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/navigation.go
@@ -4223,8 +4223,8 @@ msgstr ""
 #: app/quit.go
 msgid "…and %d more"
 msgid_plural "…and %d more"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "…i %d més"
+msgstr[1] "…i %d més"
 
 #. The Edit menu's item that copies the selection to the clipboard.
 #: app/menus/menus.go
