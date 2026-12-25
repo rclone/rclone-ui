@@ -6,8 +6,8 @@ import (
 	"strings"
 )
 
-// File is a config file that the app can open.
-type File struct {
+// FileChoice is a config file that the app can open.
+type FileChoice struct {
 	Name string `json:"name"`
 	// Default is rclone's default file.
 	Default bool `json:"default"`
@@ -19,14 +19,14 @@ type File struct {
 // doesn't exist yet, then the other .conf files in its folder. A symlink counts as the file it
 // points to. Hidden files are left out, so that the legacy ~/.rclone.conf doesn't list
 // ~/.tmux.conf.
-func (s *Service) Files() ([]File, error) {
+func (s *Service) Files() ([]FileChoice, error) {
 	def, err := defaultPath()
 	if err != nil {
 		return nil, err
 	}
 	open := filepath.Clean(s.Path())
 	dir, name := filepath.Split(def)
-	out := []File{{Name: name, Default: true, Open: filepath.Clean(def) == open}}
+	out := []FileChoice{{Name: name, Default: true, Open: filepath.Clean(def) == open}}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return nil, err
@@ -37,7 +37,7 @@ func (s *Service) Files() ([]File, error) {
 			continue
 		}
 		if fi, err := os.Stat(filepath.Join(dir, n)); err == nil && fi.Mode().IsRegular() {
-			out = append(out, File{Name: n, Open: filepath.Join(dir, n) == open})
+			out = append(out, FileChoice{Name: n, Open: filepath.Join(dir, n) == open})
 		}
 	}
 	return out, nil

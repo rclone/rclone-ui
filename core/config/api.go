@@ -50,6 +50,6 @@ func (a *API) Export(ctx context.Context, path string) error {
 	return a.s.Do(ctx, func(s *Service) error { return s.Export(ctx, path) })
 }
 
-func (a *API) Files(ctx context.Context) ([]File, error) {
-	return late.Call(ctx, a.s, func(s *Service) ([]File, error) { return s.Files() })
+func (a *API) Files(ctx context.Context) ([]FileChoice, error) {
+	return late.Call(ctx, a.s, func(s *Service) ([]FileChoice, error) { return s.Files() })
 }

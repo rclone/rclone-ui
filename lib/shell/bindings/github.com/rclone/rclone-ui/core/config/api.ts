@@ -13,7 +13,7 @@ export function Export(path: string): $CancellablePromise<void> {
     return $Call.ByID(2641944179, path);
 }
 
-export function Files(): $CancellablePromise<$models.File[]> {
+export function Files(): $CancellablePromise<$models.FileChoice[]> {
     return $Call.ByID(4163410000).then(($result: any) => {
         return $$createType1($result);
     });
@@ -68,6 +68,6 @@ export function WriteText(text: string): $CancellablePromise<void> {
 }
 
 // Private type creation functions
-const $$createType0 = $models.File.createFrom;
+const $$createType0 = $models.FileChoice.createFrom;
 const $$createType1 = $Create.Array($$createType0);
 const $$createType2 = $models.ConfigFile.createFrom;

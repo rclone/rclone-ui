@@ -64,9 +64,9 @@ export class ConfigFile {
 }
 
 /**
- * File is a config file that the app can open.
+ * FileChoice is a config file that the app can open.
  */
-export class File {
+export class FileChoice {
     "name": string;
 
     /**
@@ -79,8 +79,8 @@ export class File {
      */
     "open": boolean;
 
-    /** Creates a new File instance. */
-    constructor($$source: Partial<File> = {}) {
+    /** Creates a new FileChoice instance. */
+    constructor($$source: Partial<FileChoice> = {}) {
         if (!("name" in $$source)) {
             this["name"] = "";
         }
@@ -95,11 +95,11 @@ export class File {
     }
 
     /**
-     * Creates a new File instance from a string or object.
+     * Creates a new FileChoice instance from a string or object.
      */
-    static createFrom($$source: any = {}): File {
+    static createFrom($$source: any = {}): FileChoice {
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
-        return new File($$parsedSource as Partial<File>);
+        return new FileChoice($$parsedSource as Partial<FileChoice>);
     }
 }
 
