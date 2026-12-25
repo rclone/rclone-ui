@@ -258,7 +258,7 @@ func (c *Core) ChooseConfigFile(ctx context.Context, name string) (bool, error) 
 	}
 	i := slices.IndexFunc(files, func(f config.FileChoice) bool { return f.Name == name })
 	if i < 0 {
-		return false, errs.NotFound("config file", "%s isn't in rclone's config folder anymore.", name)
+		return false, errs.NotFound("config file", "‘%s’ isn't in rclone's config folder anymore.", name)
 	}
 	if files[i].Open {
 		return false, nil

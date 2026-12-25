@@ -394,10 +394,6 @@ msgstr "%s es la raíz de un remoto. Elige las carpetas que contiene."
 msgid "%s is written %s here."
 msgstr "Aquí %s se escribe %s."
 
-#: core/core.go
-msgid "%s isn't in rclone's config folder anymore."
-msgstr "%s ya no está en la carpeta de configuración de rclone."
-
 #. %s is a folder. A login shell is a terminal session that reads the user's profile.
 #: app/pathlink/linker.go
 msgid "%s isn't on your PATH yet: add it, or open a new login shell."
@@ -4214,6 +4210,10 @@ msgstr "“%s” no está entre las opciones %s de rclone"
 #: core/operations/sdk.go
 msgid "‘%s’ is not one of the %s options"
 msgstr "“%s” no está entre las opciones de %s"
+
+#: core/core.go
+msgid "‘%s’ isn't in rclone's config folder anymore."
+msgstr "“%s” ya no está en la carpeta de configuración de rclone."
 
 #: core/operations/connstr.go
 msgid "‘%s’ would change rclone’s options for everything the app runs; override.%s changes them for %s alone"
