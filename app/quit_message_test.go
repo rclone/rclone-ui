@@ -36,7 +36,7 @@ func TestQuitMessage(t *testing.T) {
 		{several, 1, 1, "A transfer, a mount and the remote tunnel will be stopped:\n\n• Copy /a → /b\n• Mount gdrive: at /m\n" +
 			"• The remote tunnel\n\nWhile Rclone UI is closed, your watcher and 1 schedule" + tail},
 	} {
-		if got := quitMessage(c.busy, c.watchers, c.schedules); got != c.want {
+		if got := quitMessage(c.busy, keptMessage(c.watchers, c.schedules)); got != c.want {
 			t.Errorf("%+v %d %d:\n got %q\nwant %q", c.busy, c.watchers, c.schedules, got, c.want)
 		}
 	}

@@ -118,7 +118,7 @@ func (u *ui) confirmStop(ctx context.Context, title, action string) bool {
 // the open file's watchers and schedules idle.
 func (u *ui) confirmSwitch(ctx context.Context, c *core.Core, name string) bool {
 	k := c.KeepsRunning(ctx)
-	text := switchMessage(c.Busy(ctx), k.Watchers, k.Schedules)
+	text := quitMessage(c.Busy(ctx), idleMessage(k.Watchers, k.Schedules))
 	if text == "" {
 		return true
 	}
@@ -128,20 +128,16 @@ func (u *ui) confirmSwitch(ctx context.Context, c *core.Core, name string) bool 
 	return interaction.Ask(interaction.Warning, title, text, i18n.T("Switch"), i18n.T("Cancel"))
 }
 
-func switchMessage(b core.BusyList, watchers, schedules int) string {
-	var parts []string
-	if len(b.Items) > 0 {
-		parts = append(parts, busyMessage(b))
-	}
+func idleMessage(watchers, schedules int) string {
 	switch {
 	case watchers > 0 && schedules > 0:
-		parts = append(parts, i18n.T("This config file's watchers and schedules don't run while another one is open. They start again when you switch back."))
+		return i18n.T("This config file's watchers and schedules don't run while another one is open. They start again when you switch back.")
 	case watchers > 0:
-		parts = append(parts, i18n.T("This config file's watchers don't run while another one is open. They start again when you switch back."))
+		return i18n.T("This config file's watchers don't run while another one is open. They start again when you switch back.")
 	case schedules > 0:
-		parts = append(parts, i18n.T("This config file's schedules don't run while another one is open. They start again when you switch back."))
+		return i18n.T("This config file's schedules don't run while another one is open. They start again when you switch back.")
 	}
-	return strings.Join(parts, "\n\n")
+	return ""
 }
 
 func (u *ui) confirmQuit(ctx context.Context) bool {
@@ -150,7 +146,7 @@ func (u *ui) confirmQuit(ctx context.Context) bool {
 		return true
 	}
 	k := c.KeepsRunning(ctx)
-	text := quitMessage(c.Busy(ctx), k.Watchers, k.Schedules)
+	text := quitMessage(c.Busy(ctx), keptMessage(k.Watchers, k.Schedules))
 	if text == "" {
 		return true
 	}
@@ -203,13 +199,13 @@ func capitalize(s string) string {
 	return string(unicode.ToUpper(r)) + s[n:]
 }
 
-func quitMessage(b core.BusyList, watchers, schedules int) string {
+func quitMessage(b core.BusyList, note string) string {
 	var parts []string
 	if len(b.Items) > 0 {
 		parts = append(parts, busyMessage(b))
 	}
-	if kept := keptMessage(watchers, schedules); kept != "" {
-		parts = append(parts, kept)
+	if note != "" {
+		parts = append(parts, note)
 	}
 	return strings.Join(parts, "\n\n")
 }
