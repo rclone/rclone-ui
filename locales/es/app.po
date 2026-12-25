@@ -9812,7 +9812,7 @@ msgid "You start it yourself."
 msgstr "La inicias tú."
 
 #: src/pages/Remotes/index.tsx
-msgid "Your connected storage, and how full it is."
+msgid "Your connected storage and how full it is."
 msgstr "Tu almacenamiento conectado y cuánto ocupa."
 
 #: src/pages/Settings/PrivacyGroup.tsx

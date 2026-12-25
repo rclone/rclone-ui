@@ -9812,8 +9812,8 @@ msgid "You start it yourself."
 msgstr "You start it yourself."
 
 #: src/pages/Remotes/index.tsx
-msgid "Your connected storage, and how full it is."
-msgstr "Your connected storage, and how full it is."
+msgid "Your connected storage and how full it is."
+msgstr "Your connected storage and how full it is."
 
 #: src/pages/Settings/PrivacyGroup.tsx
 msgid "Your files and their names. Your folders and paths. Your remotes’ names, settings and passwords. Your location."

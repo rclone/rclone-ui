@@ -363,7 +363,7 @@ export default function Remotes() {
     return (
         <SettingsWindow
             look={LOOK}
-            description={t`Your connected storage, and how full it is.`}
+            description={t`Your connected storage and how full it is.`}
             scrollRef={scrollRef}
             className="flex flex-col gap-4"
             actions={

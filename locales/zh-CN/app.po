@@ -9812,7 +9812,7 @@ msgid "You start it yourself."
 msgstr "由你手动启动。"
 
 #: src/pages/Remotes/index.tsx
-msgid "Your connected storage, and how full it is."
+msgid "Your connected storage and how full it is."
 msgstr "已连接的存储及其使用情况。"
 
 #: src/pages/Settings/PrivacyGroup.tsx
