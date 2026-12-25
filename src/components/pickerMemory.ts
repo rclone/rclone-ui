@@ -22,14 +22,12 @@ export function placeToRemember(
     return panelFolder(remote, dir) ?? undefined
 }
 
-/** remotes are the open config's remotes, or undefined while they aren't known. */
 export function rememberedStart(
     place: string,
     allowedKeys: AllowedKey[] | undefined,
-    host: Host = currentHost(),
-    remotes?: readonly string[]
+    host: Host = currentHost()
 ): string | undefined {
-    if (!place || unknownRemote(place, remotes, host)) return undefined
+    if (!place) return undefined
     if (!allowedKeys) return place
     const needs = parsePath(place, host).kind === 'remote' ? 'REMOTES' : 'LOCAL_FS'
     return allowedKeys.includes(needs) ? place : undefined
@@ -42,7 +40,8 @@ export function usePickerMemory(
     const [place, setPlace] = usePref(PREF[kind ?? 'source'])
     const { remotes, query } = useRemotes()
     const names = query.isSuccess ? remotes.map((r) => r.name) : undefined
-    const start = kind ? rememberedStart(place, allowedKeys, undefined, names) : undefined
+    const start =
+        kind && !unknownRemote(place, names) ? rememberedStart(place, allowedKeys) : undefined
     const remember = useCallback(
         (items: SelectItem[], shown: string | null) => {
             if (!kind) return
