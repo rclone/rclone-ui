@@ -118,7 +118,14 @@ func (u *ui) confirmStop(ctx context.Context, title, action string) bool {
 // the open file's watchers and schedules idle.
 func (u *ui) confirmSwitch(ctx context.Context, c *core.Core, name string) bool {
 	k := c.KeepsRunning(ctx)
-	text := quitMessage(c.Busy(ctx), idleMessage(k.Watchers, k.Schedules))
+	b := c.Busy(ctx)
+	for i := range b.Items {
+		// The note on a transfer tells when it starts again. After a switch, it doesn't.
+		if b.Items[i].Kind == "transfer" {
+			b.Items[i].Detail = ""
+		}
+	}
+	text := quitMessage(b, idleMessage(k.Watchers, k.Schedules))
 	if text == "" {
 		return true
 	}
