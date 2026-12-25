@@ -11,7 +11,7 @@ import {
 import { t } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import { useMutation } from '@tanstack/react-query'
-import { FileText as FileTextIcon } from '@zappicon/react'
+import { FileText as FileTextIcon, InfoCircle as InfoCircleIcon } from '@zappicon/react'
 import { useEffect, useState } from 'react'
 import {
     type ConfigFile,
@@ -225,14 +225,19 @@ function EditForm({
                                     : t`Unlock the config to edit its text.`}
                             </p>
                         )}
-                        <p className="text-small text-default-500 text-pretty">
-                            <Trans>
-                                Multiple config files are supported, but currently in beta. To add
-                                one, create an empty <span className="font-mono">.conf</span> file
-                                in{' '}
-                                <span className="font-mono [overflow-wrap:anywhere]">{folder}</span>
-                                .
-                            </Trans>
+                        <p className="flex items-start gap-2 text-xs leading-relaxed text-default-500">
+                            <InfoCircleIcon className="size-4 shrink-0" />
+                            <span className="text-pretty">
+                                <Trans>
+                                    Multiple config files are supported, but currently in beta. To
+                                    add one, create an empty{' '}
+                                    <span className="font-mono">.conf</span> file in{' '}
+                                    <span className="font-mono [overflow-wrap:anywhere]">
+                                        {folder}
+                                    </span>
+                                    .
+                                </Trans>
+                            </span>
                         </p>
                     </section>
                 </div>
