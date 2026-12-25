@@ -2,6 +2,7 @@ import { cn } from '@heroui/react'
 import { t } from '@lingui/core/macro'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Group, Panel, Separator } from 'react-resizable-panels'
+import { useConfigFiles } from '../../../lib/configs'
 import { coreError, reportError } from '../../../lib/errors'
 import { formOf } from '../../../lib/operations'
 import { clipboard, dataDir, openWindow, platform, save } from '../../../lib/shell'
@@ -54,8 +55,8 @@ function parsePanelTarget(raw: string | null): Place | undefined {
     return { remote: place.remote, path: place.cwd }
 }
 
-function useSnapshot() {
-    const [key] = useState(() => snapshotKey(dataDir()))
+function useSnapshot(configFile: string | undefined) {
+    const [key] = useState(() => snapshotKey(dataDir(), configFile))
     const query = usePageQuery()
     const [opening] = useState(() => {
         const snapshot = loadSnapshot(key)
@@ -149,9 +150,15 @@ function useSnapshot() {
 }
 
 export default function Commander() {
+    const files = useConfigFiles()
+    if (files.isPending) return null
+    return <Panels configFile={files.data?.find((f) => f.open && !f.default)?.name} />
+}
+
+function Panels({ configFile }: { configFile: string | undefined }) {
     const leftPanelRef = useRef<FilePanelHandle>(null)
     const rightPanelRef = useRef<FilePanelHandle>(null)
-    const memory = useSnapshot()
+    const memory = useSnapshot(configFile)
     const { opening, moved, sorted, selected, scrolled } = memory
 
     const [dropOperation, setDropOperation] = useState<{
