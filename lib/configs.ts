@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { config as api } from './core/api'
 import { coreKey } from './core/query'
 import { formatErrorMessage } from './errors'
+import { compareText } from './format'
 import { ask, message, prompt } from './shell'
 import {
     type ConfigFile,
@@ -87,10 +88,17 @@ export function useConfigText(enabled: boolean) {
 
 /**
  * The config files that the app can switch to: rclone's default file first, then the other .conf
- * files in its folder.
+ * files in its folder, sorted as the remotes are.
  */
 export function useConfigFiles() {
-    return useQuery({ queryKey: coreKey('config', 'Files'), queryFn: () => api.Files() })
+    return useQuery({
+        queryKey: coreKey('config', 'Files'),
+        queryFn: () => api.Files(),
+        select: (files) =>
+            [...files].sort(
+                (a, b) => Number(b.default) - Number(a.default) || compareText(a.name, b.name)
+            ),
+    })
 }
 
 export function readConfigText(): Promise<string> {
