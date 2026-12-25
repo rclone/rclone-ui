@@ -385,15 +385,18 @@ export default function Remotes() {
                             />
                         </Button>
                     </Tooltip>
-                    <Button
-                        onPress={() => setConfigDrawerOpen(true)}
-                        variant="flat"
-                        data-focus-visible="false"
-                        isDisabled={!config}
-                        startContent={<FileTextIcon className="size-4" />}
-                    >
-                        <Trans>Config file</Trans>
-                    </Button>
+                    <Tooltip content={t`Config file`} color="foreground">
+                        <Button
+                            onPress={() => setConfigDrawerOpen(true)}
+                            isIconOnly={true}
+                            variant="flat"
+                            aria-label={t`Config file`}
+                            data-focus-visible="false"
+                            isDisabled={!config}
+                        >
+                            <FileTextIcon className="size-4" />
+                        </Button>
+                    </Tooltip>
                     {!isEmpty && newRemote}
                 </>
             }
