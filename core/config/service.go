@@ -55,8 +55,7 @@ type Service struct {
 }
 
 type Options struct {
-	DB *db.DB
-	// Path is the config file. "" means rclone's default file.
+	DB      *db.DB
 	Path    string
 	Bus     *bus.Bus
 	Secrets Secrets
@@ -77,20 +76,10 @@ func (s *Service) OnUnlocked(fn func()) {
 	s.mu.Unlock()
 }
 
-// Prepare finds the file and runs before rclone's init. It returns the file's path and its
-// password, or "" when no password is known.
-func (s *Service) Prepare(ctx context.Context) (path, password string, err error) {
-	path = s.Path()
-	if path == "" {
-		path, err = defaultPath()
-		if err != nil {
-			return "", "", err
-		}
-	}
-	s.mu.Lock()
-	s.path = path
-	s.mu.Unlock()
-	return path, s.knownPassword(ctx), nil
+// Prepare runs before rclone's init. It returns the file's path and its password, or "" when no
+// password is known.
+func (s *Service) Prepare(ctx context.Context) (path, password string) {
+	return s.Path(), s.knownPassword(ctx)
 }
 
 // Attach gives the service rclone's store, once rclone's init has opened the file.

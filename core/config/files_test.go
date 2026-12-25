@@ -27,7 +27,7 @@ func TestFilesStartWithTheDefaultFileEvenWhenItIsMissing(t *testing.T) {
 	}
 	s := newService(t, filepath.Join(dir, "rclone.conf"), nil)
 	got, err := s.Files()
-	want := []File{{Name: "rclone.conf", Default: true}, {Name: "Old.CONF"}, {Name: "work.conf"}}
+	want := []File{{Name: "rclone.conf", Default: true, Open: true}, {Name: "Old.CONF"}, {Name: "work.conf"}}
 	if err != nil || !slices.Equal(got, want) {
 		t.Fatalf("Files: %+v %v, want %+v", got, err, want)
 	}
@@ -48,7 +48,7 @@ func TestFilesCountASymlinkAsTheFileItPointsTo(t *testing.T) {
 	}
 	s := newService(t, filepath.Join(dir, "rclone.conf"), nil)
 	got, err := s.Files()
-	want := []File{{Name: "rclone.conf", Default: true}, {Name: "work.conf"}}
+	want := []File{{Name: "rclone.conf", Default: true, Open: true}, {Name: "work.conf"}}
 	if err != nil || !slices.Equal(got, want) {
 		t.Fatalf("Files: %+v %v, want %+v", got, err, want)
 	}
@@ -59,7 +59,7 @@ func TestFilesLeaveOutHiddenFilesButTheDefault(t *testing.T) {
 	touch(t, home, ".rclone.conf", ".tmux.conf", "work.conf")
 	s := newService(t, filepath.Join(home, ".rclone.conf"), nil)
 	got, err := s.Files()
-	want := []File{{Name: ".rclone.conf", Default: true}, {Name: "work.conf"}}
+	want := []File{{Name: ".rclone.conf", Default: true, Open: true}, {Name: "work.conf"}}
 	if err != nil || !slices.Equal(got, want) {
 		t.Fatalf("Files: %+v %v, want %+v", got, err, want)
 	}

@@ -66,7 +66,7 @@ func newService(t *testing.T, path string, secrets Secrets) *Service {
 	}
 	before := defaultPath
 	defaultPath = func() (string, error) { return path, nil }
-	s := New(Options{DB: testdb.Open(t), Bus: bus.New(), Secrets: secrets})
+	s := New(Options{DB: testdb.Open(t), Bus: bus.New(), Secrets: secrets, Path: path})
 	t.Cleanup(func() {
 		defaultPath = before
 		rekeyWrite = writeAtomic
@@ -81,10 +81,7 @@ func newService(t *testing.T, path string, secrets Secrets) *Service {
 
 func start(t *testing.T, s *Service) {
 	t.Helper()
-	path, pw, err := s.Prepare(context.Background())
-	if err != nil {
-		t.Fatal(err)
-	}
+	path, pw := s.Prepare(context.Background())
 	if err := store.Open(path, pw); err != nil {
 		t.Fatal(err)
 	}
@@ -105,20 +102,6 @@ func writeConfig(t *testing.T, text, password string) string {
 		t.Fatal(err)
 	}
 	return path
-}
-
-func TestTheDefaultFile(t *testing.T) {
-	t.Setenv("RCLONE_CONFIG", writeConfig(t, "[team]\ntype = memory\n", ""))
-	s := New(Options{DB: testdb.Open(t), Bus: bus.New(), Secrets: memSecrets{}})
-	path, pw, err := s.Prepare(context.Background())
-	if err != nil || path != defaultConf || pw != "" {
-		t.Fatalf("Prepare: %q %q %v, want %s", path, pw, err, defaultConf)
-	}
-	s.Attach(store)
-	c, err := s.Get(context.Background())
-	if err != nil || c.Path != defaultConf || c.Status != StatusOK || c.Encrypted {
-		t.Fatalf("Get: %+v %v", c, err)
-	}
 }
 
 func TestUnlockAndText(t *testing.T) {
