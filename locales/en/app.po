@@ -6474,8 +6474,8 @@ msgid "rclone-sdk is a typed client for rclone's API, in TypeScript and Rust."
 msgstr "rclone-sdk is a typed client for rclone's API, in TypeScript and Rust."
 
 #: src/pages/Remotes/Config/ConfigDrawer.tsx
-msgid "Rclone's own config file, which the rclone command in your terminal uses too."
-msgstr "Rclone's own config file, which the rclone command in your terminal uses too."
+msgid "Rclone's config file, which the rclone command in your terminal uses too."
+msgstr "Rclone's config file, which the rclone command in your terminal uses too."
 
 #: lib/mounts.ts
 msgid "Read how"

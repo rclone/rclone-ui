@@ -270,7 +270,7 @@ function Header() {
                               "A file in rclone's config folder. The rclone command in your terminal uses it only with --config.",
                           comment: "--config is the rclone command's option. Keep it as it is.",
                       })
-                    : t`Rclone's own config file, which the rclone command in your terminal uses too.`
+                    : t`Rclone's config file, which the rclone command in your terminal uses too.`
             }
         />
     )
