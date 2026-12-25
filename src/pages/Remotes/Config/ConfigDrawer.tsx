@@ -152,31 +152,34 @@ function EditForm({
             <DrawerBody>
                 <div className={cn(SHEET_COLUMN, 'flex flex-col gap-6 py-2')}>
                     <ConfigPanel />
-                    <Select
-                        label={t`Active file`}
-                        selectedKeys={open ? [open] : []}
-                        isDisabled={edited || saveMutation.isPending || switchFile.isPending}
-                        isLoading={files.isFetching}
-                        isInvalid={files.isError}
-                        errorMessage={t`Could not list the config files`}
-                        onSelectionChange={(keys) => {
-                            if (keys === 'all') return
-                            const [name] = keys
-                            if (typeof name === 'string' && name !== open) switchFile.mutate(name)
-                        }}
-                    >
-                        {(files.data ?? []).map(({ name, isDefault }) => (
-                            <SelectItem key={name}>
-                                {isDefault
-                                    ? t({
-                                          message: `${name} (default)`,
-                                          comment:
-                                              "A config file in the list of files: rclone's default file, which rclone uses when it is given no other.",
-                                      })
-                                    : name}
-                            </SelectItem>
-                        ))}
-                    </Select>
+                    {(files.isError || files.data?.some((f) => !f.open)) && (
+                        <Select
+                            label={t`Active file`}
+                            selectedKeys={open ? [open] : []}
+                            isDisabled={edited || saveMutation.isPending || switchFile.isPending}
+                            isLoading={files.isFetching}
+                            isInvalid={files.isError}
+                            errorMessage={t`Could not list the config files`}
+                            onSelectionChange={(keys) => {
+                                if (keys === 'all') return
+                                const [name] = keys
+                                if (typeof name === 'string' && name !== open)
+                                    switchFile.mutate(name)
+                            }}
+                        >
+                            {(files.data ?? []).map(({ name, isDefault }) => (
+                                <SelectItem key={name}>
+                                    {isDefault
+                                        ? t({
+                                              message: `${name} (default)`,
+                                              comment:
+                                                  "A config file in the list of files: rclone's default file, which rclone uses when it is given no other.",
+                                          })
+                                        : name}
+                                </SelectItem>
+                            ))}
+                        </Select>
+                    )}
                     <section aria-labelledby="config-text" className="flex flex-col gap-3">
                         <SectionTitle
                             id="config-text"
