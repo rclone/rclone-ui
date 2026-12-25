@@ -15,6 +15,7 @@ import {
     useState,
 } from 'react'
 import { useFlags } from '../../../lib/catalog'
+import { useConfigFiles } from '../../../lib/configs'
 import { reportError } from '../../../lib/errors'
 import { pathProblem } from '../../../lib/paths'
 import { useWhenDescription } from '../../../lib/schedules'
@@ -149,7 +150,13 @@ function reducer(state: WizardState, action: Action): WizardState {
 }
 
 export default function Wizard() {
-    const [key] = useState(() => stateKey(dataDir()))
+    const files = useConfigFiles()
+    if (files.isPending) return null
+    return <Questions configFile={files.data?.find((f) => f.open && !f.isDefault)?.name} />
+}
+
+function Questions({ configFile }: { configFile: string | undefined }) {
+    const [key] = useState(() => stateKey(dataDir(), configFile))
     const [state, dispatch] = useReducer(reducer, key, loadState)
     useEffect(() => saveState(key, state), [key, state])
     const { answers, cursor, editing } = state

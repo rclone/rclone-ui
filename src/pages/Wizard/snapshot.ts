@@ -57,8 +57,9 @@ export function readState(stored: unknown): WizardState {
     return editing ? { answers, cursor, editing } : { answers, cursor }
 }
 
-export function stateKey(dataDir: string): string {
-    return `wizard:${dataDir}`
+/** The default file passes no configFile, so its saved plan keeps its old key. */
+export function stateKey(dataDir: string, configFile?: string): string {
+    return configFile ? `wizard:${dataDir}:${configFile}` : `wizard:${dataDir}`
 }
 
 export function loadState(key: string, storage: Storage | undefined = globalThis.localStorage) {
