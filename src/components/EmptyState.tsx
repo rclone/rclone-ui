@@ -13,7 +13,7 @@ export default function EmptyState({
     children,
     className,
 }: {
-    icon: ComponentType<{ className?: string }>
+    icon?: ComponentType<{ className?: string }>
     tone?: Tone
     eyebrow?: ReactNode
     title: string
@@ -30,16 +30,18 @@ export default function EmptyState({
             )}
         >
             <div className="flex flex-col items-center w-full max-w-lg gap-6 text-center">
-                <div className="relative isolate">
-                    <div
-                        aria-hidden={true}
-                        className="absolute -z-10 -inset-10 blur-2xl opacity-60 dark:opacity-80"
-                        style={{
-                            background: `radial-gradient(closest-side, rgb(${TONE_RGB[tone]} / 0.45), transparent)`,
-                        }}
-                    />
-                    <IconTile icon={icon} tone={tone} size="2xl" />
-                </div>
+                {icon && (
+                    <div className="relative isolate">
+                        <div
+                            aria-hidden={true}
+                            className="absolute -z-10 -inset-10 blur-2xl opacity-60 dark:opacity-80"
+                            style={{
+                                background: `radial-gradient(closest-side, rgb(${TONE_RGB[tone]} / 0.45), transparent)`,
+                            }}
+                        />
+                        <IconTile icon={icon} tone={tone} size="2xl" />
+                    </div>
+                )}
                 <div className="flex flex-col items-center gap-3">
                     {eyebrow}
                     <h1 className="text-[28px] font-semibold leading-tight tracking-tight font-rounded text-balance">

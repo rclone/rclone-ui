@@ -6,7 +6,6 @@ import { useMutation } from '@tanstack/react-query'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import {
     ArrowsRotate as ArrowsRotateIcon,
-    Cloud as CloudIcon,
     ExclamationTriangle as ExclamationTriangleIcon,
     FileText as FileTextIcon,
     Plus as PlusIcon,
@@ -325,8 +324,6 @@ export default function Remotes() {
         <div />
     ) : isEmpty ? (
         <EmptyState
-            icon={CloudIcon}
-            tone={LOOK.tone}
             title={t`No remotes yet`}
             description={t`A remote is storage you connect once: a cloud drive, a bucket or a server. Then you browse, copy, sync and mount it from here.`}
             className="min-h-[calc(100dvh-12rem)] py-6"
