@@ -13,8 +13,8 @@ Rclone UI's text lives in this folder, one folder per language:
 The `en` folder is written from the code by `npm run i18n`: don't edit it. The `pseudo` folder is
 a test language, also written by the tools.
 
-Spanish (`es`) and Simplified Chinese (`zh-CN`) ship complete. Any other language may be partly
-translated: the app shows English for what is missing.
+Catalan (`ca`), Spanish (`es`) and Simplified Chinese (`zh-CN`) ship complete. Any other language
+may be partly translated: the app shows English for what is missing.
 
 ## The translation site
 

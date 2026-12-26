@@ -11,9 +11,10 @@ import (
 	"strings"
 )
 
-var complete = []string{"es", "zh-CN"}
+var complete = []string{"ca", "es", "zh-CN"}
 
 var plurals = map[string]string{
+	"ca":    "nplurals=2; plural=(n != 1);",
 	"en":    "nplurals=2; plural=(n != 1);",
 	"es":    "nplurals=2; plural=(n != 1);",
 	"zh-CN": "nplurals=1; plural=0;",
