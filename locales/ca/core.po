@@ -6,12 +6,12 @@ msgstr ""
 
 #: core/mounts/automounts.go
 msgid "\"%s\" on %s is a file, not a folder."
-msgstr ""
+msgstr "«%s» a %s és un fitxer, no una carpeta."
 
 #. The values are a folder and the remote it was looked for on, as in "gdrive:".
 #: core/mounts/automounts.go
 msgid "\"%s\" was not found on %s."
-msgstr ""
+msgstr "No s'ha trobat «%s» a %s."
 
 #. The time a transfer has left, in hours (%[1]d) and minutes (%[2]d).
 #: app/launcher/engine/providers/progress.go
@@ -21,7 +21,7 @@ msgstr "queden %[1]d h %[2]d min"
 #. How many transfers run, and how many wait for their turn.
 #: app/launcher/engine/providers/running.go
 msgid "%[1]d running, %[2]d queued"
-msgstr ""
+msgstr "%[1]d en curs, %[2]d a la cua"
 
 #. A running transfer in a list: its operation's name ("Sync"), its sources, and where they go.
 #: core/services.go
@@ -33,69 +33,69 @@ msgstr "%[1]s %[2]s → %[3]s"
 #: app/launcher/engine/providers/running.go
 #: app/launcher/env.go
 msgid "%[1]s failed: %[2]s"
-msgstr ""
+msgstr "Ha fallat «%[1]s»: %[2]s"
 
 #: app/launcher/engine/providers/running.go
 msgid "%d Transfer"
 msgid_plural "%d Transfers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d transferència"
+msgstr[1] "%d transferències"
 
 #. The grey count at the right of a launcher's row: how many of its items are running.
 #: app/launcher/engine/providers/common.go
 msgid "%d active"
 msgid_plural "%d active"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d en curs"
+msgstr[1] "%d en curs"
 
 #: core/transfers/service.go
 msgid "%d file couldn't be cleaned up from %s"
 msgid_plural "%d files couldn't be cleaned up from %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut netejar %d fitxer de %s"
+msgstr[1] "No s'han pogut netejar %d fitxers de %s"
 
 #: core/transfers/service.go
 msgid "%d file couldn't be copied from %s"
 msgid_plural "%d files couldn't be copied from %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut copiar %d fitxer des de %s"
+msgstr[1] "No s'han pogut copiar %d fitxers des de %s"
 
 #: core/transfers/service.go
 msgid "%d file couldn't be copied to %s"
 msgid_plural "%d files couldn't be copied to %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut copiar %d fitxer a %s"
+msgstr[1] "No s'han pogut copiar %d fitxers a %s"
 
 #: core/transfers/service.go
 msgid "%d file couldn't be deleted from %s"
 msgid_plural "%d files couldn't be deleted from %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut suprimir %d fitxer de %s"
+msgstr[1] "No s'han pogut suprimir %d fitxers de %s"
 
 #: core/transfers/service.go
 msgid "%d file couldn't be downloaded to %s"
 msgid_plural "%d files couldn't be downloaded to %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut baixar %d fitxer a %s"
+msgstr[1] "No s'han pogut baixar %d fitxers a %s"
 
 #: core/transfers/service.go
 msgid "%d file couldn't be moved to %s"
 msgid_plural "%d files couldn't be moved to %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut moure %d fitxer a %s"
+msgstr[1] "No s'han pogut moure %d fitxers a %s"
 
 #: core/transfers/service.go
 msgid "%d file couldn't be synced to %s"
 msgid_plural "%d files couldn't be synced to %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut sincronitzar %d fitxer amb %s"
+msgstr[1] "No s'han pogut sincronitzar %d fitxers amb %s"
 
 #. Why a transfer failed. The values are how many files failed, and the first one's error.
 #: core/transfers/failure.go
 msgid "%d file failed. The first error: %s"
 msgid_plural "%d files failed. The first error: %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ha fallat %d fitxer. Error: %s"
+msgstr[1] "Han fallat %d fitxers. El primer error: %s"
 
 #: core/services.go
 msgid "%d file not uploaded yet"
@@ -106,8 +106,8 @@ msgstr[1] "%d fitxers encara per pujar"
 #: app/launcher/engine/providers/progress.go
 msgid "%d h ago"
 msgid_plural "%d h ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "fa %d h"
+msgstr[1] "fa %d h"
 
 #. The time a transfer has left, in hours.
 #: app/launcher/engine/providers/progress.go
@@ -120,21 +120,21 @@ msgstr[1] "queden %d h"
 #: app/launcher/engine/providers/dropped.go
 msgid "%d item"
 msgid_plural "%d items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d element"
+msgstr[1] "%d elements"
 
 #. The line above the launcher's rows while files are dropped on it. The last value is their names.
 #: app/launcher/launcher.go
 msgid "%d item dropped: %s"
 msgid_plural "%d items dropped: %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d element deixat anar: %s"
+msgstr[1] "%d elements deixats anar: %s"
 
 #: app/launcher/engine/providers/progress.go
 msgid "%d min ago"
 msgid_plural "%d min ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "fa %d min"
+msgstr[1] "fa %d min"
 
 #. The time a transfer has left, in minutes.
 #: app/launcher/engine/providers/progress.go
@@ -146,27 +146,27 @@ msgstr[1] "queden %d min"
 #: app/launcher/engine/providers/running.go
 msgid "%d more running."
 msgid_plural "%d more running."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d més en curs."
+msgstr[1] "%d més en curs."
 
 #. A transfer's error when some of its steps failed: how many failed, of how many. The plural form follows the first number. In English, "operations" is plural in both forms.
 #: core/transfers/status.go
 msgid "%d of %d operations failed"
 msgid_plural "%d of %d operations failed"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ha fallat %d de %d operacions"
+msgstr[1] "Han fallat %d de %d operacions"
 
 #: app/launcher/engine/providers/running.go
 msgid "%d queued"
 msgid_plural "%d queued"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d a la cua"
+msgstr[1] "%d a la cua"
 
 #: app/launcher/engine/providers/running.go
 msgid "%d running"
 msgid_plural "%d running"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d en curs"
+msgstr[1] "%d en curs"
 
 #: app/quit.go
 msgid "%d schedule"
@@ -177,8 +177,8 @@ msgstr[1] "les teves %d tasques programades"
 #: app/core.go
 msgid "%d transfer was interrupted."
 msgid_plural "%d transfers were interrupted."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "S'ha interromput una transferència."
+msgstr[1] "S'han interromput %d transferències."
 
 #: app/quit.go
 msgid "%d watcher"
@@ -189,15 +189,15 @@ msgstr[1] "les teves %d vigilàncies"
 #: core/files/service.go
 #: core/operations/rename.go
 msgid "%q already exists"
-msgstr ""
+msgstr "%q ja existeix"
 
 #: core/files/service.go
 msgid "%q and %q differ only in case, which a provider that ignores case treats as one name. Rename them in separate batches."
-msgstr ""
+msgstr "%q i %q només es diferencien per les majúscules i minúscules, i un proveïdor que no les distingeix els tracta com un sol nom. Canvia'ls el nom en lots separats."
 
 #: core/files/service.go
 msgid "%q and %q would be the same name"
-msgstr ""
+msgstr "%q i %q tindrien el mateix nom"
 
 #: core/settings/service.go
 msgid "%q is not a host"
@@ -205,12 +205,12 @@ msgstr "%q no és un amfitrió"
 
 #: app/launcher/shortcut.go
 msgid "%q is not a key"
-msgstr ""
+msgstr "%q no és una tecla"
 
 #. The value is an event's id, such as "job.failed".
 #: core/notifications/validate.go
 msgid "%q is not a notification event."
-msgstr ""
+msgstr "%q no és un esdeveniment de notificació."
 
 #: core/settings/service.go
 msgid "%q is not a tray icon"
@@ -223,17 +223,17 @@ msgstr "%q no és cap dels idiomes de l'aplicació"
 #. The folder, its temporary name, its new name, rclone's error, then the temporary and the new name again.
 #: core/operations/rename.go
 msgid "%q is now %q: renaming it to %q failed: %w. Retry, or rename %q to %q, to finish."
-msgstr ""
+msgstr "%q ara es diu %q, però no s'ha pogut canviar el nom per %q: %w. Per acabar, torna-ho a provar o canvia el nom de %q per %q."
 
 #. The file's name, the start of its temporary name, its new name, and rclone's error.
 #: core/operations/rename.go
 msgid "%q was moved to a temporary name starting %q and not renamed to %q: %w"
-msgstr ""
+msgstr "%q s'ha mogut a un nom temporal que comença per %q i no s'ha pogut canviar el nom per %q: %w"
 
 #. The folder, its temporary name, and rclone's error.
 #: core/operations/rename.go
 msgid "%q was partly moved to %q: %w"
-msgstr ""
+msgstr "%q s'ha mogut només en part a %q: %w"
 
 #. A mount or a serve in the tray menu that is still starting, as in "gdrive: → M: (starting)".
 #: app/trayrunning.go
@@ -243,7 +243,7 @@ msgstr "%s (s'està iniciant)"
 #. Why an automount was not mounted at start. The value is a sentence that says what is wrong with its folder.
 #: core/mounts/boot.go
 msgid "%s Fix its folder in the Automounts window."
-msgstr ""
+msgstr "%s Corregeix-ne la carpeta a la finestra de muntatges automàtics."
 
 #. A transfer's sources in a notification: the first two, then how many more there are.
 #. The sources of a transfer. %s is the first one's path.
@@ -263,38 +263,38 @@ msgstr "%s i %s"
 #. Two sources, then the path in the destination that both would get.
 #: core/operations/builders.go
 msgid "%s and %s would both go to %s. Copy them separately."
-msgstr ""
+msgstr "%s i %s anirien tots dos a %s. Copia'ls per separat."
 
 #. Two sources, then the path in the destination that both would get.
 #: core/operations/builders.go
 msgid "%s and %s would both go to %s. Move them separately."
-msgstr ""
+msgstr "%s i %s anirien tots dos a %s. Mou-los per separat."
 
 #. Two sources, then the path in the destination that both would get.
 #: core/operations/builders.go
 msgid "%s and %s would both go to %s. Their names differ only in case, which a provider that ignores case treats as one name. Copy them separately."
-msgstr ""
+msgstr "%s i %s anirien tots dos a %s. Els seus noms només es diferencien per les majúscules i minúscules, i un proveïdor que no les distingeix els tracta com un sol nom. Copia'ls per separat."
 
 #. Two sources, then the path in the destination that both would get.
 #: core/operations/builders.go
 msgid "%s and %s would both go to %s. Their names differ only in case, which a provider that ignores case treats as one name. Move them separately."
-msgstr ""
+msgstr "%s i %s anirien tots dos a %s. Els seus noms només es diferencien per les majúscules i minúscules, i un proveïdor que no les distingeix els tracta com un sol nom. Mou-los per separat."
 
 #: core/operations/flags.go
 msgid "%s applies to the whole app and can't be set for a single mount or serve"
-msgstr ""
+msgstr "%s s'aplica a tota l'aplicació i no es pot definir per a un sol muntatge o servidor"
 
 #: core/operations/options.go
 msgid "%s can't be set for one transfer, because rclone sets it once: for the whole app, or when it first opens a remote."
-msgstr ""
+msgstr "%s no es pot definir per a una sola transferència, perquè rclone només en fixa el valor una vegada: per a tota l'aplicació o quan obre un remot per primer cop."
 
 #: core/operations/flags.go
 msgid "%s cannot be used here: Rclone UI runs and watches the mount itself"
-msgstr ""
+msgstr "Aquí no es pot fer servir %s: Rclone UI ja s'encarrega d'executar i supervisar el muntatge"
 
 #: core/operations/flags.go
 msgid "%s cannot be used here: Rclone UI runs and watches the serve itself"
-msgstr ""
+msgstr "Aquí no es pot fer servir %s: Rclone UI ja s'encarrega d'executar i supervisar el servidor"
 
 #: app/launcher/engine/providers/running.go
 #: app/trayrunning.go
@@ -304,134 +304,134 @@ msgstr "S'ha copiat %s al porta-retalls"
 #. The name of a duplicated schedule. "copy" means a duplicate here, not the operation.
 #: core/schedules/service.go
 msgid "%s copy"
-msgstr ""
+msgstr "Còpia de %s"
 
 #. The name of a duplicated schedule, when "{name} copy" is taken. "copy" means a duplicate here, not the operation.
 #: core/schedules/service.go
 msgid "%s copy %d"
-msgstr ""
+msgstr "Còpia de %s (%d)"
 
 #. Why a serve failed to start. The values are its address and how long the app waited, as in "30s".
 #: core/serves/serves.go
 msgid "%s did not answer within %s"
-msgstr ""
+msgstr "%s no ha respost en %s"
 
 #: core/files/service.go
 msgid "%s doesn't exist."
-msgstr ""
+msgstr "%s no existeix."
 
 #. Why a mount or a serve could not start. The first value is its mount point or address, the second how its process ended.
 #: core/children/unit.go
 msgid "%s exited before it was ready: %w"
-msgstr ""
+msgstr "El procés de %s ha acabat abans d'estar a punt: %w"
 
 #. A failed transfer. %s is its operation, such as "Sync".
 #. The title of the notification for a schedule's failed run. The value is the schedule's name.
 #: app/launcher/engine/providers/running.go
 #: core/schedules/scheduler.go
 msgid "%s failed"
-msgstr ""
+msgstr "Ha fallat «%s»"
 
 #: core/browse/listing.go
 msgid "%s is a file, not a folder"
-msgstr ""
+msgstr "%s és un fitxer, no una carpeta"
 
 #: core/operations/builders.go
 msgid "%s is a file; a bisync needs two folders"
-msgstr ""
+msgstr "%s és un fitxer; Bisync necessita dues carpetes"
 
 #: core/operations/builders.go
 msgid "%s is a file; a sync needs a folder"
-msgstr ""
+msgstr "%s és un fitxer; una sincronització necessita una carpeta"
 
 #: core/operations/builders.go
 msgid "%s is a file; only folders can be purged"
-msgstr ""
+msgstr "%s és un fitxer; només es poden purgar carpetes"
 
 #: core/operations/builders.go
 msgid "%s is a root: everything in it goes straight into %s, so it can’t be combined with other sources."
-msgstr ""
+msgstr "%s és una arrel: tot el que conté va directament a %s, així que no es pot combinar amb altres orígens."
 
 #: core/mounts/mounts.go
 msgid "%s is already a mount of Rclone UI."
-msgstr ""
+msgstr "Rclone UI ja té un muntatge a %s."
 
 #: core/mounts/mounts.go
 msgid "%s is already mounted on a drive Rclone UI picked. Stop that mount first, or choose a drive letter for this one."
-msgstr ""
+msgstr "%s ja està muntat en una unitat que ha triat Rclone UI. Primer atura aquell muntatge o tria una lletra d'unitat per a aquest."
 
 #: core/mounts/mounts.go
 msgid "%s is inside %s, a mount of Rclone UI. Choose a folder outside it."
-msgstr ""
+msgstr "%s és dins de %s, un muntatge de Rclone UI. Tria una carpeta que en quedi fora."
 
 #: core/operations/options.go
 msgid "%s is not one of the options rclone takes here."
-msgstr ""
+msgstr "%s no és cap de les opcions que rclone admet aquí."
 
 #: core/notifications/payloads.go
 msgid "%s is not reachable (network or sign-in problem) — not mounting to avoid an empty folder at %s"
-msgstr ""
+msgstr "No es pot accedir a %s (problema de xarxa o d'inici de sessió) — no es munta per evitar que %s aparegui com una carpeta buida"
 
 #. Why a mount or a serve could not start. The first value is its mount point or address, the second the reason.
 #: core/children/unit.go
 msgid "%s is not ready: %w"
-msgstr ""
+msgstr "%s no està a punt: %w"
 
 #: core/schedules/service.go
 msgid "%s is running already."
-msgstr ""
+msgstr "%s ja s'està executant."
 
 #: core/operations/flags.go
 msgid "%s is set by Rclone UI for every mount and serve"
-msgstr ""
+msgstr "Rclone UI defineix %s per a tots els muntatges i servidors"
 
 #: core/operations/builders.go
 msgid "%s is the root of a remote. Choose the folders inside it."
-msgstr ""
+msgstr "%s és l'arrel d'un remot. Tria les carpetes que conté."
 
 #. An option's name as it was written, then as rclone writes it, such as "dry-run is written dry_run here."
 #: core/operations/options.go
 msgid "%s is written %s here."
-msgstr ""
+msgstr "Aquí %s s'escriu %s."
 
 #. %s is a folder. A login shell is a terminal session that reads the user's profile.
 #: app/pathlink/linker.go
 msgid "%s isn't on your PATH yet: add it, or open a new login shell."
-msgstr ""
+msgstr "La carpeta %s encara no és al teu PATH: afegeix-la o obre un intèrpret d'ordres d'inici de sessió nou."
 
 #. The values are an automount's source and its mount point.
 #: core/mounts/boot.go
 msgid "%s mounted at %s, but listing it failed. The folder may appear empty until the connection recovers."
-msgstr ""
+msgstr "%s s'ha muntat a %s, però no se n'ha pogut llistar el contingut. És possible que la carpeta sembli buida fins que es recuperi la connexió."
 
 #: core/operations/options.go
 msgid "%s must be at least 1"
-msgstr ""
+msgstr "%s ha de ser com a mínim 1"
 
 #. A transfer in a notification. The first value is the operation, as rclone names it.
 #: core/notifications/payloads.go
 msgid "%s of %s"
-msgstr ""
+msgstr "%s de %s"
 
 #. A transfer in a notification. The first value is the operation, as rclone names it.
 #: core/notifications/payloads.go
 msgid "%s of %s to %s"
-msgstr ""
+msgstr "%s de %s a %s"
 
 #. An option's name, a remote's name, then why the option's value can't be read.
 #: core/operations/connstr.go
 msgid "%s of %s: %w"
-msgstr ""
+msgstr "%s de %s: %w"
 
 #. A notification target's error. The values are the service (Slack, Discord, Telegram) and the HTTP status.
 #: core/notifications/webhooks.go
 msgid "%s responded with status %d"
-msgstr ""
+msgstr "%s ha respost amb l'estat %d"
 
 #. A notification target's error. The values are the service (Slack, Discord, Telegram), the HTTP status and the reason it gave.
 #: core/notifications/webhooks.go
 msgid "%s responded with status %d: %s"
-msgstr ""
+msgstr "%s ha respost amb l'estat %d: %s"
 
 #. The address that was requested through the proxy, then the HTTP status, such as "407 Proxy Authentication Required".
 #: core/settings/proxytest.go
@@ -441,7 +441,7 @@ msgstr "%s ha respost amb l'estat %s"
 #. A transfer in a notification, when only its destination is known. The first value is the operation, as rclone names it (copy, sync).
 #: core/notifications/payloads.go
 msgid "%s to %s"
-msgstr ""
+msgstr "%s a %s"
 
 #. The start of the quit dialog, followed by a list. %s names what is running: "2 transfers, a serve and 3 mounts".
 #: app/quit.go
@@ -453,7 +453,7 @@ msgstr "Això aturarà %s:"
 #: core/notifications/payloads.go
 #: core/transfers/service.go
 msgid "%s — %s"
-msgstr ""
+msgstr "%s — %s"
 
 #. Joins the items of a list, before its last one: "a transfer, 2 mounts".
 #. Joins two items of a list, as in "Mount gdrive: at /mnt, Serve photos: over HTTP".
@@ -464,14 +464,14 @@ msgstr "%s, %s"
 
 #: core/mounts/mounts.go
 msgid "%s, a mount of Rclone UI, is inside %s. Stop that mount first, or choose another folder."
-msgstr ""
+msgstr "%s, un muntatge de Rclone UI, és dins de %s. Primer atura aquell muntatge o tria una altra carpeta."
 
 #. The first refused item of a batch rename, then how many more were refused.
 #: core/files/service.go
 msgid "%s, and %d more"
 msgid_plural "%s, and %d more"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s i %d més"
+msgstr[1] "%s i %d més"
 
 #. A notification about a schedule's run: the schedule's name, and what ran.
 #. A path, then why it can't be renamed to the name given.
@@ -484,121 +484,121 @@ msgstr[1] ""
 #: core/templates/service.go
 #: core/transfers/failure.go
 msgid "%s: %s"
-msgstr ""
+msgstr "%s: %s"
 
 #. A setting's path, such as proxy.url, then why its value is refused.
 #: core/operations/options.go
 #: core/settings/service.go
 msgid "%s: %w"
-msgstr ""
+msgstr "%s: %w"
 
 #: app/launcher/shortcut.go
 msgid "%w (and the previous shortcut could not be restored: %v)"
-msgstr ""
+msgstr "%w (i tampoc no s'ha pogut restaurar la drecera anterior: %v)"
 
 #: app/update/feed.go
 msgid "%w: the update feed is in format %d, and this Rclone UI reads format %d. Download the latest release from %s"
-msgstr ""
+msgstr "%w: el canal d'actualitzacions fa servir el format %d i aquesta versió de Rclone UI llegeix el format %d. Baixa la versió més recent de %s"
 
 #. Why a transfer failed. The value is the file's error.
 #: core/transfers/failure.go
 msgid "1 file failed: %s"
-msgstr ""
+msgstr "Ha fallat 1 fitxer: %s"
 
 #: core/templates/service.go
 msgid "A Bisync takes one source. Remove the other sources, or the Bisync tag."
-msgstr ""
+msgstr "Bisync només admet un origen. Treu els altres orígens o treu Bisync de les operacions."
 
 #: core/templates/service.go
 msgid "A Mount takes one source. Remove the other sources, or the Mount tag."
-msgstr ""
+msgstr "Un muntatge només admet un origen. Treu els altres orígens o treu el muntatge de les operacions."
 
 #: core/templates/service.go
 msgid "A Serve takes one source. Remove the other sources, or the Serve tag."
-msgstr ""
+msgstr "Un servidor només admet un origen. Treu els altres orígens o treu el servidor de les operacions."
 
 #: core/templates/service.go
 msgid "A Sync takes one source. Remove the other sources, or the Sync tag."
-msgstr ""
+msgstr "Una sincronització només admet un origen. Treu els altres orígens o treu la sincronització de les operacions."
 
 #. The flag is one of a storage backend's options, such as --drive-chunk-size.
 #: core/catalog/command.go
 msgid "A backend's option: set it on the remote."
-msgstr ""
+msgstr "És una opció del backend: defineix-la al remot."
 
 #: core/operations/template.go
 msgid "A bisync doesn't use this option."
-msgstr ""
+msgstr "Bisync no fa servir aquesta opció."
 
 #: core/notifications/validate.go
 msgid "A bot token is required"
-msgstr ""
+msgstr "Cal indicar el testimoni del bot"
 
 #: core/notifications/validate.go
 msgid "A chat ID is required"
-msgstr ""
+msgstr "Cal indicar l'identificador del xat"
 
 #: core/operations/template.go
 msgid "A copy doesn't use this option."
-msgstr ""
+msgstr "Una còpia no fa servir aquesta opció."
 
 #: core/notifications/catalog.go
 msgid "A copy, move, sync, bisync, delete or purge job was started manually"
-msgstr ""
+msgstr "S'ha iniciat manualment una còpia, un moviment, una sincronització, un Bisync, una supressió o una purga"
 
 #: core/operations/template.go
 msgid "A delete doesn't use this option."
-msgstr ""
+msgstr "Una supressió no fa servir aquesta opció."
 
 #. --immutable is an rclone option, which forbids changing files that exist.
 #: core/rclone/errors.go
 msgid "A file changed, which --immutable doesn't allow. (%s)"
-msgstr ""
+msgstr "Un fitxer ha canviat i --immutable no ho permet. (%s)"
 
 #: core/rclone/errors.go
 msgid "A folder with that name already exists at the destination. (%s)"
-msgstr ""
+msgstr "Ja hi ha una carpeta amb aquest nom a la destinació. (%s)"
 
 #: core/notifications/catalog.go
 msgid "A job finished successfully, whether you or a schedule started it"
-msgstr ""
+msgstr "Una transferència, iniciada per tu o per una tasca programada, ha acabat correctament"
 
 #: core/notifications/catalog.go
 msgid "A job finished with errors, whether you or a schedule started it"
-msgstr ""
+msgstr "Una transferència, iniciada per tu o per una tasca programada, ha acabat amb errors"
 
 #: core/operations/template.go
 msgid "A mount doesn't use this option."
-msgstr ""
+msgstr "Un muntatge no fa servir aquesta opció."
 
 #: core/mounts/stopped.go
 msgid "A mount of this source at this place is running and sending these uploads."
-msgstr ""
+msgstr "Hi ha un muntatge d'aquest origen en aquesta ubicació que està en marxa i envia aquestes pujades."
 
 #: core/operations/template.go
 msgid "A move doesn't use this option."
-msgstr ""
+msgstr "Un moviment no fa servir aquesta opció."
 
 #: core/rclone/names.go
 msgid "A name can't be a single letter: on Windows that is a drive."
-msgstr ""
+msgstr "Un nom no pot ser una sola lletra: a Windows, això és una unitat."
 
 #: core/files/service.go
 #: core/operations/builders.go
 msgid "A name cannot contain / or \\"
-msgstr ""
+msgstr "Un nom no pot contenir / ni \\"
 
 #: core/rclone/names.go
 msgid "A name may contain letters, digits, spaces and _ - . + @, and cannot start with - or a space, or end with one."
-msgstr ""
+msgstr "Un nom pot contenir lletres, xifres, espais i _ - . + @, i no pot començar per - ni per un espai, ni acabar amb un espai."
 
 #: core/notifications/catalog.go
 msgid "A new version of Rclone UI is available"
-msgstr ""
+msgstr "Hi ha una versió nova de Rclone UI"
 
 #: core/notifications/targets.go
 msgid "A notification's provider cannot change."
-msgstr ""
+msgstr "No es pot canviar el servei d'una notificació."
 
 #: core/services.go
 msgid "A paired phone loses its connection"
@@ -606,117 +606,117 @@ msgstr "El telèfon vinculat perd la connexió"
 
 #: core/operations/builders.go
 msgid "A path is missing"
-msgstr ""
+msgstr "Falta un camí"
 
 #: core/files/service.go
 msgid "A path is missing."
-msgstr ""
+msgstr "Falta un camí."
 
 #: core/prefs/service.go
 msgid "A preference's key is 1 to 128 letters, digits and ._:-"
-msgstr ""
+msgstr "La clau d'una preferència té entre 1 i 128 caràcters: lletres, xifres i ._:-"
 
 #: core/prefs/service.go
 msgid "A preference's value is JSON."
-msgstr ""
+msgstr "El valor d'una preferència ha de ser JSON."
 
 #: core/prefs/service.go
 msgid "A preference's value is at most 64 KiB."
-msgstr ""
+msgstr "El valor d'una preferència pot ocupar com a màxim 64 KiB."
 
 #: core/operations/template.go
 msgid "A purge doesn't use this option."
-msgstr ""
+msgstr "Una purga no fa servir aquesta opció."
 
 #: core/rclone/names.go
 #: core/remotes/rename.go
 msgid "A remote called %s already exists."
-msgstr ""
+msgstr "Ja hi ha un remot amb el nom %s."
 
 #: core/notifications/catalog.go
 msgid "A remote could not be mounted"
-msgstr ""
+msgstr "No s'ha pogut muntar un remot"
 
 #: core/operations/builders.go
 msgid "A remote’s root cannot be deleted here"
-msgstr ""
+msgstr "Aquí no es pot suprimir l'arrel d'un remot"
 
 #: core/schedules/service.go
 msgid "A schedule called %s exists already."
-msgstr ""
+msgstr "Ja hi ha una tasca programada amb el nom %s."
 
 #: core/schedules/service.go
 msgid "A schedule can run a copy, move, sync, bisync, delete or purge."
-msgstr ""
+msgstr "Una tasca programada pot executar una còpia, un moviment, una sincronització, un Bisync, una supressió o una purga."
 
 #: core/operations/template.go
 msgid "A serve doesn't use this option."
-msgstr ""
+msgstr "Un servidor no fa servir aquesta opció."
 
 #: core/serves/serves.go
 msgid "A serve of Rclone UI listens on %s already."
-msgstr ""
+msgstr "Ja hi ha un servidor de Rclone UI que escolta a %s."
 
 #: core/notifications/catalog.go
 msgid "A serve stopped unexpectedly"
-msgstr ""
+msgstr "Un servidor s'ha aturat de manera inesperada"
 
 #: core/remotes/session.go
 msgid "A session creates, updates or reconnects a remote."
-msgstr ""
+msgstr "Una sessió crea, actualitza o torna a connectar un remot."
 
 #: core/operations/template.go
 msgid "A sync doesn't use this option."
-msgstr ""
+msgstr "Una sincronització no fa servir aquesta opció."
 
 #: core/operations/template.go
 msgid "A template does not run %s: apply it in its form."
-msgstr ""
+msgstr "Una plantilla no pot executar %s: aplica-la a la finestra de l'operació."
 
 #: core/templates/service.go
 msgid "A template is not for %q."
-msgstr ""
+msgstr "Les plantilles no serveixen per a %q."
 
 #: core/operations/template.go
 msgid "A template is not for %s."
-msgstr ""
+msgstr "Les plantilles no serveixen per a %s."
 
 #: core/templates/service.go
 msgid "A template's ID is a short token of letters, digits and dashes."
-msgstr ""
+msgstr "L'identificador d'una plantilla és un codi curt format per lletres, xifres i guions."
 
 #. The value is the address that the test email went to.
 #: core/notifications/smtp.go
 msgid "A test email went to %s."
-msgstr ""
+msgstr "S'ha enviat un correu de prova a %s."
 
 #: core/notifications/catalog.go
 msgid "A test notification, sent from the Notifications window"
-msgstr ""
+msgstr "Una notificació de prova, enviada des de la finestra de notificacions"
 
 #: core/transfers/api.go
 msgid "A transfer starts from a page or the Commander."
-msgstr ""
+msgstr "Una transferència s'inicia des d'una finestra o des de Commander."
 
 #: core/schedules/service.go
 msgid "A watcher already keeps these two folders the same."
-msgstr ""
+msgstr "Ja hi ha una vigilància que manté iguals aquestes dues carpetes."
 
 #: core/watchers/service.go
 msgid "A watcher called %s exists already."
-msgstr ""
+msgstr "Ja hi ha una vigilància amb el nom %s."
 
 #: core/notifications/catalog.go
 msgid "A watcher could not keep its two folders the same"
-msgstr ""
+msgstr "Una vigilància no ha pogut mantenir iguals les seves dues carpetes"
 
 #: core/notifications/validate.go
 msgid "A webhook URL is required"
-msgstr ""
+msgstr "Cal indicar l'URL del webhook"
 
 #: core/notifications/validate.go
 msgid "A webhook with this URL is already configured."
-msgstr ""
+msgstr "Ja hi ha un webhook configurat amb aquest URL."
 
 #. A menu item that shows the app's About panel. %s is the app's name.
 #: app/menus/menus.go
@@ -725,38 +725,38 @@ msgstr "Quant a %s"
 
 #: app/app.go
 msgid "Access to GNOME's extensions to place the Launcher"
-msgstr ""
+msgstr "Accés a les extensions de GNOME per col·locar el llançador"
 
 #: app/app.go
 msgid "Access to the session bus, for the tray icon"
-msgstr ""
+msgstr "Accés al bus de sessió, per a la icona de la safata del sistema"
 
 #: app/app.go
 msgid "Access to your autostart folder, to start when you log in"
-msgstr ""
+msgstr "Accés a la carpeta d'inici automàtic, per obrir-se en iniciar la sessió"
 
 #. A hint at the launcher's foot, after its key: it lists the row's actions.
 #: app/launcher/launcher.go
 msgid "Actions"
-msgstr ""
+msgstr "Accions"
 
 #. The header of the list of a row's actions. %s is the row's title.
 #: app/launcher/launcher.go
 msgid "Actions for %s"
-msgstr ""
+msgstr "Accions de «%s»"
 
 #. A group of the launcher's rows: what is running now.
 #: app/launcher/engine/types.go
 msgid "Active"
-msgstr ""
+msgstr "Activitat"
 
 #: core/rclone/errors.go
 msgid "Add a bucket or a container to the path, as in remote:bucket. (%s)"
-msgstr ""
+msgstr "Afegeix un bucket o un contenidor al camí, com ara remote:bucket. (%s)"
 
 #: app/launcher/engine/providers/remotes.go
 msgid "Add a remote to browse its files."
-msgstr ""
+msgstr "Afegeix un remot per explorar-ne els fitxers."
 
 #: app/launcher/engine/providers/running.go
 #: app/trayrunning.go
@@ -765,94 +765,94 @@ msgstr "S'ha copiat l'adreça"
 
 #: core/notifications/validate.go
 msgid "An email notification to these addresses is already configured."
-msgstr ""
+msgstr "Ja hi ha una notificació per correu electrònic configurada per a aquestes adreces."
 
 #. %[1]s is the path of the command, and %[2]s where its broken link points.
 #: app/pathlink/link_unix.go
 msgid "An rclone that isn't Rclone UI's is already at %[1]s (a link to %[2]s, which no longer exists). Rclone UI leaves it as it is: remove it first to use Rclone UI's."
-msgstr ""
+msgstr "A %[1]s ja hi ha un rclone que no és el de Rclone UI (un enllaç a %[2]s, que ja no existeix). Rclone UI no el modifica: suprimeix-lo primer si vols fer servir el de Rclone UI."
 
 #: app/pathlink/link_unix.go
 msgid "An rclone that isn't Rclone UI's is already at %s. Rclone UI leaves it as it is: remove it first to use Rclone UI's."
-msgstr ""
+msgstr "A %s ja hi ha un rclone que no és el de Rclone UI. Rclone UI no el modifica: suprimeix-lo primer si vols fer servir el de Rclone UI."
 
 #. %s is the path of another rclone program.
 #: app/pathlink/linker.go
 msgid "Another rclone, at %s, comes first on your PATH: `rclone` in a terminal runs that one."
-msgstr ""
+msgstr "Hi ha un altre rclone a %s que va abans al teu PATH: si escrius `rclone` en un terminal, s'executa aquell."
 
 #. A group of the launcher's rows: the app's own screens.
 #: app/launcher/engine/types.go
 msgid "App"
-msgstr ""
+msgstr "Aplicació"
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Appearance, language, updates, proxy and more."
-msgstr ""
+msgstr "Aparença, idioma, actualitzacions, servidor intermediari i més."
 
 #. The flag is one of the app's settings, such as --bwlimit, which applies to every run.
 #: core/catalog/command.go
 msgid "Applies to the whole app, not to a single operation."
-msgstr ""
+msgstr "S'aplica a tota l'aplicació, no a una sola operació."
 
 #: core/transfers/service.go
 msgid "At least %d file couldn't be cleaned up from %s"
 msgid_plural "At least %d files couldn't be cleaned up from %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut netejar almenys %d fitxer de %s"
+msgstr[1] "No s'han pogut netejar almenys %d fitxers de %s"
 
 #: core/transfers/service.go
 msgid "At least %d file couldn't be copied from %s"
 msgid_plural "At least %d files couldn't be copied from %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut copiar almenys %d fitxer des de %s"
+msgstr[1] "No s'han pogut copiar almenys %d fitxers des de %s"
 
 #: core/transfers/service.go
 msgid "At least %d file couldn't be copied to %s"
 msgid_plural "At least %d files couldn't be copied to %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut copiar almenys %d fitxer a %s"
+msgstr[1] "No s'han pogut copiar almenys %d fitxers a %s"
 
 #: core/transfers/service.go
 msgid "At least %d file couldn't be deleted from %s"
 msgid_plural "At least %d files couldn't be deleted from %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut suprimir almenys %d fitxer de %s"
+msgstr[1] "No s'han pogut suprimir almenys %d fitxers de %s"
 
 #: core/transfers/service.go
 msgid "At least %d file couldn't be downloaded to %s"
 msgid_plural "At least %d files couldn't be downloaded to %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut baixar almenys %d fitxer a %s"
+msgstr[1] "No s'han pogut baixar almenys %d fitxers a %s"
 
 #: core/transfers/service.go
 msgid "At least %d file couldn't be moved to %s"
 msgid_plural "At least %d files couldn't be moved to %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut moure almenys %d fitxer a %s"
+msgstr[1] "No s'han pogut moure almenys %d fitxers a %s"
 
 #: core/transfers/service.go
 msgid "At least %d file couldn't be synced to %s"
 msgid_plural "At least %d files couldn't be synced to %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut sincronitzar almenys %d fitxer amb %s"
+msgstr[1] "No s'han pogut sincronitzar almenys %d fitxers amb %s"
 
 #: core/files/service.go
 msgid "At most %d items can be renamed at once."
-msgstr ""
+msgstr "Com a màxim pots canviar el nom de %d elements alhora."
 
 #: core/mounts/boot.go
 msgid "Automount failed"
-msgstr ""
+msgstr "Ha fallat el muntatge automàtic"
 
 #: core/mounts/boot.go
 msgid "Automount may look empty"
-msgstr ""
+msgstr "Pot ser que el muntatge automàtic sembli buit"
 
 #. The values are an automount's source and its mount point.
 #: core/notifications/payloads.go
 msgid "Automount skipped"
-msgstr ""
+msgstr "S'ha omès el muntatge automàtic"
 
 #: app/launcher/engine/providers/navigation.go
 #: app/windows/titles.go
@@ -863,7 +863,7 @@ msgstr "Muntatges automàtics"
 #: app/launcher/engine/providers/common.go
 #: app/launcher/launcher.go
 msgid "Back"
-msgstr ""
+msgstr "Enrere"
 
 #. An operation's name, as History shows it.
 #: app/launcher/engine/providers/operations.go
@@ -878,40 +878,40 @@ msgstr "Bisync %s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Bisync %s ↔ %s"
-msgstr ""
+msgstr "Bisync entre %s i %s"
 
 #: app/launcher/engine/providers/paths.go
 msgid "Bisync From"
-msgstr ""
+msgstr "Bisync des d'aquí"
 
 #: core/transfers/retry.go
 msgid "Bisync can't run: %v"
-msgstr ""
+msgstr "No es pot executar el Bisync: %v"
 
 #: core/transfers/service.go
 msgid "Bisync failed"
-msgstr ""
+msgstr "Ha fallat el Bisync"
 
 #: core/transfers/service.go
 msgid "Bisync finished"
-msgstr ""
+msgstr "Ha acabat el Bisync"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Bisync from %s"
-msgstr ""
+msgstr "Bisync des de %s"
 
 #: core/schedules/scheduler.go
 msgid "Bisync needs a merge. Choose Merge again in the schedule's menu."
-msgstr ""
+msgstr "Bisync ha de tornar a combinar les carpetes. Tria «Torna a combinar» al menú de la tasca programada."
 
 #: app/launcher/engine/providers/operations.go
 msgid "Bisync to %s"
-msgstr ""
+msgstr "Bisync amb %s"
 
 #. An operation of a template, then why it can't take one of the template's options.
 #: core/templates/service.go
 msgid "Bisync: %s"
-msgstr ""
+msgstr "Operació Bisync: %s"
 
 #: app/menus/menus.go
 msgid "Bring All to Front"
@@ -921,7 +921,7 @@ msgstr "Porta-ho tot al davant"
 #: app/launcher/engine/providers/common.go
 #: app/launcher/engine/providers/remotes.go
 msgid "Browse"
-msgstr ""
+msgstr "Explora"
 
 #. %s is a path that was copied to the clipboard.
 #. %s is a path.
@@ -930,20 +930,20 @@ msgstr ""
 #: app/launcher/engine/providers/paths.go
 #: app/launcher/engine/providers/remotes.go
 msgid "Browse %s"
-msgstr ""
+msgstr "Explora %s"
 
 #. %s is a remote's name.
 #: app/launcher/engine/providers/paths.go
 msgid "Browse files and folders in %s."
-msgstr ""
+msgstr "Explora els fitxers i les carpetes de %s."
 
 #: app/launcher/engine/providers/paths.go
 msgid "Browse files and folders on this machine."
-msgstr ""
+msgstr "Explora els fitxers i les carpetes d'aquest ordinador."
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Browse remotes and this computer side by side."
-msgstr ""
+msgstr "Explora els remots i aquest ordinador l'un al costat de l'altre."
 
 #: app/interaction/prompt_zenity.go
 #: app/launcher/launcher.go
@@ -955,37 +955,37 @@ msgstr "Cancel·la"
 #. The value is why the remote's top folder couldn't be listed.
 #: core/remotes/health.go
 msgid "Cannot list: %s"
-msgstr ""
+msgstr "No es pot llistar el contingut: %s"
 
 #. Hints at the launcher's foot, after their keys, while it asks a question: Enter chooses the answer, Esc cancels.
 #: app/launcher/launcher.go
 msgid "Choose"
-msgstr ""
+msgstr "Tria"
 
 #: core/notifications/validate.go
 msgid "Choose STARTTLS, SSL / TLS or None for the encryption."
-msgstr ""
+msgstr "Tria el xifratge: STARTTLS, SSL / TLS o cap."
 
 #. Follows the request that an update link made.
 #: app/updateflow.go
 msgid "Choose Update only if you asked for this, for example with the rcui update command."
-msgstr ""
+msgstr "Tria «Actualitza» només si ho has demanat tu, per exemple amb l'ordre rcui update."
 
 #: core/remotes/session.go
 msgid "Choose the remote's type."
-msgstr ""
+msgstr "Tria el tipus del remot."
 
 #: app/launcher/engine/providers/dropped.go
 msgid "Choose where, in the Copy window."
-msgstr ""
+msgstr "Tria la destinació a la finestra de còpia."
 
 #: app/launcher/engine/providers/dropped.go
 msgid "Choose where, in the Move window."
-msgstr ""
+msgstr "Tria la destinació a la finestra de moviment."
 
 #: app/launcher/engine/providers/dropped.go
 msgid "Choose where, in the Sync window."
-msgstr ""
+msgstr "Tria la destinació a la finestra de sincronització."
 
 #. %s is a remote's name.
 #: app/launcher/engine/providers/operations.go
@@ -995,11 +995,11 @@ msgstr "Neteja %s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Clean up %s? Trash and old file versions will be removed for good."
-msgstr ""
+msgstr "Vols netejar %s? Es buidarà la paperera i se suprimiran definitivament les versions antigues dels fitxers."
 
 #: app/launcher/engine/providers/operations.go
 msgid "Clean up a remote: empty its trash, or delete old versions of files."
-msgstr ""
+msgstr "Neteja un remot: buida'n la paperera o suprimeix les versions antigues dels fitxers."
 
 #. An operation's name, as History shows it.
 #. The cleanup operation, which empties a remote's trash and removes old file versions.
@@ -1012,21 +1012,21 @@ msgstr "Neteja"
 #. Why a cleanup (emptying a remote's trash) can't be retried. The value is the reason.
 #: core/transfers/retry.go
 msgid "Cleanup can't run: %v"
-msgstr ""
+msgstr "No es pot executar la neteja: %v"
 
 #. A notification's title: emptying a remote's trash has failed.
 #: core/transfers/service.go
 msgid "Cleanup failed"
-msgstr ""
+msgstr "Ha fallat la neteja"
 
 #. A notification's title: emptying a remote's trash has finished.
 #: core/transfers/service.go
 msgid "Cleanup finished"
-msgstr ""
+msgstr "Ha acabat la neteja"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Cleanup of %s: started."
-msgstr ""
+msgstr "S'ha iniciat la neteja de %s."
 
 #. The Window menu's item that closes the window.
 #: app/menus/menus.go
@@ -1042,17 +1042,17 @@ msgstr "Commander"
 #. A hint at the launcher's foot, after the Tab key: it completes the typed path.
 #: app/launcher/launcher.go
 msgid "Complete"
-msgstr ""
+msgstr "Completa"
 
 #. %s is a remote's root, such as "gdrive:". Tab puts it in the search box.
 #: app/launcher/engine/providers/remotes.go
 msgid "Complete to %s"
-msgstr ""
+msgstr "Completa amb %s"
 
 #. The title of the prompt for the password that encrypts the rclone config file.
 #: app/configunlock.go
 msgid "Config Password"
-msgstr ""
+msgstr "Contrasenya de la configuració"
 
 #. The address that was requested through the proxy, then the start of its answer.
 #: core/settings/proxytest.go
@@ -1062,16 +1062,16 @@ msgstr "Connexió a través del servidor intermediari. Punt de connexió: %s. Fr
 #. The button that quits the app, in the dialog that says the proxy failed to connect.
 #: app/settings.go
 msgid "Continue"
-msgstr ""
+msgstr "Continua"
 
 #. The title of the notification that something was copied to the clipboard.
 #: app/launcher/engine/providers/common.go
 msgid "Copied"
-msgstr ""
+msgstr "S'ha copiat"
 
 #: app/launcher/engine/providers/clipboard.go
 msgid "Copied: %s"
-msgstr ""
+msgstr "S'ha copiat: %s"
 
 #. An operation's name, as History shows it.
 #. The Copy operation, which copies files from a source to a destination.
@@ -1085,7 +1085,7 @@ msgstr "Copia"
 #. %[1]s is what was dropped on the launcher (a file's name, or "3 items"), and %[2]s where it goes.
 #: app/launcher/engine/providers/dropped.go
 msgid "Copy %[1]s to %[2]s"
-msgstr ""
+msgstr "Copia %[1]s a %[2]s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Copy %s"
@@ -1094,16 +1094,16 @@ msgstr "Copia %s"
 #. Under a folder, as a place for what was dropped on the launcher. %s is a file's name, or "3 items".
 #: app/launcher/engine/providers/completion.go
 msgid "Copy %s here"
-msgstr ""
+msgstr "Copia %s aquí"
 
 #. %s is what was dropped on the launcher: a file's name, or "3 items". The window that opens asks where it goes.
 #: app/launcher/engine/providers/dropped.go
 msgid "Copy %s to…"
-msgstr ""
+msgstr "Copia %s a…"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Copy %s → %s"
-msgstr ""
+msgstr "Copia %s → %s"
 
 #: app/launcher/engine/providers/running.go
 #: app/trayrunning.go
@@ -1113,94 +1113,94 @@ msgstr "Copia l'adreça"
 #. A button that copies the command that grants the Flatpak's permissions, then quits the app.
 #: app/app.go
 msgid "Copy Command & Exit"
-msgstr ""
+msgstr "Copia l'ordre i surt"
 
 #. Actions on a path, which open the operation's window with the path as its source.
 #: app/launcher/engine/providers/clipboard.go
 #: app/launcher/engine/providers/paths.go
 msgid "Copy From"
-msgstr ""
+msgstr "Copia des d'aquí"
 
 #. An action that copies the files that were dropped on the launcher into the selected folder.
 #: app/launcher/engine/providers/dropped.go
 msgid "Copy Here"
-msgstr ""
+msgstr "Copia aquí"
 
 #: app/launcher/engine/providers/running.go
 msgid "Copy Mount Point"
-msgstr ""
+msgstr "Copia el punt de muntatge"
 
 #: app/launcher/engine/providers/remotes.go
 msgid "Copy Name"
-msgstr ""
+msgstr "Copia el nom"
 
 #: app/launcher/engine/providers/clipboard.go
 #: app/launcher/engine/providers/completion.go
 #: app/launcher/engine/providers/paths.go
 msgid "Copy Path"
-msgstr ""
+msgstr "Copia el camí"
 
 #: app/launcher/engine/providers/running.go
 msgid "Copy Source"
-msgstr ""
+msgstr "Copia l'origen"
 
 #: core/transfers/retry.go
 msgid "Copy can't run: %v"
-msgstr ""
+msgstr "No es pot executar la còpia: %v"
 
 #: core/transfers/service.go
 msgid "Copy failed"
-msgstr ""
+msgstr "Ha fallat la còpia"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Copy files from a source to a destination without deleting destination files."
-msgstr ""
+msgstr "Copia fitxers d'un origen a una destinació sense suprimir cap fitxer de la destinació."
 
 #: core/transfers/service.go
 msgid "Copy finished"
-msgstr ""
+msgstr "Ha acabat la còpia"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Copy from %s"
-msgstr ""
+msgstr "Copia des de %s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Copy to %s"
-msgstr ""
+msgstr "Copia a %s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Copy, Sync, Move, Bisync, and other rclone operations."
-msgstr ""
+msgstr "Còpia, sincronització, moviment, Bisync i altres operacions de rclone."
 
 #. An operation of a template, then why it can't take one of the template's options.
 #: core/templates/service.go
 msgid "Copy: %s"
-msgstr ""
+msgstr "Còpia: %s"
 
 #: core/filen/filen.go
 msgid "Could not reach Filen: %v"
-msgstr ""
+msgstr "No s'ha pogut connectar amb Filen: %v"
 
 #: core/rclone/errors.go
 msgid "Couldn't connect to the server. Check the internet connection. (%s)"
-msgstr ""
+msgstr "No s'ha pogut connectar amb el servidor. Comprova la connexió a Internet. (%s)"
 
 #. Why a transfer that was running before an update failed. The value is the reason.
 #: core/transfers/service.go
 msgid "Couldn't start again after the update: %v"
-msgstr ""
+msgstr "No s'ha pogut reprendre després de l'actualització: %v"
 
 #: core/favorites/service.go
 msgid "Couldn’t update the favorite %s: %s is already a favorite."
-msgstr ""
+msgstr "No s'ha pogut actualitzar el preferit %s: %s ja és un preferit."
 
 #: app/launcher/engine/providers/remotes.go
 msgid "Create a new remote."
-msgstr ""
+msgstr "Crea un remot nou."
 
 #: app/app.go
 msgid "Cross-platform GUI for rclone & S3"
-msgstr ""
+msgstr "Interfície gràfica multiplataforma per a rclone i S3"
 
 #. The Edit menu's item that cuts the selection.
 #: app/menus/menus.go
@@ -1233,28 +1233,28 @@ msgstr "Suprimeix la carpeta %s"
 
 #: core/transfers/retry.go
 msgid "Delete can't run: %v"
-msgstr ""
+msgstr "No es pot executar la supressió: %v"
 
 #: core/transfers/service.go
 msgid "Delete failed"
-msgstr ""
+msgstr "Ha fallat la supressió"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Delete files or folders from a remote or local path."
-msgstr ""
+msgstr "Suprimeix fitxers o carpetes d'un remot o d'un camí local."
 
 #: core/transfers/service.go
 msgid "Delete finished"
-msgstr ""
+msgstr "Ha acabat la supressió"
 
 #. An operation of a template, then why it can't take one of the template's options.
 #: core/templates/service.go
 msgid "Delete: %s"
-msgstr ""
+msgstr "Supressió: %s"
 
 #: core/operations/mount.go
 msgid "Destination and source are required"
-msgstr ""
+msgstr "Cal indicar l'origen i la destinació"
 
 #: app/trayopen.go
 msgid "Did you know?"
@@ -1262,11 +1262,11 @@ msgstr "Ho sabies?"
 
 #: app/app.go
 msgid "Disk access to manage your files"
-msgstr ""
+msgstr "Accés al disc per gestionar els teus fitxers"
 
 #: app/configunlock.go
 msgid "Don't save"
-msgstr ""
+msgstr "No desis"
 
 #. A button in a plain Windows message box, which keeps its width: keep it short.
 #. An operation's name, as History shows it.
@@ -1282,7 +1282,7 @@ msgstr "Baixa"
 #. %[1]s is the file that a link points to, and %[2]s where it goes.
 #: app/launcher/engine/providers/operations.go
 msgid "Download %[1]s to %[2]s"
-msgstr ""
+msgstr "Baixa %[1]s a %[2]s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Download %s"
@@ -1291,105 +1291,105 @@ msgstr "Baixa %s"
 #. An action on a folder, which opens the Download window with the folder as where the file goes.
 #: app/launcher/engine/providers/paths.go
 msgid "Download Here"
-msgstr ""
+msgstr "Baixa aquí"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Download a URL directly into a remote or local path."
-msgstr ""
+msgstr "Baixa un URL directament a un remot o a un camí local."
 
 #: core/transfers/retry.go
 msgid "Download can't run: %v"
-msgstr ""
+msgstr "No es pot executar la baixada: %v"
 
 #: core/transfers/service.go
 msgid "Download failed"
-msgstr ""
+msgstr "Ha fallat la baixada"
 
 #: core/transfers/service.go
 msgid "Download finished"
-msgstr ""
+msgstr "Ha acabat la baixada"
 
 #: app/launcher/engine/providers/clipboard.go
 msgid "Download the Link You Copied"
-msgstr ""
+msgstr "Baixa l'enllaç que has copiat"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Download to %s"
-msgstr ""
+msgstr "Baixa a %s"
 
 #. The line above the launcher's rows while a file is dropped on it. %s is its name.
 #: app/launcher/launcher.go
 msgid "Dropped: %s"
-msgstr ""
+msgstr "Element deixat anar: %s"
 
 #. An option of a transfer: it only shows what would change.
 #: core/schedules/api.go
 msgid "Dry run"
-msgstr ""
+msgstr "Simulació"
 
 #. An action that opens a remote's settings, to change them.
 #: app/launcher/engine/providers/remotes.go
 msgid "Edit"
-msgstr ""
+msgstr "Edita"
 
 #. %s is a remote's name.
 #: app/launcher/engine/providers/remotes.go
 msgid "Edit %s"
-msgstr ""
+msgstr "Edita %s"
 
 #: app/launcher/engine/providers/paths.go
 msgid "Edit Remote"
-msgstr ""
+msgstr "Edita el remot"
 
 #: app/launcher/engine/providers/remotes.go
 msgid "Edit a remote."
-msgstr ""
+msgstr "Edita un remot."
 
 #: core/notifications/validate.go
 msgid "Enter a port between 1 and 65535."
-msgstr ""
+msgstr "Introdueix un port entre 1 i 65535."
 
 #: core/notifications/validate.go
 msgid "Enter at least one email address."
-msgstr ""
+msgstr "Introdueix almenys una adreça electrònica."
 
 #: core/notifications/validate.go
 msgid "Enter one or more email addresses, separated by commas."
-msgstr ""
+msgstr "Introdueix una o més adreces electròniques, separades per comes."
 
 #: core/notifications/validate.go
 msgid "Enter the chat ID as a number, as in 123456789 or -1001234567890, or @channelname for a public channel."
-msgstr ""
+msgstr "Introdueix l'identificador del xat com a número, com ara 123456789 o -1001234567890, o bé @channelname per a un canal públic."
 
 #: core/notifications/validate.go
 msgid "Enter the from address, as in rclone-ui@example.com."
-msgstr ""
+msgstr "Introdueix l'adreça del remitent, com ara rclone-ui@example.com."
 
 #: app/configunlock.go
 msgid "Enter the password of your rclone config."
-msgstr ""
+msgstr "Introdueix la contrasenya de la configuració de rclone."
 
 #: core/filen/filen.go
 msgid "Enter your Filen email and password above, then press Generate."
-msgstr ""
+msgstr "Introdueix a dalt l'adreça electrònica i la contrasenya de Filen i fes clic a «Genera»."
 
 #. The title of the dialog that says the proxy failed to connect at start.
 #: app/settings.go
 msgid "Error"
-msgstr ""
+msgstr "Error del servidor intermediari"
 
 #. A scheduled bisync's error. The value is a folder.
 #: core/schedules/scheduler.go
 msgid "Every file in %s is gone, so the bisync stopped. If the folder is on a drive, check that it is connected. To bring the files back, choose Merge again."
-msgstr ""
+msgstr "Ja no queda cap fitxer a %s, així que Bisync s'ha aturat. Si la carpeta és en una unitat, comprova que estigui connectada. Per recuperar els fitxers, tria «Torna a combinar»."
 
 #: app/launcher/engine/providers/running.go
 msgid "Every mount is stopped."
-msgstr ""
+msgstr "S'han aturat tots els muntatges."
 
 #: app/launcher/engine/providers/running.go
 msgid "Every serve is stopped."
-msgstr ""
+msgstr "S'han aturat tots els servidors."
 
 #. The button that quits the app instead of installing a required update.
 #. The title of the dialog that asks before the app quits while it has work running.
@@ -1403,122 +1403,122 @@ msgstr "Surt"
 #. When a transfer failed, and why. %[1]s is how long ago, such as "10 min ago", and %[2]s the error.
 #: app/launcher/engine/providers/running.go
 msgid "Failed %[1]s: %[2]s"
-msgstr ""
+msgstr "Ha fallat %[1]s: %[2]s"
 
 #. When a transfer failed. %s is how long ago, such as "10 min ago".
 #: app/launcher/engine/providers/running.go
 msgid "Failed %s."
-msgstr ""
+msgstr "Ha fallat %s."
 
 #: core/notifications/payloads.go
 msgid "Failed to mount %s: %s"
-msgstr ""
+msgstr "No s'ha pogut muntar %s: %s"
 
 #: core/notifications/payloads.go
 msgid "Failed to serve %s over %s on %s: %s"
-msgstr ""
+msgstr "No s'ha pogut servir %s per %s a %s: %s"
 
 #: core/filen/filen.go
 msgid "Filen answered in a way this version cannot read (%v)."
-msgstr ""
+msgstr "Filen ha respost d'una manera que aquesta versió no pot llegir (%v)."
 
 #: core/filen/filen.go
 msgid "Filen did not answer in time."
-msgstr ""
+msgstr "Filen no ha respost a temps."
 
 #: core/filen/filen.go
 msgid "Filen did not return an API key."
-msgstr ""
+msgstr "Filen no ha retornat cap clau d'API."
 
 #: core/filen/filen.go
 msgid "Filen refused the login: %s"
-msgstr ""
+msgstr "Filen ha rebutjat l'inici de sessió: %s"
 
 #. A group of the launcher's rows: typed paths and their folders.
 #: app/launcher/engine/types.go
 msgid "Files"
-msgstr ""
+msgstr "Fitxers"
 
 #: core/operations/builders.go
 msgid "Filters are only supported when every selected source is a folder"
-msgstr ""
+msgstr "Els filtres només s'admeten quan tots els orígens seleccionats són carpetes"
 
 #. The title of the dialog that asks for the Flatpak's permissions.
 #: app/app.go
 msgid "Flatpak Permissions Required"
-msgstr ""
+msgstr "Calen permisos de Flatpak"
 
 #: core/watchers/service.go
 msgid "Folder A and Folder B are the same folder."
-msgstr ""
+msgstr "La carpeta A i la carpeta B són la mateixa carpeta."
 
 #: core/watchers/service.go
 msgid "Folder A and Folder B can't be inside each other."
-msgstr ""
+msgstr "La carpeta A i la carpeta B no poden estar l'una dins de l'altra."
 
 #. An option of a bisync: it runs even when many files were deleted.
 #: core/schedules/api.go
 msgid "Force"
-msgstr ""
+msgstr "force"
 
 #. The action that clears a VFS cache.
 #: app/launcher/engine/providers/running.go
 msgid "Forget"
-msgstr ""
+msgstr "Oblida"
 
 #: app/launcher/engine/providers/running.go
 msgid "Forget Every VFS Cache"
-msgstr ""
+msgstr "Oblida totes les memòries cau VFS"
 
 #. %s is the remote whose cache it is, such as "gdrive:".
 #: app/launcher/engine/providers/running.go
 msgid "Forget the VFS cache of %s"
-msgstr ""
+msgstr "Oblida la memòria cau VFS de %s"
 
 #: app/launcher/engine/providers/running.go
 msgid "Forget the local cache for one or all remotes."
-msgstr ""
+msgstr "Oblida la memòria cau local d'un remot o de tots."
 
 #: app/launcher/engine/providers/running.go
 msgid "Forgetting every VFS cache…"
-msgstr ""
+msgstr "S'estan oblidant totes les memòries cau VFS…"
 
 #. %s is the remote whose cache it is, such as "gdrive:".
 #: app/launcher/engine/providers/running.go
 msgid "Forgetting the VFS cache of %s…"
-msgstr ""
+msgstr "S'està oblidant la memòria cau VFS de %s…"
 
 #: app/launcher/engine/providers/running.go
 msgid "Forgot every VFS cache."
-msgstr ""
+msgstr "S'han oblidat totes les memòries cau VFS."
 
 #: app/launcher/engine/providers/running.go
 msgid "Forgot the VFS cache of %s."
-msgstr ""
+msgstr "S'ha oblidat la memòria cau VFS de %s."
 
 #: app/launcher/engine/providers/clipboard.go
 msgid "From the clipboard."
-msgstr ""
+msgstr "Del porta-retalls."
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Get notified on Slack, Discord, Telegram, email or a webhook."
-msgstr ""
+msgstr "Rep notificacions a Slack, Discord, Telegram, per correu electrònic o amb un webhook."
 
 #: app/update/feed.go
 msgid "GitHub is answering no more requests from this network for now, so the newest beta can't be looked up. Try again in an hour."
-msgstr ""
+msgstr "Ara com ara GitHub no respon a més sol·licituds d'aquesta xarxa, així que no es pot consultar la beta més recent. Torna-ho a provar d'aquí a una hora."
 
 #: app/update/feed.go
 msgid "GitHub's list of releases answered %s (%s)"
-msgstr ""
+msgstr "la llista de versions de GitHub ha respost %s (%s)"
 
 #: app/update/feed.go
 msgid "GitHub's list of releases isn't valid (%s): %w"
-msgstr ""
+msgstr "la llista de versions de GitHub no és vàlida (%s): %w"
 
 #: core/rclone/names.go
 msgid "Give the remote a name."
-msgstr ""
+msgstr "Posa un nom al remot."
 
 #: app/trayopen.go
 msgid "Good to know"
@@ -1559,51 +1559,51 @@ msgstr "Historial (en curs: %d)"
 
 #: core/operations/builders.go
 msgid "Include rules are not supported with multiple sources"
-msgstr ""
+msgstr "Les regles d'inclusió no s'admeten amb diversos orígens"
 
 #. The body of the notification that Rclone UI quit unexpectedly: it is running again.
 #: app/core.go
 msgid "It was started again."
-msgstr ""
+msgstr "S'ha tornat a obrir."
 
 #: core/notifications/targets.go
 msgid "Its events can't be read. Choose them again and save it."
-msgstr ""
+msgstr "No se'n poden llegir els esdeveniments. Torna'ls a triar i desa la notificació."
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Keep two folders the same, like Dropbox."
-msgstr ""
+msgstr "Mantén dues carpetes iguals, com fa Dropbox."
 
 #: app/launcher/engine/providers/operations.go
 msgid "Keeps two folders the same, in both directions."
-msgstr ""
+msgstr "Manté dues carpetes iguals, en tots dos sentits."
 
 #: app/launcher/view/darwin/view.go
 #: app/launcher/view/windows/view.go
 msgid "Launcher"
-msgstr ""
+msgstr "Llançador"
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Learn more about what you can do with Rclone UI."
-msgstr ""
+msgstr "Descobreix què pots fer amb Rclone UI."
 
 #: app/launcher/launcher.go
 msgid "Loading…"
-msgstr ""
+msgstr "S'està carregant…"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Make destination match source (deletes extra files)."
-msgstr ""
+msgstr "Fes que la destinació sigui igual que l'origen (suprimeix els fitxers que sobren)."
 
 #. A scheduled bisync's error. The value is a folder.
 #: core/schedules/scheduler.go
 msgid "Many files were deleted in %s, so the bisync stopped. If that was meant, run the Bisync page once with Force. To bring them back, choose Merge again."
-msgstr ""
+msgstr "S'han suprimit molts fitxers a %s, així que Bisync s'ha aturat. Si ho volies, obre la finestra de Bisync i executa'l una vegada amb l'opció force. Per recuperar-los, tria «Torna a combinar»."
 
 #. %[1]s is the error from WebView2, and %[2]s the path of the app's log file.
 #: app/webview2_windows.go
 msgid "Microsoft Edge WebView2, which Rclone UI draws its windows with, failed to start, so Rclone UI will quit.\n\n%[1]s\n\nThe log has the details: %[2]s"
-msgstr ""
+msgstr "Microsoft Edge WebView2, que Rclone UI fa servir per mostrar les finestres, no s'ha pogut iniciar, així que Rclone UI es tancarà.\n\n%[1]s\n\nTens els detalls al registre: %[2]s"
 
 #: app/menus/menus.go
 msgid "Minimize"
@@ -1629,41 +1629,41 @@ msgstr "Muntatge de %[1]s a %[2]s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Mount %s"
-msgstr ""
+msgstr "Munta %s"
 
 #. A running mount that uses the config file, as in "Mount gdrive: at /Volumes/gdrive".
 #: core/services.go
 msgid "Mount %s at %s"
-msgstr ""
+msgstr "Muntatge de %s a %s"
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Mount a remote each time Rclone UI starts."
-msgstr ""
+msgstr "Munta un remot cada cop que s'obre Rclone UI."
 
 #: app/launcher/engine/providers/operations.go
 msgid "Mount a remote to the local filesystem with VFS options."
-msgstr ""
+msgstr "Munta un remot al sistema de fitxers local amb opcions de VFS."
 
 #. A notification event, and the title of its notification.
 #. The values are a mount's source and the error.
 #: core/notifications/catalog.go
 #: core/notifications/payloads.go
 msgid "Mount failed"
-msgstr ""
+msgstr "Ha fallat el muntatge"
 
 #: app/launcher/engine/providers/remotes.go
 msgid "Mount it each time Rclone UI starts."
-msgstr ""
+msgstr "Munta'l cada cop que s'obre Rclone UI."
 
 #. The state of a mount that is ready.
 #: app/launcher/engine/providers/running.go
 msgid "Mounted"
-msgstr ""
+msgstr "Muntat"
 
 #. A group of notification events, in the Notifications window.
 #: core/notifications/catalog.go
 msgid "Mounts & serves"
-msgstr ""
+msgstr "Muntatges i servidors"
 
 #. The tray menu's submenu of running mounts, with their number.
 #: app/trayrunning.go
@@ -1680,7 +1680,7 @@ msgstr "Mou"
 
 #: app/launcher/engine/providers/dropped.go
 msgid "Move %[1]s to %[2]s"
-msgstr ""
+msgstr "Mou %[1]s a %[2]s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Move %s"
@@ -1688,159 +1688,159 @@ msgstr "Mou %s"
 
 #: app/launcher/engine/providers/dropped.go
 msgid "Move %s to…"
-msgstr ""
+msgstr "Mou %s a…"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Move %s → %s"
-msgstr ""
+msgstr "Mou %s → %s"
 
 #: app/launcher/engine/providers/paths.go
 msgid "Move From"
-msgstr ""
+msgstr "Mou des d'aquí"
 
 #. An action that moves the files that were dropped on the launcher into the selected folder.
 #: app/launcher/engine/providers/dropped.go
 msgid "Move Here"
-msgstr ""
+msgstr "Mou aquí"
 
 #: core/transfers/retry.go
 msgid "Move can't run: %v"
-msgstr ""
+msgstr "No es pot executar el moviment: %v"
 
 #: core/transfers/service.go
 msgid "Move failed"
-msgstr ""
+msgstr "Ha fallat el moviment"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Move files from a source to a destination and delete them from the source."
-msgstr ""
+msgstr "Mou fitxers d'un origen a una destinació i suprimeix-los de l'origen."
 
 #: core/transfers/service.go
 msgid "Move finished"
-msgstr ""
+msgstr "Ha acabat el moviment"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Move from %s"
-msgstr ""
+msgstr "Mou des de %s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Move to %s"
-msgstr ""
+msgstr "Mou a %s"
 
 #. An operation of a template, then why it can't take one of the template's options.
 #: core/templates/service.go
 msgid "Move: %s"
-msgstr ""
+msgstr "Moviment: %s"
 
 #: core/notifications/validate.go
 msgid "Name and at least one address are required."
-msgstr ""
+msgstr "Cal indicar un nom i almenys una adreça."
 
 #: core/notifications/validate.go
 msgid "Name and webhook URL are required."
-msgstr ""
+msgstr "Cal indicar un nom i l'URL del webhook."
 
 #: core/files/service.go
 #: core/operations/builders.go
 msgid "Name cannot be empty"
-msgstr ""
+msgstr "El nom no pot estar buit"
 
 #: core/media/api.go
 #: core/media/read.go
 msgid "Name the file."
-msgstr ""
+msgstr "Indica el fitxer."
 
 #: core/notifications/validate.go
 msgid "Name, bot token and chat ID are required."
-msgstr ""
+msgstr "Cal indicar un nom, el testimoni del bot i l'identificador del xat."
 
 #: app/launcher/engine/providers/remotes.go
 msgid "New Automount"
-msgstr ""
+msgstr "Muntatge automàtic nou"
 
 #: app/launcher/engine/providers/remotes.go
 msgid "New Remote"
-msgstr ""
+msgstr "Remot nou"
 
 #. %s is a remote's name. An automount mounts it each time Rclone UI starts.
 #: app/launcher/engine/providers/remotes.go
 msgid "New automount for %s"
-msgstr ""
+msgstr "Muntatge automàtic nou per a %s"
 
 #: app/launcher/engine/providers/running.go
 msgid "No VFS cache in use."
-msgstr ""
+msgstr "No hi ha cap memòria cau VFS en ús."
 
 #. A notification target's error. The value is how long the app waited, as in "15s".
 #: core/notifications/webhooks.go
 msgid "No answer within %s."
-msgstr ""
+msgstr "No s'ha rebut cap resposta en %s."
 
 #: core/mounts/mounts.go
 msgid "No drive letter is free for the mount."
-msgstr ""
+msgstr "No queda cap lletra d'unitat lliure per al muntatge."
 
 #: core/rclone/errors.go
 msgid "No folders were deleted, because other files failed to transfer. (%s)"
-msgstr ""
+msgstr "No s'ha suprimit cap carpeta perquè no s'han pogut transferir altres fitxers. (%s)"
 
 #. %[1]s is where Rclone UI runs from, and %[2]s the page of its releases.
 #: app/update/update.go
 msgid "No installer put %[1]s there, so it can't update itself. Download the latest release from %[2]s."
-msgstr ""
+msgstr "Cap instal·lador no ha posat Rclone UI a %[1]s, així que no es pot actualitzar automàticament. Baixa la versió més recent de %[2]s."
 
 #: app/update/update.go
 msgid "No installer put this copy there, so it can't update itself. Download the latest release from %s."
-msgstr ""
+msgstr "Cap instal·lador no ha posat aquesta còpia en aquesta ubicació, així que no es pot actualitzar automàticament. Baixa la versió més recent de %s."
 
 #: core/catalog/command.go
 msgid "No page sets this option."
-msgstr ""
+msgstr "Cap finestra no permet definir aquesta opció."
 
 #: core/notifications/service.go
 #: core/notifications/validate.go
 msgid "No such provider."
-msgstr ""
+msgstr "Aquest servei de notificacions no existeix."
 
 #: core/transfers/service.go
 msgid "No such transfer"
-msgstr ""
+msgstr "Aquesta transferència no existeix"
 
 #: app/launcher/engine/providers/operations.go
 msgid "None of the remotes here can be cleaned up."
-msgstr ""
+msgstr "Cap d'aquests remots no es pot netejar."
 
 #: core/transfers/reads.go
 msgid "Not a state that a transfer ends in"
-msgstr ""
+msgstr "No és un estat en què pugui acabar una transferència"
 
 #: core/remotes/session.go
 msgid "Nothing happened for too long, so the session was stopped."
-msgstr ""
+msgstr "No hi ha hagut activitat durant massa temps, així que s'ha aturat la sessió."
 
 #: app/launcher/launcher.go
 msgid "Nothing is running."
-msgstr ""
+msgstr "No hi ha res en curs."
 
 #: core/operations/builders.go
 msgid "Nothing to rename"
-msgstr ""
+msgstr "No hi ha res per canviar de nom"
 
 #: core/files/service.go
 msgid "Nothing to rename."
-msgstr ""
+msgstr "No hi ha res per canviar de nom."
 
 #: core/transfers/service.go
 msgid "Nothing to retry"
-msgstr ""
+msgstr "No hi ha res per tornar a provar"
 
 #: core/browse/api.go
 msgid "Nothing to search for."
-msgstr ""
+msgstr "No hi ha res per cercar."
 
 #: core/rclone/errors.go
 msgid "Nothing was deleted, because other files failed to transfer. (%s)"
-msgstr ""
+msgstr "No s'ha suprimit res perquè no s'han pogut transferir altres fitxers. (%s)"
 
 #: core/services.go
 msgid "Nothing was running."
@@ -1848,7 +1848,7 @@ msgstr "No hi havia res en marxa."
 
 #: core/notifications/targets.go
 msgid "Notification target not found."
-msgstr ""
+msgstr "No s'ha trobat la notificació."
 
 #: app/launcher/engine/providers/navigation.go
 #: app/windows/titles.go
@@ -1860,35 +1860,35 @@ msgstr "Notificacions"
 #: app/interaction/prompt_zenity.go
 #: app/updateflow.go
 msgid "OK"
-msgstr ""
+msgstr "D'acord"
 
 #: core/mounts/support_other.go
 msgid "Only Windows installs WinFsp."
-msgstr ""
+msgstr "WinFsp només s'instal·la a Windows."
 
 #: core/schedules/service.go
 msgid "Only a bisync's folders can be merged."
-msgstr ""
+msgstr "Només es poden combinar les carpetes d'un Bisync."
 
 #: core/transfers/api.go
 msgid "Only a copy or a move has landings."
-msgstr ""
+msgstr "Només la còpia i el moviment indiquen on anirà a parar cada element."
 
 #: core/transfers/service.go
 msgid "Only a transfer that has ended can be deleted"
-msgstr ""
+msgstr "Només es pot suprimir una transferència que hagi acabat"
 
 #: core/transfers/api.go
 msgid "Only an operation page's form has a command."
-msgstr ""
+msgstr "Només el formulari de la finestra d'una operació té una ordre."
 
 #: core/catalog/command.go
 msgid "Only rclone's command line reads it."
-msgstr ""
+msgstr "Només la llegeix la línia d'ordres de rclone."
 
 #: core/transfers/service.go
 msgid "Only the failed items of a transfer that has ended can be retried"
-msgstr ""
+msgstr "Només es poden tornar a provar els elements que han fallat d'una transferència que hagi acabat"
 
 #. An action that opens a mounted folder in the file manager.
 #: app/launcher/engine/providers/running.go
@@ -1900,39 +1900,39 @@ msgstr "Obre"
 #. An action that opens a window. %s is the window's name, for a window that has no message of its own.
 #: app/launcher/engine/providers/common.go
 msgid "Open %s"
-msgstr ""
+msgstr "Obre %s"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Automounts"
-msgstr ""
+msgstr "Obre els muntatges automàtics"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Bisync"
-msgstr ""
+msgstr "Obre la finestra de Bisync"
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Open Commander"
-msgstr ""
+msgstr "Obre Commander"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Copy"
-msgstr ""
+msgstr "Obre la finestra de còpia"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Delete"
-msgstr ""
+msgstr "Obre la finestra de supressió"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Download"
-msgstr ""
+msgstr "Obre la finestra de baixada"
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Open GitHub"
-msgstr ""
+msgstr "Obre GitHub"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Guides"
-msgstr ""
+msgstr "Obre les guies"
 
 #: app/launcher/engine/providers/common.go
 #: app/tray/tray.go
@@ -1941,81 +1941,81 @@ msgstr "Obre l'historial"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Mount"
-msgstr ""
+msgstr "Obre la finestra de muntatge"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Move"
-msgstr ""
+msgstr "Obre la finestra de moviment"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Notifications"
-msgstr ""
+msgstr "Obre les notificacions"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Purge"
-msgstr ""
+msgstr "Obre la finestra de purga"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Remote Control"
-msgstr ""
+msgstr "Obre el control remot"
 
 #: app/launcher/engine/providers/remotes.go
 msgid "Open Remotes"
-msgstr ""
+msgstr "Obre els remots"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Schedules"
-msgstr ""
+msgstr "Obre les tasques programades"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Serve"
-msgstr ""
+msgstr "Obre la finestra de servidor"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Settings"
-msgstr ""
+msgstr "Obre la configuració"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Sync"
-msgstr ""
+msgstr "Obre la finestra de sincronització"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Templates"
-msgstr ""
+msgstr "Obre les plantilles"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Watchers"
-msgstr ""
+msgstr "Obre les vigilàncies"
 
 #: app/launcher/engine/providers/common.go
 msgid "Open Wizard"
-msgstr ""
+msgstr "Obre l'assistent"
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Open an issue or star the GitHub repo (we appreciate it)."
-msgstr ""
+msgstr "Obre una incidència o dona una estrella al repositori de GitHub (t'ho agraïm)."
 
 #: app/launcher/engine/providers/running.go
 msgid "Open in Browser"
-msgstr ""
+msgstr "Obre al navegador"
 
 #: app/launcher/engine/providers/dropped.go
 msgid "Open it in the Commander."
-msgstr ""
+msgstr "Obre-ho a Commander."
 
 #. The description of the launcher's shortcut, which the desktop shows in its keyboard settings.
 #: app/launcher/shortcut_linux.go
 msgid "Open the Rclone UI launcher"
-msgstr ""
+msgstr "Obre el llançador de Rclone UI"
 
 #. A group of the launcher's rows: copy, sync, mount, and so on.
 #: app/launcher/engine/types.go
 msgid "Operations"
-msgstr ""
+msgstr "Operacions"
 
 #: app/launcher/engine/providers/dropped.go
 msgid "Over HTTP, WebDAV, SFTP and more."
-msgstr ""
+msgstr "Per HTTP, WebDAV, SFTP i més."
 
 #: app/menus/menus.go
 msgid "Paste"
@@ -2027,75 +2027,75 @@ msgstr "Enganxa amb el mateix estil"
 
 #: core/browse/api.go
 msgid "Pick an entry inside the folder."
-msgstr ""
+msgstr "Tria un element de dins de la carpeta."
 
 #: core/mounts/automounts.go
 msgid "Please choose a mount point"
-msgstr ""
+msgstr "Tria un punt de muntatge"
 
 #: core/mounts/automounts.go
 msgid "Please choose a remote"
-msgstr ""
+msgstr "Tria un remot"
 
 #: core/operations/builders.go
 msgid "Please choose a remote to clean up"
-msgstr ""
+msgstr "Tria el remot que vols netejar"
 
 #: core/schedules/cron.go
 msgid "Please choose when the schedule runs."
-msgstr ""
+msgstr "Tria quan s'executa la tasca programada."
 
 #: core/operations/builders.go
 msgid "Please enter a URL"
-msgstr ""
+msgstr "Introdueix un URL"
 
 #: core/operations/builders.go
 msgid "Please enter a filename"
-msgstr ""
+msgstr "Introdueix un nom de fitxer"
 
 #: core/schedules/service.go
 msgid "Please enter a name for the schedule"
-msgstr ""
+msgstr "Introdueix un nom per a la tasca programada"
 
 #: core/templates/service.go
 msgid "Please enter a name for the template"
-msgstr ""
+msgstr "Introdueix un nom per a la plantilla"
 
 #: core/watchers/service.go
 msgid "Please enter a name for the watcher"
-msgstr ""
+msgstr "Introdueix un nom per a la vigilància"
 
 #. Followed by the command. "It" or "them" are the permissions listed above.
 #: app/app.go
 msgid "Please grant it with this command, in your terminal:"
 msgid_plural "Please grant them with this command, in your terminal:"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Concedeix aquest permís amb aquesta ordre al terminal:"
+msgstr[1] "Concedeix aquests permisos amb aquesta ordre al terminal:"
 
 #: core/watchers/service.go
 msgid "Please select Folder A"
-msgstr ""
+msgstr "Selecciona la carpeta A"
 
 #: core/watchers/service.go
 msgid "Please select Folder B"
-msgstr ""
+msgstr "Selecciona la carpeta B"
 
 #: core/operations/builders.go
 msgid "Please select a destination path"
-msgstr ""
+msgstr "Selecciona un camí de destinació"
 
 #: core/operations/builders.go
 msgid "Please select a source path"
-msgstr ""
+msgstr "Selecciona un camí d'origen"
 
 #: core/operations/serve.go
 msgid "Please select both a source and serve type"
-msgstr ""
+msgstr "Selecciona un origen i un tipus de servidor"
 
 #. %d is a port number. Another program on this computer already listens on it.
 #: core/agents/server.go
 msgid "Port %d is in use by another program. Choose another port."
-msgstr ""
+msgstr "Un altre programa ja fa servir el port %d. Tria un altre port."
 
 #. An operation's name, as History shows it.
 #: app/launcher/engine/providers/operations.go
@@ -2111,29 +2111,29 @@ msgstr "Purga %s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Purge an entire path from a remote, deleting everything."
-msgstr ""
+msgstr "Purga un camí sencer d'un remot i suprimeix-ne tot el contingut."
 
 #: core/transfers/retry.go
 msgid "Purge can't run: %v"
-msgstr ""
+msgstr "No es pot executar la purga: %v"
 
 #: core/transfers/service.go
 msgid "Purge failed"
-msgstr ""
+msgstr "Ha fallat la purga"
 
 #: core/transfers/service.go
 msgid "Purge finished"
-msgstr ""
+msgstr "Ha acabat la purga"
 
 #. An operation of a template, then why it can't take one of the template's options.
 #: core/templates/service.go
 msgid "Purge: %s"
-msgstr ""
+msgstr "Purga: %s"
 
 #. The state of a transfer that waits for its turn.
 #: app/launcher/engine/providers/running.go
 msgid "Queued"
-msgstr ""
+msgstr "A la cua"
 
 #. The button that quits the app.
 #: app/core.go
@@ -2151,173 +2151,173 @@ msgstr "Surt de %s"
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Quit the application."
-msgstr ""
+msgstr "Surt de l'aplicació."
 
 #: core/notifications/payloads.go
 msgid "Rclone UI %s is available (this is %s)."
-msgstr ""
+msgstr "Ja està disponible Rclone UI %s (tens la versió %s)."
 
 #: app/webview2_windows.go
 msgid "Rclone UI Can't Show Its Windows"
-msgstr ""
+msgstr "Rclone UI no pot mostrar les finestres"
 
 #: app/core.go
 msgid "Rclone UI Can't Start"
-msgstr ""
+msgstr "Rclone UI no es pot iniciar"
 
 #: app/webview2_windows.go
 msgid "Rclone UI Needs WebView2"
-msgstr ""
+msgstr "Rclone UI necessita WebView2"
 
 #: app/updateflow.go
 msgid "Rclone UI could not check for the update: %s\n\nPlease try again, or tap \"Download\" to download the update manually."
-msgstr ""
+msgstr "Rclone UI no ha pogut cercar l'actualització: %s\n\nTorna-ho a provar o fes clic a «Baixa» per baixar l'actualització manualment."
 
 #: app/updateflow.go
 msgid "Rclone UI could not download the update: %s\n\nPlease try again, or tap \"Download\" to download the update manually."
-msgstr ""
+msgstr "Rclone UI no ha pogut baixar l'actualització: %s\n\nTorna-ho a provar o fes clic a «Baixa» per baixar l'actualització manualment."
 
 #: app/updateflow.go
 msgid "Rclone UI could not install the update: %s\n\nPlease try again, or tap \"Download\" to download the update manually."
-msgstr ""
+msgstr "Rclone UI no ha pogut instal·lar l'actualització: %s\n\nTorna-ho a provar o fes clic a «Baixa» per baixar l'actualització manualment."
 
 #: app/core.go
 msgid "Rclone UI could not start again: %v. Start it yourself."
-msgstr ""
+msgstr "Rclone UI no s'ha pogut tornar a obrir: %v. Obre'l manualment."
 
 #. A notification event, and the title of its notification.
 #: core/notifications/catalog.go
 #: core/notifications/payloads.go
 msgid "Rclone UI crashed"
-msgstr ""
+msgstr "Rclone UI ha deixat de funcionar"
 
 #: app/pathlink/link_other.go
 msgid "Rclone UI doesn't add rclone to PATH on this system."
-msgstr ""
+msgstr "En aquest sistema, Rclone UI no afegeix rclone al PATH."
 
 #: app/webview2_windows.go
 msgid "Rclone UI draws its windows with Microsoft Edge WebView2, which isn't installed on this computer.\n\nDownload and install WebView2, then open Rclone UI again."
-msgstr ""
+msgstr "Rclone UI mostra les finestres amb Microsoft Edge WebView2, que no està instal·lat en aquest ordinador.\n\nBaixa i instal·la WebView2 i torna a obrir Rclone UI."
 
 #: core/mounts/support.go
 msgid "Rclone UI has no WinFsp installer here. Download it from %s."
-msgstr ""
+msgstr "Aquesta còpia de Rclone UI no inclou l'instal·lador de WinFsp. Baixa'l de %s."
 
 #: app/updateflow.go
 msgid "Rclone UI is up to date."
-msgstr ""
+msgstr "Rclone UI està al dia."
 
 #: app/core.go
 msgid "Rclone UI isn't ready yet. Try again in a moment."
-msgstr ""
+msgstr "Rclone UI encara no està a punt. Torna-ho a provar d'aquí a un moment."
 
 #. Followed by a list of the permissions that the Flatpak needs.
 #: app/app.go
 msgid "Rclone UI needs:"
-msgstr ""
+msgstr "Rclone UI necessita:"
 
 #. Followed by a list of the permissions that the Flatpak needs, after an update that needs more.
 #: app/app.go
 msgid "Rclone UI now also needs:"
-msgstr ""
+msgstr "Ara Rclone UI també necessita:"
 
 #: app/core.go
 msgid "Rclone UI quit unexpectedly"
-msgstr ""
+msgstr "Rclone UI s'ha tancat de manera inesperada"
 
 #: core/notifications/payloads.go
 msgid "Rclone UI quit unexpectedly %d time in a row and was started again."
 msgid_plural "Rclone UI quit unexpectedly %d times in a row and was started again."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Rclone UI s'ha tancat de manera inesperada %d vegada seguida i s'ha tornat a obrir."
+msgstr[1] "Rclone UI s'ha tancat de manera inesperada %d vegades seguides i s'ha tornat a obrir."
 
 #. The last value is the error that the app's previous run ended with.
 #: core/notifications/payloads.go
 msgid "Rclone UI quit unexpectedly %d time in a row and was started again. %s"
 msgid_plural "Rclone UI quit unexpectedly %d times in a row and was started again. %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Rclone UI s'ha tancat de manera inesperada %d vegada seguida i s'ha tornat a obrir. %s"
+msgstr[1] "Rclone UI s'ha tancat de manera inesperada %d vegades seguides i s'ha tornat a obrir. %s"
 
 #: core/notifications/payloads.go
 msgid "Rclone UI quit unexpectedly and was started again."
-msgstr ""
+msgstr "Rclone UI s'ha tancat de manera inesperada i s'ha tornat a obrir."
 
 #. The value is the error that the app's previous run ended with.
 #: core/notifications/payloads.go
 msgid "Rclone UI quit unexpectedly and was started again. %s"
-msgstr ""
+msgstr "Rclone UI s'ha tancat de manera inesperada i s'ha tornat a obrir. %s"
 
 #: app/update/installtype_darwin.go
 msgid "Rclone UI runs from a read-only volume (its disk image?): copy it to Applications and open it from there to update it."
-msgstr ""
+msgstr "Rclone UI s'executa des d'un volum només de lectura (potser la seva imatge de disc?): copia'l a Aplicacions i obre'l des d'allà per poder-lo actualitzar."
 
 #: app/pathlink/link_linux.go
 msgid "Rclone UI runs in a Flatpak sandbox, which a terminal can't run it from. `flatpak run --command=rcui %s <rclone arguments>` runs its rclone."
-msgstr ""
+msgstr "Rclone UI s'executa dins l'entorn aïllat de Flatpak, així que no es pot executar des d'un terminal. Per fer servir el seu rclone, executa `flatpak run --command=rcui %s <arguments de rclone>`."
 
 #. The text of macOS's administrator prompt, which asks for the password.
 #: app/pathlink/link_unix.go
 msgid "Rclone UI wants to add rclone to your PATH."
-msgstr ""
+msgstr "Rclone UI vol afegir rclone al teu PATH."
 
 #. The text of macOS's administrator prompt, which asks for the password.
 #: app/update/install_darwin.go
 msgid "Rclone UI wants to install an update."
-msgstr ""
+msgstr "Rclone UI vol instal·lar una actualització."
 
 #. The text of macOS's administrator prompt, which asks for the password.
 #: app/pathlink/link_unix.go
 msgid "Rclone UI wants to remove rclone from your PATH."
-msgstr ""
+msgstr "Rclone UI vol treure rclone del teu PATH."
 
 #. The running version, then the older one that a link asked for, such as 4.0.1.
 #: app/updateflow.go
 msgid "Rclone UI was asked to change from version %s to %s, an older version."
-msgstr ""
+msgstr "S'ha demanat a Rclone UI que canviï de la versió %s a la %s, que és anterior."
 
 #. The running version, which a link asked to install again.
 #: app/updateflow.go
 msgid "Rclone UI was asked to install version %s again."
-msgstr ""
+msgstr "S'ha demanat a Rclone UI que torni a instal·lar la versió %s."
 
 #. The running version, then the newer one that a link asked for, such as 4.0.2.
 #: app/updateflow.go
 msgid "Rclone UI was asked to update from version %s to %s."
-msgstr ""
+msgstr "S'ha demanat a Rclone UI que s'actualitzi de la versió %s a la %s."
 
 #. %q is what an update link asked for, which isn't a version.
 #: app/updateflow.go
 msgid "Rclone UI was asked to update to %q, but that is not an Rclone UI version, like 4.0.2."
-msgstr ""
+msgstr "S'ha demanat a Rclone UI que s'actualitzi a %q, però no és una versió de Rclone UI, com ara 4.0.2."
 
 #: app/update/update.go
 msgid "Rclone UI was installed from Flathub: update it through your software manager (or `flatpak update %s`)."
-msgstr ""
+msgstr "Rclone UI s'ha instal·lat des de Flathub: actualitza'l amb el gestor de programari (o amb `flatpak update %s`)."
 
 #: app/update/update.go
 msgid "Rclone UI was installed with Nix. Use Nix to update to the latest version."
-msgstr ""
+msgstr "Rclone UI s'ha instal·lat amb Nix. Fes servir Nix per actualitzar-lo a la versió més recent."
 
 #. rclone's own reason follows, in English.
 #: core/location/location.go
 msgid "Rclone cannot read this path: %s."
-msgstr ""
+msgstr "Rclone no pot llegir aquest camí: %s."
 
 #: core/remotes/health.go
 msgid "Rclone did not answer within %s."
-msgstr ""
+msgstr "Rclone no ha respost en %s."
 
 #: core/remotes/session.go
 msgid "Rclone has no backend called %s."
-msgstr ""
+msgstr "Rclone no té cap backend anomenat %s."
 
 #: core/catalog/catalog.go
 msgid "Rclone has no such backend: %s"
-msgstr ""
+msgstr "Rclone no té aquest backend: %s"
 
 #: core/catalog/command.go
 msgid "Rclone has no such flag."
-msgstr ""
+msgstr "Rclone no té aquesta opció."
 
 #: app/menus/menus.go
 msgid "Redo"
@@ -2326,7 +2326,7 @@ msgstr "Refés"
 #. The screen that lets a phone use Rclone UI: the Mobile & Remote Control window, by its short name.
 #: app/launcher/engine/providers/navigation.go
 msgid "Remote Control"
-msgstr ""
+msgstr "Control remot"
 
 #. A group of the launcher's rows: the configured remotes.
 #: app/launcher/engine/types.go
@@ -2351,21 +2351,21 @@ msgstr "Reinicia"
 
 #: app/app.go
 msgid "Restart Rclone UI afterwards."
-msgstr ""
+msgstr "Després, torna a obrir Rclone UI."
 
 #. An option of a bisync: it merges the two folders again.
 #: core/schedules/api.go
 msgid "Resync"
-msgstr ""
+msgstr "Resincronització"
 
 #: app/launcher/engine/providers/common.go
 msgid "Return to the menu."
-msgstr ""
+msgstr "Torna al menú."
 
 #. An action that shows a file or folder in the file manager (Finder, Explorer).
 #: app/launcher/engine/providers/paths.go
 msgid "Reveal"
-msgstr ""
+msgstr "Mostra a la carpeta"
 
 #. Hints at the launcher's foot, after their keys: Enter runs the action, Esc goes back.
 #. The launcher's row that opens the Wizard, which asks what to do and finds the operation for it.
@@ -2378,12 +2378,12 @@ msgstr "Executa"
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Run a copy, a sync or another operation at set times."
-msgstr ""
+msgstr "Executa una còpia, una sincronització o una altra operació a les hores que triïs."
 
 #. The state of a transfer that runs.
 #: app/launcher/engine/providers/running.go
 msgid "Running"
-msgstr ""
+msgstr "En curs"
 
 #: core/services.go
 msgid "Runs again when Rclone UI starts."
@@ -2391,7 +2391,7 @@ msgstr "Es torna a executar quan s'obre Rclone UI."
 
 #: core/notifications/smtp.go
 msgid "SMTP is not set up. Save the mail server in the Notifications window first."
-msgstr ""
+msgstr "SMTP no està configurat. Primer desa el servidor de correu a la finestra de notificacions."
 
 #. An operation's name, as History shows it.
 #. The operation that saves a file that was edited in the app.
@@ -2408,11 +2408,11 @@ msgstr "Desa %s"
 #. Asked after the config was unlocked. The buttons are "Save" and "Don't save".
 #: app/configunlock.go
 msgid "Save the password in the system keychain?"
-msgstr ""
+msgstr "Vols desar la contrasenya al clauer del sistema?"
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Save your settings and apply them quickly."
-msgstr ""
+msgstr "Desa la configuració i aplica-la ràpidament."
 
 #: app/launcher/engine/providers/navigation.go
 #: app/windows/titles.go
@@ -2421,12 +2421,12 @@ msgstr "Tasques programades"
 
 #: app/launcher/launcher.go
 msgid "Search actions…"
-msgstr ""
+msgstr "Cerca accions…"
 
 #. The placeholder of the launcher's search box.
 #: app/launcher/launcher.go
 msgid "Search commands, remotes, or paste a URL"
-msgstr ""
+msgstr "Cerca ordres o remots, o enganxa un URL"
 
 #: app/menus/menus.go
 msgid "Select All"
@@ -2434,15 +2434,15 @@ msgstr "Selecciona-ho tot"
 
 #: core/browse/usage.go
 msgid "Select a folder on the remote or disk to scan."
-msgstr ""
+msgstr "Selecciona una carpeta del remot o del disc per analitzar-la."
 
 #: core/notifications/validate.go
 msgid "Select at least one event. To keep these addresses without notifications, use the Enabled switch instead."
-msgstr ""
+msgstr "Selecciona almenys un esdeveniment. Per conservar aquestes adreces sense enviar-hi notificacions, fes servir l'interruptor «Activat»."
 
 #: core/notifications/validate.go
 msgid "Select at least one event. To keep this webhook without notifications, use the Enabled switch instead."
-msgstr ""
+msgstr "Selecciona almenys un esdeveniment. Per conservar aquest webhook sense enviar-hi notificacions, fes servir l'interruptor «Activat»."
 
 #. An operation's name, as History shows it.
 #. The Serve operation, which serves a remote over HTTP, WebDAV, SFTP and more.
@@ -2457,7 +2457,7 @@ msgstr "Serveix"
 #. %[1]s is a path, and %[2]s a protocol such as WEBDAV.
 #: app/launcher/engine/providers/operations.go
 msgid "Serve %[1]s over %[2]s"
-msgstr ""
+msgstr "Serveix %[1]s per %[2]s"
 
 #. A running serve in a list: its source, its protocol (HTTP, WebDAV…) and its address.
 #: core/services.go
@@ -2468,23 +2468,23 @@ msgstr "Servidor de %[1]s per %[2]s a %[3]s"
 #: app/launcher/engine/providers/dropped.go
 #: app/launcher/engine/providers/operations.go
 msgid "Serve %s"
-msgstr ""
+msgstr "Serveix %s"
 
 #. A running serve that uses the config file, as in "Serve gdrive: over HTTP at 127.0.0.1:8080".
 #: core/services.go
 msgid "Serve %s over %s at %s"
-msgstr ""
+msgstr "Servidor de %s per %s a %s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Serve a remote over HTTP, WebDAV, SFTP, FTP and Restic."
-msgstr ""
+msgstr "Serveix un remot per HTTP, WebDAV, SFTP, FTP i Restic."
 
 #. A notification event, and the title of its notification.
 #. The values are what is served, the protocol (webdav, http), the address and the error.
 #: core/notifications/catalog.go
 #: core/notifications/payloads.go
 msgid "Serve failed"
-msgstr ""
+msgstr "Ha fallat el servidor"
 
 #. The tray menu's submenu of running serves, with their number.
 #: app/trayrunning.go
@@ -2498,16 +2498,16 @@ msgstr "Serveis"
 #. The state of a serve that is ready.
 #: app/launcher/engine/providers/running.go
 msgid "Serving"
-msgstr ""
+msgstr "En servei"
 
 #: core/operations/serve.go
 msgid "Serving over %s isn't available on this computer"
-msgstr ""
+msgstr "En aquest ordinador no es pot servir per %s"
 
 #: core/operations/mapper.go
 #: core/operations/options.go
 msgid "Set \"metadata\": true to use the metadata mapper"
-msgstr ""
+msgstr "Defineix \"metadata\": true per fer servir el mapatge de metadades"
 
 #: app/launcher/engine/providers/navigation.go
 #: app/windows/titles.go
@@ -2521,51 +2521,51 @@ msgstr "Mostra-ho tot"
 
 #: app/launcher/engine/providers/running.go
 msgid "Show All Running"
-msgstr ""
+msgstr "Mostra tot el que està en curs"
 
 #: app/launcher/engine/providers/running.go
 msgid "Show Caches"
-msgstr ""
+msgstr "Mostra les memòries cau"
 
 #: app/core.go
 msgid "Show Data Folder"
-msgstr ""
+msgstr "Mostra la carpeta de dades"
 
 #: app/launcher/engine/providers/remotes.go
 msgid "Show Remotes"
-msgstr ""
+msgstr "Mostra els remots"
 
 #: app/launcher/engine/providers/remotes.go
 msgid "Show all configured remotes."
-msgstr ""
+msgstr "Mostra tots els remots configurats."
 
 #: app/updateflow.go
 msgid "Skip This Version"
-msgstr ""
+msgstr "Omet aquesta versió"
 
 #: core/serves/serves.go
 msgid "Something already listens on %s."
-msgstr ""
+msgstr "Ja hi ha un altre programa que escolta a %s."
 
 #: core/mounts/mounts.go
 msgid "Something is already mounted at %s."
-msgstr ""
+msgstr "Ja hi ha alguna cosa muntada a %s."
 
 #: core/operations/describe.go
 msgid "Source does not exist, %s is missing"
-msgstr ""
+msgstr "L'origen no existeix: falta %s"
 
 #: core/browse/api.go
 msgid "Specify the folder to count."
-msgstr ""
+msgstr "Indica la carpeta que vols comptar."
 
 #: core/browse/api.go
 msgid "Specify the folder to list."
-msgstr ""
+msgstr "Indica la carpeta que vols llistar."
 
 #: core/browse/api.go
 msgid "Specify the folder to search."
-msgstr ""
+msgstr "Indica la carpeta on vols cercar."
 
 #: app/menus/menus.go
 msgid "Speech"
@@ -2578,7 +2578,7 @@ msgstr "Comença a llegir"
 #. The state of a mount or a serve that is starting.
 #: app/launcher/engine/providers/running.go
 msgid "Starting"
-msgstr ""
+msgstr "S'està iniciant"
 
 #: core/services.go
 msgid "Starts again after an update."
@@ -2593,13 +2593,13 @@ msgstr "Atura"
 #: app/launcher/engine/providers/running.go
 msgid "Stop %d transfer?"
 msgid_plural "Stop %d transfers?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Vols aturar %d transferència?"
+msgstr[1] "Vols aturar %d transferències?"
 
 #. %s is a serve: its protocol and what it serves, such as "HTTP gdrive:".
 #: app/launcher/engine/providers/running.go
 msgid "Stop %s"
-msgstr ""
+msgstr "Atura %s"
 
 #. %s names what is running: "2 transfers, a serve and 3 mounts".
 #: app/launcher/engine/providers/running.go
@@ -2618,11 +2618,11 @@ msgstr "Atura-ho tot"
 
 #: app/launcher/engine/providers/running.go
 msgid "Stop All Serves"
-msgstr ""
+msgstr "Atura tots els servidors"
 
 #: app/launcher/engine/providers/running.go
 msgid "Stop All Transfers"
-msgstr ""
+msgstr "Atura totes les transferències"
 
 #. The launcher's row and action that stop everything that is running.
 #: app/launcher/engine/providers/running.go
@@ -2635,37 +2635,37 @@ msgstr "Deixa de llegir"
 
 #: app/launcher/engine/providers/running.go
 msgid "Stop Transfer"
-msgstr ""
+msgstr "Atura la transferència"
 
 #: app/launcher/engine/providers/running.go
 msgid "Stop all %d serves?"
 msgid_plural "Stop all %d serves?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Vols aturar %d servidor?"
+msgstr[1] "Vols aturar els %d servidors?"
 
 #: app/launcher/view/darwin/view.go
 msgid "Stop everything"
-msgstr ""
+msgstr "Atura-ho tot"
 
 #: app/launcher/view/darwin/view.go
 msgid "Stop everything (⌘.)"
-msgstr ""
+msgstr "Atura-ho tot (⌘.)"
 
 #. %[1]s is what is served, such as "gdrive:", and %[2]s its protocol, such as HTTP.
 #: app/launcher/engine/providers/running.go
 msgid "Stop serving %[1]s over %[2]s?"
-msgstr ""
+msgstr "Vols deixar de servir %[1]s per %[2]s?"
 
 #. The value lists the mounts, serves and other things that use the config file.
 #: core/config/service.go
 msgid "Stop these first. They use this config and would undo the change: %s"
-msgstr ""
+msgstr "Primer atura aquests elements, que fan servir aquesta configuració i desfarien el canvi: %s"
 
 #: app/launcher/engine/providers/running.go
 msgid "Stopped %d transfer."
 msgid_plural "Stopped %d transfers."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "S'ha aturat %d transferència."
+msgstr[1] "S'han aturat %d transferències."
 
 #. %s names what was stopped: "2 transfers, a serve and 3 mounts".
 #: core/services.go
@@ -2674,25 +2674,25 @@ msgstr "S'ha aturat tot: %s."
 
 #: app/launcher/engine/providers/running.go
 msgid "Stopped a transfer."
-msgstr ""
+msgstr "S'ha aturat una transferència."
 
 #: app/launcher/engine/providers/running.go
 msgid "Stopped the serve at %s."
-msgstr ""
+msgstr "S'ha aturat el servidor de %s."
 
 #: app/launcher/engine/providers/running.go
 msgid "Stopping %d transfer…"
 msgid_plural "Stopping %d transfers…"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "S'està aturant %d transferència…"
+msgstr[1] "S'estan aturant %d transferències…"
 
 #: app/launcher/engine/providers/running.go
 msgid "Stopping a transfer…"
-msgstr ""
+msgstr "S'està aturant una transferència…"
 
 #: app/launcher/engine/providers/running.go
 msgid "Stopping every serve…"
-msgstr ""
+msgstr "S'estan aturant tots els servidors…"
 
 #: app/launcher/engine/providers/running.go
 msgid "Stopping everything…"
@@ -2701,12 +2701,12 @@ msgstr "S'està aturant tot…"
 #. %s is the address that a serve listens at, such as 127.0.0.1:8080.
 #: app/launcher/engine/providers/running.go
 msgid "Stopping the serve at %s…"
-msgstr ""
+msgstr "S'està aturant el servidor de %s…"
 
 #. A group of the launcher's rows: what the clipboard suggests.
 #: app/launcher/engine/types.go
 msgid "Suggested"
-msgstr ""
+msgstr "Suggeriments"
 
 #. The button that opens the other config file.
 #: app/quit.go
@@ -2728,7 +2728,7 @@ msgstr "Sincronitza"
 
 #: app/launcher/engine/providers/dropped.go
 msgid "Sync %[1]s to %[2]s"
-msgstr ""
+msgstr "Sincronitza %[1]s amb %[2]s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Sync %s"
@@ -2736,49 +2736,49 @@ msgstr "Sincronitza %s"
 
 #: app/launcher/engine/providers/dropped.go
 msgid "Sync %s to…"
-msgstr ""
+msgstr "Sincronitza %s amb…"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Sync %s → %s"
-msgstr ""
+msgstr "Sincronitza %s → %s"
 
 #: app/launcher/engine/providers/paths.go
 msgid "Sync From"
-msgstr ""
+msgstr "Sincronitza des d'aquí"
 
 #: app/launcher/engine/providers/dropped.go
 msgid "Sync Here"
-msgstr ""
+msgstr "Sincronitza aquí"
 
 #: core/transfers/retry.go
 msgid "Sync can't run: %v"
-msgstr ""
+msgstr "No es pot executar la sincronització: %v"
 
 #: core/transfers/service.go
 msgid "Sync failed"
-msgstr ""
+msgstr "Ha fallat la sincronització"
 
 #: core/transfers/service.go
 msgid "Sync finished"
-msgstr ""
+msgstr "Ha acabat la sincronització"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Sync from %s"
-msgstr ""
+msgstr "Sincronitza des de %s"
 
 #: app/launcher/engine/providers/operations.go
 msgid "Sync to %s"
-msgstr ""
+msgstr "Sincronitza amb %s"
 
 #. An operation of a template, then why it can't take one of the template's options.
 #: core/templates/service.go
 msgid "Sync: %s"
-msgstr ""
+msgstr "Sincronització: %s"
 
 #. A group of notification events, in the Notifications window: the app itself.
 #: core/notifications/catalog.go
 msgid "System"
-msgstr ""
+msgstr "Sistema"
 
 #: app/launcher/engine/providers/navigation.go
 #: app/windows/titles.go
@@ -2788,184 +2788,184 @@ msgstr "Plantilles"
 #. The title of the notification that "Send Test" sends.
 #: core/notifications/catalog.go
 msgid "Test notification"
-msgstr ""
+msgstr "Notificació de prova"
 
 #: core/notifications/service.go
 msgid "Test notification sent successfully."
-msgstr ""
+msgstr "S'ha enviat la notificació de prova."
 
 #: core/config/service.go
 msgid "That command can't be read."
-msgstr ""
+msgstr "No es pot interpretar aquesta ordre."
 
 #. rclone's own words follow in brackets, in English.
 #: core/rclone/errors.go
 msgid "That file doesn't exist. (%s)"
-msgstr ""
+msgstr "Aquest fitxer no existeix. (%s)"
 
 #: core/rclone/errors.go
 msgid "That file or folder doesn't exist. (%s)"
-msgstr ""
+msgstr "El fitxer o la carpeta no existeix. (%s)"
 
 #. rclone's own words follow in brackets, in English.
 #: core/rclone/errors.go
 msgid "That folder doesn't exist. (%s)"
-msgstr ""
+msgstr "Aquesta carpeta no existeix. (%s)"
 
 #: core/rclone/errors.go
 msgid "That folder isn't empty. (%s)"
-msgstr ""
+msgstr "Aquesta carpeta no és buida. (%s)"
 
 #: core/rclone/errors.go
 msgid "That is a file, not a folder. (%s)"
-msgstr ""
+msgstr "És un fitxer, no una carpeta. (%s)"
 
 #: core/rclone/errors.go
 msgid "That is a folder, not a file. (%s)"
-msgstr ""
+msgstr "És una carpeta, no un fitxer. (%s)"
 
 #: core/remotes/rename.go
 msgid "That is the remote's name already."
-msgstr ""
+msgstr "El remot ja té aquest nom."
 
 #: core/rclone/errors.go
 msgid "That isn't a regular file. (%s)"
-msgstr ""
+msgstr "No és un fitxer normal. (%s)"
 
 #: core/rclone/configstore.go
 msgid "That password doesn't open the config."
-msgstr ""
+msgstr "Aquesta contrasenya no obre la configuració."
 
 #: core/remotes/service.go
 msgid "That remote doesn’t exist."
-msgstr ""
+msgstr "Aquest remot no existeix."
 
 #: core/rclone/errors.go
 msgid "That remote isn't in the config file. (%s)"
-msgstr ""
+msgstr "Aquest remot no és al fitxer de configuració. (%s)"
 
 #: core/filen/filen.go
 msgid "That two-factor code was not accepted. Enter the current one."
-msgstr ""
+msgstr "No s'ha acceptat aquest codi d'autenticació de dos factors. Introdueix el codi actual."
 
 #: core/config/service.go
 msgid "That's the config file itself. Choose another file."
-msgstr ""
+msgstr "Aquest és el mateix fitxer de configuració. Tria'n un altre."
 
 #: core/operations/form.go
 msgid "The %s form can’t be read: %v"
-msgstr ""
+msgstr "No es pot llegir el formulari de %s: %v"
 
 #. The name of a group of options (such as vfs), an option's name, and the error from the JSON reader.
 #: core/operations/args.go
 msgid "The %s option %s is not valid JSON: %v"
-msgstr ""
+msgstr "Al grup %s, l'opció %s no és JSON vàlid: %v"
 
 #: core/mounts/support.go
 msgid "The Flatpak can't mount: install Rclone UI's deb, rpm or AppImage to mount remotes."
-msgstr ""
+msgstr "La versió Flatpak no pot muntar: per muntar remots, instal·la el paquet deb, rpm o AppImage de Rclone UI."
 
 #: core/notifications/validate.go
 msgid "The URL must use http:// or https://"
-msgstr ""
+msgstr "L'URL ha de començar per http:// o https://"
 
 #: core/mounts/support_windows.go
 msgid "The WinFsp installer could not start: %v."
-msgstr ""
+msgstr "No s'ha pogut iniciar l'instal·lador de WinFsp: %v."
 
 #: core/mounts/support_windows.go
 msgid "The WinFsp installer failed with code %d."
-msgstr ""
+msgstr "L'instal·lador de WinFsp ha fallat amb el codi %d."
 
 #: app/pathlink/link_darwin.go
 msgid "The administrator prompt failed: %s"
-msgstr ""
+msgstr "Ha fallat la sol·licitud de permisos d'administrador: %s"
 
 #: app/pathlink/link_darwin.go
 msgid "The administrator prompt was cancelled."
-msgstr ""
+msgstr "S'ha cancel·lat la sol·licitud de permisos d'administrador."
 
 #: core/agents/server.go
 msgid "The agents' token is missing. Make a new one in Settings."
-msgstr ""
+msgstr "Falta el testimoni dels agents. Genera'n un de nou a la configuració."
 
 #: core/notifications/catalog.go
 msgid "The app quit unexpectedly, and was started again"
-msgstr ""
+msgstr "L'aplicació s'ha tancat de manera inesperada i s'ha tornat a obrir"
 
 #. The value is the other automount's source, as in "gdrive:Photos".
 #: core/mounts/automounts.go
 msgid "The automount of %s:%s already uses this mount point."
-msgstr ""
+msgstr "El muntatge automàtic de %s:%s ja fa servir aquest punt de muntatge."
 
 #: core/remotes/session.go
 msgid "The changes were saved, but the rename failed: %w"
-msgstr ""
+msgstr "S'han desat els canvis, però no s'ha pogut canviar el nom: %w"
 
 #. The value is pflag's English reason, such as "flag needs an argument: --transfers".
 #: core/catalog/command.go
 msgid "The command line cannot be read: %s."
-msgstr ""
+msgstr "No es pot llegir la línia d'ordres: %s."
 
 #: core/catalog/command.go
 msgid "The command line cannot be read: a quote is not closed."
-msgstr ""
+msgstr "No es pot llegir la línia d'ordres: hi ha unes cometes sense tancar."
 
 #. The value is the reason, often in rclone's words.
 #: core/config/service.go
 msgid "The config file can't be read, so its password can't change: %s"
-msgstr ""
+msgstr "No es pot llegir el fitxer de configuració, així que no se'n pot canviar la contrasenya: %s"
 
 #: core/config/service.go
 msgid "The config file's password was changed outside the app, so your changes were not saved. Unlock the config with its new password, then save again."
-msgstr ""
+msgstr "La contrasenya del fitxer de configuració s'ha canviat fora de l'aplicació, així que no s'han desat els canvis. Desbloqueja la configuració amb la contrasenya nova i torna a desar."
 
 #: core/rclone/errors.go
 msgid "The connection to the server was lost. (%s)"
-msgstr ""
+msgstr "S'ha perdut la connexió amb el servidor. (%s)"
 
 #: core/rclone/errors.go
 msgid "The file is too small for this remote's multipart upload. (%s)"
-msgstr ""
+msgstr "El fitxer és massa petit per a la pujada multipart d'aquest remot. (%s)"
 
 #: app/update/installtype_linux.go
 msgid "The folder %s isn't writable: move the AppImage to a folder you own to update it."
-msgstr ""
+msgstr "No es pot escriure a la carpeta %s: per actualitzar l'AppImage, mou-lo a una carpeta teva."
 
 #. Why the files weren't deleted in the other folder, then the error from listing the folder.
 #: core/watchers/scheduler.go
 msgid "The folder that was empty could not be checked, so nothing was deleted: %w"
-msgstr ""
+msgstr "No s'ha pogut comprovar la carpeta que estava buida, així que no s'ha suprimit res: %w"
 
 #: core/watchers/scheduler.go
 msgid "The folder that was empty has files again, so nothing was deleted. Resync merges the two folders and deletes nothing."
-msgstr ""
+msgstr "La carpeta que estava buida torna a tenir fitxers, així que no s'ha suprimit res. La resincronització combina les dues carpetes i no suprimeix res."
 
 #: core/mounts/prepare.go
 msgid "The mount point is not a folder."
-msgstr ""
+msgstr "El punt de muntatge no és una carpeta."
 
 #: core/operations/mount.go
 msgid "The mount point must be a folder on this computer"
-msgstr ""
+msgstr "El punt de muntatge ha de ser una carpeta d'aquest ordinador"
 
 #: core/mounts/prepare.go
 msgid "The mount point’s folder couldn’t be made. Try making it yourself first."
-msgstr ""
+msgstr "No s'ha pogut crear la carpeta del punt de muntatge. Prova de crear-la tu primer."
 
 #: core/rclone/errors.go
 msgid "The name is too long for this remote. (%s)"
-msgstr ""
+msgstr "El nom és massa llarg per a aquest remot. (%s)"
 
 #. An option's name, the remote's name, and the error from the JSON reader.
 #: core/operations/args.go
 msgid "The option %s of %s is not valid JSON: %v"
-msgstr ""
+msgstr "L'opció %s de %s no és JSON vàlid: %v"
 
 #. The value is the keychain's error.
 #: core/config/service.go
 msgid "The password was set, but the password couldn't be saved to the keychain: %s"
-msgstr ""
+msgstr "S'ha definit la contrasenya, però no s'ha pogut desar al clauer: %s"
 
 #: core/settings/service.go
 msgid "The port is a number from 1024 to 65535."
@@ -2973,7 +2973,7 @@ msgstr "El port ha de ser un número entre 1024 i 65535."
 
 #: core/remotes/session.go
 msgid "The remote could not be saved: %w"
-msgstr ""
+msgstr "No s'ha pogut desar el remot: %w"
 
 #: core/services.go
 msgid "The remote tunnel"
@@ -2981,88 +2981,88 @@ msgstr "El túnel remot"
 
 #: core/browse/api.go
 msgid "The scan has no folder %s."
-msgstr ""
+msgstr "L'anàlisi no conté la carpeta %s."
 
 #: core/mounts/prepare.go
 msgid "The selected directory could not be removed. On Windows the mount point must not exist yet: remove it, or choose another one."
-msgstr ""
+msgstr "No s'ha pogut suprimir la carpeta seleccionada. A Windows, el punt de muntatge encara no ha d'existir: suprimeix-la o tria'n una altra."
 
 #: core/mounts/prepare.go
 msgid "The selected directory must be empty to mount a remote."
-msgstr ""
+msgstr "La carpeta seleccionada ha d'estar buida per muntar-hi un remot."
 
 #: core/rclone/errors.go
 msgid "The server can't be reached. Check the internet connection. (%s)"
-msgstr ""
+msgstr "No es pot accedir al servidor. Comprova la connexió a Internet. (%s)"
 
 #: core/rclone/errors.go
 msgid "The server didn't answer in time. Check the internet connection. (%s)"
-msgstr ""
+msgstr "El servidor no ha respost a temps. Comprova la connexió a Internet. (%s)"
 
 #: core/rclone/errors.go
 msgid "The server refused the connection. (%s)"
-msgstr ""
+msgstr "El servidor ha rebutjat la connexió. (%s)"
 
 #: core/rclone/errors.go
 msgid "The server sent the whole file instead of the part that was asked for. (%s)"
-msgstr ""
+msgstr "El servidor ha enviat el fitxer sencer en lloc de la part que s'havia demanat. (%s)"
 
 #: core/rclone/errors.go
 msgid "The server's address couldn't be found. Check the internet connection. (%s)"
-msgstr ""
+msgstr "No s'ha trobat l'adreça del servidor. Comprova la connexió a Internet. (%s)"
 
 #: core/rclone/errors.go
 msgid "The service is limiting requests. Try again later. (%s)"
-msgstr ""
+msgstr "El servei està limitant les sol·licituds. Torna-ho a provar més tard. (%s)"
 
 #: core/remotes/session.go
 msgid "The session is not waiting for an answer."
-msgstr ""
+msgstr "La sessió no està esperant cap resposta."
 
 #: core/rclone/errors.go
 msgid "The source and the destination overlap, so files can't be synced or moved between them. Exclude the destination with a filter rule. (%s)"
-msgstr ""
+msgstr "L'origen i la destinació se superposen, així que no es poden sincronitzar ni moure fitxers entre tots dos. Exclou la destinació amb una regla de filtre. (%s)"
 
 #: core/notifications/webhooks.go
 msgid "The target's URL cannot be called."
-msgstr ""
+msgstr "No es pot accedir a l'URL de la notificació."
 
 #: core/operations/template.go
 msgid "The template needs one source to run."
-msgstr ""
+msgstr "La plantilla necessita un sol origen per executar-se."
 
 #: core/operations/template.go
 #: core/templates/service.go
 msgid "The value of %s is not valid JSON."
-msgstr ""
+msgstr "El valor de %s no és JSON vàlid."
 
 #: core/mounts/support.go
 msgid "There is no /dev/fuse: a container needs --device /dev/fuse --cap-add SYS_ADMIN."
-msgstr ""
+msgstr "No existeix /dev/fuse: un contenidor necessita --device /dev/fuse --cap-add SYS_ADMIN."
 
 #: core/mounts/automounts.go
 msgid "There is no remote named %s."
-msgstr ""
+msgstr "No hi ha cap remot amb el nom %s."
 
 #: core/rclone/errors.go
 msgid "There is no space left on the disk. (%s)"
-msgstr ""
+msgstr "No queda espai al disc. (%s)"
 
 #: core/rclone/errors.go
 msgid "These remotes can't copy the file between them directly. (%s)"
-msgstr ""
+msgstr "Aquests remots no poden copiar el fitxer directament entre ells. (%s)"
 
 #: core/rclone/errors.go
 msgid "These remotes can't move the file between them directly. (%s)"
-msgstr ""
+msgstr "Aquests remots no poden moure el fitxer directament entre ells. (%s)"
 
 #: core/rclone/errors.go
 msgid "These remotes can't move the folder between them directly. (%s)"
-msgstr ""
+msgstr "Aquests remots no poden moure la carpeta directament entre ells. (%s)"
 
 #: core/mounts/stopped.go
 msgid "These uploads are no longer pending."
-msgstr ""
+msgstr "Aquestes pujades ja no estan pendents."
 
 #. The start of the quit dialog, followed by a list of what is running.
 #: app/quit.go
@@ -3071,20 +3071,20 @@ msgstr "S'aturarà el següent:"
 
 #: core/filen/filen.go
 msgid "This Filen account uses two-factor authentication: enter the code from your authenticator app."
-msgstr ""
+msgstr "Aquest compte de Filen fa servir l'autenticació de dos factors: introdueix el codi de l'aplicació d'autenticació."
 
 #: core/mounts/automounts.go
 msgid "This automount was deleted."
-msgstr ""
+msgstr "S'ha suprimit aquest muntatge automàtic."
 
 #: core/notifications/validate.go
 msgid "This bot already sends to this chat."
-msgstr ""
+msgstr "Aquest bot ja envia missatges a aquest xat."
 
 #. The value is the reason, a sentence such as "WinFsp is not installed."
 #: core/mounts/mounts.go
 msgid "This computer cannot mount: %s"
-msgstr ""
+msgstr "Aquest ordinador no pot muntar: %s"
 
 #: app/quit.go
 msgid "This config file's schedules don't run while another one is open. They start again when you switch back."
@@ -3100,157 +3100,157 @@ msgstr "Les vigilàncies d'aquest fitxer de configuració no s'executen mentre n
 
 #: app/pathlink/link_windows.go
 msgid "This copy of Rclone UI has no bin\\rclone.exe next to it. The installer and the portable zip bring that rclone command."
-msgstr ""
+msgstr "Aquesta còpia de Rclone UI no té bin\\rclone.exe al costat. L'instal·lador i el zip portàtil inclouen aquesta ordre rclone."
 
 #: core/notifications/validate.go
 msgid "This doesn't look like a Discord webhook URL. Expected https://discord.com/api/webhooks/…"
-msgstr ""
+msgstr "No sembla un URL de webhook de Discord. Hauria de començar per https://discord.com/api/webhooks/…"
 
 #: core/notifications/validate.go
 msgid "This doesn't look like a Slack webhook URL. Expected https://hooks.slack.com/services/…"
-msgstr ""
+msgstr "No sembla un URL de webhook de Slack. Hauria de començar per https://hooks.slack.com/services/…"
 
 #: core/notifications/validate.go
 msgid "This doesn't look like a bot token. Enter the token that BotFather sent, as in 123456789:AAH…"
-msgstr ""
+msgstr "No sembla un testimoni de bot. Introdueix el testimoni que t'ha enviat BotFather, com ara 123456789:AAH…"
 
 #. The value is a single letter, such as C, which Windows uses for a drive.
 #: core/location/location.go
 msgid "This host is not Windows, so %[1]s: would be read as a remote called %[1]s. Use a path that starts with /."
-msgstr ""
+msgstr "Aquest ordinador no fa servir Windows, així que %[1]s: es llegiria com un remot anomenat %[1]s. Fes servir un camí que comenci per /."
 
 #: app/update/update.go
 msgid "This is a portable copy of Rclone UI, which doesn't update itself. Download the new release's portable zip, and replace rcui.exe, winfsp.msi and the bin folder with the ones in it. Your data folder and rclone.conf stay as they are."
-msgstr ""
+msgstr "Aquesta és una còpia portàtil de Rclone UI, que no s'actualitza automàticament. Baixa el zip portàtil de la versió nova i substitueix rcui.exe, winfsp.msi i la carpeta bin pels que conté. La carpeta de dades i rclone.conf es queden tal com estan."
 
 #. The value is the name of the notification target that the test goes to.
 #: core/notifications/payloads.go
 msgid "This is a test notification from Rclone UI for \"%s\"."
-msgstr ""
+msgstr "Aquesta és una notificació de prova de Rclone UI per a «%s»."
 
 #: core/notifications/payloads.go
 msgid "This is a test notification from Rclone UI."
-msgstr ""
+msgstr "Aquesta és una notificació de prova de Rclone UI."
 
 #: core/location/location.go
 msgid "This is not a full path. Use one that starts with /."
-msgstr ""
+msgstr "No és un camí complet. Fes-ne servir un que comenci per /."
 
 #: core/location/location.go
 msgid "This is not a full path. Use one that starts with a drive, as in C:\\."
-msgstr ""
+msgstr "No és un camí complet. Fes-ne servir un que comenci per una unitat, com ara C:\\."
 
 #: core/notifications/validate.go
 msgid "This is not a valid URL"
-msgstr ""
+msgstr "No és un URL vàlid"
 
 #: core/files/service.go
 msgid "This is the root. Pick an entry inside it."
-msgstr ""
+msgstr "Aquesta és l'arrel. Tria un element que hi hagi a dins."
 
 #: core/mounts/mounts.go
 msgid "This mount is not running any more."
-msgstr ""
+msgstr "Aquest muntatge ja no està en marxa."
 
 #: core/vfs/service.go
 msgid "This mount or serve is not running any more."
-msgstr ""
+msgstr "Aquest muntatge o servidor ja no està en marxa."
 
 #: core/mounts/prepare.go
 msgid "This mount point is a link. A mount needs a folder, not a link to one."
-msgstr ""
+msgstr "Aquest punt de muntatge és un enllaç. Un muntatge necessita una carpeta, no un enllaç a una carpeta."
 
 #: core/operations/template.go
 msgid "This operation doesn't use this option."
-msgstr ""
+msgstr "Aquesta operació no fa servir aquesta opció."
 
 #: core/transfers/api.go
 msgid "This operation doesn’t start from a page."
-msgstr ""
+msgstr "Aquesta operació no s'inicia des de cap finestra."
 
 #: core/rclone/errors.go
 msgid "This remote can only change a file's modification time by uploading the file again. (%s)"
-msgstr ""
+msgstr "Aquest remot només pot canviar la data de modificació d'un fitxer si el torna a pujar. (%s)"
 
 #: core/rclone/errors.go
 msgid "This remote can't change a file's modification time. (%s)"
-msgstr ""
+msgstr "Aquest remot no pot canviar la data de modificació d'un fitxer. (%s)"
 
 #: core/rclone/errors.go
 msgid "This remote can't delete a folder and everything in it at once. (%s)"
-msgstr ""
+msgstr "Aquest remot no pot suprimir alhora una carpeta i tot el seu contingut. (%s)"
 
 #: core/rclone/errors.go
 msgid "This remote can't list its top folder. Add a folder or a bucket to the path. (%s)"
-msgstr ""
+msgstr "Aquest remot no pot llistar la carpeta arrel. Afegeix una carpeta o un bucket al camí. (%s)"
 
 #: core/rclone/errors.go
 msgid "This remote can't make a public link to a folder. (%s)"
-msgstr ""
+msgstr "Aquest remot no pot crear un enllaç públic a una carpeta. (%s)"
 
 #: core/rclone/errors.go
 msgid "This remote can't store empty files. (%s)"
-msgstr ""
+msgstr "Aquest remot no pot desar fitxers buits. (%s)"
 
 #: core/rclone/errors.go
 msgid "This remote doesn't support that. (%s)"
-msgstr ""
+msgstr "Aquest remot no admet aquesta acció. (%s)"
 
 #: core/rclone/errors.go
 msgid "This remote has no such command. (%s)"
-msgstr ""
+msgstr "Aquest remot no té aquesta ordre. (%s)"
 
 #: core/browse/api.go
 msgid "This scan is no longer available. Scan again to see the disk usage."
-msgstr ""
+msgstr "Aquesta anàlisi ja no està disponible. Torna a analitzar per veure l'ús del disc."
 
 #: core/schedules/cron.go
 msgid "This schedule never runs."
-msgstr ""
+msgstr "Aquesta tasca programada no s'executaria mai."
 
 #: core/schedules/service.go
 msgid "This schedule was deleted."
-msgstr ""
+msgstr "S'ha suprimit aquesta tasca programada."
 
 #: core/serves/serves.go
 msgid "This serve is not running any more."
-msgstr ""
+msgstr "Aquest servidor ja no està en marxa."
 
 #: core/templates/service.go
 msgid "This template has no paths to run for this operation: apply it in its form."
-msgstr ""
+msgstr "Aquesta plantilla no té camins per executar aquesta operació: aplica-la a la finestra de l'operació."
 
 #: core/templates/service.go
 msgid "This template no longer exists."
-msgstr ""
+msgstr "Aquesta plantilla ja no existeix."
 
 #. rclone's own words follow in brackets, in English.
 #: core/rclone/errors.go
 msgid "This took too long, so it was stopped. (%s)"
-msgstr ""
+msgstr "Ha trigat massa, així que s'ha aturat. (%s)"
 
 #. Why a transfer can't be retried. The value is the reason.
 #: core/transfers/retry.go
 msgid "This transfer can't run: %v"
-msgstr ""
+msgstr "No es pot executar aquesta transferència: %v"
 
 #: core/transfers/service.go
 msgid "This transfer is not running"
-msgstr ""
+msgstr "Aquesta transferència no està en curs"
 
 #: core/watchers/service.go
 msgid "This watcher no longer exists."
-msgstr ""
+msgstr "Aquesta vigilància ja no existeix."
 
 #. %s is a remote's type, such as "drive" or "s3".
 #: app/launcher/engine/providers/dropped.go
 msgid "To the %s remote. Press Tab to open subfolders."
-msgstr ""
+msgstr "Al remot de tipus %s. Prem Tab per obrir les subcarpetes."
 
 #. A transfer whose operation has no name.
 #: app/launcher/engine/providers/running.go
 msgid "Transfer"
-msgstr ""
+msgstr "Transferència"
 
 #. A transfer whose operation has no name. %s is its paths.
 #: app/launcher/engine/providers/running.go
@@ -3260,35 +3260,35 @@ msgstr "Transfereix %s"
 #. A notification event, and the title of its notification.
 #: core/notifications/catalog.go
 msgid "Transfer completed"
-msgstr ""
+msgstr "S'ha completat la transferència"
 
 #. A notification event, and the title of its notification.
 #: core/notifications/catalog.go
 #: core/transfers/service.go
 msgid "Transfer failed"
-msgstr ""
+msgstr "Ha fallat la transferència"
 
 #: core/transfers/service.go
 msgid "Transfer finished"
-msgstr ""
+msgstr "Ha acabat la transferència"
 
 #. A notification event, and the title of its notification.
 #: core/notifications/catalog.go
 msgid "Transfer started"
-msgstr ""
+msgstr "S'ha iniciat la transferència"
 
 #. A group of notification events, in the Notifications window.
 #: core/notifications/catalog.go
 msgid "Transfers"
-msgstr ""
+msgstr "Transferències"
 
 #: app/core.go
 msgid "Try Again"
-msgstr ""
+msgstr "Torna-ho a provar"
 
 #: core/browse/api.go
 msgid "Two folders are needed."
-msgstr ""
+msgstr "Calen dues carpetes."
 
 #: app/menus/menus.go
 msgid "Undo"
@@ -3297,7 +3297,7 @@ msgstr "Desfés"
 #. The value is the keychain's error.
 #: core/config/service.go
 msgid "Unlocked, but the password couldn't be saved to the keychain: %s"
-msgstr ""
+msgstr "S'ha desbloquejat, però no s'ha pogut desar la contrasenya al clauer: %s"
 
 #. The action that stops a mount.
 #: app/launcher/engine/providers/running.go
@@ -3308,12 +3308,12 @@ msgstr "Desmunta"
 #. %s is the folder or drive that a remote is mounted at.
 #: app/launcher/engine/providers/running.go
 msgid "Unmount %s"
-msgstr ""
+msgstr "Desmunta %s"
 
 #. %s is the folder or drive that a remote is mounted at.
 #: app/launcher/engine/providers/running.go
 msgid "Unmount %s?"
-msgstr ""
+msgstr "Vols desmuntar %s?"
 
 #: app/launcher/engine/providers/running.go
 #: app/trayrunning.go
@@ -3323,20 +3323,20 @@ msgstr "Desmunta-ho tot"
 #: app/launcher/engine/providers/running.go
 msgid "Unmount all %d mounts?"
 msgid_plural "Unmount all %d mounts?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Vols desmuntar %d muntatge?"
+msgstr[1] "Vols desmuntar els %d muntatges?"
 
 #: app/launcher/engine/providers/running.go
 msgid "Unmounted %s."
-msgstr ""
+msgstr "S'ha desmuntat %s."
 
 #: app/launcher/engine/providers/running.go
 msgid "Unmounting %s…"
-msgstr ""
+msgstr "S'està desmuntant %s…"
 
 #: app/launcher/engine/providers/running.go
 msgid "Unmounting everything…"
-msgstr ""
+msgstr "S'està desmuntant tot…"
 
 #. The button that installs an update.
 #. The title of the dialog that asks before an update stops what is running.
@@ -3346,20 +3346,20 @@ msgstr "Actualitza"
 
 #: app/updateflow.go
 msgid "Update Available"
-msgstr ""
+msgstr "Actualització disponible"
 
 #. The second button is "OK", which closes the dialog.
 #: app/updateflow.go
 msgid "Update Failed"
-msgstr ""
+msgstr "No s'ha pogut actualitzar"
 
 #: app/updateflow.go
 msgid "Update Refused"
-msgstr ""
+msgstr "S'ha rebutjat l'actualització"
 
 #: app/updateflow.go
 msgid "Update Required"
-msgstr ""
+msgstr "Cal actualitzar"
 
 #: app/updateflow.go
 msgid "Update and Restart"
@@ -3370,15 +3370,15 @@ msgstr "Actualitza i reinicia"
 #: core/notifications/catalog.go
 #: core/notifications/payloads.go
 msgid "Update available"
-msgstr ""
+msgstr "Actualització disponible"
 
 #: app/updateflow.go
 msgid "Updates are not available in this build."
-msgstr ""
+msgstr "Les actualitzacions no estan disponibles en aquesta versió."
 
 #: core/schedules/cron.go
 msgid "Use 5 fields, or @hourly, @daily, @weekly or @monthly."
-msgstr ""
+msgstr "Fes servir 5 camps, o bé @hourly, @daily, @weekly o @monthly."
 
 #: core/settings/bwlimit.go
 msgid "Use a speed such as 10M (10 MiB/s), or an upload and a download speed such as 10M:2M."
@@ -3386,14 +3386,14 @@ msgstr "Fes servir una velocitat com ara 10M (10 MiB/s), o una de pujada i una d
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Use rclone from your phone."
-msgstr ""
+msgstr "Fes servir rclone des del telèfon."
 
 #. A notification event, and the title of its notification.
 #. A watcher's failure: its name, and the error.
 #: core/notifications/catalog.go
 #: core/notifications/payloads.go
 msgid "Watcher failed"
-msgstr ""
+msgstr "Ha fallat la vigilància"
 
 #: app/launcher/engine/providers/navigation.go
 #: app/windows/titles.go
@@ -3403,17 +3403,17 @@ msgstr "Vigilàncies"
 #. A notification target's error. The value is the HTTP status.
 #: core/notifications/webhooks.go
 msgid "Webhook responded with status %d"
-msgstr ""
+msgstr "El webhook ha respost amb l'estat %d"
 
 #. A notification target's error. The values are the HTTP status and the reason that the webhook's server gave.
 #: core/notifications/webhooks.go
 msgid "Webhook responded with status %d: %s"
-msgstr ""
+msgstr "El webhook ha respost amb l'estat %d: %s"
 
 #. The placeholder of the launcher's search box while files are dropped on it.
 #: app/launcher/launcher.go
 msgid "Where to? Type a remote or a folder"
-msgstr ""
+msgstr "Cap a on? Escriu un remot o una carpeta"
 
 #: app/quit.go
 msgid "While Rclone UI is closed, your %d schedule won't run. It starts again when you open it."
@@ -3442,11 +3442,11 @@ msgstr "Mentre Rclone UI estigui tancat, la teva vigilància no funcionarà. Es 
 
 #: core/mounts/support.go
 msgid "WinFsp is not installed."
-msgstr ""
+msgstr "WinFsp no està instal·lat."
 
 #: core/mounts/support_windows.go
 msgid "WinFsp wasn't installed."
-msgstr ""
+msgstr "No s'ha instal·lat WinFsp."
 
 #. The Window menu of the menu bar.
 #: app/menus/menus.go
@@ -3456,11 +3456,11 @@ msgstr "Finestra"
 #. %s is the new version, such as 4.0.2.
 #: app/updateflow.go
 msgid "You are running an outdated version of Rclone UI. Please update to the latest version (%s)."
-msgstr ""
+msgstr "Fas servir una versió antiga de Rclone UI. Actualitza a la versió més recent (%s)."
 
 #: app/app.go
 msgid "You are running the flatpak version of Rclone UI, which is sandboxed."
-msgstr ""
+msgstr "Fas servir la versió Flatpak de Rclone UI, que s'executa en un entorn aïllat."
 
 #: app/trayopen.go
 msgid "You can also open the Launcher using the shortcut %s."
@@ -3468,15 +3468,15 @@ msgstr "També pots obrir el llançador amb la drecera %s."
 
 #: core/rclone/errors.go
 msgid "You don't have permission to do that. (%s)"
-msgstr ""
+msgstr "No tens permís per fer això. (%s)"
 
 #: app/settings.go
 msgid "You have a proxy set, but it failed to connect. Do you want to continue anyway?"
-msgstr ""
+msgstr "Tens un servidor intermediari configurat, però no s'ha pogut connectar. Vols continuar igualment?"
 
 #: app/launcher/engine/providers/navigation.go
 msgid "Your running and past transfers."
-msgstr ""
+msgstr "Les transferències en curs i les anteriors."
 
 #. The Window menu's item that resizes the window to fit its content, as macOS names it.
 #: app/menus/menus.go
@@ -3486,25 +3486,25 @@ msgstr "Zoom"
 #. A prompt's button. The underscore marks the letter that Alt presses it with: keep one.
 #: app/interaction/prompt_linux.go
 msgid "_Cancel"
-msgstr ""
+msgstr "_Cancel·la"
 
 #. A prompt's button. The underscore marks the letter that Alt presses it with: keep one.
 #: app/interaction/prompt_linux.go
 msgid "_OK"
-msgstr ""
+msgstr "_D'acord"
 
 #. %s is the path of another rclone program.
 #: app/pathlink/linker.go
 msgid "`rclone` in a terminal now runs Rclone UI's rclone, not the one at %s."
-msgstr ""
+msgstr "Ara, si escrius `rclone` en un terminal, s'executa el rclone de Rclone UI, no el de %s."
 
 #: core/favorites/service.go
 msgid "a favourite needs a path"
-msgstr ""
+msgstr "un preferit necessita un camí"
 
 #: core/launcher/service.go
 msgid "a launcher result needs a key"
-msgstr ""
+msgstr "un resultat del llançador necessita una clau"
 
 #. Part of a list of what is running, as in "Stop a transfer and 3 mounts?".
 #: core/services.go
@@ -3515,7 +3515,7 @@ msgstr[1] "%d muntatges"
 
 #: core/browse/api.go
 msgid "a root"
-msgstr ""
+msgstr "és una arrel"
 
 #. Part of a list of what is running, as in "Stop 2 transfers and a serve?".
 #: core/services.go
@@ -3534,221 +3534,221 @@ msgstr[1] "%d transferències"
 #. Words that, typed in the launcher, list everything that is running, separated by commas. The launcher types the first one itself, so it must be one word.
 #: app/launcher/engine/providers/running.go
 msgid "active, running"
-msgstr ""
+msgstr "activitat, actiu, actius, en curs, en marxa"
 
 #. Why a transfer failed. The values are how many files failed at least, and the first one's error.
 #: core/transfers/failure.go
 msgid "at least %d file failed. The first error: %s"
 msgid_plural "at least %d files failed. The first error: %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "ha fallat almenys %d fitxer. El primer error: %s"
+msgstr[1] "han fallat almenys %d fitxers. El primer error: %s"
 
 #. Words that, typed in the launcher, list every remote to mount when Rclone UI starts, separated by commas.
 #: app/launcher/engine/providers/remotes.go
 msgid "auto, automount, startup"
-msgstr ""
+msgstr "automàtic, automatic, muntatge automàtic, inici, arrencada"
 
 #. Search words for the launcher's Automounts row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/navigation.go
 msgid "automounts, automount, auto mount, mount at login, startup"
-msgstr ""
+msgstr "muntatges automàtics, muntatge automàtic, automàtic, automatic, muntar en iniciar la sessió, inici, arrencada"
 
 #. A merge is a bisync option. The values are rclone's critical error and its abort, in English.
 #: core/operations/bisyncerr.go
 msgid "bisync needs a merge: %s: %w"
-msgstr ""
+msgstr "Bisync ha de tornar a combinar les carpetes: %s: %w"
 
 #. A resync is a bisync option. The values are rclone's critical error and its abort, in English.
 #: core/operations/bisyncerr.go
 msgid "bisync needs a resync: %s: %w"
-msgstr ""
+msgstr "Bisync necessita una resincronització: %s: %w"
 
 #. A resync is a bisync option. The value is rclone's error, in English.
 #: core/operations/bisyncerr.go
 msgid "bisync needs a resync: %w"
-msgstr ""
+msgstr "Bisync necessita una resincronització: %w"
 
 #: core/notifications/payloads.go
 msgid "bisync of %s to %s"
-msgstr ""
+msgstr "Bisync entre %s i %s"
 
 #. Search words for the launcher's Bisync row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/operations.go
 msgid "bisync, two-way"
-msgstr ""
+msgstr "bisync, bidireccional, dos sentits, tots dos sentits, sincronització bidireccional"
 
 #. Words that, typed in the launcher, list every remote to browse, separated by commas. The first one is the command itself.
 #: app/launcher/engine/providers/remotes.go
 msgid "browse, explore, open, view, files"
-msgstr ""
+msgstr "explora, explorar, obre, obrir, veure, fitxers, navega, navegar"
 
 #. Search words for the launcher's row that browses a typed path, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/paths.go
 msgid "browse, open, view, files"
-msgstr ""
+msgstr "explora, explorar, obre, obrir, veure, fitxers"
 
 #. A transfer in a notification: the remote whose trash was cleaned up.
 #: core/notifications/payloads.go
 msgid "cleanup of %s"
-msgstr ""
+msgstr "neteja de %s"
 
 #. Search words for the launcher's Cleanup rows, separated by commas. Add any word that people would type to find them.
 #: app/launcher/engine/providers/operations.go
 msgid "cleanup, clean, trash"
-msgstr ""
+msgstr "neteja, netejar, paperera, buida la paperera, buidar la paperera"
 
 #. Search words for the launcher's Commander row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/navigation.go
 msgid "commander, explorer, navigator, navigate, browse, files"
-msgstr ""
+msgstr "commander, explorador, navegador, navega, navegar, explora, explorar, fitxers, gestor de fitxers"
 
 #: core/operations/options.go
 msgid "compare_dest and copy_dest can’t be used together"
-msgstr ""
+msgstr "compare_dest i copy_dest no es poden fer servir alhora"
 
 #: core/notifications/payloads.go
 msgid "copy of %s"
-msgstr ""
+msgstr "còpia de %s"
 
 #: core/notifications/payloads.go
 msgid "copy of %s to %s"
-msgstr ""
+msgstr "còpia de %s a %s"
 
 #. Search words for the launcher's Copy row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/operations.go
 msgid "copy, cp"
-msgstr ""
+msgstr "copia, copiar, còpia, cp"
 
 #: app/update/download.go
 msgid "could not create the download folder: %w"
-msgstr ""
+msgstr "no s'ha pogut crear la carpeta de baixada: %w"
 
 #: app/update/feed.go
 msgid "could not reach GitHub's list of releases: %w"
-msgstr ""
+msgstr "no s'ha pogut accedir a la llista de versions de GitHub: %w"
 
 #: app/update/feed.go
 msgid "could not reach the update feed: %w"
-msgstr ""
+msgstr "no s'ha pogut accedir al canal d'actualitzacions: %w"
 
 #: app/update/install_linux.go
 msgid "could not replace %s: %w"
-msgstr ""
+msgstr "no s'ha pogut substituir %s: %w"
 
 #: app/update/install_windows.go
 msgid "could not start the installer: %w"
-msgstr ""
+msgstr "no s'ha pogut iniciar l'instal·lador: %w"
 
 #: app/update/install_linux.go
 msgid "could not write next to %s: %w"
-msgstr ""
+msgstr "no s'ha pogut escriure al costat de %s: %w"
 
 #. A transfer in a notification: what was deleted.
 #: core/notifications/payloads.go
 msgid "delete of %s"
-msgstr ""
+msgstr "supressió de %s"
 
 #. Search words for the launcher's Delete row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/operations.go
 msgid "delete, remove, rm"
-msgstr ""
+msgstr "suprimeix, suprimir, esborra, esborrar, elimina, eliminar, rm"
 
 #: app/update/download.go
 msgid "download failed: %w"
-msgstr ""
+msgstr "ha fallat la baixada: %w"
 
 #: app/update/download.go
 msgid "download failed: got %d of %d bytes"
-msgstr ""
+msgstr "ha fallat la baixada: s'han rebut %d de %d bytes"
 
 #: app/update/download.go
 msgid "download failed: the server answered %s"
-msgstr ""
+msgstr "ha fallat la baixada: el servidor ha respost %s"
 
 #: core/notifications/payloads.go
 msgid "download of %s to %s"
-msgstr ""
+msgstr "baixada de %s a %s"
 
 #. Search words for the launcher's Download row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/operations.go
 msgid "download, url, copyurl, copyto"
-msgstr ""
+msgstr "baixa, baixar, baixada, descarrega, descarregar, url, enllaç, copyurl, copyto"
 
 #. Words that, typed in the launcher, list every remote to edit, separated by commas.
 #: app/launcher/engine/providers/remotes.go
 msgid "edit, change, update"
-msgstr ""
+msgstr "edita, editar, canvia, canviar, modifica, modificar, actualitza"
 
 #. Search words for the launcher's row that edits a remote, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/remotes.go
 msgid "edit, change, update, remote, settings"
-msgstr ""
+msgstr "edita, editar, canvia, canviar, modifica, modificar, actualitza, remot, configuració, configuracio"
 
 #: app/launcher/shortcut.go
 msgid "empty shortcut"
-msgstr ""
+msgstr "drecera buida"
 
 #. The first value is 1 or 2, for rclone's Path1 or Path2. Then rclone's critical error and its abort, in English.
 #: core/operations/bisyncerr.go
 msgid "every file was deleted on Path%s since the last sync: %s: %w"
-msgstr ""
+msgstr "s'han suprimit tots els fitxers de Path%s des de l'última sincronització: %s: %w"
 
 #. How the process of a mount or a serve ended, when it ended without an error.
 #: core/children/process.go
 msgid "exited with status 0"
-msgstr ""
+msgstr "ha acabat amb l'estat 0"
 
 #. Search words for the launcher's rows of failed transfers, separated by commas. Add any word that people would type to find them.
 #: app/launcher/engine/providers/running.go
 msgid "failed, error, history, transfers"
-msgstr ""
+msgstr "error, errors, ha fallat, fallada, historial, transferències, transferencies"
 
 #. Search words for the launcher's GitHub row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/navigation.go
 msgid "github, issue, bug, feature"
-msgstr ""
+msgstr "github, incidència, incidencia, error, problema, suggeriment, proposta, funció"
 
 #. Search words for the launcher's Guides row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/navigation.go
 msgid "guides, help, how to, learn, tutorial, docs, getting started"
-msgstr ""
+msgstr "guies, guia, ajuda, com es fa, aprendre, tutorial, documentació, primers passos, manual"
 
 #. Search words for the launcher's History row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/navigation.go
 msgid "history, transfers, jobs, tasks"
-msgstr ""
+msgstr "historial, transferències, transferencies, tasques, feines"
 
 #: core/operations/options.go
 msgid "interactive can’t be used here: Rclone UI has no terminal to ask in"
-msgstr ""
+msgstr "interactive no es pot fer servir aquí: Rclone UI no té cap terminal on preguntar"
 
 #: core/remotes/session.go
 msgid "internal error: %v"
-msgstr ""
+msgstr "error intern: %v"
 
 #. Follows an option's name, as in "exclude: is not a list".
 #: core/rclone/options.go
 msgid "is not a list"
-msgstr ""
+msgstr "no és una llista"
 
 #. Why a mount failed to start. The value is how long the app waited, as in "30s".
 #: core/mounts/mounts.go
 msgid "it was not mounted within %s"
-msgstr ""
+msgstr "no s'ha muntat en %s"
 
 #. Why a mount or a serve could not start: the app's own check failed.
 #: core/children/unit.go
 msgid "its check before the start panicked"
-msgstr ""
+msgstr "la comprovació prèvia a l'inici ha fallat de manera inesperada"
 
 #. Why a mount or a serve could not start: the app's own check failed.
 #: core/children/unit.go
 msgid "its readiness check panicked"
-msgstr ""
+msgstr "la comprovació de disponibilitat ha fallat de manera inesperada"
 
 #: app/launcher/engine/providers/progress.go
 msgid "just now"
-msgstr ""
+msgstr "fa un moment"
 
 #: app/launcher/engine/providers/progress.go
 msgid "less than a minute left"
@@ -3757,69 +3757,69 @@ msgstr "queda menys d'un minut"
 #. A line of the config file, the remote's name on it, and why that name can't be used.
 #: core/config/text.go
 msgid "line %d: [%s]: %s"
-msgstr ""
+msgstr "línia %d: [%s]: %s"
 
 #. "[section]" is the syntax of a config file, as in [gdrive].
 #: core/config/text.go
 msgid "line %d: a key before the first [section]"
-msgstr ""
+msgstr "línia %d: hi ha una clau abans de la primera [secció]"
 
 #: core/config/text.go
 msgid "line %d: a section needs a name"
-msgstr ""
+msgstr "línia %d: la secció necessita un nom"
 
 #. "[section]" and "key = value" are the syntax of a config file.
 #: core/config/text.go
 msgid "line %d: expected [section] or key = value"
-msgstr ""
+msgstr "línia %d: s'esperava [secció] o clau = valor"
 
 #: core/config/text.go
 msgid "line %d: it holds a NUL character, which a config can't hold"
-msgstr ""
+msgstr "línia %d: conté un caràcter NUL, que no pot haver-hi en una configuració"
 
 #: app/pathlink/link_darwin.go
 msgid "macOS runs this Rclone UI from a temporary copy: move it to Applications and open it from there first."
-msgstr ""
+msgstr "macOS executa aquest Rclone UI des d'una còpia temporal: primer mou-lo a Aplicacions i obre'l des d'allà."
 
 #: app/update/installtype_darwin.go
 msgid "macOS runs this Rclone UI from a temporary copy: move it to Applications and open it from there to update it."
-msgstr ""
+msgstr "macOS executa aquest Rclone UI des d'una còpia temporal: mou-lo a Aplicacions i obre'l des d'allà per poder-lo actualitzar."
 
 #: core/browse/api.go
 #: core/media/api.go
 #: core/media/read.go
 msgid "missing"
-msgstr ""
+msgstr "no s'ha indicat"
 
 #. Search words for the launcher's Mount row, separated by commas. Add any word that people would type to find it.
 #. What uses a VFS cache, shown in lower case before its name: "mount · /Volumes/gdrive".
 #: app/launcher/engine/providers/operations.go
 #: app/launcher/engine/providers/running.go
 msgid "mount"
-msgstr ""
+msgstr "muntatge"
 
 #. Search words for the launcher's row that adds an automount of a remote, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/remotes.go
 msgid "mount, auto, automount, startup"
-msgstr ""
+msgstr "munta, muntar, automàtic, automatic, muntatge automàtic, inici, arrencada"
 
 #. Search words for the launcher's rows of running mounts, separated by commas. Add any word that people would type to find them.
 #: app/launcher/engine/providers/running.go
 msgid "mount, mounted, unmount, stop, open"
-msgstr ""
+msgstr "muntatge, muntat, desmunta, desmuntar, atura, aturar, obre"
 
 #: core/notifications/payloads.go
 msgid "move of %s"
-msgstr ""
+msgstr "moviment de %s"
 
 #: core/notifications/payloads.go
 msgid "move of %s to %s"
-msgstr ""
+msgstr "moviment de %s a %s"
 
 #. Search words for the launcher's Move row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/operations.go
 msgid "move, mv"
-msgstr ""
+msgstr "mou, moure, moviment, trasllada, traslladar, mv"
 
 #: core/settings/service.go
 msgid "must be \"stable\" or \"beta\""
@@ -3833,79 +3833,79 @@ msgstr "ha de ser un URL amb amfitrió que comenci per http://, https:// o socks
 #. Search words for the launcher's New Remote row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/remotes.go
 msgid "new, remote, create, add"
-msgstr ""
+msgstr "nou, remot, crea, crear, afegeix, afegir"
 
 #: core/rclone/configstore.go
 msgid "no characters in password"
-msgstr ""
+msgstr "la contrasenya està buida"
 
 #: app/launcher/shortcut.go
 msgid "no key"
-msgstr ""
+msgstr "falta la tecla"
 
 #: app/update/feed.go
 msgid "no stable or beta release of Rclone UI yet"
-msgstr ""
+msgstr "encara no hi ha cap versió estable ni beta de Rclone UI"
 
 #: app/update/feed.go
 msgid "no stable release of Rclone UI yet"
-msgstr ""
+msgstr "encara no hi ha cap versió estable de Rclone UI"
 
 #: app/update/update.go
 msgid "no such release"
-msgstr ""
+msgstr "aquesta versió no existeix"
 
 #: app/update/update.go
 msgid "not an Rclone UI version, like 4.0.2"
-msgstr ""
+msgstr "no és una versió de Rclone UI, com ara 4.0.2"
 
 #. Why rclone's last save of the config file failed.
 #: core/config/service.go
 msgid "not saved: %s"
-msgstr ""
+msgstr "no s'ha desat: %s"
 
 #. Search words for the launcher's Notifications row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/navigation.go
 msgid "notifications, alerts, webhooks, email"
-msgstr ""
+msgstr "notificacions, alertes, avisos, webhooks, correu, correu electrònic"
 
 #. Stands for the folder that lost its files, when bisync didn't say which, as in "Many files were deleted in one of the folders".
 #: core/schedules/scheduler.go
 msgid "one of the folders"
-msgstr ""
+msgstr "una de les carpetes"
 
 #: core/operations/options.go
 msgid "partial_suffix can be at most 16 characters"
-msgstr ""
+msgstr "partial_suffix pot tenir com a màxim 16 caràcters"
 
 #: core/rclone/configstore.go
 msgid "password contains invalid utf8 characters"
-msgstr ""
+msgstr "la contrasenya conté caràcters UTF-8 no vàlids"
 
 #. A transfer in a notification: the folder that was purged (deleted with all it holds).
 #: core/notifications/payloads.go
 msgid "purge of %s"
-msgstr ""
+msgstr "purga de %s"
 
 #. Search words for the launcher's Purge row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/operations.go
 msgid "purge, empty"
-msgstr ""
+msgstr "purga, purgar, buida, buidar, suprimeix-ho tot"
 
 #. Search words for the launcher's Quit row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/navigation.go
 msgid "quit, exit, close"
-msgstr ""
+msgstr "surt, sortir, tanca, tancar"
 
 #. Search words for the launcher's Remote Control row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/navigation.go
 msgid "remote control, mobile, phone, tunnel, qr"
-msgstr ""
+msgstr "control remot, mòbil, mobil, telèfon, telefon, túnel, tunel, qr, codi qr"
 
 #. Search words for the launcher's Show Remotes row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/remotes.go
 msgid "remotes, list, show, config"
-msgstr ""
+msgstr "remots, llista, mostra, veure, configuració, configuracio"
 
 #. The address that was requested through the proxy, then the error, in English.
 #: core/settings/proxytest.go
@@ -3915,40 +3915,40 @@ msgstr "ha fallat la sol·licitud a %s: %s"
 #. Search words for the launcher's Schedules row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/navigation.go
 msgid "schedules, schedule, cron, every day, nightly, backup, timer"
-msgstr ""
+msgstr "tasques programades, tasca programada, programa, programar, programació, cron, cada dia, cada nit, còpia de seguretat, temporitzador"
 
 #. What uses a VFS cache, shown in lower case before its name: "serve · http 127.0.0.1:8080".
 #: app/launcher/engine/providers/running.go
 msgid "serve"
-msgstr ""
+msgstr "servidor"
 
 #. Search words for the launcher's Serve row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/operations.go
 msgid "serve, http, webdav, sftp, ftp, restic, dlna, nfs, s3"
-msgstr ""
+msgstr "serveix, servir, servidor, compartir, http, webdav, sftp, ftp, restic, dlna, nfs, s3"
 
 #. Search words for the launcher's rows of running serves, separated by commas. Add any word that people would type to find them.
 #: app/launcher/engine/providers/running.go
 msgid "serve, serving, stop, address"
-msgstr ""
+msgstr "servidor, serveix, en servei, atura, aturar, adreça"
 
 #. Search words for the launcher's Settings row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/navigation.go
 msgid "settings, preferences, proxy, about"
-msgstr ""
+msgstr "configuració, configuracio, preferències, preferencies, opcions, servidor intermediari, proxy, quant a"
 
 #. %[1]q is a keyboard shortcut, and %[2]q the part of it that should be a modifier key (Ctrl, Alt, Shift…).
 #: app/launcher/shortcut.go
 msgid "shortcut %[1]q: %[2]q is not a modifier"
-msgstr ""
+msgstr "drecera %[1]q: %[2]q no és una tecla modificadora"
 
 #: app/launcher/shortcut.go
 msgid "shortcut %q has no modifier"
-msgstr ""
+msgstr "la drecera %q no té cap tecla modificadora"
 
 #: app/launcher/launcher.go
 msgid "something went wrong"
-msgstr ""
+msgstr "alguna cosa ha anat malament"
 
 #. Search words for the launcher's Stop Everything row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/running.go
@@ -3958,87 +3958,87 @@ msgstr "atura, aturar, tot, emergència, pànic, mata, cancel·la"
 #. Search words for the launcher's Stop All Serves row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/running.go
 msgid "stop, serves, all"
-msgstr ""
+msgstr "atura, aturar, servidors, tots, tot"
 
 #: core/notifications/payloads.go
 msgid "sync of %s"
-msgstr ""
+msgstr "sincronització de %s"
 
 #: core/notifications/payloads.go
 msgid "sync of %s to %s"
-msgstr ""
+msgstr "sincronització de %s amb %s"
 
 #. Search words for the launcher's Sync row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/operations.go
 msgid "sync, synchronise, synchronize"
-msgstr ""
+msgstr "sincronitza, sincronitzar, sincronització, sincronitzacio"
 
 #. Follows an option's name, as in "transfers: takes a text, a number or a switch".
 #: core/rclone/options.go
 msgid "takes a text, a number or a switch"
-msgstr ""
+msgstr "admet un text, un número o un interruptor"
 
 #. Follows an option's name, as in "transfers: takes one value, not a list".
 #: core/rclone/options.go
 msgid "takes one value, not a list"
-msgstr ""
+msgstr "admet un sol valor, no una llista"
 
 #. Search words for the launcher's Templates row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/navigation.go
 msgid "templates, examples, presets"
-msgstr ""
+msgstr "plantilles, plantilla, exemples, predefinits, models"
 
 #: core/remotes/session.go
 msgid "that remote session is over"
-msgstr ""
+msgstr "aquesta sessió del remot ja ha acabat"
 
 #: app/update/install_darwin.go
 msgid "the administrator prompt failed: %s"
-msgstr ""
+msgstr "ha fallat la sol·licitud de permisos d'administrador: %s"
 
 #: app/update/install_darwin.go
 #: app/update/install_linux.go
 #: app/update/install_windows.go
 msgid "the administrator prompt was cancelled"
-msgstr ""
+msgstr "s'ha cancel·lat la sol·licitud de permisos d'administrador"
 
 #. Why the remote tunnel did not start.
 #: core/transfers/service.go
 #: core/tunnel/service.go
 msgid "the app is shutting down"
-msgstr ""
+msgstr "l'aplicació s'està tancant"
 
 #. The config file's path, then its state: needs_password or error.
 #: core/rclone/configstore.go
 msgid "the config file %s changed outside the app and can't be read (%s)"
-msgstr ""
+msgstr "el fitxer de configuració %s ha canviat fora de l'aplicació i no es pot llegir (%s)"
 
 #. The config file's path, then its state: needs_password or error.
 #: core/rclone/configstore.go
 msgid "the config file %s is not loaded (%s)"
-msgstr ""
+msgstr "el fitxer de configuració %s no està carregat (%s)"
 
 #: core/rclone/configstore.go
 msgid "the config file is not encrypted"
-msgstr ""
+msgstr "el fitxer de configuració no està xifrat"
 
 #: core/config/service.go
 msgid "the config is encrypted: enter its password"
-msgstr ""
+msgstr "la configuració està xifrada: introdueix-ne la contrasenya"
 
 #: core/config/service.go
 msgid "the config was saved with an old password while the password changed (a sign-in refreshing), so its password is unchanged: try again"
-msgstr ""
+msgstr "la configuració s'ha desat amb la contrasenya anterior durant el canvi de contrasenya (en renovar-se un inici de sessió), així que la contrasenya no ha canviat: torna-ho a provar"
 
 #. The value is the error of the file's write, often the system's, in English.
 #: core/config/service.go
 msgid "the config wasn't saved, and its password is unchanged: %s"
-msgstr ""
+msgstr "la configuració no s'ha desat i la contrasenya no ha canviat: %s"
 
 #. Why the remote tunnel did not start. The value is the keychain's error.
 #: core/tunnel/service.go
 msgid "the config's password: %w"
-msgstr ""
+msgstr "la contrasenya de la configuració: %w"
 
 #: app/launcher/engine/providers/completion.go
 #: app/trayrunning.go
@@ -4048,23 +4048,23 @@ msgstr "el nucli encara no està a punt"
 #. %s is a keyboard shortcut, in the desktop's syntax.
 #: app/launcher/shortcut_linux.go
 msgid "the desktop didn't bind %s: %w"
-msgstr ""
+msgstr "l'escriptori no ha assignat la drecera %s: %w"
 
 #: app/launcher/shortcut_linux.go
 msgid "the desktop's portal has no global shortcuts: %w"
-msgstr ""
+msgstr "el portal de l'escriptori no admet dreceres globals: %w"
 
 #: app/update/download.go
 msgid "the download isn't a %s artifact"
-msgstr ""
+msgstr "la baixada no és un paquet %s vàlid"
 
 #: app/update/feed.go
 msgid "the feed of Rclone UI %s describes %s"
-msgstr ""
+msgstr "el canal d'actualitzacions de Rclone UI %s descriu la versió %s"
 
 #: app/update/update.go
 msgid "the release has no download for this platform"
-msgstr ""
+msgstr "la versió no té cap baixada per a aquesta plataforma"
 
 #. Part of a list of what is running, as in "Stop a mount and the remote tunnel?".
 #: core/services.go
@@ -4073,92 +4073,92 @@ msgstr "el túnel remot"
 
 #: app/update/download.go
 msgid "the server sent nothing for a minute"
-msgstr ""
+msgstr "el servidor no ha enviat res durant un minut"
 
 #. Stands for the address of rclone's sign-in listener, in "Another app is using the port rclone signs in on (…)".
 #: core/remotes/api.go
 msgid "the sign-in port"
-msgstr ""
+msgstr "el port d'inici de sessió"
 
 #. Why a mount, a serve or the tunnel went down: the app's own supervisor failed.
 #: core/children/unit.go
 msgid "the supervisor panicked: %v"
-msgstr ""
+msgstr "el supervisor ha fallat de manera inesperada: %v"
 
 #. Why the remote tunnel did not start.
 #: core/tunnel/service.go
 msgid "the tunnel had no address in time"
-msgstr ""
+msgstr "el túnel no ha obtingut cap adreça a temps"
 
 #: app/update/untar.go
 msgid "the update archive is damaged: %w"
-msgstr ""
+msgstr "el fitxer comprimit de l'actualització està malmès: %w"
 
 #: app/update/untar.go
 msgid "the update archive is too large"
-msgstr ""
+msgstr "el fitxer comprimit de l'actualització és massa gran"
 
 #: app/update/feed.go
 msgid "the update feed answered %s (%s)"
-msgstr ""
+msgstr "el canal d'actualitzacions ha respost %s (%s)"
 
 #: app/update/feed.go
 msgid "the update feed didn't answer within 30 seconds"
-msgstr ""
+msgstr "el canal d'actualitzacions no ha respost en 30 segons"
 
 #: app/update/feed.go
 msgid "the update feed isn't valid (%s): %w"
-msgstr ""
+msgstr "el canal d'actualitzacions no és vàlid (%s): %w"
 
 #: app/update/feed.go
 msgid "the update feed names no valid version (%s): %q"
-msgstr ""
+msgstr "el canal d'actualitzacions no indica cap versió vàlida (%s): %q"
 
 #: app/update/untar.go
 msgid "the update isn't a .tar.gz: %w"
-msgstr ""
+msgstr "l'actualització no és un .tar.gz: %w"
 
 #: app/update/untar.go
 msgid "the update isn't an app bundle: %w"
-msgstr ""
+msgstr "l'actualització no és un paquet d'aplicació: %w"
 
 #: app/update/update.go
 msgid "this copy of Rclone UI can't update itself"
-msgstr ""
+msgstr "aquesta còpia de Rclone UI no es pot actualitzar automàticament"
 
 #. Path1 and Path2 are rclone's names for the two folders of a bisync. "force" is the bisync option of that name.
 #: core/operations/bisyncerr.go
 msgid "too many deletes on Path1: bisync stopped before deleting the same files on Path2. Run it with force to delete them there too"
-msgstr ""
+msgstr "massa supressions a Path1: Bisync s'ha aturat abans de suprimir els mateixos fitxers a Path2. Executa'l amb force per suprimir-los també allà"
 
 #. Path1 and Path2 are rclone's names for the two folders of a bisync. "force" is the bisync option of that name.
 #: core/operations/bisyncerr.go
 msgid "too many deletes on Path2: bisync stopped before deleting the same files on Path1. Run it with force to delete them there too"
-msgstr ""
+msgstr "massa supressions a Path2: Bisync s'ha aturat abans de suprimir els mateixos fitxers a Path1. Executa'l amb force per suprimir-los també allà"
 
 #. "force" is the bisync option of that name.
 #: core/operations/bisyncerr.go
 msgid "too many deletes: bisync stopped before deleting the same files on the other side. Run it with force to delete them there too"
-msgstr ""
+msgstr "massa supressions: Bisync s'ha aturat abans de suprimir els mateixos fitxers a l'altre costat. Executa'l amb force per suprimir-los també allà"
 
 #. Search words for the launcher's rows of the running transfers, separated by commas. Add any word that people would type to find them.
 #: app/launcher/engine/providers/running.go
 msgid "transfers, history, jobs, stop, cancel"
-msgstr ""
+msgstr "transferències, transferencies, historial, tasques, atura, aturar, cancel·la, cancel·lar"
 
 #: app/update/update.go
 msgid "unknown feed format"
-msgstr ""
+msgstr "format de canal d'actualitzacions desconegut"
 
 #. Search words for the launcher's Unmount All row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/running.go
 msgid "unmount, stop, mounts, all"
-msgstr ""
+msgstr "desmunta, desmuntar, atura, aturar, muntatges, tots, tot"
 
 #. Search words for the launcher's VFS cache rows, separated by commas. VFS is rclone's virtual file system. Add any word that people would type to find them.
 #: app/launcher/engine/providers/running.go
 msgid "vfs, cache, forget"
-msgstr ""
+msgstr "vfs, memòria cau, cau, oblida, oblidar, buida la memòria cau, esborra la memòria cau"
 
 #. The one watcher in "your watcher and 2 schedules".
 #: app/quit.go
@@ -4168,56 +4168,56 @@ msgstr "la teva vigilància"
 #. Search words for the launcher's Watchers row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/navigation.go
 msgid "watchers, watch, keep in sync, dropbox, folders"
-msgstr ""
+msgstr "vigilàncies, vigilancies, vigilància, vigila, vigilar, mantenir sincronitzat, sincronitzar carpetes, dropbox, carpetes"
 
 #. Search words for the launcher's Run row, separated by commas. Add any word that people would type to find it.
 #: app/launcher/engine/providers/operations.go
 msgid "wizard, run, operation, start, new"
-msgstr ""
+msgstr "assistent, executa, executar, operació, operacio, inicia, iniciar, nou, nova"
 
 #: core/operations/args.go
 msgid "‘%s’ and ‘%s’ are the same option"
-msgstr ""
+msgstr "«%s» i «%s» són la mateixa opció"
 
 #. An option's name, then a remote's name.
 #: core/operations/connstr.go
 msgid "‘%s’ cannot be an option of %s"
-msgstr ""
+msgstr "«%s» no pot ser una opció de %s"
 
 #: core/notifications/validate.go
 msgid "‘%s’ is not an email address."
-msgstr ""
+msgstr "«%s» no és una adreça electrònica."
 
 #: core/operations/connstr.go
 msgid "‘%s’ is not an option of %s (a %s remote)"
-msgstr ""
+msgstr "«%s» no és una opció de %s (un remot de tipus %s)"
 
 #: core/operations/options.go
 msgid "‘%s’ is not an rclone filter option"
-msgstr ""
+msgstr "«%s» no és una opció de filtre de rclone"
 
 #: core/operations/options.go
 msgid "‘%s’ is not an rclone option"
-msgstr ""
+msgstr "«%s» no és una opció de rclone"
 
 #. An option's name, then the name of one of rclone's blocks of options, such as main or filter.
 #: core/operations/sdk.go
 msgid "‘%s’ is not one of rclone's %s options"
-msgstr ""
+msgstr "«%s» no és cap de les opcions %s de rclone"
 
 #. An option's name, then the name of the group of options in the form, such as vfs.
 #: core/operations/flags.go
 #: core/operations/sdk.go
 msgid "‘%s’ is not one of the %s options"
-msgstr ""
+msgstr "«%s» no és cap de les opcions de %s"
 
 #: core/core.go
 msgid "‘%s’ isn't in rclone's config folder anymore."
-msgstr ""
+msgstr "«%s» ja no és a la carpeta de configuració de rclone."
 
 #: core/operations/connstr.go
 msgid "‘%s’ would change rclone’s options for everything the app runs; override.%s changes them for %s alone"
-msgstr ""
+msgstr "«%s» canviaria les opcions de rclone per a tot el que executa l'aplicació; override.%s només les canvia per a %s"
 
 #. The end of a list that is cut short.
 #: app/quit.go

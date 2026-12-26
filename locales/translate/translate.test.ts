@@ -35,11 +35,7 @@ describe('files', () => {
         const files = languageFiles(catalog, shipped(tag))
         expect(files[`locales/${tag}/app.po`]).toBe(file(`locales/${tag}/app.po`))
         expect(files[`locales/${tag}/core.po`]).toBe(file(`locales/${tag}/core.po`))
-        if (tag === 'ca') {
-            expect(files[`locales/${tag}/rclone.json`]).toBeUndefined()
-        } else {
-            expect(files[`locales/${tag}/rclone.json`]).toBe(file(`locales/${tag}/rclone.json`))
-        }
+        expect(files[`locales/${tag}/rclone.json`]).toBe(file(`locales/${tag}/rclone.json`))
     })
 
     it('reads back the zip that it makes', () => {
