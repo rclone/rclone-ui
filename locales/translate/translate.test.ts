@@ -75,7 +75,7 @@ describe('files', () => {
         const names = JSON.parse(
             new TextDecoder().decode(files['locales/languages.json'])
         ) as object
-        expect(Object.keys(names)).toEqual(['en', 'ca', 'es', 'fr', 'zh-CN'])
+        expect(Object.keys(names)).toEqual(['en', 'ca', 'es', 'fr', 'ko', 'zh-CN'])
         expect(new TextDecoder().decode(files['TRANSLATION.md'])).toContain(
             '# Rclone UI in Français (fr)'
         )
