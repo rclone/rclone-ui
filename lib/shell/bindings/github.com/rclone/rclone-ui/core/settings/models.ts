@@ -69,6 +69,24 @@ export class Appearance {
     }
 }
 
+export enum DockIcon {
+    /**
+     * The Go zero value for the underlying type of the enum.
+     */
+    $zero = "",
+
+    /**
+     * DockIconNever keeps the app in the menu bar only.
+     */
+    DockIconNever = "never",
+
+    /**
+     * DockIconWindows shows the icon while a window is open. It is the default.
+     */
+    DockIconWindows = "windows",
+    DockIconAlways = "always",
+};
+
 export class General {
     "hideStartup": boolean;
 
@@ -93,10 +111,10 @@ export class General {
     "resumeAfterLogout": boolean;
 
     /**
-     * ShowInDock shows the app's icon in the Dock and in the app switcher on macOS. By default
-     * the app lives in the menu bar only. Other systems ignore it.
+     * DockIcon is when the app's icon is in the Dock and in the app switcher on macOS. Other
+     * systems ignore it.
      */
-    "showInDock": boolean;
+    "dockIcon": DockIcon;
 
     /**
      * Language is the app's language, as one of core/i18n's languages ("es", "zh-CN"). An empty
@@ -118,8 +136,8 @@ export class General {
         if (!("resumeAfterLogout" in $$source)) {
             this["resumeAfterLogout"] = false;
         }
-        if (!("showInDock" in $$source)) {
-            this["showInDock"] = false;
+        if (!("dockIcon" in $$source)) {
+            this["dockIcon"] = DockIcon.$zero;
         }
         if (!("language" in $$source)) {
             this["language"] = "";
@@ -148,7 +166,7 @@ export class Patch {
     "launcherShortcut"?: string | null;
     "launcherStaysOpen"?: boolean | null;
     "resumeAfterLogout"?: boolean | null;
-    "showInDock"?: boolean | null;
+    "dockIcon"?: DockIcon | null;
     "language"?: string | null;
     "trayIcon"?: TrayIcon | null;
     "proxy"?: Proxy | null;

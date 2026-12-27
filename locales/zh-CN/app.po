@@ -673,10 +673,6 @@ msgid "**Disk Usage** in the bottom bar shows what takes up space on a whole rem
 msgstr "底部栏的 **空间占用** 会列出整个远程存储或磁盘上占用空间的内容，从大到小排列。选择两个已打开面板中的一个，扫描过程中结果会陆续出现。"
 
 #: src/pages/Guides/guides.ts
-msgid "**Hide from Dock**, in the Appearance group of Settings, keeps Rclone UI in the menu bar only."
-msgstr "设置中“外观”下的**从程序坞中隐藏**可让 Rclone UI 只显示在菜单栏中。"
-
-#: src/pages/Guides/guides.ts
 msgid "**Mount now** mounts it once the remote is back."
 msgstr "远程存储恢复后，点击**立即挂载**即可挂载。"
 
@@ -687,6 +683,10 @@ msgstr "**移动**也是如此，只是每个文件到达后，都会从源中�
 #: src/pages/Guides/guides.ts
 msgid "**New folder**, at the top right of a panel, makes a folder. To rename many files at once, select them and press **Batch Rename** in the bottom bar."
 msgstr "面板右上角的**新建文件夹**可以新建文件夹。要一次重命名多个文件，选中它们后点击底部栏的**批量重命名**。"
+
+#: src/pages/Guides/guides.ts
+msgid "**Show in Dock**, in the Appearance group of Settings, puts Rclone UI in the Dock and the app switcher: never, while one of its windows is open, or always."
+msgstr "设置中“外观”下的**在程序坞中显示**决定 Rclone UI 何时出现在程序坞和应用切换器中：从不、有窗口打开时或始终。"
 
 #: src/pages/Guides/guides.ts
 msgid "**Sync** makes the destination match the source. Files that are only in the destination are deleted."
@@ -1161,6 +1161,10 @@ msgstr "还会把你打开的文件保存在这台电脑上，方便快速访问
 #: src/pages/Templates/TemplateDrawer.tsx
 msgid "Also kept from this template: {options} (no group here offers them)."
 msgstr "此模板还保留了：{options}（这里没有哪个分组提供它们）。"
+
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "Always"
+msgstr "始终"
 
 #: src/pages/Settings/AgentsGroup.tsx
 msgid "An agent that you connect can browse your remotes, start and stop transfers, mounts and serves, and delete files, as you can in the windows. Only apps on this computer can connect, and your agent's app can ask you before each change."
@@ -3857,14 +3861,6 @@ msgstr "隐藏文件"
 msgid "Hide activity"
 msgstr "隐藏活动"
 
-#: src/pages/Settings/AppearanceGroup.tsx
-msgid "Hide from Dock"
-msgstr "从程序坞中隐藏"
-
-#: src/pages/Guides/guides.ts
-msgid "Hide it from the Dock"
-msgstr "从程序坞中隐藏"
-
 #: src/pages/Remotes/FilenApiKeyField.tsx
 #: src/pages/Remotes/RemoteField.tsx
 msgid "Hide value"
@@ -4227,10 +4223,6 @@ msgstr "维护远程存储"
 #: src/pages/Commander/OperationDialog.tsx
 msgid "Keep original files"
 msgstr "保留原文件"
-
-#: src/pages/Settings/AppearanceGroup.tsx
-msgid "Keep Rclone UI in the menu bar only. Turn this off to show its icon in the Dock and the app switcher."
-msgstr "Rclone UI 只显示在菜单栏中。关闭此项后，它的图标会出现在程序坞和应用切换器中。"
 
 #: src/pages/Guides/guides.ts
 msgid "Keep schedules, watchers and automounts going: start Rclone UI when you log in."
@@ -4895,6 +4887,10 @@ msgstr "网络"
 #: src/pages/Settings/sections.tsx
 msgid "Network"
 msgstr "网络"
+
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "Never"
+msgstr "从不"
 
 #: src/pages/Schedules/status.ts
 msgid "Never ran"
@@ -7857,6 +7853,10 @@ msgstr "显示全部传输"
 msgid "Show disk usage"
 msgstr "显示空间占用"
 
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "Show in Dock"
+msgstr "在程序坞中显示"
+
 #: src/pages/Remotes/Config/ConfigPanel.tsx
 msgid "Show in folder"
 msgstr "在文件夹中显示"
@@ -7864,6 +7864,10 @@ msgstr "在文件夹中显示"
 #: src/components/navigator/DiskUsageDrawer.tsx
 msgid "Show in panel"
 msgstr "在面板中显示"
+
+#: src/pages/Guides/guides.ts
+msgid "Show it in the Dock"
+msgstr "在程序坞中显示"
 
 #: src/pages/History/TransferDetails.tsx
 msgid "Show more"
@@ -7876,6 +7880,10 @@ msgstr "显示更早的传输"
 #: src/pages/Commander/TransfersBar.tsx
 msgid "Show progress"
 msgstr "查看进度"
+
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "Show the app's icon in the Dock and the app switcher. Its menu bar icon always stays."
+msgstr "在程序坞和应用切换器中显示应用图标。菜单栏中的图标始终保留。"
 
 #: src/components/navigator/PlacesMenu.tsx
 msgid "Show the files and folders whose names start with a dot."
@@ -9762,6 +9770,10 @@ msgstr "WinFsp 已安装，现在可以挂载远程存储了。"
 #: lib/mounts.ts
 msgid "WinFsp Not Installed"
 msgstr "未安装 WinFsp"
+
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "With open windows"
+msgstr "有窗口打开时"
 
 #: src/pages/Guides/guides.ts
 msgid "wizard"

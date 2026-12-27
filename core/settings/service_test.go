@@ -64,17 +64,17 @@ func TestPatchKeepsNilFields(t *testing.T) {
 	s := New(testdb.Open(t), bus.New())
 	if _, _, err := s.Update(ctx, Patch{
 		HideStartup: ptr(true), LauncherShortcut: ptr("Alt+Space"), LauncherStaysOpen: ptr(true),
-		ShowInDock: ptr(true),
-		TrayIcon:   ptr(TrayIconDark), Channel: ptr("beta"), BwLimit: ptr("1M"),
+		DockIcon: ptr(DockIconWindows),
+		TrayIcon: ptr(TrayIconDark), Channel: ptr("beta"), BwLimit: ptr("1M"),
 	}); err != nil {
 		t.Fatal(err)
 	}
-	st, _, err := s.Update(ctx, Patch{ShowInDock: ptr(false)})
+	st, _, err := s.Update(ctx, Patch{DockIcon: ptr(DockIconAlways)})
 	if err != nil {
 		t.Fatal(err)
 	}
 	want := Defaults()
-	want.General = General{HideStartup: true, LauncherShortcut: "Alt+Space", LauncherStaysOpen: true}
+	want.General = General{HideStartup: true, LauncherShortcut: "Alt+Space", LauncherStaysOpen: true, DockIcon: DockIconAlways}
 	want.Appearance.TrayIcon = TrayIconDark
 	want.Updates.Channel = "beta"
 	want.Transfers.BwLimit = "1M"
@@ -87,15 +87,68 @@ func TestPatchKeepsNilFields(t *testing.T) {
 	}
 }
 
+func TestNewUsersGetTheDockIconWithWindows(t *testing.T) {
+	st, err := New(testdb.Open(t), bus.New()).Get(context.Background())
+	if err != nil || st.General.DockIcon != DockIconWindows {
+		t.Errorf("nothing saved: got %q, %v", st.General.DockIcon, err)
+	}
+}
+
+func TestSavedDockIcon(t *testing.T) {
+	ctx := context.Background()
+	for _, c := range []struct {
+		doc  string
+		want DockIcon
+	}{
+		{`{}`, DockIconWindows},
+		{`{"general":{"hideStartup":true}}`, DockIconWindows},
+		{`{"general":{"showInDock":false}}`, DockIconNever},
+		{`{"general":{"showInDock":true}}`, DockIconAlways},
+		{`{"general":{"dockIcon":"windows"}}`, DockIconWindows},
+		{`{"general":{"dockIcon":"never","showInDock":true}}`, DockIconNever},
+		{`{"general":{"dockIcon":"windows","showInDock":true}}`, DockIconWindows},
+		{`{"general":{"dockIcon":"sometimes"}}`, DockIconWindows},
+		{`{"general":{"dockIcon":"sometimes","showInDock":false}}`, DockIconWindows},
+		{`{"general":{"dockIcon":""}}`, DockIconWindows},
+	} {
+		d := testdb.Open(t)
+		s := New(d, bus.New())
+		if err := d.Write(ctx, func(tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `INSERT INTO settings (id, doc, updated_at) VALUES (1, ?, 0)`, c.doc)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		if st, err := s.Get(ctx); err != nil || st.General.DockIcon != c.want {
+			t.Errorf("%s: got %q, %v, want %q", c.doc, st.General.DockIcon, err, c.want)
+		}
+		// Another setting's change is accepted, and keeps the choice in the new form.
+		if _, _, err := s.Update(ctx, Patch{ResumeAfterLogout: ptr(true)}); err != nil {
+			t.Errorf("%s: another change: %v", c.doc, err)
+		}
+		if st, err := s.Get(ctx); err != nil || st.General.DockIcon != c.want {
+			t.Errorf("%s: after another change: got %q, %v, want %q", c.doc, st.General.DockIcon, err, c.want)
+		}
+		// The old value no longer counts once a choice is saved.
+		if _, _, err := s.Update(ctx, Patch{DockIcon: ptr(DockIconNever)}); err != nil {
+			t.Errorf("%s: never: %v", c.doc, err)
+		}
+		if st, err := s.Get(ctx); err != nil || st.General.DockIcon != DockIconNever {
+			t.Errorf("%s: after never: got %q, %v", c.doc, st.General.DockIcon, err)
+		}
+	}
+}
+
 func TestUpdatesAtOnceKeepEveryChange(t *testing.T) {
 	ctx := context.Background()
 	s := New(testdb.Open(t), bus.New())
 	for round := range 50 {
 		on, tag := round%2 == 0, fmt.Sprintf("v%d", round)
+		dock := []DockIcon{DockIconNever, DockIconWindows, DockIconAlways}[round%3]
 		updates := []Patch{
 			{HideStartup: ptr(on)},
 			{ResumeAfterLogout: ptr(on)},
-			{ShowInDock: ptr(on)},
+			{DockIcon: ptr(dock)},
 			{LauncherShortcut: ptr(tag)},
 			{SkippedVersion: ptr(tag)},
 		}
@@ -113,7 +166,7 @@ func TestUpdatesAtOnceKeepEveryChange(t *testing.T) {
 			t.Fatal(err)
 		}
 		g := st.General
-		if g.HideStartup != on || g.ResumeAfterLogout != on || g.ShowInDock != on || g.LauncherShortcut != tag || st.Updates.SkippedVersion != tag {
+		if g.HideStartup != on || g.ResumeAfterLogout != on || g.DockIcon != dock || g.LauncherShortcut != tag || st.Updates.SkippedVersion != tag {
 			t.Fatalf("round %d lost a change: %v", round, st)
 		}
 	}
@@ -130,6 +183,8 @@ func TestUpdateRefuses(t *testing.T) {
 		{Patch{Proxy: &Proxy{URL: "http://x", IgnoredHosts: []string{"a b"}}}, "proxy.ignored_hosts"},
 		{Patch{Channel: ptr("nightly")}, "updates.channel"},
 		{Patch{TrayIcon: ptr(TrayIcon("TRAY_ICON_PURPLE"))}, "appearance.tray_icon"},
+		{Patch{DockIcon: ptr(DockIcon("sometimes"))}, "general.dock_icon"},
+		{Patch{DockIcon: ptr(DockIcon(""))}, "general.dock_icon"},
 	} {
 		_, _, err := s.Update(ctx, c.p)
 		var inv *errs.FieldError

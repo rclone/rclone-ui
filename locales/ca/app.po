@@ -673,10 +673,6 @@ msgid "**Disk Usage** in the bottom bar shows what takes up space on a whole rem
 msgstr "El botó **Ús del disc** de la barra inferior mostra què ocupa espai en tot un remot o un disc, de més gran a més petit. Tria un dels dos plafons oberts i els resultats aniran apareixent mentre s'analitza."
 
 #: src/pages/Guides/guides.ts
-msgid "**Hide from Dock**, in the Appearance group of Settings, keeps Rclone UI in the menu bar only."
-msgstr "L'opció **Amaga del Dock**, a la secció Aparença de la configuració, fa que Rclone UI només es mostri a la barra de menús."
-
-#: src/pages/Guides/guides.ts
 msgid "**Mount now** mounts it once the remote is back."
 msgstr "Quan el remot torni a estar disponible, prem **Munta ara** per muntar-lo."
 
@@ -687,6 +683,10 @@ msgstr "Amb **Mou** passa el mateix, i cada fitxer es treu de l'origen un cop ha
 #: src/pages/Guides/guides.ts
 msgid "**New folder**, at the top right of a panel, makes a folder. To rename many files at once, select them and press **Batch Rename** in the bottom bar."
 msgstr "El botó **Carpeta nova**, a la part superior dreta de cada plafó, crea una carpeta. Per canviar el nom de molts fitxers alhora, selecciona'ls i prem **Canvia el nom en bloc** a la barra inferior."
+
+#: src/pages/Guides/guides.ts
+msgid "**Show in Dock**, in the Appearance group of Settings, puts Rclone UI in the Dock and the app switcher: never, while one of its windows is open, or always."
+msgstr "L'opció **Mostra al Dock**, a la secció Aparença de la configuració, fa que Rclone UI aparegui al Dock i al selector d'aplicacions: mai, mentre hi hagi una finestra seva oberta, o sempre."
 
 #: src/pages/Guides/guides.ts
 msgid "**Sync** makes the destination match the source. Files that are only in the destination are deleted."
@@ -1161,6 +1161,10 @@ msgstr "També desa en aquest ordinador els fitxers que obres, per accedir-hi m�
 #: src/pages/Templates/TemplateDrawer.tsx
 msgid "Also kept from this template: {options} (no group here offers them)."
 msgstr "Aquesta plantilla també conserva: {options} (cap grup d'aquí no les ofereix)."
+
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "Always"
+msgstr "Sempre"
 
 #: src/pages/Settings/AgentsGroup.tsx
 msgid "An agent that you connect can browse your remotes, start and stop transfers, mounts and serves, and delete files, as you can in the windows. Only apps on this computer can connect, and your agent's app can ask you before each change."
@@ -3857,14 +3861,6 @@ msgstr "Fitxers ocults"
 msgid "Hide activity"
 msgstr "Amaga l'activitat"
 
-#: src/pages/Settings/AppearanceGroup.tsx
-msgid "Hide from Dock"
-msgstr "Amaga del Dock"
-
-#: src/pages/Guides/guides.ts
-msgid "Hide it from the Dock"
-msgstr "Amaga'l del Dock"
-
 #: src/pages/Remotes/FilenApiKeyField.tsx
 #: src/pages/Remotes/RemoteField.tsx
 msgid "Hide value"
@@ -4227,10 +4223,6 @@ msgstr "Mantén els remots a punt"
 #: src/pages/Commander/OperationDialog.tsx
 msgid "Keep original files"
 msgstr "Conserva els fitxers originals"
-
-#: src/pages/Settings/AppearanceGroup.tsx
-msgid "Keep Rclone UI in the menu bar only. Turn this off to show its icon in the Dock and the app switcher."
-msgstr "Mostra Rclone UI només a la barra de menús. Desactiva aquesta opció perquè també aparegui al Dock i al selector d'aplicacions."
 
 #: src/pages/Guides/guides.ts
 msgid "Keep schedules, watchers and automounts going: start Rclone UI when you log in."
@@ -4895,6 +4887,10 @@ msgstr "xarxa"
 #: src/pages/Settings/sections.tsx
 msgid "Network"
 msgstr "Xarxa"
+
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "Never"
+msgstr "Mai"
 
 #: src/pages/Schedules/status.ts
 msgid "Never ran"
@@ -7857,6 +7853,10 @@ msgstr "Mostra totes les transferències"
 msgid "Show disk usage"
 msgstr "Mostra l'ús del disc"
 
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "Show in Dock"
+msgstr "Mostra al Dock"
+
 #: src/pages/Remotes/Config/ConfigPanel.tsx
 msgid "Show in folder"
 msgstr "Mostra a la carpeta"
@@ -7864,6 +7864,10 @@ msgstr "Mostra a la carpeta"
 #: src/components/navigator/DiskUsageDrawer.tsx
 msgid "Show in panel"
 msgstr "Mostra al plafó"
+
+#: src/pages/Guides/guides.ts
+msgid "Show it in the Dock"
+msgstr "Mostra'l al Dock"
 
 #: src/pages/History/TransferDetails.tsx
 msgid "Show more"
@@ -7876,6 +7880,10 @@ msgstr "Mostra les transferències anteriors"
 #: src/pages/Commander/TransfersBar.tsx
 msgid "Show progress"
 msgstr "Mostra el progrés"
+
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "Show the app's icon in the Dock and the app switcher. Its menu bar icon always stays."
+msgstr "Mostra la icona de l'aplicació al Dock i al selector d'aplicacions. La de la barra de menús hi és sempre."
 
 #: src/components/navigator/PlacesMenu.tsx
 msgid "Show the files and folders whose names start with a dot."
@@ -9762,6 +9770,10 @@ msgstr "WinFsp està instal·lat. Ja pots muntar remots."
 #: lib/mounts.ts
 msgid "WinFsp Not Installed"
 msgstr "WinFsp no està instal·lat"
+
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "With open windows"
+msgstr "Amb finestres obertes"
 
 #: src/pages/Guides/guides.ts
 msgid "wizard"

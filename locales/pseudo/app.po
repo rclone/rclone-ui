@@ -669,10 +669,6 @@ msgid "**Disk Usage** in the bottom bar shows what takes up space on a whole rem
 msgstr ""
 
 #: src/pages/Guides/guides.ts
-msgid "**Hide from Dock**, in the Appearance group of Settings, keeps Rclone UI in the menu bar only."
-msgstr ""
-
-#: src/pages/Guides/guides.ts
 msgid "**Mount now** mounts it once the remote is back."
 msgstr ""
 
@@ -682,6 +678,10 @@ msgstr ""
 
 #: src/pages/Guides/guides.ts
 msgid "**New folder**, at the top right of a panel, makes a folder. To rename many files at once, select them and press **Batch Rename** in the bottom bar."
+msgstr ""
+
+#: src/pages/Guides/guides.ts
+msgid "**Show in Dock**, in the Appearance group of Settings, puts Rclone UI in the Dock and the app switcher: never, while one of its windows is open, or always."
 msgstr ""
 
 #: src/pages/Guides/guides.ts
@@ -1156,6 +1156,10 @@ msgstr ""
 
 #: src/pages/Templates/TemplateDrawer.tsx
 msgid "Also kept from this template: {options} (no group here offers them)."
+msgstr ""
+
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "Always"
 msgstr ""
 
 #: src/pages/Settings/AgentsGroup.tsx
@@ -3853,14 +3857,6 @@ msgstr ""
 msgid "Hide activity"
 msgstr ""
 
-#: src/pages/Settings/AppearanceGroup.tsx
-msgid "Hide from Dock"
-msgstr ""
-
-#: src/pages/Guides/guides.ts
-msgid "Hide it from the Dock"
-msgstr ""
-
 #: src/pages/Remotes/FilenApiKeyField.tsx
 #: src/pages/Remotes/RemoteField.tsx
 msgid "Hide value"
@@ -4222,10 +4218,6 @@ msgstr ""
 #: src/pages/Commander/introScenes.tsx
 #: src/pages/Commander/OperationDialog.tsx
 msgid "Keep original files"
-msgstr ""
-
-#: src/pages/Settings/AppearanceGroup.tsx
-msgid "Keep Rclone UI in the menu bar only. Turn this off to show its icon in the Dock and the app switcher."
 msgstr ""
 
 #: src/pages/Guides/guides.ts
@@ -4890,6 +4882,10 @@ msgstr ""
 
 #: src/pages/Settings/sections.tsx
 msgid "Network"
+msgstr ""
+
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "Never"
 msgstr ""
 
 #: src/pages/Schedules/status.ts
@@ -7851,12 +7847,20 @@ msgstr ""
 msgid "Show disk usage"
 msgstr ""
 
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "Show in Dock"
+msgstr ""
+
 #: src/pages/Remotes/Config/ConfigPanel.tsx
 msgid "Show in folder"
 msgstr ""
 
 #: src/components/navigator/DiskUsageDrawer.tsx
 msgid "Show in panel"
+msgstr ""
+
+#: src/pages/Guides/guides.ts
+msgid "Show it in the Dock"
 msgstr ""
 
 #: src/pages/History/TransferDetails.tsx
@@ -7869,6 +7873,10 @@ msgstr ""
 
 #: src/pages/Commander/TransfersBar.tsx
 msgid "Show progress"
+msgstr ""
+
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "Show the app's icon in the Dock and the app switcher. Its menu bar icon always stays."
 msgstr ""
 
 #: src/components/navigator/PlacesMenu.tsx
@@ -9751,6 +9759,10 @@ msgstr ""
 
 #: lib/mounts.ts
 msgid "WinFsp Not Installed"
+msgstr ""
+
+#: src/pages/Settings/AppearanceGroup.tsx
+msgid "With open windows"
 msgstr ""
 
 #: src/pages/Guides/guides.ts

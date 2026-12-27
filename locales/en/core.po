@@ -200,6 +200,10 @@ msgid "%q and %q would be the same name"
 msgstr ""
 
 #: core/settings/service.go
+msgid "%q is not a choice for the Dock icon"
+msgstr ""
+
+#: core/settings/service.go
 msgid "%q is not a host"
 msgstr ""
 
