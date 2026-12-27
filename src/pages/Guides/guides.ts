@@ -559,10 +559,10 @@ export const GUIDES: Guide[] = [
                 ],
             },
             {
-                title: t`Hide it from the Dock`,
+                title: t`Show it in the Dock`,
                 os: ['macos'],
                 text: [
-                    t`**Hide from Dock**, in the Appearance group of Settings, keeps Rclone UI in the menu bar only.`,
+                    t`**Show in Dock**, in the Appearance group of Settings, puts Rclone UI in the Dock and the app switcher: never, while one of its windows is open, or always.`,
                 ],
             },
             {

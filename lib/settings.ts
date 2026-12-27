@@ -8,7 +8,10 @@ import type {
     Settings,
 } from './shell/bindings/github.com/rclone/rclone-ui/core/settings/models'
 
-export { TrayIcon } from './shell/bindings/github.com/rclone/rclone-ui/core/settings/models'
+export {
+    DockIcon,
+    TrayIcon,
+} from './shell/bindings/github.com/rclone/rclone-ui/core/settings/models'
 export type { Patch, Settings }
 
 export function useSettings() {
