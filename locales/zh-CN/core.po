@@ -176,6 +176,10 @@ msgid "%q and %q would be the same name"
 msgstr "%q 和 %q 会变成同一个名称"
 
 #: core/settings/service.go
+msgid "%q is not a choice for the Dock icon"
+msgstr "%q 不是程序坞图标的可用选项"
+
+#: core/settings/service.go
 msgid "%q is not a host"
 msgstr "%q 不是有效的主机"
 

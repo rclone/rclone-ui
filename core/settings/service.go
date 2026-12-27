@@ -61,6 +61,7 @@ func defaultChannel(v string) string {
 // Defaults returns the settings used before anything is saved.
 func Defaults() Settings {
 	return Settings{
+		General:    General{DockIcon: DockIconNever},
 		Appearance: Appearance{TrayIcon: TrayIconDefault},
 		Proxy:      Proxy{IgnoredHosts: []string{}},
 		Updates:    Updates{Channel: defaultChannel(version.App)},
@@ -109,7 +110,31 @@ func load(ctx context.Context, tx *sql.Tx) (Settings, error) {
 	if out.Proxy.IgnoredHosts == nil {
 		out.Proxy.IgnoredHosts = []string{}
 	}
+	if err := loadDockIcon([]byte(doc), &out.General); err != nil {
+		return Settings{}, fmt.Errorf("the saved settings: %w", err)
+	}
 	return out, nil
+}
+
+// Version 4.0.0 saved showInDock, a bool, where later versions save dockIcon. A dockIcon that this
+// version doesn't know reads as the default, so that it can't make Update refuse other changes.
+func loadDockIcon(doc []byte, g *General) error {
+	var saved struct {
+		General struct {
+			DockIcon   *DockIcon `json:"dockIcon"`
+			ShowInDock bool      `json:"showInDock"`
+		} `json:"general"`
+	}
+	if err := json.Unmarshal(doc, &saved); err != nil {
+		return err
+	}
+	switch {
+	case saved.General.DockIcon == nil && saved.General.ShowInDock:
+		g.DockIcon = DockIconAlways
+	case !g.DockIcon.valid():
+		g.DockIcon = DockIconNever
+	}
+	return nil
 }
 
 // Update applies p to the settings, saves them, and returns the new settings. restart is true
@@ -162,7 +187,14 @@ func (s *Service) Update(ctx context.Context, p Patch) (out Settings, restart bo
 	return next, restart, nil
 }
 
+func (d DockIcon) valid() bool {
+	return d == DockIconNever || d == DockIconWindows || d == DockIconAlways
+}
+
 func validate(st Settings) error {
+	if !st.General.DockIcon.valid() {
+		return invalid(errs.Field("general.dock_icon", "%q is not a choice for the Dock icon", st.General.DockIcon))
+	}
 	switch st.Appearance.TrayIcon {
 	case TrayIconDefault, TrayIconSystem, TrayIconColor, TrayIconDark, TrayIconLight:
 	default:

@@ -35,7 +35,9 @@ type Manager struct {
 	production bool
 	mu         sync.Mutex
 	Opened     func(name string)
-	closing    atomic.Bool
+	// Changed is called after a window that AnyOpen counts opens or closes, on any thread.
+	Changed func()
+	closing atomic.Bool
 
 	themeMu sync.Mutex
 	themes  map[string]string
@@ -43,10 +45,13 @@ type Manager struct {
 
 	guardMu sync.Mutex
 	guarded map[string]bool
+
+	openMu sync.Mutex
+	open   map[uint]bool
 }
 
 func New(app *application.App, log *slog.Logger, production bool) *Manager {
-	m := &Manager{app: app, log: log, production: production, themes: map[string]string{}, guarded: map[string]bool{}}
+	m := &Manager{app: app, log: log, production: production, themes: map[string]string{}, guarded: map[string]bool{}, open: map[uint]bool{}}
 	if runtime.GOOS == "windows" {
 		app.Event.OnApplicationEvent(events.Windows.SystemThemeChanged, func(*application.ApplicationEvent) {
 			m.reapplyThemes()
@@ -237,8 +242,44 @@ var overlayTitleBar = application.MacTitleBar{
 	HideTitle:          true,
 }
 
+// AnyOpen reports whether a window is open. A minimised, hidden or covered window is open, which
+// is why this doesn't ask IsVisible. The startup window doesn't count, because it only greets the
+// user and closes by itself.
+func (m *Manager) AnyOpen() bool {
+	m.openMu.Lock()
+	defer m.openMu.Unlock()
+	return len(m.open) > 0
+}
+
+// track counts a window from its creation, not from when it shows. A window can close before its
+// page has loaded, and it would then be counted after it is gone.
+func (m *Manager) track(w application.Window) {
+	if w.Name() == Startup {
+		return
+	}
+	id := w.ID()
+	m.setOpen(id, true)
+	// A close that a hook cancels (see GuardClose) doesn't reach this.
+	w.OnWindowEvent(events.Common.WindowClosing, func(*application.WindowEvent) { m.setOpen(id, false) })
+}
+
+func (m *Manager) setOpen(id uint, open bool) {
+	m.openMu.Lock()
+	changed := m.open[id] != open
+	if open {
+		m.open[id] = true
+	} else {
+		delete(m.open, id)
+	}
+	m.openMu.Unlock()
+	if changed && m.Changed != nil {
+		m.Changed()
+	}
+}
+
 func (m *Manager) showWhenReady(w *application.WebviewWindow, opts application.WebviewWindowOptions, after func()) {
 	m.hookClose(w)
+	m.track(w)
 	var once sync.Once
 	show := func() {
 		once.Do(func() {

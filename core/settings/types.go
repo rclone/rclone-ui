@@ -64,13 +64,23 @@ type General struct {
 	// of the OS keeps nothing, like any other quit. It works on macOS and Windows only, because
 	// on Linux a logout ends the app.
 	ResumeAfterLogout bool `json:"resumeAfterLogout"`
-	// ShowInDock shows the app's icon in the Dock and in the app switcher on macOS. By default
-	// the app lives in the menu bar only. Other systems ignore it.
-	ShowInDock bool `json:"showInDock"`
+	// DockIcon is when the app's icon is in the Dock and in the app switcher on macOS. Other
+	// systems ignore it.
+	DockIcon DockIcon `json:"dockIcon"`
 	// Language is the app's language, as one of core/i18n's languages ("es", "zh-CN"). An empty
 	// string means the system's language.
 	Language string `json:"language"`
 }
+
+type DockIcon string
+
+const (
+	// DockIconNever keeps the app in the menu bar only. It is the default.
+	DockIconNever DockIcon = "never"
+	// DockIconWindows shows the icon while a window is open.
+	DockIconWindows DockIcon = "windows"
+	DockIconAlways  DockIcon = "always"
+)
 
 type TrayIcon string
 
@@ -111,7 +121,7 @@ type Patch struct {
 	LauncherShortcut  *string   `json:"launcherShortcut,omitempty"`
 	LauncherStaysOpen *bool     `json:"launcherStaysOpen,omitempty"`
 	ResumeAfterLogout *bool     `json:"resumeAfterLogout,omitempty"`
-	ShowInDock        *bool     `json:"showInDock,omitempty"`
+	DockIcon          *DockIcon `json:"dockIcon,omitempty"`
 	Language          *string   `json:"language,omitempty"`
 	TrayIcon          *TrayIcon `json:"trayIcon,omitempty"`
 	Proxy             *Proxy    `json:"proxy,omitempty"`
@@ -131,7 +141,7 @@ func (p Patch) apply(s *Settings) {
 	set(&s.General.LauncherShortcut, p.LauncherShortcut)
 	set(&s.General.LauncherStaysOpen, p.LauncherStaysOpen)
 	set(&s.General.ResumeAfterLogout, p.ResumeAfterLogout)
-	set(&s.General.ShowInDock, p.ShowInDock)
+	set(&s.General.DockIcon, p.DockIcon)
 	set(&s.General.Language, p.Language)
 	set(&s.Appearance.TrayIcon, p.TrayIcon)
 	set(&s.Transfers.BwLimit, p.BwLimit)

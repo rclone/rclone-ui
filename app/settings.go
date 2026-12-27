@@ -69,9 +69,7 @@ func (u *ui) loadSettings(ctx context.Context) {
 		u.noStartup.Store(true)
 	}
 	u.agents.Apply(next.Agents)
-	if first && next.General.ShowInDock || !first && prev.General.ShowInDock != next.General.ShowInDock {
-		showInDock(next.General.ShowInDock)
-	}
+	u.dock.apply()
 }
 
 func trayAppearance(icon settings.TrayIcon) string {

@@ -5,11 +5,32 @@ import (
 	"testing"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/events"
 )
 
 type fakeWindow struct {
 	application.Window
-	events []*application.CustomEvent
+	id        uint
+	name      string
+	events    []*application.CustomEvent
+	listeners map[events.WindowEventType][]func(*application.WindowEvent)
+}
+
+func (w *fakeWindow) ID() uint     { return w.id }
+func (w *fakeWindow) Name() string { return w.name }
+
+func (w *fakeWindow) OnWindowEvent(kind events.WindowEventType, fn func(*application.WindowEvent)) func() {
+	if w.listeners == nil {
+		w.listeners = map[events.WindowEventType][]func(*application.WindowEvent){}
+	}
+	w.listeners[kind] = append(w.listeners[kind], fn)
+	return func() {}
+}
+
+func (w *fakeWindow) emit(kind events.WindowEventType) {
+	for _, fn := range w.listeners[kind] {
+		fn(application.NewWindowEvent())
+	}
 }
 
 func (w *fakeWindow) DispatchWailsEvent(event *application.CustomEvent) {
@@ -74,4 +95,49 @@ func TestPlacement(t *testing.T) {
 			t.Errorf("%s: got %d,%d, want %d,%d", c.name, x, y, c.x, c.y)
 		}
 	}
+}
+
+func TestAnyOpen(t *testing.T) {
+	m := &Manager{open: map[uint]bool{}}
+	changes := 0
+	m.Changed = func() {
+		m.AnyOpen() // Changed can ask.
+		changes++
+	}
+	expect := func(when string, open bool, n int) {
+		t.Helper()
+		if m.AnyOpen() != open || changes != n {
+			t.Fatalf("%s: open %v after %d changes, want %v after %d", when, m.AnyOpen(), changes, open, n)
+		}
+	}
+	expect("at start", false, 0)
+
+	startup := &fakeWindow{id: 1, name: Startup}
+	m.track(startup)
+	expect("the startup window", false, 0)
+	startup.emit(events.Common.WindowClosing)
+	expect("the startup window closed", false, 0)
+
+	commander, settings := &fakeWindow{id: 2, name: Commander}, &fakeWindow{id: 3, name: "Settings"}
+	m.track(commander)
+	expect("Commander", true, 1)
+	m.track(settings)
+	expect("Settings too", true, 2)
+	for _, kind := range []events.WindowEventType{events.Common.WindowHide, events.Common.WindowMinimise, events.Common.WindowLostFocus} {
+		commander.emit(kind)
+		settings.emit(kind)
+	}
+	expect("both hidden and minimised", true, 2)
+	commander.emit(events.Common.WindowClosing)
+	expect("Commander closed", true, 3)
+
+	// A window that opens under the same name is another window: the old one's late close leaves
+	// it open.
+	again := &fakeWindow{id: 4, name: "Settings"}
+	m.track(again)
+	settings.emit(events.Common.WindowClosing)
+	settings.emit(events.Common.WindowClosing)
+	expect("the first Settings closed twice", true, 5)
+	again.emit(events.Common.WindowClosing)
+	expect("all closed", false, 6)
 }

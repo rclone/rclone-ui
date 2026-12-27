@@ -126,6 +126,7 @@ type ui struct {
 	production bool
 
 	windows  *windows.Manager
+	dock     *dockIcon
 	launcher *host.Host
 	tray     *tray.Tray
 	store    *corestate.Store
@@ -275,6 +276,10 @@ func (u *ui) setup() error {
 
 	u.windows = windows.New(u.app, u.log, u.production)
 	u.windows.Opened = u.apis.Screen
+	u.dock = &dockIcon{show: showInDock, want: func() bool {
+		return wantsDockIcon(u.settings().General.DockIcon, u.windows.AnyOpen())
+	}}
+	u.windows.Changed = u.dock.windowsChanged
 	u.store = corestate.New(corestate.APIReader(u.apis), u.log.With("src", "corestate"))
 	u.launcher = host.New(host.Options{
 		App:        u.app,
@@ -318,8 +323,11 @@ func (u *ui) setup() error {
 		}
 	})
 	// On macOS, opening the app again while it runs sends a reopen event instead of starting a
-	// second instance.
+	// second instance. A click on the Dock icon sends it too.
 	u.app.Event.OnApplicationEvent(events.Mac.ApplicationShouldHandleReopen, func(*application.ApplicationEvent) {
+		if reopensWindows(u.settings().General.DockIcon, u.windows.AnyOpen()) {
+			return
+		}
 		u.launcher.Show()
 	})
 	u.handleSignals()
