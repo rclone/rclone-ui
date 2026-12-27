@@ -1,0 +1,4190 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: core/mounts/automounts.go
+msgid "\"%s\" on %s is a file, not a folder."
+msgstr "%[2]s의 \"%[1]s\"은(는) 폴더가 아니라 파일입니다."
+
+#. The values are a folder and the remote it was looked for on, as in "gdrive:".
+#: core/mounts/automounts.go
+msgid "\"%s\" was not found on %s."
+msgstr "%[2]s에서 \"%[1]s\"을(를) 찾을 수 없습니다."
+
+#. The time a transfer has left, in hours (%[1]d) and minutes (%[2]d).
+#: app/launcher/engine/providers/progress.go
+msgid "%[1]d h %[2]d min left"
+msgstr "%[1]d시간 %[2]d분 남음"
+
+#. How many transfers run, and how many wait for their turn.
+#: app/launcher/engine/providers/running.go
+msgid "%[1]d running, %[2]d queued"
+msgstr "%[1]d개 실행 중, %[2]d개 대기 중"
+
+#. A running transfer in a list: its operation's name ("Sync"), its sources, and where they go.
+#: core/services.go
+msgid "%[1]s %[2]s → %[3]s"
+msgstr "%[1]s %[2]s → %[3]s"
+
+#. A failed transfer. %[1]s is its operation, such as "Sync", and %[2]s its paths.
+#. The launcher's status when an action failed. %[1]s is the action's name, such as "Unmount", and %[2]s the error.
+#: app/launcher/engine/providers/running.go
+#: app/launcher/env.go
+msgid "%[1]s failed: %[2]s"
+msgstr "%[1]s 실패: %[2]s"
+
+#: app/launcher/engine/providers/running.go
+msgid "%d Transfer"
+msgid_plural "%d Transfers"
+msgstr[0] "전송 %d개"
+
+#. The grey count at the right of a launcher's row: how many of its items are running.
+#: app/launcher/engine/providers/common.go
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d개 활성"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be cleaned up from %s"
+msgid_plural "%d files couldn't be cleaned up from %s"
+msgstr[0] "파일 %d개를 %s에서 정리하지 못했습니다"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be copied from %s"
+msgid_plural "%d files couldn't be copied from %s"
+msgstr[0] "파일 %d개를 %s에서 복사하지 못했습니다"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be copied to %s"
+msgid_plural "%d files couldn't be copied to %s"
+msgstr[0] "파일 %d개를 %s에 복사하지 못했습니다"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be deleted from %s"
+msgid_plural "%d files couldn't be deleted from %s"
+msgstr[0] "파일 %d개를 %s에서 삭제하지 못했습니다"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be downloaded to %s"
+msgid_plural "%d files couldn't be downloaded to %s"
+msgstr[0] "파일 %d개를 %s에 다운로드하지 못했습니다"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be moved to %s"
+msgid_plural "%d files couldn't be moved to %s"
+msgstr[0] "파일 %d개를 %s(으)로 이동하지 못했습니다"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be synced to %s"
+msgid_plural "%d files couldn't be synced to %s"
+msgstr[0] "파일 %d개를 %s에 동기화하지 못했습니다"
+
+#. Why a transfer failed. The values are how many files failed, and the first one's error.
+#: core/transfers/failure.go
+msgid "%d file failed. The first error: %s"
+msgid_plural "%d files failed. The first error: %s"
+msgstr[0] "파일 %d개가 실패했습니다. 첫 번째 오류: %s"
+
+#: core/services.go
+msgid "%d file not uploaded yet"
+msgid_plural "%d files not uploaded yet"
+msgstr[0] "아직 업로드하지 않은 파일 %d개"
+
+#: app/launcher/engine/providers/progress.go
+msgid "%d h ago"
+msgid_plural "%d h ago"
+msgstr[0] "%d시간 전"
+
+#. The time a transfer has left, in hours.
+#: app/launcher/engine/providers/progress.go
+msgid "%d h left"
+msgid_plural "%d h left"
+msgstr[0] "%d시간 남음"
+
+#. What was dropped on the launcher, inside a longer line such as "Copy 3 items to gdrive:".
+#: app/launcher/engine/providers/dropped.go
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "항목 %d개"
+
+#. The line above the launcher's rows while files are dropped on it. The last value is their names.
+#: app/launcher/launcher.go
+msgid "%d item dropped: %s"
+msgid_plural "%d items dropped: %s"
+msgstr[0] "놓은 항목 %d개: %s"
+
+#: app/launcher/engine/providers/progress.go
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d분 전"
+
+#. The time a transfer has left, in minutes.
+#: app/launcher/engine/providers/progress.go
+msgid "%d min left"
+msgid_plural "%d min left"
+msgstr[0] "%d분 남음"
+
+#: app/launcher/engine/providers/running.go
+msgid "%d more running."
+msgid_plural "%d more running."
+msgstr[0] "%d개 더 실행 중입니다."
+
+#. A transfer's error when some of its steps failed: how many failed, of how many. The plural form follows the first number. In English, "operations" is plural in both forms.
+#: core/transfers/status.go
+msgid "%d of %d operations failed"
+msgid_plural "%d of %d operations failed"
+msgstr[0] "작업 %[2]d개 중 %[1]d개 실패"
+
+#: app/launcher/engine/providers/running.go
+msgid "%d queued"
+msgid_plural "%d queued"
+msgstr[0] "%d개 대기 중"
+
+#: app/launcher/engine/providers/running.go
+msgid "%d running"
+msgid_plural "%d running"
+msgstr[0] "%d개 실행 중"
+
+#: app/quit.go
+msgid "%d schedule"
+msgid_plural "%d schedules"
+msgstr[0] "예약 %d개"
+
+#: app/core.go
+msgid "%d transfer was interrupted."
+msgid_plural "%d transfers were interrupted."
+msgstr[0] "전송 %d개가 중단되었습니다."
+
+#: app/quit.go
+msgid "%d watcher"
+msgid_plural "%d watchers"
+msgstr[0] "감시 %d개"
+
+#: core/files/service.go
+#: core/operations/rename.go
+msgid "%q already exists"
+msgstr "%q이(가) 이미 있습니다"
+
+#: core/files/service.go
+msgid "%q and %q differ only in case, which a provider that ignores case treats as one name. Rename them in separate batches."
+msgstr "%q 및 %q은(는) 대소문자만 다릅니다. 대소문자를 구분하지 않는 서비스는 같은 이름으로 취급하므로 따로 나눠 이름을 바꾸세요."
+
+#: core/files/service.go
+msgid "%q and %q would be the same name"
+msgstr "%q 및 %q의 이름이 같아집니다"
+
+#: core/settings/service.go
+msgid "%q is not a host"
+msgstr "%q은(는) 호스트가 아닙니다"
+
+#: app/launcher/shortcut.go
+msgid "%q is not a key"
+msgstr "%q은(는) 키가 아닙니다"
+
+#. The value is an event's id, such as "job.failed".
+#: core/notifications/validate.go
+msgid "%q is not a notification event."
+msgstr "%q은(는) 알림 이벤트가 아닙니다."
+
+#: core/settings/service.go
+msgid "%q is not a tray icon"
+msgstr "%q은(는) 트레이 아이콘이 아닙니다"
+
+#: core/settings/service.go
+msgid "%q is not one of the app's languages"
+msgstr "%q은(는) 앱에서 지원하는 언어가 아닙니다"
+
+#. The folder, its temporary name, its new name, rclone's error, then the temporary and the new name again.
+#: core/operations/rename.go
+msgid "%q is now %q: renaming it to %q failed: %w. Retry, or rename %q to %q, to finish."
+msgstr "%q의 현재 이름은 %q입니다. %q(으)로 바꾸지 못했습니다: %w. 다시 시도하거나 %q 이름을 %q(으)로 바꿔 마무리하세요."
+
+#. The file's name, the start of its temporary name, its new name, and rclone's error.
+#: core/operations/rename.go
+msgid "%q was moved to a temporary name starting %q and not renamed to %q: %w"
+msgstr "%q이(가) %q(으)로 시작하는 임시 이름으로 옮겨졌지만 %q(으)로 바뀌지 않았습니다: %w"
+
+#. The folder, its temporary name, and rclone's error.
+#: core/operations/rename.go
+msgid "%q was partly moved to %q: %w"
+msgstr "%q의 일부만 %q(으)로 옮겨졌습니다: %w"
+
+#. A mount or a serve in the tray menu that is still starting, as in "gdrive: → M: (starting)".
+#: app/trayrunning.go
+msgid "%s (starting)"
+msgstr "%s (시작하는 중)"
+
+#. Why an automount was not mounted at start. The value is a sentence that says what is wrong with its folder.
+#: core/mounts/boot.go
+msgid "%s Fix its folder in the Automounts window."
+msgstr "%s 자동 마운트 창에서 폴더를 수정하세요."
+
+#. A transfer's sources in a notification: the first two, then how many more there are.
+#. The sources of a transfer. %s is the first one's path.
+#: app/launcher/engine/providers/running.go
+#: core/notifications/payloads.go
+#: core/transfers/service.go
+msgid "%s and %d more"
+msgid_plural "%s and %d more"
+msgstr[0] "%s 외 %d개"
+
+#. Joins the last item of a list: "2 transfers and a serve".
+#: core/i18n/i18n.go
+msgid "%s and %s"
+msgstr "%s 및 %s"
+
+#. Two sources, then the path in the destination that both would get.
+#: core/operations/builders.go
+msgid "%s and %s would both go to %s. Copy them separately."
+msgstr "%s 및 %s이(가) 모두 %s(으)로 복사됩니다. 따로 복사하세요."
+
+#. Two sources, then the path in the destination that both would get.
+#: core/operations/builders.go
+msgid "%s and %s would both go to %s. Move them separately."
+msgstr "%s 및 %s이(가) 모두 %s(으)로 이동됩니다. 따로 이동하세요."
+
+#. Two sources, then the path in the destination that both would get.
+#: core/operations/builders.go
+msgid "%s and %s would both go to %s. Their names differ only in case, which a provider that ignores case treats as one name. Copy them separately."
+msgstr "%s 및 %s이(가) 모두 %s(으)로 복사됩니다. 이름이 대소문자만 다르며, 대소문자를 구분하지 않는 서비스는 같은 이름으로 취급합니다. 따로 복사하세요."
+
+#. Two sources, then the path in the destination that both would get.
+#: core/operations/builders.go
+msgid "%s and %s would both go to %s. Their names differ only in case, which a provider that ignores case treats as one name. Move them separately."
+msgstr "%s 및 %s이(가) 모두 %s(으)로 이동됩니다. 이름이 대소문자만 다르며, 대소문자를 구분하지 않는 서비스는 같은 이름으로 취급합니다. 따로 이동하세요."
+
+#: core/operations/flags.go
+msgid "%s applies to the whole app and can't be set for a single mount or serve"
+msgstr "%s은(는) 앱 전체에 적용되므로 마운트나 서버 하나에만 설정할 수 없습니다"
+
+#: core/operations/options.go
+msgid "%s can't be set for one transfer, because rclone sets it once: for the whole app, or when it first opens a remote."
+msgstr "%s은(는) 전송 하나에만 설정할 수 없습니다. rclone이 앱 전체에 대해, 또는 리모트를 처음 열 때 한 번만 설정합니다."
+
+#: core/operations/flags.go
+msgid "%s cannot be used here: Rclone UI runs and watches the mount itself"
+msgstr "%s은(는) 여기서 쓸 수 없습니다. Rclone UI가 마운트를 직접 실행하고 관리합니다"
+
+#: core/operations/flags.go
+msgid "%s cannot be used here: Rclone UI runs and watches the serve itself"
+msgstr "%s은(는) 여기서 쓸 수 없습니다. Rclone UI가 서버를 직접 실행하고 관리합니다"
+
+#: app/launcher/engine/providers/running.go
+#: app/trayrunning.go
+msgid "%s copied to clipboard"
+msgstr "%s을(를) 클립보드에 복사했습니다"
+
+#. The name of a duplicated schedule. "copy" means a duplicate here, not the operation.
+#: core/schedules/service.go
+msgid "%s copy"
+msgstr "%s 복사본"
+
+#. The name of a duplicated schedule, when "{name} copy" is taken. "copy" means a duplicate here, not the operation.
+#: core/schedules/service.go
+msgid "%s copy %d"
+msgstr "%s 복사본 %d"
+
+#. Why a serve failed to start. The values are its address and how long the app waited, as in "30s".
+#: core/serves/serves.go
+msgid "%s did not answer within %s"
+msgstr "%s이(가) %s 안에 응답하지 않았습니다"
+
+#: core/files/service.go
+msgid "%s doesn't exist."
+msgstr "%s이(가) 없습니다."
+
+#. Why a mount or a serve could not start. The first value is its mount point or address, the second how its process ended.
+#: core/children/unit.go
+msgid "%s exited before it was ready: %w"
+msgstr "%s이(가) 준비되기 전에 종료되었습니다: %w"
+
+#. A failed transfer. %s is its operation, such as "Sync".
+#. The title of the notification for a schedule's failed run. The value is the schedule's name.
+#: app/launcher/engine/providers/running.go
+#: core/schedules/scheduler.go
+msgid "%s failed"
+msgstr "%s 실패"
+
+#: core/browse/listing.go
+msgid "%s is a file, not a folder"
+msgstr "%s은(는) 폴더가 아니라 파일입니다"
+
+#: core/operations/builders.go
+msgid "%s is a file; a bisync needs two folders"
+msgstr "%s은(는) 파일입니다. 양방향 동기화에는 폴더 두 개가 필요합니다"
+
+#: core/operations/builders.go
+msgid "%s is a file; a sync needs a folder"
+msgstr "%s은(는) 파일입니다. 동기화에는 폴더가 필요합니다"
+
+#: core/operations/builders.go
+msgid "%s is a file; only folders can be purged"
+msgstr "%s은(는) 파일입니다. 폴더만 완전 삭제할 수 있습니다"
+
+#: core/operations/builders.go
+msgid "%s is a root: everything in it goes straight into %s, so it can’t be combined with other sources."
+msgstr "%s은(는) 루트입니다. 안의 모든 항목이 바로 %s(으)로 들어가므로 다른 원본과 함께 쓸 수 없습니다."
+
+#: core/mounts/mounts.go
+msgid "%s is already a mount of Rclone UI."
+msgstr "%s은(는) 이미 Rclone UI의 마운트입니다."
+
+#: core/mounts/mounts.go
+msgid "%s is already mounted on a drive Rclone UI picked. Stop that mount first, or choose a drive letter for this one."
+msgstr "%s은(는) Rclone UI가 고른 드라이브에 이미 마운트되어 있습니다. 먼저 그 마운트를 중지하거나 이번 마운트의 드라이브 문자를 선택하세요."
+
+#: core/mounts/mounts.go
+msgid "%s is inside %s, a mount of Rclone UI. Choose a folder outside it."
+msgstr "%s은(는) Rclone UI의 마운트인 %s 안에 있습니다. 그 밖의 폴더를 선택하세요."
+
+#: core/operations/options.go
+msgid "%s is not one of the options rclone takes here."
+msgstr "%s은(는) 여기서 rclone이 받는 옵션이 아닙니다."
+
+#: core/notifications/payloads.go
+msgid "%s is not reachable (network or sign-in problem) — not mounting to avoid an empty folder at %s"
+msgstr "%s에 연결할 수 없습니다(네트워크 또는 로그인 문제). %s에 빈 폴더가 생기지 않도록 마운트하지 않습니다"
+
+#. Why a mount or a serve could not start. The first value is its mount point or address, the second the reason.
+#: core/children/unit.go
+msgid "%s is not ready: %w"
+msgstr "%s이(가) 준비되지 않았습니다: %w"
+
+#: core/schedules/service.go
+msgid "%s is running already."
+msgstr "%s은(는) 이미 실행 중입니다."
+
+#: core/operations/flags.go
+msgid "%s is set by Rclone UI for every mount and serve"
+msgstr "%s은(는) Rclone UI가 모든 마운트와 서버에 설정합니다"
+
+#: core/operations/builders.go
+msgid "%s is the root of a remote. Choose the folders inside it."
+msgstr "%s은(는) 리모트의 루트입니다. 그 안의 폴더를 선택하세요."
+
+#. An option's name as it was written, then as rclone writes it, such as "dry-run is written dry_run here."
+#: core/operations/options.go
+msgid "%s is written %s here."
+msgstr "여기서는 %s을(를) %s(으)로 씁니다."
+
+#. %s is a folder. A login shell is a terminal session that reads the user's profile.
+#: app/pathlink/linker.go
+msgid "%s isn't on your PATH yet: add it, or open a new login shell."
+msgstr "%s이(가) 아직 PATH에 없습니다. 추가하거나 새 로그인 셸을 여세요."
+
+#. The values are an automount's source and its mount point.
+#: core/mounts/boot.go
+msgid "%s mounted at %s, but listing it failed. The folder may appear empty until the connection recovers."
+msgstr "%s을(를) %s에 마운트했지만 목록을 읽지 못했습니다. 연결이 복구될 때까지 폴더가 비어 보일 수 있습니다."
+
+#: core/operations/options.go
+msgid "%s must be at least 1"
+msgstr "%s은(는) 1 이상이어야 합니다"
+
+#. A transfer in a notification. The first value is the operation, as rclone names it.
+#: core/notifications/payloads.go
+msgid "%s of %s"
+msgstr "%[2]s %[1]s"
+
+#. A transfer in a notification. The first value is the operation, as rclone names it.
+#: core/notifications/payloads.go
+msgid "%s of %s to %s"
+msgstr "%[2]s → %[3]s %[1]s"
+
+#. An option's name, a remote's name, then why the option's value can't be read.
+#: core/operations/connstr.go
+msgid "%s of %s: %w"
+msgstr "%[2]s의 %[1]s: %[3]w"
+
+#. A notification target's error. The values are the service (Slack, Discord, Telegram) and the HTTP status.
+#: core/notifications/webhooks.go
+msgid "%s responded with status %d"
+msgstr "%s 응답 상태: %d"
+
+#. A notification target's error. The values are the service (Slack, Discord, Telegram), the HTTP status and the reason it gave.
+#: core/notifications/webhooks.go
+msgid "%s responded with status %d: %s"
+msgstr "%s 응답 상태: %d: %s"
+
+#. The address that was requested through the proxy, then the HTTP status, such as "407 Proxy Authentication Required".
+#: core/settings/proxytest.go
+msgid "%s responded with status %s"
+msgstr "%s 응답 상태: %s"
+
+#. A transfer in a notification, when only its destination is known. The first value is the operation, as rclone names it (copy, sync).
+#: core/notifications/payloads.go
+msgid "%s to %s"
+msgstr "→ %[2]s %[1]s"
+
+#. The start of the quit dialog, followed by a list. %s names what is running: "2 transfers, a serve and 3 mounts".
+#: app/quit.go
+msgid "%s will be stopped:"
+msgstr "%s 중지됩니다:"
+
+#. A failed transfer's notification: its sources and destination, and the error.
+#. A failed transfer's notification: what ran, and the error it failed with.
+#: core/notifications/payloads.go
+#: core/transfers/service.go
+msgid "%s — %s"
+msgstr "%s — %s"
+
+#. Joins the items of a list, before its last one: "a transfer, 2 mounts".
+#. Joins two items of a list, as in "Mount gdrive: at /mnt, Serve photos: over HTTP".
+#: core/config/service.go
+#: core/i18n/i18n.go
+msgid "%s, %s"
+msgstr "%s, %s"
+
+#: core/mounts/mounts.go
+msgid "%s, a mount of Rclone UI, is inside %s. Stop that mount first, or choose another folder."
+msgstr "Rclone UI의 마운트인 %s이(가) %s 안에 있습니다. 먼저 그 마운트를 중지하거나 다른 폴더를 선택하세요."
+
+#. The first refused item of a batch rename, then how many more were refused.
+#: core/files/service.go
+msgid "%s, and %d more"
+msgid_plural "%s, and %d more"
+msgstr[0] "%s 외 %d개"
+
+#. A notification about a schedule's run: the schedule's name, and what ran.
+#. A path, then why it can't be renamed to the name given.
+#. A path, then why it can't be used.
+#. A transfer's error: how many of its steps failed, and why.
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/files/service.go
+#: core/notifications/payloads.go
+#: core/operations/describe.go
+#: core/templates/service.go
+#: core/transfers/failure.go
+msgid "%s: %s"
+msgstr "%s: %s"
+
+#. A setting's path, such as proxy.url, then why its value is refused.
+#: core/operations/options.go
+#: core/settings/service.go
+msgid "%s: %w"
+msgstr "%s: %w"
+
+#: app/launcher/shortcut.go
+msgid "%w (and the previous shortcut could not be restored: %v)"
+msgstr "%w (이전 단축키도 복원할 수 없습니다: %v)"
+
+#: app/update/feed.go
+msgid "%w: the update feed is in format %d, and this Rclone UI reads format %d. Download the latest release from %s"
+msgstr "%w: 업데이트 피드는 형식 %d인데 이 Rclone UI는 형식 %d을(를) 읽습니다. %s에서 최신 릴리스를 다운로드하세요"
+
+#. Why a transfer failed. The value is the file's error.
+#: core/transfers/failure.go
+msgid "1 file failed: %s"
+msgstr "파일 1개가 실패했습니다: %s"
+
+#: core/templates/service.go
+msgid "A Bisync takes one source. Remove the other sources, or the Bisync tag."
+msgstr "양방향 동기화는 원본을 하나만 받습니다. 다른 원본이나 양방향 동기화 태그를 제거하세요."
+
+#: core/templates/service.go
+msgid "A Mount takes one source. Remove the other sources, or the Mount tag."
+msgstr "마운트는 원본을 하나만 받습니다. 다른 원본이나 마운트 태그를 제거하세요."
+
+#: core/templates/service.go
+msgid "A Serve takes one source. Remove the other sources, or the Serve tag."
+msgstr "서버는 원본을 하나만 받습니다. 다른 원본이나 서버 태그를 제거하세요."
+
+#: core/templates/service.go
+msgid "A Sync takes one source. Remove the other sources, or the Sync tag."
+msgstr "동기화는 원본을 하나만 받습니다. 다른 원본이나 동기화 태그를 제거하세요."
+
+#. The flag is one of a storage backend's options, such as --drive-chunk-size.
+#: core/catalog/command.go
+msgid "A backend's option: set it on the remote."
+msgstr "백엔드 옵션입니다. 리모트에서 설정하세요."
+
+#: core/operations/template.go
+msgid "A bisync doesn't use this option."
+msgstr "양방향 동기화에서는 이 옵션을 쓰지 않습니다."
+
+#: core/notifications/validate.go
+msgid "A bot token is required"
+msgstr "봇 토큰이 필요합니다"
+
+#: core/notifications/validate.go
+msgid "A chat ID is required"
+msgstr "채팅 ID가 필요합니다"
+
+#: core/operations/template.go
+msgid "A copy doesn't use this option."
+msgstr "복사에서는 이 옵션을 쓰지 않습니다."
+
+#: core/notifications/catalog.go
+msgid "A copy, move, sync, bisync, delete or purge job was started manually"
+msgstr "복사, 이동, 동기화, 양방향 동기화, 삭제 또는 완전 삭제 작업을 직접 시작함"
+
+#: core/operations/template.go
+msgid "A delete doesn't use this option."
+msgstr "삭제에서는 이 옵션을 쓰지 않습니다."
+
+#. --immutable is an rclone option, which forbids changing files that exist.
+#: core/rclone/errors.go
+msgid "A file changed, which --immutable doesn't allow. (%s)"
+msgstr "파일이 바뀌었으며, --immutable에서는 허용되지 않습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "A folder with that name already exists at the destination. (%s)"
+msgstr "대상에 같은 이름의 폴더가 이미 있습니다. (%s)"
+
+#: core/notifications/catalog.go
+msgid "A job finished successfully, whether you or a schedule started it"
+msgstr "직접 시작했거나 예약된 작업이 성공적으로 끝남"
+
+#: core/notifications/catalog.go
+msgid "A job finished with errors, whether you or a schedule started it"
+msgstr "직접 시작했거나 예약된 작업이 오류로 끝남"
+
+#: core/operations/template.go
+msgid "A mount doesn't use this option."
+msgstr "마운트에서는 이 옵션을 쓰지 않습니다."
+
+#: core/mounts/stopped.go
+msgid "A mount of this source at this place is running and sending these uploads."
+msgstr "이 위치에서 이 원본의 마운트가 실행 중이며 해당 업로드를 보내고 있습니다."
+
+#: core/operations/template.go
+msgid "A move doesn't use this option."
+msgstr "이동에서는 이 옵션을 쓰지 않습니다."
+
+#: core/rclone/names.go
+msgid "A name can't be a single letter: on Windows that is a drive."
+msgstr "이름은 한 글자일 수 없습니다. Windows에서는 드라이브로 인식됩니다."
+
+#: core/files/service.go
+#: core/operations/builders.go
+msgid "A name cannot contain / or \\"
+msgstr "이름에는 /나 \\를 쓸 수 없습니다"
+
+#: core/rclone/names.go
+msgid "A name may contain letters, digits, spaces and _ - . + @, and cannot start with - or a space, or end with one."
+msgstr "이름에는 문자, 숫자, 공백과 _ - . + @를 쓸 수 있으며, -나 공백으로 시작하거나 공백으로 끝날 수 없습니다."
+
+#: core/notifications/catalog.go
+msgid "A new version of Rclone UI is available"
+msgstr "Rclone UI 새 버전이 나옴"
+
+#: core/notifications/targets.go
+msgid "A notification's provider cannot change."
+msgstr "알림의 서비스 종류는 바꿀 수 없습니다."
+
+#: core/services.go
+msgid "A paired phone loses its connection"
+msgstr "연결된 휴대폰의 연결이 끊어집니다"
+
+#: core/operations/builders.go
+msgid "A path is missing"
+msgstr "경로가 없습니다"
+
+#: core/files/service.go
+msgid "A path is missing."
+msgstr "경로가 없습니다."
+
+#: core/prefs/service.go
+msgid "A preference's key is 1 to 128 letters, digits and ._:-"
+msgstr "환경설정 키는 문자, 숫자, ._:-로 된 1~128자입니다"
+
+#: core/prefs/service.go
+msgid "A preference's value is JSON."
+msgstr "환경설정 값은 JSON입니다."
+
+#: core/prefs/service.go
+msgid "A preference's value is at most 64 KiB."
+msgstr "환경설정 값은 최대 64 KiB입니다."
+
+#: core/operations/template.go
+msgid "A purge doesn't use this option."
+msgstr "완전 삭제에서는 이 옵션을 쓰지 않습니다."
+
+#: core/rclone/names.go
+#: core/remotes/rename.go
+msgid "A remote called %s already exists."
+msgstr "%s이라는 리모트가 이미 있습니다."
+
+#: core/notifications/catalog.go
+msgid "A remote could not be mounted"
+msgstr "리모트를 마운트할 수 없음"
+
+#: core/operations/builders.go
+msgid "A remote’s root cannot be deleted here"
+msgstr "여기서는 리모트의 루트를 삭제할 수 없습니다"
+
+#: core/schedules/service.go
+msgid "A schedule called %s exists already."
+msgstr "%s이라는 예약이 이미 있습니다."
+
+#: core/schedules/service.go
+msgid "A schedule can run a copy, move, sync, bisync, delete or purge."
+msgstr "예약으로 복사, 이동, 동기화, 양방향 동기화, 삭제 또는 완전 삭제를 실행할 수 있습니다."
+
+#: core/operations/template.go
+msgid "A serve doesn't use this option."
+msgstr "서버에서는 이 옵션을 쓰지 않습니다."
+
+#: core/serves/serves.go
+msgid "A serve of Rclone UI listens on %s already."
+msgstr "이미 Rclone UI의 서버가 %s에서 수신 대기하고 있습니다."
+
+#: core/notifications/catalog.go
+msgid "A serve stopped unexpectedly"
+msgstr "서버가 예기치 않게 중지됨"
+
+#: core/remotes/session.go
+msgid "A session creates, updates or reconnects a remote."
+msgstr "세션은 리모트를 만들거나, 업데이트하거나, 다시 연결합니다."
+
+#: core/operations/template.go
+msgid "A sync doesn't use this option."
+msgstr "동기화에서는 이 옵션을 쓰지 않습니다."
+
+#: core/operations/template.go
+msgid "A template does not run %s: apply it in its form."
+msgstr "템플릿으로 %s을(를) 실행할 수 없습니다. 해당 양식에서 적용하세요."
+
+#: core/templates/service.go
+msgid "A template is not for %q."
+msgstr "템플릿은 %q에 쓸 수 없습니다."
+
+#: core/operations/template.go
+msgid "A template is not for %s."
+msgstr "템플릿은 %s에 쓸 수 없습니다."
+
+#: core/templates/service.go
+msgid "A template's ID is a short token of letters, digits and dashes."
+msgstr "템플릿 ID는 문자, 숫자, 하이픈으로 된 짧은 토큰입니다."
+
+#. The value is the address that the test email went to.
+#: core/notifications/smtp.go
+msgid "A test email went to %s."
+msgstr "%s(으)로 테스트 이메일을 보냈습니다."
+
+#: core/notifications/catalog.go
+msgid "A test notification, sent from the Notifications window"
+msgstr "알림 창에서 보내는 테스트 알림"
+
+#: core/transfers/api.go
+msgid "A transfer starts from a page or the Commander."
+msgstr "전송은 페이지나 파일 관리자에서 시작합니다."
+
+#: core/schedules/service.go
+msgid "A watcher already keeps these two folders the same."
+msgstr "이미 이 두 폴더를 똑같이 유지하는 감시가 있습니다."
+
+#: core/watchers/service.go
+msgid "A watcher called %s exists already."
+msgstr "%s이라는 감시가 이미 있습니다."
+
+#: core/notifications/catalog.go
+msgid "A watcher could not keep its two folders the same"
+msgstr "감시가 두 폴더를 똑같이 유지할 수 없음"
+
+#: core/notifications/validate.go
+msgid "A webhook URL is required"
+msgstr "웹훅 URL이 필요합니다"
+
+#: core/notifications/validate.go
+msgid "A webhook with this URL is already configured."
+msgstr "이 URL의 웹훅이 이미 설정되어 있습니다."
+
+#. A menu item that shows the app's About panel. %s is the app's name.
+#: app/menus/menus.go
+msgid "About %s"
+msgstr "%s에 관하여"
+
+#: app/app.go
+msgid "Access to GNOME's extensions to place the Launcher"
+msgstr "실행기를 배치하기 위한 GNOME 확장 접근 권한"
+
+#: app/app.go
+msgid "Access to the session bus, for the tray icon"
+msgstr "트레이 아이콘을 위한 세션 버스 접근 권한"
+
+#: app/app.go
+msgid "Access to your autostart folder, to start when you log in"
+msgstr "로그인할 때 시작하기 위한 자동 시작 폴더 접근 권한"
+
+#. A hint at the launcher's foot, after its key: it lists the row's actions.
+#: app/launcher/launcher.go
+msgid "Actions"
+msgstr "동작"
+
+#. The header of the list of a row's actions. %s is the row's title.
+#: app/launcher/launcher.go
+msgid "Actions for %s"
+msgstr "%s 동작"
+
+#. A group of the launcher's rows: what is running now.
+#: app/launcher/engine/types.go
+msgid "Active"
+msgstr "활성"
+
+#: core/rclone/errors.go
+msgid "Add a bucket or a container to the path, as in remote:bucket. (%s)"
+msgstr "remote:bucket처럼 경로에 버킷이나 컨테이너를 추가하세요. (%s)"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Add a remote to browse its files."
+msgstr "파일을 찾아보려면 리모트를 추가하세요."
+
+#: app/launcher/engine/providers/running.go
+#: app/trayrunning.go
+msgid "Address Copied"
+msgstr "주소 복사됨"
+
+#: core/notifications/validate.go
+msgid "An email notification to these addresses is already configured."
+msgstr "이 주소로 보내는 이메일 알림이 이미 설정되어 있습니다."
+
+#. %[1]s is the path of the command, and %[2]s where its broken link points.
+#: app/pathlink/link_unix.go
+msgid "An rclone that isn't Rclone UI's is already at %[1]s (a link to %[2]s, which no longer exists). Rclone UI leaves it as it is: remove it first to use Rclone UI's."
+msgstr "Rclone UI의 것이 아닌 rclone이 이미 %[1]s에 있습니다(더 이상 없는 %[2]s의 링크). Rclone UI는 이 파일을 건드리지 않습니다. Rclone UI의 rclone을 쓰려면 먼저 제거하세요."
+
+#: app/pathlink/link_unix.go
+msgid "An rclone that isn't Rclone UI's is already at %s. Rclone UI leaves it as it is: remove it first to use Rclone UI's."
+msgstr "Rclone UI의 것이 아닌 rclone이 이미 %s에 있습니다. Rclone UI는 이 파일을 건드리지 않습니다. Rclone UI의 rclone을 쓰려면 먼저 제거하세요."
+
+#. %s is the path of another rclone program.
+#: app/pathlink/linker.go
+msgid "Another rclone, at %s, comes first on your PATH: `rclone` in a terminal runs that one."
+msgstr "PATH에서 %s에 있는 다른 rclone이 먼저 나옵니다. 터미널에서 `rclone`을 입력하면 그 프로그램이 실행됩니다."
+
+#. A group of the launcher's rows: the app's own screens.
+#: app/launcher/engine/types.go
+msgid "App"
+msgstr "앱"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Appearance, language, updates, proxy and more."
+msgstr "화면, 언어, 업데이트, 프록시 등을 설정합니다."
+
+#. The flag is one of the app's settings, such as --bwlimit, which applies to every run.
+#: core/catalog/command.go
+msgid "Applies to the whole app, not to a single operation."
+msgstr "한 작업이 아니라 앱 전체에 적용됩니다."
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be cleaned up from %s"
+msgid_plural "At least %d files couldn't be cleaned up from %s"
+msgstr[0] "파일을 최소 %d개 %s에서 정리하지 못했습니다"
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be copied from %s"
+msgid_plural "At least %d files couldn't be copied from %s"
+msgstr[0] "파일을 최소 %d개 %s에서 복사하지 못했습니다"
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be copied to %s"
+msgid_plural "At least %d files couldn't be copied to %s"
+msgstr[0] "파일을 최소 %d개 %s에 복사하지 못했습니다"
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be deleted from %s"
+msgid_plural "At least %d files couldn't be deleted from %s"
+msgstr[0] "파일을 최소 %d개 %s에서 삭제하지 못했습니다"
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be downloaded to %s"
+msgid_plural "At least %d files couldn't be downloaded to %s"
+msgstr[0] "파일을 최소 %d개 %s에 다운로드하지 못했습니다"
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be moved to %s"
+msgid_plural "At least %d files couldn't be moved to %s"
+msgstr[0] "파일을 최소 %d개 %s(으)로 이동하지 못했습니다"
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be synced to %s"
+msgid_plural "At least %d files couldn't be synced to %s"
+msgstr[0] "파일을 최소 %d개 %s에 동기화하지 못했습니다"
+
+#: core/files/service.go
+msgid "At most %d items can be renamed at once."
+msgstr "한 번에 최대 %d개 항목의 이름을 바꿀 수 있습니다."
+
+#: core/mounts/boot.go
+msgid "Automount failed"
+msgstr "자동 마운트 실패"
+
+#: core/mounts/boot.go
+msgid "Automount may look empty"
+msgstr "자동 마운트가 비어 보일 수 있음"
+
+#. The values are an automount's source and its mount point.
+#: core/notifications/payloads.go
+msgid "Automount skipped"
+msgstr "자동 마운트 건너뜀"
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Automounts"
+msgstr "자동 마운트"
+
+#. The launcher's row that goes back from a list to the first one.
+#: app/launcher/engine/providers/common.go
+#: app/launcher/launcher.go
+msgid "Back"
+msgstr "뒤로"
+
+#. An operation's name, as History shows it.
+#: app/launcher/engine/providers/operations.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Bisync"
+msgstr "양방향 동기화"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Bisync %s"
+msgstr "%s 양방향 동기화"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Bisync %s ↔ %s"
+msgstr "%s ↔ %s 양방향 동기화"
+
+#: app/launcher/engine/providers/paths.go
+msgid "Bisync From"
+msgstr "여기서 양방향 동기화"
+
+#: core/transfers/retry.go
+msgid "Bisync can't run: %v"
+msgstr "양방향 동기화를 실행할 수 없습니다: %v"
+
+#: core/transfers/service.go
+msgid "Bisync failed"
+msgstr "양방향 동기화 실패"
+
+#: core/transfers/service.go
+msgid "Bisync finished"
+msgstr "양방향 동기화 완료"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Bisync from %s"
+msgstr "%s에서 양방향 동기화"
+
+#: core/schedules/scheduler.go
+msgid "Bisync needs a merge. Choose Merge again in the schedule's menu."
+msgstr "양방향 동기화를 하려면 폴더를 다시 합쳐야 합니다. 예약 메뉴에서 ‘다시 합치기’를 선택하세요."
+
+#: app/launcher/engine/providers/operations.go
+msgid "Bisync to %s"
+msgstr "%s(으)로 양방향 동기화"
+
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/templates/service.go
+msgid "Bisync: %s"
+msgstr "양방향 동기화: %s"
+
+#: app/menus/menus.go
+msgid "Bring All to Front"
+msgstr "모두 앞으로 가져오기"
+
+#. An action that shows a folder's files in the Commander.
+#: app/launcher/engine/providers/common.go
+#: app/launcher/engine/providers/remotes.go
+msgid "Browse"
+msgstr "찾아보기"
+
+#. %s is a path that was copied to the clipboard.
+#. %s is a path.
+#: app/launcher/engine/providers/clipboard.go
+#: app/launcher/engine/providers/dropped.go
+#: app/launcher/engine/providers/paths.go
+#: app/launcher/engine/providers/remotes.go
+msgid "Browse %s"
+msgstr "%s 찾아보기"
+
+#. %s is a remote's name.
+#: app/launcher/engine/providers/paths.go
+msgid "Browse files and folders in %s."
+msgstr "%s의 파일과 폴더를 찾아봅니다."
+
+#: app/launcher/engine/providers/paths.go
+msgid "Browse files and folders on this machine."
+msgstr "이 컴퓨터의 파일과 폴더를 찾아봅니다."
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Browse remotes and this computer side by side."
+msgstr "리모트와 이 컴퓨터를 나란히 찾아봅니다."
+
+#: app/interaction/prompt_zenity.go
+#: app/launcher/launcher.go
+#: app/quit.go
+#: app/updateflow.go
+msgid "Cancel"
+msgstr "취소"
+
+#. The value is why the remote's top folder couldn't be listed.
+#: core/remotes/health.go
+msgid "Cannot list: %s"
+msgstr "목록을 볼 수 없습니다: %s"
+
+#. Hints at the launcher's foot, after their keys, while it asks a question: Enter chooses the answer, Esc cancels.
+#: app/launcher/launcher.go
+msgid "Choose"
+msgstr "선택"
+
+#: core/notifications/validate.go
+msgid "Choose STARTTLS, SSL / TLS or None for the encryption."
+msgstr "암호화 방식으로 STARTTLS, SSL / TLS 또는 없음을 선택하세요."
+
+#. Follows the request that an update link made.
+#: app/updateflow.go
+msgid "Choose Update only if you asked for this, for example with the rcui update command."
+msgstr "rcui update 명령처럼 직접 요청한 경우에만 업데이트를 선택하세요."
+
+#: core/remotes/session.go
+msgid "Choose the remote's type."
+msgstr "리모트 종류를 선택하세요."
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Choose where, in the Copy window."
+msgstr "복사 창에서 위치를 선택합니다."
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Choose where, in the Move window."
+msgstr "이동 창에서 위치를 선택합니다."
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Choose where, in the Sync window."
+msgstr "동기화 창에서 위치를 선택합니다."
+
+#. %s is a remote's name.
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/running.go
+msgid "Clean up %s"
+msgstr "%s 정리"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Clean up %s? Trash and old file versions will be removed for good."
+msgstr "%s 리모트를 정리할까요? 휴지통과 이전 파일 버전이 영구적으로 제거됩니다."
+
+#: app/launcher/engine/providers/operations.go
+msgid "Clean up a remote: empty its trash, or delete old versions of files."
+msgstr "리모트를 정리합니다. 휴지통을 비우거나 파일의 이전 버전을 삭제합니다."
+
+#. An operation's name, as History shows it.
+#. The cleanup operation, which empties a remote's trash and removes old file versions.
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/running.go
+#: core/transfers/names.go
+msgid "Cleanup"
+msgstr "정리"
+
+#. Why a cleanup (emptying a remote's trash) can't be retried. The value is the reason.
+#: core/transfers/retry.go
+msgid "Cleanup can't run: %v"
+msgstr "정리를 실행할 수 없습니다: %v"
+
+#. A notification's title: emptying a remote's trash has failed.
+#: core/transfers/service.go
+msgid "Cleanup failed"
+msgstr "정리 실패"
+
+#. A notification's title: emptying a remote's trash has finished.
+#: core/transfers/service.go
+msgid "Cleanup finished"
+msgstr "정리 완료"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Cleanup of %s: started."
+msgstr "%s 정리를 시작했습니다."
+
+#. The Window menu's item that closes the window.
+#: app/menus/menus.go
+msgid "Close"
+msgstr "닫기"
+
+#. The app's two-pane file manager.
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Commander"
+msgstr "파일 관리자"
+
+#. A hint at the launcher's foot, after the Tab key: it completes the typed path.
+#: app/launcher/launcher.go
+msgid "Complete"
+msgstr "자동 완성"
+
+#. %s is a remote's root, such as "gdrive:". Tab puts it in the search box.
+#: app/launcher/engine/providers/remotes.go
+msgid "Complete to %s"
+msgstr "%s까지 자동 완성"
+
+#. The title of the prompt for the password that encrypts the rclone config file.
+#: app/configunlock.go
+msgid "Config Password"
+msgstr "설정 파일 비밀번호"
+
+#. The address that was requested through the proxy, then the start of its answer.
+#: core/settings/proxytest.go
+msgid "Connected via proxy. Endpoint: %s. Snippet: %s"
+msgstr "프록시로 연결했습니다. 엔드포인트: %s. 내용: %s"
+
+#. The button that quits the app, in the dialog that says the proxy failed to connect.
+#: app/settings.go
+msgid "Continue"
+msgstr "계속"
+
+#. The title of the notification that something was copied to the clipboard.
+#: app/launcher/engine/providers/common.go
+msgid "Copied"
+msgstr "복사됨"
+
+#: app/launcher/engine/providers/clipboard.go
+msgid "Copied: %s"
+msgstr "복사됨: %s"
+
+#. An operation's name, as History shows it.
+#. The Copy operation, which copies files from a source to a destination.
+#: app/launcher/engine/providers/dropped.go
+#: app/launcher/engine/providers/operations.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Copy"
+msgstr "복사"
+
+#. %[1]s is what was dropped on the launcher (a file's name, or "3 items"), and %[2]s where it goes.
+#: app/launcher/engine/providers/dropped.go
+msgid "Copy %[1]s to %[2]s"
+msgstr "%[1]s → %[2]s 복사"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Copy %s"
+msgstr "%s 복사"
+
+#. Under a folder, as a place for what was dropped on the launcher. %s is a file's name, or "3 items".
+#: app/launcher/engine/providers/completion.go
+msgid "Copy %s here"
+msgstr "%s 여기에 복사"
+
+#. %s is what was dropped on the launcher: a file's name, or "3 items". The window that opens asks where it goes.
+#: app/launcher/engine/providers/dropped.go
+msgid "Copy %s to…"
+msgstr "%s 복사 위치 선택…"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Copy %s → %s"
+msgstr "%s → %s 복사"
+
+#: app/launcher/engine/providers/running.go
+#: app/trayrunning.go
+msgid "Copy Address"
+msgstr "주소 복사"
+
+#. A button that copies the command that grants the Flatpak's permissions, then quits the app.
+#: app/app.go
+msgid "Copy Command & Exit"
+msgstr "명령 복사 후 종료"
+
+#. Actions on a path, which open the operation's window with the path as its source.
+#: app/launcher/engine/providers/clipboard.go
+#: app/launcher/engine/providers/paths.go
+msgid "Copy From"
+msgstr "여기서 복사"
+
+#. An action that copies the files that were dropped on the launcher into the selected folder.
+#: app/launcher/engine/providers/dropped.go
+msgid "Copy Here"
+msgstr "여기에 복사"
+
+#: app/launcher/engine/providers/running.go
+msgid "Copy Mount Point"
+msgstr "마운트 위치 복사"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Copy Name"
+msgstr "이름 복사"
+
+#: app/launcher/engine/providers/clipboard.go
+#: app/launcher/engine/providers/completion.go
+#: app/launcher/engine/providers/paths.go
+msgid "Copy Path"
+msgstr "경로 복사"
+
+#: app/launcher/engine/providers/running.go
+msgid "Copy Source"
+msgstr "원본 복사"
+
+#: core/transfers/retry.go
+msgid "Copy can't run: %v"
+msgstr "복사를 실행할 수 없습니다: %v"
+
+#: core/transfers/service.go
+msgid "Copy failed"
+msgstr "복사 실패"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Copy files from a source to a destination without deleting destination files."
+msgstr "대상의 파일을 삭제하지 않고 원본의 파일을 복사합니다."
+
+#: core/transfers/service.go
+msgid "Copy finished"
+msgstr "복사 완료"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Copy from %s"
+msgstr "%s에서 복사"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Copy to %s"
+msgstr "%s에 복사"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Copy, Sync, Move, Bisync, and other rclone operations."
+msgstr "복사, 동기화, 이동, 양방향 동기화 등 rclone 작업입니다."
+
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/templates/service.go
+msgid "Copy: %s"
+msgstr "복사: %s"
+
+#: core/filen/filen.go
+msgid "Could not reach Filen: %v"
+msgstr "Filen에 연결할 수 없습니다: %v"
+
+#: core/rclone/errors.go
+msgid "Couldn't connect to the server. Check the internet connection. (%s)"
+msgstr "서버에 연결할 수 없습니다. 인터넷 연결을 확인하세요. (%s)"
+
+#. Why a transfer that was running before an update failed. The value is the reason.
+#: core/transfers/service.go
+msgid "Couldn't start again after the update: %v"
+msgstr "업데이트 후 다시 시작할 수 없습니다: %v"
+
+#: core/favorites/service.go
+msgid "Couldn’t update the favorite %s: %s is already a favorite."
+msgstr "즐겨찾기 %s을(를) 업데이트할 수 없습니다. %s은(는) 이미 즐겨찾기에 있습니다."
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Create a new remote."
+msgstr "새 리모트를 만듭니다."
+
+#: app/app.go
+msgid "Cross-platform GUI for rclone & S3"
+msgstr "rclone 및 S3용 크로스 플랫폼 GUI"
+
+#. The Edit menu's item that cuts the selection.
+#: app/menus/menus.go
+msgid "Cut"
+msgstr "오려두기"
+
+#. An operation's name, as History shows it.
+#. The Edit menu's item that deletes the selection.
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/paths.go
+#: app/menus/menus.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Delete"
+msgstr "삭제"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Delete %s"
+msgstr "%s 삭제"
+
+#. An operation's name, as History shows it.
+#: app/launcher/engine/providers/running.go
+#: core/transfers/names.go
+msgid "Delete Folder"
+msgstr "폴더 삭제"
+
+#: app/launcher/engine/providers/running.go
+msgid "Delete Folder %s"
+msgstr "%s 폴더 삭제"
+
+#: core/transfers/retry.go
+msgid "Delete can't run: %v"
+msgstr "삭제를 실행할 수 없습니다: %v"
+
+#: core/transfers/service.go
+msgid "Delete failed"
+msgstr "삭제 실패"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Delete files or folders from a remote or local path."
+msgstr "리모트나 로컬 경로의 파일 또는 폴더를 삭제합니다."
+
+#: core/transfers/service.go
+msgid "Delete finished"
+msgstr "삭제 완료"
+
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/templates/service.go
+msgid "Delete: %s"
+msgstr "삭제: %s"
+
+#: core/operations/mount.go
+msgid "Destination and source are required"
+msgstr "대상과 원본이 필요합니다"
+
+#: app/trayopen.go
+msgid "Did you know?"
+msgstr "알고 계셨나요?"
+
+#: app/app.go
+msgid "Disk access to manage your files"
+msgstr "파일을 관리하기 위한 디스크 접근 권한"
+
+#: app/configunlock.go
+msgid "Don't save"
+msgstr "저장 안 함"
+
+#. A button in a plain Windows message box, which keeps its width: keep it short.
+#. An operation's name, as History shows it.
+#. The button that opens the release's page, to download the update by hand.
+#: app/launcher/engine/providers/operations.go
+#: app/updateflow.go
+#: app/webview2_windows.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Download"
+msgstr "다운로드"
+
+#. %[1]s is the file that a link points to, and %[2]s where it goes.
+#: app/launcher/engine/providers/operations.go
+msgid "Download %[1]s to %[2]s"
+msgstr "%[1]s → %[2]s 다운로드"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Download %s"
+msgstr "%s 다운로드"
+
+#. An action on a folder, which opens the Download window with the folder as where the file goes.
+#: app/launcher/engine/providers/paths.go
+msgid "Download Here"
+msgstr "여기에 다운로드"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Download a URL directly into a remote or local path."
+msgstr "URL을 리모트나 로컬 경로에 바로 다운로드합니다."
+
+#: core/transfers/retry.go
+msgid "Download can't run: %v"
+msgstr "다운로드를 실행할 수 없습니다: %v"
+
+#: core/transfers/service.go
+msgid "Download failed"
+msgstr "다운로드 실패"
+
+#: core/transfers/service.go
+msgid "Download finished"
+msgstr "다운로드 완료"
+
+#: app/launcher/engine/providers/clipboard.go
+msgid "Download the Link You Copied"
+msgstr "복사한 링크 다운로드"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Download to %s"
+msgstr "%s에 다운로드"
+
+#. The line above the launcher's rows while a file is dropped on it. %s is its name.
+#: app/launcher/launcher.go
+msgid "Dropped: %s"
+msgstr "놓은 항목: %s"
+
+#. An option of a transfer: it only shows what would change.
+#: core/schedules/api.go
+msgid "Dry run"
+msgstr "시험 실행"
+
+#. An action that opens a remote's settings, to change them.
+#: app/launcher/engine/providers/remotes.go
+msgid "Edit"
+msgstr "편집"
+
+#. %s is a remote's name.
+#: app/launcher/engine/providers/remotes.go
+msgid "Edit %s"
+msgstr "%s 편집"
+
+#: app/launcher/engine/providers/paths.go
+msgid "Edit Remote"
+msgstr "리모트 편집"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Edit a remote."
+msgstr "리모트를 편집합니다."
+
+#: core/notifications/validate.go
+msgid "Enter a port between 1 and 65535."
+msgstr "1부터 65535까지의 포트를 입력하세요."
+
+#: core/notifications/validate.go
+msgid "Enter at least one email address."
+msgstr "이메일 주소를 하나 이상 입력하세요."
+
+#: core/notifications/validate.go
+msgid "Enter one or more email addresses, separated by commas."
+msgstr "이메일 주소를 하나 이상 쉼표로 구분해 입력하세요."
+
+#: core/notifications/validate.go
+msgid "Enter the chat ID as a number, as in 123456789 or -1001234567890, or @channelname for a public channel."
+msgstr "채팅 ID를 123456789나 -1001234567890 같은 숫자로 입력하세요. 공개 채널은 @channelname을 입력하세요."
+
+#: core/notifications/validate.go
+msgid "Enter the from address, as in rclone-ui@example.com."
+msgstr "rclone-ui@example.com처럼 보내는 주소를 입력하세요."
+
+#: app/configunlock.go
+msgid "Enter the password of your rclone config."
+msgstr "rclone 설정 파일의 비밀번호를 입력하세요."
+
+#: core/filen/filen.go
+msgid "Enter your Filen email and password above, then press Generate."
+msgstr "위에 Filen 이메일과 비밀번호를 입력한 뒤 ‘생성’을 누르세요."
+
+#. The title of the dialog that says the proxy failed to connect at start.
+#: app/settings.go
+msgid "Error"
+msgstr "오류"
+
+#. A scheduled bisync's error. The value is a folder.
+#: core/schedules/scheduler.go
+msgid "Every file in %s is gone, so the bisync stopped. If the folder is on a drive, check that it is connected. To bring the files back, choose Merge again."
+msgstr "%s의 모든 파일이 없어져 양방향 동기화를 멈췄습니다. 폴더가 드라이브에 있다면 연결되어 있는지 확인하세요. 파일을 되살리려면 ‘다시 합치기’를 선택하세요."
+
+#: app/launcher/engine/providers/running.go
+msgid "Every mount is stopped."
+msgstr "모든 마운트를 중지했습니다."
+
+#: app/launcher/engine/providers/running.go
+msgid "Every serve is stopped."
+msgstr "모든 서버를 중지했습니다."
+
+#. The button that quits the app instead of installing a required update.
+#. The title of the dialog that asks before the app quits while it has work running.
+#: app/app.go
+#: app/quit.go
+#: app/settings.go
+#: app/updateflow.go
+msgid "Exit"
+msgstr "종료"
+
+#. When a transfer failed, and why. %[1]s is how long ago, such as "10 min ago", and %[2]s the error.
+#: app/launcher/engine/providers/running.go
+msgid "Failed %[1]s: %[2]s"
+msgstr "%[1]s 실패: %[2]s"
+
+#. When a transfer failed. %s is how long ago, such as "10 min ago".
+#: app/launcher/engine/providers/running.go
+msgid "Failed %s."
+msgstr "%s 실패했습니다."
+
+#: core/notifications/payloads.go
+msgid "Failed to mount %s: %s"
+msgstr "%s을(를) 마운트하지 못했습니다: %s"
+
+#: core/notifications/payloads.go
+msgid "Failed to serve %s over %s on %s: %s"
+msgstr "%[1]s을(를) %[3]s에서 %[2]s(으)로 제공하지 못했습니다: %[4]s"
+
+#: core/filen/filen.go
+msgid "Filen answered in a way this version cannot read (%v)."
+msgstr "이 버전에서 읽을 수 없는 Filen 응답입니다 (%v)."
+
+#: core/filen/filen.go
+msgid "Filen did not answer in time."
+msgstr "Filen이 제시간에 응답하지 않았습니다."
+
+#: core/filen/filen.go
+msgid "Filen did not return an API key."
+msgstr "Filen이 API 키를 반환하지 않았습니다."
+
+#: core/filen/filen.go
+msgid "Filen refused the login: %s"
+msgstr "Filen이 로그인을 거부했습니다: %s"
+
+#. A group of the launcher's rows: typed paths and their folders.
+#: app/launcher/engine/types.go
+msgid "Files"
+msgstr "파일"
+
+#: core/operations/builders.go
+msgid "Filters are only supported when every selected source is a folder"
+msgstr "필터는 선택한 원본이 모두 폴더일 때만 쓸 수 있습니다"
+
+#. The title of the dialog that asks for the Flatpak's permissions.
+#: app/app.go
+msgid "Flatpak Permissions Required"
+msgstr "Flatpak 권한 필요"
+
+#: core/watchers/service.go
+msgid "Folder A and Folder B are the same folder."
+msgstr "폴더 A와 폴더 B가 같은 폴더입니다."
+
+#: core/watchers/service.go
+msgid "Folder A and Folder B can't be inside each other."
+msgstr "폴더 A와 폴더 B는 서로 안에 있을 수 없습니다."
+
+#. An option of a bisync: it runs even when many files were deleted.
+#: core/schedules/api.go
+msgid "Force"
+msgstr "강제 실행"
+
+#. The action that clears a VFS cache.
+#: app/launcher/engine/providers/running.go
+msgid "Forget"
+msgstr "비우기"
+
+#: app/launcher/engine/providers/running.go
+msgid "Forget Every VFS Cache"
+msgstr "모든 VFS 캐시 비우기"
+
+#. %s is the remote whose cache it is, such as "gdrive:".
+#: app/launcher/engine/providers/running.go
+msgid "Forget the VFS cache of %s"
+msgstr "%s의 VFS 캐시 비우기"
+
+#: app/launcher/engine/providers/running.go
+msgid "Forget the local cache for one or all remotes."
+msgstr "리모트 하나 또는 전체의 로컬 캐시를 비웁니다."
+
+#: app/launcher/engine/providers/running.go
+msgid "Forgetting every VFS cache…"
+msgstr "모든 VFS 캐시를 비우는 중…"
+
+#. %s is the remote whose cache it is, such as "gdrive:".
+#: app/launcher/engine/providers/running.go
+msgid "Forgetting the VFS cache of %s…"
+msgstr "%s의 VFS 캐시를 비우는 중…"
+
+#: app/launcher/engine/providers/running.go
+msgid "Forgot every VFS cache."
+msgstr "모든 VFS 캐시를 비웠습니다."
+
+#: app/launcher/engine/providers/running.go
+msgid "Forgot the VFS cache of %s."
+msgstr "%s의 VFS 캐시를 비웠습니다."
+
+#: app/launcher/engine/providers/clipboard.go
+msgid "From the clipboard."
+msgstr "클립보드에서 가져옵니다."
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Get notified on Slack, Discord, Telegram, email or a webhook."
+msgstr "Slack, Discord, Telegram, 이메일 또는 웹훅으로 알림을 받습니다."
+
+#: app/update/feed.go
+msgid "GitHub is answering no more requests from this network for now, so the newest beta can't be looked up. Try again in an hour."
+msgstr "GitHub가 이 네트워크의 요청에 잠시 응답하지 않아 최신 베타를 확인할 수 없습니다. 1시간 뒤에 다시 시도하세요."
+
+#: app/update/feed.go
+msgid "GitHub's list of releases answered %s (%s)"
+msgstr "GitHub 릴리스 목록 응답: %s (%s)"
+
+#: app/update/feed.go
+msgid "GitHub's list of releases isn't valid (%s): %w"
+msgstr "GitHub 릴리스 목록이 올바르지 않습니다 (%s): %w"
+
+#: core/rclone/names.go
+msgid "Give the remote a name."
+msgstr "리모트 이름을 입력하세요."
+
+#: app/trayopen.go
+msgid "Good to know"
+msgstr "알아 두면 좋은 정보"
+
+#: app/tray/tray.go
+msgid "Guide"
+msgstr "가이드"
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Guides"
+msgstr "가이드"
+
+#. A menu item that hides the app's windows. %s is the app's name.
+#: app/menus/menus.go
+msgid "Hide %s"
+msgstr "%s 가리기"
+
+#: app/menus/menus.go
+msgid "Hide Others"
+msgstr "기타 가리기"
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "History"
+msgstr "기록"
+
+#. The tray menu's History item while transfers run: their number, and how far along they are.
+#: app/traystate.go
+msgid "History (%d running · %d%%)"
+msgstr "기록 (%d개 실행 중 · %d%%)"
+
+#. The tray menu's History item while transfers run, with their number.
+#: app/traystate.go
+msgid "History (%d running)"
+msgstr "기록 (%d개 실행 중)"
+
+#: core/operations/builders.go
+msgid "Include rules are not supported with multiple sources"
+msgstr "원본이 여러 개면 포함 규칙을 쓸 수 없습니다"
+
+#. The body of the notification that Rclone UI quit unexpectedly: it is running again.
+#: app/core.go
+msgid "It was started again."
+msgstr "다시 시작했습니다."
+
+#: core/notifications/targets.go
+msgid "Its events can't be read. Choose them again and save it."
+msgstr "이벤트를 읽을 수 없습니다. 다시 선택해 저장하세요."
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Keep two folders the same, like Dropbox."
+msgstr "Dropbox처럼 두 폴더를 똑같이 유지합니다."
+
+#: app/launcher/engine/providers/operations.go
+msgid "Keeps two folders the same, in both directions."
+msgstr "두 폴더를 양방향으로 똑같이 유지합니다."
+
+#: app/launcher/view/darwin/view.go
+#: app/launcher/view/windows/view.go
+msgid "Launcher"
+msgstr "실행기"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Learn more about what you can do with Rclone UI."
+msgstr "Rclone UI로 할 수 있는 일을 더 알아봅니다."
+
+#: app/launcher/launcher.go
+msgid "Loading…"
+msgstr "불러오는 중…"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Make destination match source (deletes extra files)."
+msgstr "대상을 원본과 똑같이 만듭니다(남는 파일은 삭제)."
+
+#. A scheduled bisync's error. The value is a folder.
+#: core/schedules/scheduler.go
+msgid "Many files were deleted in %s, so the bisync stopped. If that was meant, run the Bisync page once with Force. To bring them back, choose Merge again."
+msgstr "%s에서 파일이 많이 삭제되어 양방향 동기화를 멈췄습니다. 의도한 삭제라면 양방향 동기화 페이지에서 강제 실행을 켜고 한 번 실행하세요. 되살리려면 ‘다시 합치기’를 선택하세요."
+
+#. %[1]s is the error from WebView2, and %[2]s the path of the app's log file.
+#: app/webview2_windows.go
+msgid "Microsoft Edge WebView2, which Rclone UI draws its windows with, failed to start, so Rclone UI will quit.\n\n%[1]s\n\nThe log has the details: %[2]s"
+msgstr "Rclone UI가 창을 그릴 때 사용하는 Microsoft Edge WebView2를 시작하지 못해 Rclone UI를 종료합니다.\n\n%[1]s\n\n자세한 내용은 로그에 있습니다: %[2]s"
+
+#: app/menus/menus.go
+msgid "Minimize"
+msgstr "최소화"
+
+#: app/windows/titles.go
+msgid "Mobile & Remote Control"
+msgstr "모바일 및 원격 제어"
+
+#. An operation's name, as History shows it.
+#. The Mount operation, which mounts a remote as a local folder or drive.
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/paths.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Mount"
+msgstr "마운트"
+
+#. A running mount in a list: its source, and its mount point.
+#: core/services.go
+msgid "Mount %[1]s at %[2]s"
+msgstr "%[1]s → %[2]s 마운트"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Mount %s"
+msgstr "%s 마운트"
+
+#. A running mount that uses the config file, as in "Mount gdrive: at /Volumes/gdrive".
+#: core/services.go
+msgid "Mount %s at %s"
+msgstr "%s → %s 마운트"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Mount a remote each time Rclone UI starts."
+msgstr "Rclone UI를 시작할 때마다 리모트를 마운트합니다."
+
+#: app/launcher/engine/providers/operations.go
+msgid "Mount a remote to the local filesystem with VFS options."
+msgstr "VFS 옵션으로 리모트를 로컬 파일 시스템에 마운트합니다."
+
+#. A notification event, and the title of its notification.
+#. The values are a mount's source and the error.
+#: core/notifications/catalog.go
+#: core/notifications/payloads.go
+msgid "Mount failed"
+msgstr "마운트 실패"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Mount it each time Rclone UI starts."
+msgstr "Rclone UI를 시작할 때마다 마운트합니다."
+
+#. The state of a mount that is ready.
+#: app/launcher/engine/providers/running.go
+msgid "Mounted"
+msgstr "마운트됨"
+
+#. A group of notification events, in the Notifications window.
+#: core/notifications/catalog.go
+msgid "Mounts & serves"
+msgstr "마운트 및 서버"
+
+#. The tray menu's submenu of running mounts, with their number.
+#: app/trayrunning.go
+msgid "Mounts (%d)"
+msgstr "마운트 (%d)"
+
+#. An operation's name, as History shows it.
+#: app/launcher/engine/providers/dropped.go
+#: app/launcher/engine/providers/operations.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Move"
+msgstr "이동"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Move %[1]s to %[2]s"
+msgstr "%[1]s → %[2]s 이동"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Move %s"
+msgstr "%s 이동"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Move %s to…"
+msgstr "%s 이동 위치 선택…"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Move %s → %s"
+msgstr "%s → %s 이동"
+
+#: app/launcher/engine/providers/paths.go
+msgid "Move From"
+msgstr "여기서 이동"
+
+#. An action that moves the files that were dropped on the launcher into the selected folder.
+#: app/launcher/engine/providers/dropped.go
+msgid "Move Here"
+msgstr "여기로 이동"
+
+#: core/transfers/retry.go
+msgid "Move can't run: %v"
+msgstr "이동을 실행할 수 없습니다: %v"
+
+#: core/transfers/service.go
+msgid "Move failed"
+msgstr "이동 실패"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Move files from a source to a destination and delete them from the source."
+msgstr "원본의 파일을 대상으로 옮기고 원본에서 삭제합니다."
+
+#: core/transfers/service.go
+msgid "Move finished"
+msgstr "이동 완료"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Move from %s"
+msgstr "%s에서 이동"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Move to %s"
+msgstr "%s(으)로 이동"
+
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/templates/service.go
+msgid "Move: %s"
+msgstr "이동: %s"
+
+#: core/notifications/validate.go
+msgid "Name and at least one address are required."
+msgstr "이름과 주소 하나 이상이 필요합니다."
+
+#: core/notifications/validate.go
+msgid "Name and webhook URL are required."
+msgstr "이름과 웹훅 URL이 필요합니다."
+
+#: core/files/service.go
+#: core/operations/builders.go
+msgid "Name cannot be empty"
+msgstr "이름을 입력해야 합니다"
+
+#: core/media/api.go
+#: core/media/read.go
+msgid "Name the file."
+msgstr "파일 이름을 지정하세요."
+
+#: core/notifications/validate.go
+msgid "Name, bot token and chat ID are required."
+msgstr "이름, 봇 토큰, 채팅 ID가 필요합니다."
+
+#: app/launcher/engine/providers/remotes.go
+msgid "New Automount"
+msgstr "새 자동 마운트"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "New Remote"
+msgstr "새 리모트"
+
+#. %s is a remote's name. An automount mounts it each time Rclone UI starts.
+#: app/launcher/engine/providers/remotes.go
+msgid "New automount for %s"
+msgstr "%s 새 자동 마운트"
+
+#: app/launcher/engine/providers/running.go
+msgid "No VFS cache in use."
+msgstr "사용 중인 VFS 캐시가 없습니다."
+
+#. A notification target's error. The value is how long the app waited, as in "15s".
+#: core/notifications/webhooks.go
+msgid "No answer within %s."
+msgstr "%s 안에 응답이 없습니다."
+
+#: core/mounts/mounts.go
+msgid "No drive letter is free for the mount."
+msgstr "마운트에 쓸 빈 드라이브 문자가 없습니다."
+
+#: core/rclone/errors.go
+msgid "No folders were deleted, because other files failed to transfer. (%s)"
+msgstr "다른 파일을 전송하지 못해 폴더를 삭제하지 않았습니다. (%s)"
+
+#. %[1]s is where Rclone UI runs from, and %[2]s the page of its releases.
+#: app/update/update.go
+msgid "No installer put %[1]s there, so it can't update itself. Download the latest release from %[2]s."
+msgstr "%[1]s은(는) 설치 프로그램으로 설치된 것이 아니어서 스스로 업데이트할 수 없습니다. %[2]s에서 최신 릴리스를 다운로드하세요."
+
+#: app/update/update.go
+msgid "No installer put this copy there, so it can't update itself. Download the latest release from %s."
+msgstr "설치 프로그램으로 설치된 것이 아니어서 스스로 업데이트할 수 없습니다. %s에서 최신 릴리스를 다운로드하세요."
+
+#: core/catalog/command.go
+msgid "No page sets this option."
+msgstr "이 옵션을 설정하는 페이지가 없습니다."
+
+#: core/notifications/service.go
+#: core/notifications/validate.go
+msgid "No such provider."
+msgstr "해당 서비스가 없습니다."
+
+#: core/transfers/service.go
+msgid "No such transfer"
+msgstr "해당 전송 없음"
+
+#: app/launcher/engine/providers/operations.go
+msgid "None of the remotes here can be cleaned up."
+msgstr "여기에는 정리할 수 있는 리모트가 없습니다."
+
+#: core/transfers/reads.go
+msgid "Not a state that a transfer ends in"
+msgstr "전송이 끝나는 상태가 아닙니다"
+
+#: core/remotes/session.go
+msgid "Nothing happened for too long, so the session was stopped."
+msgstr "오랫동안 아무 동작이 없어 세션을 중지했습니다."
+
+#: app/launcher/launcher.go
+msgid "Nothing is running."
+msgstr "실행 중인 항목이 없습니다."
+
+#: core/operations/builders.go
+msgid "Nothing to rename"
+msgstr "이름을 바꿀 항목이 없습니다"
+
+#: core/files/service.go
+msgid "Nothing to rename."
+msgstr "이름을 바꿀 항목이 없습니다."
+
+#: core/transfers/service.go
+msgid "Nothing to retry"
+msgstr "다시 시도할 항목 없음"
+
+#: core/browse/api.go
+msgid "Nothing to search for."
+msgstr "검색할 내용이 없습니다."
+
+#: core/rclone/errors.go
+msgid "Nothing was deleted, because other files failed to transfer. (%s)"
+msgstr "다른 파일을 전송하지 못해 아무것도 삭제하지 않았습니다. (%s)"
+
+#: core/services.go
+msgid "Nothing was running."
+msgstr "실행 중인 항목이 없었습니다."
+
+#: core/notifications/targets.go
+msgid "Notification target not found."
+msgstr "알림 받는 곳을 찾을 수 없습니다."
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Notifications"
+msgstr "알림"
+
+#. The default button of a dialog that only informs.
+#: app/interaction/interaction.go
+#: app/interaction/prompt_zenity.go
+#: app/updateflow.go
+msgid "OK"
+msgstr "확인"
+
+#: core/mounts/support_other.go
+msgid "Only Windows installs WinFsp."
+msgstr "WinFsp는 Windows에만 설치할 수 있습니다."
+
+#: core/schedules/service.go
+msgid "Only a bisync's folders can be merged."
+msgstr "양방향 동기화의 폴더만 합칠 수 있습니다."
+
+#: core/transfers/api.go
+msgid "Only a copy or a move has landings."
+msgstr "저장될 위치는 복사와 이동에만 있습니다."
+
+#: core/transfers/service.go
+msgid "Only a transfer that has ended can be deleted"
+msgstr "종료된 전송만 삭제할 수 있습니다"
+
+#: core/transfers/api.go
+msgid "Only an operation page's form has a command."
+msgstr "명령은 작업 페이지의 양식에만 있습니다."
+
+#: core/catalog/command.go
+msgid "Only rclone's command line reads it."
+msgstr "rclone 명령줄에서만 읽습니다."
+
+#: core/transfers/service.go
+msgid "Only the failed items of a transfer that has ended can be retried"
+msgstr "종료된 전송의 실패한 항목만 다시 시도할 수 있습니다"
+
+#. An action that opens a mounted folder in the file manager.
+#: app/launcher/engine/providers/running.go
+#: app/tray/tray.go
+#: app/trayrunning.go
+msgid "Open"
+msgstr "열기"
+
+#. An action that opens a window. %s is the window's name, for a window that has no message of its own.
+#: app/launcher/engine/providers/common.go
+msgid "Open %s"
+msgstr "%s 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Automounts"
+msgstr "자동 마운트 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Bisync"
+msgstr "양방향 동기화 열기"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Open Commander"
+msgstr "파일 관리자 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Copy"
+msgstr "복사 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Delete"
+msgstr "삭제 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Download"
+msgstr "다운로드 열기"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Open GitHub"
+msgstr "GitHub 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Guides"
+msgstr "가이드 열기"
+
+#: app/launcher/engine/providers/common.go
+#: app/tray/tray.go
+msgid "Open History"
+msgstr "기록 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Mount"
+msgstr "마운트 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Move"
+msgstr "이동 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Notifications"
+msgstr "알림 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Purge"
+msgstr "완전 삭제 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Remote Control"
+msgstr "원격 제어 열기"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Open Remotes"
+msgstr "리모트 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Schedules"
+msgstr "예약 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Serve"
+msgstr "서버 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Settings"
+msgstr "설정 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Sync"
+msgstr "동기화 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Templates"
+msgstr "템플릿 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Watchers"
+msgstr "감시 열기"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Wizard"
+msgstr "마법사 열기"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Open an issue or star the GitHub repo (we appreciate it)."
+msgstr "이슈를 등록하거나 GitHub 저장소에 별을 남겨 주세요(감사합니다)."
+
+#: app/launcher/engine/providers/running.go
+msgid "Open in Browser"
+msgstr "브라우저에서 열기"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Open it in the Commander."
+msgstr "파일 관리자에서 엽니다."
+
+#. The description of the launcher's shortcut, which the desktop shows in its keyboard settings.
+#: app/launcher/shortcut_linux.go
+msgid "Open the Rclone UI launcher"
+msgstr "Rclone UI 실행기 열기"
+
+#. A group of the launcher's rows: copy, sync, mount, and so on.
+#: app/launcher/engine/types.go
+msgid "Operations"
+msgstr "작업"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Over HTTP, WebDAV, SFTP and more."
+msgstr "HTTP, WebDAV, SFTP 등으로 제공합니다."
+
+#: app/menus/menus.go
+msgid "Paste"
+msgstr "붙여넣기"
+
+#: app/menus/menus.go
+msgid "Paste and Match Style"
+msgstr "붙여넣고 스타일 일치시키기"
+
+#: core/browse/api.go
+msgid "Pick an entry inside the folder."
+msgstr "폴더 안의 항목을 선택하세요."
+
+#: core/mounts/automounts.go
+msgid "Please choose a mount point"
+msgstr "마운트 위치를 선택하세요"
+
+#: core/mounts/automounts.go
+msgid "Please choose a remote"
+msgstr "리모트를 선택하세요"
+
+#: core/operations/builders.go
+msgid "Please choose a remote to clean up"
+msgstr "정리할 리모트를 선택하세요"
+
+#: core/schedules/cron.go
+msgid "Please choose when the schedule runs."
+msgstr "예약을 실행할 시기를 선택하세요."
+
+#: core/operations/builders.go
+msgid "Please enter a URL"
+msgstr "URL을 입력하세요"
+
+#: core/operations/builders.go
+msgid "Please enter a filename"
+msgstr "파일 이름을 입력하세요"
+
+#: core/schedules/service.go
+msgid "Please enter a name for the schedule"
+msgstr "예약 이름을 입력하세요"
+
+#: core/templates/service.go
+msgid "Please enter a name for the template"
+msgstr "템플릿 이름을 입력하세요"
+
+#: core/watchers/service.go
+msgid "Please enter a name for the watcher"
+msgstr "감시 이름을 입력하세요"
+
+#. Followed by the command. "It" or "them" are the permissions listed above.
+#: app/app.go
+msgid "Please grant it with this command, in your terminal:"
+msgid_plural "Please grant them with this command, in your terminal:"
+msgstr[0] "터미널에서 다음 명령으로 권한을 허용하세요:"
+
+#: core/watchers/service.go
+msgid "Please select Folder A"
+msgstr "폴더 A를 선택하세요"
+
+#: core/watchers/service.go
+msgid "Please select Folder B"
+msgstr "폴더 B를 선택하세요"
+
+#: core/operations/builders.go
+msgid "Please select a destination path"
+msgstr "대상 경로를 선택하세요"
+
+#: core/operations/builders.go
+msgid "Please select a source path"
+msgstr "원본 경로를 선택하세요"
+
+#: core/operations/serve.go
+msgid "Please select both a source and serve type"
+msgstr "원본과 서버 종류를 모두 선택하세요"
+
+#. %d is a port number. Another program on this computer already listens on it.
+#: core/agents/server.go
+msgid "Port %d is in use by another program. Choose another port."
+msgstr "포트 %d을(를) 다른 프로그램이 사용하고 있습니다. 다른 포트를 선택하세요."
+
+#. An operation's name, as History shows it.
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/paths.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Purge"
+msgstr "완전 삭제"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Purge %s"
+msgstr "%s 완전 삭제"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Purge an entire path from a remote, deleting everything."
+msgstr "리모트의 경로 전체를 모든 내용과 함께 삭제합니다."
+
+#: core/transfers/retry.go
+msgid "Purge can't run: %v"
+msgstr "완전 삭제를 실행할 수 없습니다: %v"
+
+#: core/transfers/service.go
+msgid "Purge failed"
+msgstr "완전 삭제 실패"
+
+#: core/transfers/service.go
+msgid "Purge finished"
+msgstr "완전 삭제 완료"
+
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/templates/service.go
+msgid "Purge: %s"
+msgstr "완전 삭제: %s"
+
+#. The state of a transfer that waits for its turn.
+#: app/launcher/engine/providers/running.go
+msgid "Queued"
+msgstr "대기 중"
+
+#. The button that quits the app.
+#: app/core.go
+#: app/launcher/engine/providers/navigation.go
+#: app/quit.go
+#: app/tray/tray.go
+#: app/webview2_windows.go
+msgid "Quit"
+msgstr "종료"
+
+#. A menu item that quits the app. %s is the app's name.
+#: app/menus/menus.go
+msgid "Quit %s"
+msgstr "%s 종료"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Quit the application."
+msgstr "앱을 종료합니다."
+
+#: core/notifications/payloads.go
+msgid "Rclone UI %s is available (this is %s)."
+msgstr "Rclone UI %s이(가) 나왔습니다(현재 버전 %s)."
+
+#: app/webview2_windows.go
+msgid "Rclone UI Can't Show Its Windows"
+msgstr "Rclone UI 창을 표시할 수 없음"
+
+#: app/core.go
+msgid "Rclone UI Can't Start"
+msgstr "Rclone UI를 시작할 수 없음"
+
+#: app/webview2_windows.go
+msgid "Rclone UI Needs WebView2"
+msgstr "Rclone UI에 WebView2가 필요함"
+
+#: app/updateflow.go
+msgid "Rclone UI could not check for the update: %s\n\nPlease try again, or tap \"Download\" to download the update manually."
+msgstr "Rclone UI가 업데이트를 확인할 수 없습니다: %s\n\n다시 시도하거나 \"다운로드\"를 눌러 직접 다운로드하세요."
+
+#: app/updateflow.go
+msgid "Rclone UI could not download the update: %s\n\nPlease try again, or tap \"Download\" to download the update manually."
+msgstr "Rclone UI가 업데이트를 다운로드할 수 없습니다: %s\n\n다시 시도하거나 \"다운로드\"를 눌러 직접 다운로드하세요."
+
+#: app/updateflow.go
+msgid "Rclone UI could not install the update: %s\n\nPlease try again, or tap \"Download\" to download the update manually."
+msgstr "Rclone UI가 업데이트를 설치할 수 없습니다: %s\n\n다시 시도하거나 \"다운로드\"를 눌러 직접 다운로드하세요."
+
+#: app/core.go
+msgid "Rclone UI could not start again: %v. Start it yourself."
+msgstr "Rclone UI를 다시 시작할 수 없습니다: %v. 직접 시작하세요."
+
+#. A notification event, and the title of its notification.
+#: core/notifications/catalog.go
+#: core/notifications/payloads.go
+msgid "Rclone UI crashed"
+msgstr "Rclone UI 비정상 종료"
+
+#: app/pathlink/link_other.go
+msgid "Rclone UI doesn't add rclone to PATH on this system."
+msgstr "이 시스템에서는 Rclone UI가 rclone을 PATH에 추가하지 않습니다."
+
+#: app/webview2_windows.go
+msgid "Rclone UI draws its windows with Microsoft Edge WebView2, which isn't installed on this computer.\n\nDownload and install WebView2, then open Rclone UI again."
+msgstr "Rclone UI는 Microsoft Edge WebView2로 창을 그리는데, 이 컴퓨터에 설치되어 있지 않습니다.\n\nWebView2를 다운로드해 설치한 뒤 Rclone UI를 다시 여세요."
+
+#: core/mounts/support.go
+msgid "Rclone UI has no WinFsp installer here. Download it from %s."
+msgstr "여기에는 Rclone UI의 WinFsp 설치 프로그램이 없습니다. %s에서 다운로드하세요."
+
+#: app/updateflow.go
+msgid "Rclone UI is up to date."
+msgstr "Rclone UI가 최신 버전입니다."
+
+#: app/core.go
+msgid "Rclone UI isn't ready yet. Try again in a moment."
+msgstr "Rclone UI가 아직 준비되지 않았습니다. 잠시 후 다시 시도하세요."
+
+#. Followed by a list of the permissions that the Flatpak needs.
+#: app/app.go
+msgid "Rclone UI needs:"
+msgstr "Rclone UI에 필요한 권한:"
+
+#. Followed by a list of the permissions that the Flatpak needs, after an update that needs more.
+#: app/app.go
+msgid "Rclone UI now also needs:"
+msgstr "Rclone UI에 새로 필요한 권한:"
+
+#: app/core.go
+msgid "Rclone UI quit unexpectedly"
+msgstr "Rclone UI가 예기치 않게 종료됨"
+
+#: core/notifications/payloads.go
+msgid "Rclone UI quit unexpectedly %d time in a row and was started again."
+msgid_plural "Rclone UI quit unexpectedly %d times in a row and was started again."
+msgstr[0] "Rclone UI가 연속 %d번 예기치 않게 종료되어 다시 시작했습니다."
+
+#. The last value is the error that the app's previous run ended with.
+#: core/notifications/payloads.go
+msgid "Rclone UI quit unexpectedly %d time in a row and was started again. %s"
+msgid_plural "Rclone UI quit unexpectedly %d times in a row and was started again. %s"
+msgstr[0] "Rclone UI가 연속 %d번 예기치 않게 종료되어 다시 시작했습니다. %s"
+
+#: core/notifications/payloads.go
+msgid "Rclone UI quit unexpectedly and was started again."
+msgstr "Rclone UI가 예기치 않게 종료되어 다시 시작했습니다."
+
+#. The value is the error that the app's previous run ended with.
+#: core/notifications/payloads.go
+msgid "Rclone UI quit unexpectedly and was started again. %s"
+msgstr "Rclone UI가 예기치 않게 종료되어 다시 시작했습니다. %s"
+
+#: app/update/installtype_darwin.go
+msgid "Rclone UI runs from a read-only volume (its disk image?): copy it to Applications and open it from there to update it."
+msgstr "Rclone UI가 읽기 전용 볼륨(디스크 이미지로 보임)에서 실행되고 있습니다. 업데이트하려면 응용 프로그램 폴더로 복사한 뒤 거기서 여세요."
+
+#: app/pathlink/link_linux.go
+msgid "Rclone UI runs in a Flatpak sandbox, which a terminal can't run it from. `flatpak run --command=rcui %s <rclone arguments>` runs its rclone."
+msgstr "Rclone UI가 터미널에서 접근할 수 없는 Flatpak 샌드박스에서 실행되고 있습니다. `flatpak run --command=rcui %s <rclone arguments>`로 rclone을 실행하세요."
+
+#. The text of macOS's administrator prompt, which asks for the password.
+#: app/pathlink/link_unix.go
+msgid "Rclone UI wants to add rclone to your PATH."
+msgstr "Rclone UI가 rclone을 PATH에 추가하려고 합니다."
+
+#. The text of macOS's administrator prompt, which asks for the password.
+#: app/update/install_darwin.go
+msgid "Rclone UI wants to install an update."
+msgstr "Rclone UI가 업데이트를 설치하려고 합니다."
+
+#. The text of macOS's administrator prompt, which asks for the password.
+#: app/pathlink/link_unix.go
+msgid "Rclone UI wants to remove rclone from your PATH."
+msgstr "Rclone UI가 PATH에서 rclone을 제거하려고 합니다."
+
+#. The running version, then the older one that a link asked for, such as 4.0.1.
+#: app/updateflow.go
+msgid "Rclone UI was asked to change from version %s to %s, an older version."
+msgstr "Rclone UI를 버전 %s에서 이전 버전인 %s(으)로 바꾸라는 요청을 받았습니다."
+
+#. The running version, which a link asked to install again.
+#: app/updateflow.go
+msgid "Rclone UI was asked to install version %s again."
+msgstr "Rclone UI 버전 %s을(를) 다시 설치하라는 요청을 받았습니다."
+
+#. The running version, then the newer one that a link asked for, such as 4.0.2.
+#: app/updateflow.go
+msgid "Rclone UI was asked to update from version %s to %s."
+msgstr "Rclone UI를 버전 %s에서 %s(으)로 업데이트하라는 요청을 받았습니다."
+
+#. %q is what an update link asked for, which isn't a version.
+#: app/updateflow.go
+msgid "Rclone UI was asked to update to %q, but that is not an Rclone UI version, like 4.0.2."
+msgstr "Rclone UI를 %q(으)로 업데이트하라는 요청을 받았지만 4.0.2 같은 Rclone UI 버전이 아닙니다."
+
+#: app/update/update.go
+msgid "Rclone UI was installed from Flathub: update it through your software manager (or `flatpak update %s`)."
+msgstr "Rclone UI가 Flathub에서 설치되었습니다. 소프트웨어 관리자(또는 `flatpak update %s`)로 업데이트하세요."
+
+#: app/update/update.go
+msgid "Rclone UI was installed with Nix. Use Nix to update to the latest version."
+msgstr "Rclone UI가 Nix로 설치되었습니다. Nix로 최신 버전으로 업데이트하세요."
+
+#. rclone's own reason follows, in English.
+#: core/location/location.go
+msgid "Rclone cannot read this path: %s."
+msgstr "rclone이 이 경로를 읽을 수 없습니다: %s."
+
+#: core/remotes/health.go
+msgid "Rclone did not answer within %s."
+msgstr "rclone이 %s 안에 응답하지 않았습니다."
+
+#: core/remotes/session.go
+msgid "Rclone has no backend called %s."
+msgstr "rclone에 %s이라는 백엔드가 없습니다."
+
+#: core/catalog/catalog.go
+msgid "Rclone has no such backend: %s"
+msgstr "rclone에 이 백엔드가 없습니다: %s"
+
+#: core/catalog/command.go
+msgid "Rclone has no such flag."
+msgstr "rclone에 이 플래그가 없습니다."
+
+#: app/menus/menus.go
+msgid "Redo"
+msgstr "실행 복귀"
+
+#. The screen that lets a phone use Rclone UI: the Mobile & Remote Control window, by its short name.
+#: app/launcher/engine/providers/navigation.go
+msgid "Remote Control"
+msgstr "원격 제어"
+
+#. A group of the launcher's rows: the configured remotes.
+#: app/launcher/engine/types.go
+#: app/windows/titles.go
+msgid "Remotes"
+msgstr "리모트"
+
+#. An operation's name, as History shows it.
+#: app/launcher/engine/providers/running.go
+#: core/transfers/names.go
+msgid "Rename"
+msgstr "이름 바꾸기"
+
+#: app/launcher/engine/providers/running.go
+msgid "Rename %s"
+msgstr "%s 이름 바꾸기"
+
+#. The title and the button of the dialog that asks before a restart stops what is running.
+#: app/services.go
+msgid "Restart"
+msgstr "다시 시작"
+
+#: app/app.go
+msgid "Restart Rclone UI afterwards."
+msgstr "그런 다음 Rclone UI를 다시 시작하세요."
+
+#. An option of a bisync: it merges the two folders again.
+#: core/schedules/api.go
+msgid "Resync"
+msgstr "재동기화"
+
+#: app/launcher/engine/providers/common.go
+msgid "Return to the menu."
+msgstr "메뉴로 돌아갑니다."
+
+#. An action that shows a file or folder in the file manager (Finder, Explorer).
+#: app/launcher/engine/providers/paths.go
+msgid "Reveal"
+msgstr "폴더에서 보기"
+
+#. Hints at the launcher's foot, after their keys: Enter runs the action, Esc goes back.
+#. The launcher's row that opens the Wizard, which asks what to do and finds the operation for it.
+#. The title of the window that asks what to do and finds the operation for it.
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/launcher.go
+#: app/windows/titles.go
+msgid "Run"
+msgstr "실행"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Run a copy, a sync or another operation at set times."
+msgstr "복사, 동기화 등의 작업을 정해진 시간에 실행합니다."
+
+#. The state of a transfer that runs.
+#: app/launcher/engine/providers/running.go
+msgid "Running"
+msgstr "실행 중"
+
+#: core/services.go
+msgid "Runs again when Rclone UI starts."
+msgstr "Rclone UI를 시작하면 다시 실행됩니다."
+
+#: core/notifications/smtp.go
+msgid "SMTP is not set up. Save the mail server in the Notifications window first."
+msgstr "SMTP가 설정되지 않았습니다. 먼저 알림 창에서 메일 서버를 저장하세요."
+
+#. An operation's name, as History shows it.
+#. The operation that saves a file that was edited in the app.
+#: app/configunlock.go
+#: app/launcher/engine/providers/running.go
+#: core/transfers/names.go
+msgid "Save"
+msgstr "저장"
+
+#: app/launcher/engine/providers/running.go
+msgid "Save %s"
+msgstr "%s 저장"
+
+#. Asked after the config was unlocked. The buttons are "Save" and "Don't save".
+#: app/configunlock.go
+msgid "Save the password in the system keychain?"
+msgstr "비밀번호를 시스템 키체인에 저장할까요?"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Save your settings and apply them quickly."
+msgstr "설정을 저장해 두고 빠르게 적용합니다."
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Schedules"
+msgstr "예약"
+
+#: app/launcher/launcher.go
+msgid "Search actions…"
+msgstr "동작 검색…"
+
+#. The placeholder of the launcher's search box.
+#: app/launcher/launcher.go
+msgid "Search commands, remotes, or paste a URL"
+msgstr "명령이나 리모트를 검색하거나 URL 붙여넣기"
+
+#: app/menus/menus.go
+msgid "Select All"
+msgstr "전체 선택"
+
+#: core/browse/usage.go
+msgid "Select a folder on the remote or disk to scan."
+msgstr "검사할 리모트나 디스크의 폴더를 선택하세요."
+
+#: core/notifications/validate.go
+msgid "Select at least one event. To keep these addresses without notifications, use the Enabled switch instead."
+msgstr "이벤트를 하나 이상 선택하세요. 알림 없이 이 주소를 유지하려면 ‘사용’ 스위치를 끄세요."
+
+#: core/notifications/validate.go
+msgid "Select at least one event. To keep this webhook without notifications, use the Enabled switch instead."
+msgstr "이벤트를 하나 이상 선택하세요. 알림 없이 이 웹훅을 유지하려면 ‘사용’ 스위치를 끄세요."
+
+#. An operation's name, as History shows it.
+#. The Serve operation, which serves a remote over HTTP, WebDAV, SFTP and more.
+#: app/launcher/engine/providers/dropped.go
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/paths.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Serve"
+msgstr "서버"
+
+#. %[1]s is a path, and %[2]s a protocol such as WEBDAV.
+#: app/launcher/engine/providers/operations.go
+msgid "Serve %[1]s over %[2]s"
+msgstr "%[1]s %[2]s(으)로 제공"
+
+#. A running serve in a list: its source, its protocol (HTTP, WebDAV…) and its address.
+#: core/services.go
+msgid "Serve %[1]s over %[2]s at %[3]s"
+msgstr "%[1]s 서버(%[2]s, %[3]s)"
+
+#. %s is the name of the folder that was dropped on the launcher.
+#: app/launcher/engine/providers/dropped.go
+#: app/launcher/engine/providers/operations.go
+msgid "Serve %s"
+msgstr "%s 제공"
+
+#. A running serve that uses the config file, as in "Serve gdrive: over HTTP at 127.0.0.1:8080".
+#: core/services.go
+msgid "Serve %s over %s at %s"
+msgstr "%s 서버(%s, %s)"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Serve a remote over HTTP, WebDAV, SFTP, FTP and Restic."
+msgstr "리모트를 HTTP, WebDAV, SFTP, FTP, Restic으로 제공합니다."
+
+#. A notification event, and the title of its notification.
+#. The values are what is served, the protocol (webdav, http), the address and the error.
+#: core/notifications/catalog.go
+#: core/notifications/payloads.go
+msgid "Serve failed"
+msgstr "서버 실패"
+
+#. The tray menu's submenu of running serves, with their number.
+#: app/trayrunning.go
+msgid "Serves (%d)"
+msgstr "서버 (%d)"
+
+#: app/menus/menus.go
+msgid "Services"
+msgstr "서비스"
+
+#. The state of a serve that is ready.
+#: app/launcher/engine/providers/running.go
+msgid "Serving"
+msgstr "제공 중"
+
+#: core/operations/serve.go
+msgid "Serving over %s isn't available on this computer"
+msgstr "이 컴퓨터에서는 %s(으)로 제공할 수 없습니다"
+
+#: core/operations/mapper.go
+#: core/operations/options.go
+msgid "Set \"metadata\": true to use the metadata mapper"
+msgstr "메타데이터 매핑을 쓰려면 \"metadata\": true로 설정하세요"
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Settings"
+msgstr "설정"
+
+#: app/launcher/engine/providers/running.go
+#: app/menus/menus.go
+msgid "Show All"
+msgstr "모두 보기"
+
+#: app/launcher/engine/providers/running.go
+msgid "Show All Running"
+msgstr "실행 중인 항목 모두 보기"
+
+#: app/launcher/engine/providers/running.go
+msgid "Show Caches"
+msgstr "캐시 보기"
+
+#: app/core.go
+msgid "Show Data Folder"
+msgstr "데이터 폴더 보기"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Show Remotes"
+msgstr "리모트 보기"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Show all configured remotes."
+msgstr "설정된 모든 리모트를 봅니다."
+
+#: app/updateflow.go
+msgid "Skip This Version"
+msgstr "이 버전 건너뛰기"
+
+#: core/serves/serves.go
+msgid "Something already listens on %s."
+msgstr "이미 다른 프로그램이 %s에서 수신 대기하고 있습니다."
+
+#: core/mounts/mounts.go
+msgid "Something is already mounted at %s."
+msgstr "%s에 이미 마운트된 것이 있습니다."
+
+#: core/operations/describe.go
+msgid "Source does not exist, %s is missing"
+msgstr "원본이 없습니다. %s을(를) 찾을 수 없습니다"
+
+#: core/browse/api.go
+msgid "Specify the folder to count."
+msgstr "집계할 폴더를 지정하세요."
+
+#: core/browse/api.go
+msgid "Specify the folder to list."
+msgstr "목록을 볼 폴더를 지정하세요."
+
+#: core/browse/api.go
+msgid "Specify the folder to search."
+msgstr "검색할 폴더를 지정하세요."
+
+#: app/menus/menus.go
+msgid "Speech"
+msgstr "말하기"
+
+#: app/menus/menus.go
+msgid "Start Speaking"
+msgstr "말하기 시작"
+
+#. The state of a mount or a serve that is starting.
+#: app/launcher/engine/providers/running.go
+msgid "Starting"
+msgstr "시작하는 중"
+
+#: core/services.go
+msgid "Starts again after an update."
+msgstr "업데이트 후 다시 시작됩니다."
+
+#. The action that stops a serve.
+#: app/launcher/engine/providers/running.go
+#: app/trayrunning.go
+msgid "Stop"
+msgstr "중지"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stop %d transfer?"
+msgid_plural "Stop %d transfers?"
+msgstr[0] "전송 %d개를 중지할까요?"
+
+#. %s is a serve: its protocol and what it serves, such as "HTTP gdrive:".
+#: app/launcher/engine/providers/running.go
+msgid "Stop %s"
+msgstr "%s 중지"
+
+#. %s names what is running: "2 transfers, a serve and 3 mounts".
+#: app/launcher/engine/providers/running.go
+msgid "Stop %s."
+msgstr "%s 중지합니다."
+
+#. %s is a transfer, such as "Copy gdrive:Photos → /Users/me/Photos".
+#. %s names what is running: "2 transfers, a serve and 3 mounts".
+#: app/launcher/engine/providers/running.go
+msgid "Stop %s?"
+msgstr "%s 작업을 중지할까요?"
+
+#: app/trayrunning.go
+msgid "Stop All"
+msgstr "모두 중지"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stop All Serves"
+msgstr "모든 서버 중지"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stop All Transfers"
+msgstr "모든 전송 중지"
+
+#. The launcher's row and action that stop everything that is running.
+#: app/launcher/engine/providers/running.go
+msgid "Stop Everything"
+msgstr "모두 중지"
+
+#: app/menus/menus.go
+msgid "Stop Speaking"
+msgstr "말하기 중단"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stop Transfer"
+msgstr "전송 중지"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stop all %d serves?"
+msgid_plural "Stop all %d serves?"
+msgstr[0] "서버 %d개를 모두 중지할까요?"
+
+#: app/launcher/view/darwin/view.go
+msgid "Stop everything"
+msgstr "모두 중지"
+
+#: app/launcher/view/darwin/view.go
+msgid "Stop everything (⌘.)"
+msgstr "모두 중지 (⌘.)"
+
+#. %[1]s is what is served, such as "gdrive:", and %[2]s its protocol, such as HTTP.
+#: app/launcher/engine/providers/running.go
+msgid "Stop serving %[1]s over %[2]s?"
+msgstr "%[2]s(으)로 제공 중인 %[1]s 서버를 중지할까요?"
+
+#. The value lists the mounts, serves and other things that use the config file.
+#: core/config/service.go
+msgid "Stop these first. They use this config and would undo the change: %s"
+msgstr "먼저 다음 항목을 중지하세요. 이 설정 파일을 사용하고 있어 변경 사항을 되돌릴 수 있습니다: %s"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopped %d transfer."
+msgid_plural "Stopped %d transfers."
+msgstr[0] "전송 %d개를 중지했습니다."
+
+#. %s names what was stopped: "2 transfers, a serve and 3 mounts".
+#: core/services.go
+msgid "Stopped %s."
+msgstr "중지함: %s."
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopped a transfer."
+msgstr "전송을 중지했습니다."
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopped the serve at %s."
+msgstr "%s 서버를 중지했습니다."
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopping %d transfer…"
+msgid_plural "Stopping %d transfers…"
+msgstr[0] "전송 %d개를 중지하는 중…"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopping a transfer…"
+msgstr "전송을 중지하는 중…"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopping every serve…"
+msgstr "모든 서버를 중지하는 중…"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopping everything…"
+msgstr "모두 중지하는 중…"
+
+#. %s is the address that a serve listens at, such as 127.0.0.1:8080.
+#: app/launcher/engine/providers/running.go
+msgid "Stopping the serve at %s…"
+msgstr "%s 서버를 중지하는 중…"
+
+#. A group of the launcher's rows: what the clipboard suggests.
+#: app/launcher/engine/types.go
+msgid "Suggested"
+msgstr "추천"
+
+#. The button that opens the other config file.
+#: app/quit.go
+msgid "Switch"
+msgstr "전환"
+
+#. The title of the dialog that asks before the app opens another config file, as in "Switch to work.conf".
+#: app/quit.go
+msgid "Switch to %s"
+msgstr "%s(으)로 전환"
+
+#. An operation's name, as History shows it.
+#: app/launcher/engine/providers/dropped.go
+#: app/launcher/engine/providers/operations.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Sync"
+msgstr "동기화"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Sync %[1]s to %[2]s"
+msgstr "%[1]s → %[2]s 동기화"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Sync %s"
+msgstr "%s 동기화"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Sync %s to…"
+msgstr "%s 동기화 위치 선택…"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Sync %s → %s"
+msgstr "%s → %s 동기화"
+
+#: app/launcher/engine/providers/paths.go
+msgid "Sync From"
+msgstr "여기서 동기화"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Sync Here"
+msgstr "여기로 동기화"
+
+#: core/transfers/retry.go
+msgid "Sync can't run: %v"
+msgstr "동기화를 실행할 수 없습니다: %v"
+
+#: core/transfers/service.go
+msgid "Sync failed"
+msgstr "동기화 실패"
+
+#: core/transfers/service.go
+msgid "Sync finished"
+msgstr "동기화 완료"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Sync from %s"
+msgstr "%s에서 동기화"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Sync to %s"
+msgstr "%s(으)로 동기화"
+
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/templates/service.go
+msgid "Sync: %s"
+msgstr "동기화: %s"
+
+#. A group of notification events, in the Notifications window: the app itself.
+#: core/notifications/catalog.go
+msgid "System"
+msgstr "시스템"
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Templates"
+msgstr "템플릿"
+
+#. The title of the notification that "Send Test" sends.
+#: core/notifications/catalog.go
+msgid "Test notification"
+msgstr "테스트 알림"
+
+#: core/notifications/service.go
+msgid "Test notification sent successfully."
+msgstr "테스트 알림을 보냈습니다."
+
+#: core/config/service.go
+msgid "That command can't be read."
+msgstr "이 명령을 읽을 수 없습니다."
+
+#. rclone's own words follow in brackets, in English.
+#: core/rclone/errors.go
+msgid "That file doesn't exist. (%s)"
+msgstr "파일이 없습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "That file or folder doesn't exist. (%s)"
+msgstr "파일이나 폴더가 없습니다. (%s)"
+
+#. rclone's own words follow in brackets, in English.
+#: core/rclone/errors.go
+msgid "That folder doesn't exist. (%s)"
+msgstr "폴더가 없습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "That folder isn't empty. (%s)"
+msgstr "폴더가 비어 있지 않습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "That is a file, not a folder. (%s)"
+msgstr "폴더가 아니라 파일입니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "That is a folder, not a file. (%s)"
+msgstr "파일이 아니라 폴더입니다. (%s)"
+
+#: core/remotes/rename.go
+msgid "That is the remote's name already."
+msgstr "이미 이 리모트의 이름입니다."
+
+#: core/rclone/errors.go
+msgid "That isn't a regular file. (%s)"
+msgstr "일반 파일이 아닙니다. (%s)"
+
+#: core/rclone/configstore.go
+msgid "That password doesn't open the config."
+msgstr "이 비밀번호로는 설정 파일을 열 수 없습니다."
+
+#: core/remotes/service.go
+msgid "That remote doesn’t exist."
+msgstr "이 리모트가 없습니다."
+
+#: core/rclone/errors.go
+msgid "That remote isn't in the config file. (%s)"
+msgstr "설정 파일에 이 리모트가 없습니다. (%s)"
+
+#: core/filen/filen.go
+msgid "That two-factor code was not accepted. Enter the current one."
+msgstr "2단계 인증 코드가 승인되지 않았습니다. 현재 코드를 입력하세요."
+
+#: core/config/service.go
+msgid "That's the config file itself. Choose another file."
+msgstr "설정 파일 자체입니다. 다른 파일을 선택하세요."
+
+#: core/operations/form.go
+msgid "The %s form can’t be read: %v"
+msgstr "%s 양식을 읽을 수 없습니다: %v"
+
+#. The name of a group of options (such as vfs), an option's name, and the error from the JSON reader.
+#: core/operations/args.go
+msgid "The %s option %s is not valid JSON: %v"
+msgstr "%s 옵션 %s이(가) 올바른 JSON이 아닙니다: %v"
+
+#: core/mounts/support.go
+msgid "The Flatpak can't mount: install Rclone UI's deb, rpm or AppImage to mount remotes."
+msgstr "Flatpak에서는 마운트할 수 없습니다. 리모트를 마운트하려면 Rclone UI의 deb, rpm 또는 AppImage를 설치하세요."
+
+#: core/notifications/validate.go
+msgid "The URL must use http:// or https://"
+msgstr "URL은 http:// 또는 https://를 사용해야 합니다"
+
+#: core/mounts/support_windows.go
+msgid "The WinFsp installer could not start: %v."
+msgstr "WinFsp 설치 프로그램을 시작할 수 없습니다: %v."
+
+#: core/mounts/support_windows.go
+msgid "The WinFsp installer failed with code %d."
+msgstr "WinFsp 설치 프로그램이 코드 %d(으)로 실패했습니다."
+
+#: app/pathlink/link_darwin.go
+msgid "The administrator prompt failed: %s"
+msgstr "관리자 권한 요청에 실패했습니다: %s"
+
+#: app/pathlink/link_darwin.go
+msgid "The administrator prompt was cancelled."
+msgstr "관리자 권한 요청이 취소되었습니다."
+
+#: core/agents/server.go
+msgid "The agents' token is missing. Make a new one in Settings."
+msgstr "에이전트 토큰이 없습니다. 설정에서 새로 만드세요."
+
+#: core/notifications/catalog.go
+msgid "The app quit unexpectedly, and was started again"
+msgstr "앱이 예기치 않게 종료되어 다시 시작됨"
+
+#. The value is the other automount's source, as in "gdrive:Photos".
+#: core/mounts/automounts.go
+msgid "The automount of %s:%s already uses this mount point."
+msgstr "%s:%s 자동 마운트가 이미 이 마운트 위치를 사용합니다."
+
+#: core/remotes/session.go
+msgid "The changes were saved, but the rename failed: %w"
+msgstr "변경 사항을 저장했지만 이름을 바꾸지 못했습니다: %w"
+
+#. The value is pflag's English reason, such as "flag needs an argument: --transfers".
+#: core/catalog/command.go
+msgid "The command line cannot be read: %s."
+msgstr "명령줄을 읽을 수 없습니다: %s."
+
+#: core/catalog/command.go
+msgid "The command line cannot be read: a quote is not closed."
+msgstr "명령줄을 읽을 수 없습니다. 따옴표가 닫히지 않았습니다."
+
+#. The value is the reason, often in rclone's words.
+#: core/config/service.go
+msgid "The config file can't be read, so its password can't change: %s"
+msgstr "설정 파일을 읽을 수 없어 비밀번호를 바꿀 수 없습니다: %s"
+
+#: core/config/service.go
+msgid "The config file's password was changed outside the app, so your changes were not saved. Unlock the config with its new password, then save again."
+msgstr "설정 파일의 비밀번호가 앱 밖에서 바뀌어 변경 사항을 저장하지 못했습니다. 새 비밀번호로 잠금을 해제한 뒤 다시 저장하세요."
+
+#: core/rclone/errors.go
+msgid "The connection to the server was lost. (%s)"
+msgstr "서버와의 연결이 끊어졌습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "The file is too small for this remote's multipart upload. (%s)"
+msgstr "파일이 너무 작아 이 리모트의 멀티파트 업로드를 쓸 수 없습니다. (%s)"
+
+#: app/update/installtype_linux.go
+msgid "The folder %s isn't writable: move the AppImage to a folder you own to update it."
+msgstr "%s 폴더에 쓸 수 없습니다. 업데이트하려면 AppImage를 소유한 폴더로 옮기세요."
+
+#. Why the files weren't deleted in the other folder, then the error from listing the folder.
+#: core/watchers/scheduler.go
+msgid "The folder that was empty could not be checked, so nothing was deleted: %w"
+msgstr "비어 있던 폴더를 확인할 수 없어 아무것도 삭제하지 않았습니다: %w"
+
+#: core/watchers/scheduler.go
+msgid "The folder that was empty has files again, so nothing was deleted. Resync merges the two folders and deletes nothing."
+msgstr "비어 있던 폴더에 다시 파일이 있어 아무것도 삭제하지 않았습니다. 재동기화는 두 폴더를 합치며 아무것도 삭제하지 않습니다."
+
+#: core/mounts/prepare.go
+msgid "The mount point is not a folder."
+msgstr "마운트 위치가 폴더가 아닙니다."
+
+#: core/operations/mount.go
+msgid "The mount point must be a folder on this computer"
+msgstr "마운트 위치는 이 컴퓨터의 폴더여야 합니다"
+
+#: core/mounts/prepare.go
+msgid "The mount point’s folder couldn’t be made. Try making it yourself first."
+msgstr "마운트 위치 폴더를 만들 수 없습니다. 먼저 직접 만들어 보세요."
+
+#: core/rclone/errors.go
+msgid "The name is too long for this remote. (%s)"
+msgstr "이 리모트에서 쓰기에는 이름이 너무 깁니다. (%s)"
+
+#. An option's name, the remote's name, and the error from the JSON reader.
+#: core/operations/args.go
+msgid "The option %s of %s is not valid JSON: %v"
+msgstr "%[2]s의 옵션 %[1]s이(가) 올바른 JSON이 아닙니다: %[3]v"
+
+#. The value is the keychain's error.
+#: core/config/service.go
+msgid "The password was set, but the password couldn't be saved to the keychain: %s"
+msgstr "비밀번호를 설정했지만 키체인에 저장할 수 없습니다: %s"
+
+#: core/settings/service.go
+msgid "The port is a number from 1024 to 65535."
+msgstr "포트는 1024부터 65535까지의 숫자입니다."
+
+#: core/remotes/session.go
+msgid "The remote could not be saved: %w"
+msgstr "리모트를 저장할 수 없습니다: %w"
+
+#: core/services.go
+msgid "The remote tunnel"
+msgstr "원격 터널"
+
+#: core/browse/api.go
+msgid "The scan has no folder %s."
+msgstr "검사 결과에 %s 폴더가 없습니다."
+
+#: core/mounts/prepare.go
+msgid "The selected directory could not be removed. On Windows the mount point must not exist yet: remove it, or choose another one."
+msgstr "선택한 디렉터리를 제거할 수 없습니다. Windows에서는 마운트 위치가 미리 있으면 안 됩니다. 제거하거나 다른 위치를 선택하세요."
+
+#: core/mounts/prepare.go
+msgid "The selected directory must be empty to mount a remote."
+msgstr "리모트를 마운트하려면 선택한 디렉터리가 비어 있어야 합니다."
+
+#: core/rclone/errors.go
+msgid "The server can't be reached. Check the internet connection. (%s)"
+msgstr "서버에 연결할 수 없습니다. 인터넷 연결을 확인하세요. (%s)"
+
+#: core/rclone/errors.go
+msgid "The server didn't answer in time. Check the internet connection. (%s)"
+msgstr "서버가 제시간에 응답하지 않았습니다. 인터넷 연결을 확인하세요. (%s)"
+
+#: core/rclone/errors.go
+msgid "The server refused the connection. (%s)"
+msgstr "서버가 연결을 거부했습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "The server sent the whole file instead of the part that was asked for. (%s)"
+msgstr "서버가 요청한 부분이 아니라 파일 전체를 보냈습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "The server's address couldn't be found. Check the internet connection. (%s)"
+msgstr "서버 주소를 찾을 수 없습니다. 인터넷 연결을 확인하세요. (%s)"
+
+#: core/rclone/errors.go
+msgid "The service is limiting requests. Try again later. (%s)"
+msgstr "서비스에서 요청을 제한하고 있습니다. 나중에 다시 시도하세요. (%s)"
+
+#: core/remotes/session.go
+msgid "The session is not waiting for an answer."
+msgstr "세션이 응답을 기다리고 있지 않습니다."
+
+#: core/rclone/errors.go
+msgid "The source and the destination overlap, so files can't be synced or moved between them. Exclude the destination with a filter rule. (%s)"
+msgstr "원본과 대상이 겹쳐 파일을 동기화하거나 이동할 수 없습니다. 필터 규칙으로 대상을 제외하세요. (%s)"
+
+#: core/notifications/webhooks.go
+msgid "The target's URL cannot be called."
+msgstr "받는 곳의 URL을 호출할 수 없습니다."
+
+#: core/operations/template.go
+msgid "The template needs one source to run."
+msgstr "템플릿을 실행하려면 원본이 하나 필요합니다."
+
+#: core/operations/template.go
+#: core/templates/service.go
+msgid "The value of %s is not valid JSON."
+msgstr "%s의 값이 올바른 JSON이 아닙니다."
+
+#: core/mounts/support.go
+msgid "There is no /dev/fuse: a container needs --device /dev/fuse --cap-add SYS_ADMIN."
+msgstr "/dev/fuse가 없습니다. 컨테이너에는 --device /dev/fuse --cap-add SYS_ADMIN이 필요합니다."
+
+#: core/mounts/automounts.go
+msgid "There is no remote named %s."
+msgstr "%s이라는 리모트가 없습니다."
+
+#: core/rclone/errors.go
+msgid "There is no space left on the disk. (%s)"
+msgstr "디스크에 남은 공간이 없습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "These remotes can't copy the file between them directly. (%s)"
+msgstr "이 리모트 사이에서는 파일을 직접 복사할 수 없습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "These remotes can't move the file between them directly. (%s)"
+msgstr "이 리모트 사이에서는 파일을 직접 이동할 수 없습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "These remotes can't move the folder between them directly. (%s)"
+msgstr "이 리모트 사이에서는 폴더를 직접 이동할 수 없습니다. (%s)"
+
+#: core/mounts/stopped.go
+msgid "These uploads are no longer pending."
+msgstr "이 업로드는 더 이상 대기 중이 아닙니다."
+
+#. The start of the quit dialog, followed by a list of what is running.
+#: app/quit.go
+msgid "These will be stopped:"
+msgstr "다음 항목이 중지됩니다:"
+
+#: core/filen/filen.go
+msgid "This Filen account uses two-factor authentication: enter the code from your authenticator app."
+msgstr "이 Filen 계정은 2단계 인증을 사용합니다. 인증 앱의 코드를 입력하세요."
+
+#: core/mounts/automounts.go
+msgid "This automount was deleted."
+msgstr "이 자동 마운트는 삭제되었습니다."
+
+#: core/notifications/validate.go
+msgid "This bot already sends to this chat."
+msgstr "이 봇은 이미 이 채팅에 보내고 있습니다."
+
+#. The value is the reason, a sentence such as "WinFsp is not installed."
+#: core/mounts/mounts.go
+msgid "This computer cannot mount: %s"
+msgstr "이 컴퓨터에서는 마운트할 수 없습니다: %s"
+
+#: app/quit.go
+msgid "This config file's schedules don't run while another one is open. They start again when you switch back."
+msgstr "다른 설정 파일이 열려 있는 동안 이 설정 파일의 예약은 실행되지 않습니다. 다시 전환하면 시작됩니다."
+
+#: app/quit.go
+msgid "This config file's watchers and schedules don't run while another one is open. They start again when you switch back."
+msgstr "다른 설정 파일이 열려 있는 동안 이 설정 파일의 감시와 예약은 실행되지 않습니다. 다시 전환하면 시작됩니다."
+
+#: app/quit.go
+msgid "This config file's watchers don't run while another one is open. They start again when you switch back."
+msgstr "다른 설정 파일이 열려 있는 동안 이 설정 파일의 감시는 실행되지 않습니다. 다시 전환하면 시작됩니다."
+
+#: app/pathlink/link_windows.go
+msgid "This copy of Rclone UI has no bin\\rclone.exe next to it. The installer and the portable zip bring that rclone command."
+msgstr "이 Rclone UI 옆에 bin\\rclone.exe가 없습니다. 이 rclone 명령은 설치 프로그램과 포터블 zip에 들어 있습니다."
+
+#: core/notifications/validate.go
+msgid "This doesn't look like a Discord webhook URL. Expected https://discord.com/api/webhooks/…"
+msgstr "Discord 웹훅 URL이 아닌 것 같습니다. https://discord.com/api/webhooks/… 형식이어야 합니다"
+
+#: core/notifications/validate.go
+msgid "This doesn't look like a Slack webhook URL. Expected https://hooks.slack.com/services/…"
+msgstr "Slack 웹훅 URL이 아닌 것 같습니다. https://hooks.slack.com/services/… 형식이어야 합니다"
+
+#: core/notifications/validate.go
+msgid "This doesn't look like a bot token. Enter the token that BotFather sent, as in 123456789:AAH…"
+msgstr "봇 토큰이 아닌 것 같습니다. 123456789:AAH…처럼 BotFather가 보낸 토큰을 입력하세요"
+
+#. The value is a single letter, such as C, which Windows uses for a drive.
+#: core/location/location.go
+msgid "This host is not Windows, so %[1]s: would be read as a remote called %[1]s. Use a path that starts with /."
+msgstr "이 호스트는 Windows가 아니므로 %[1]s:은 %[1]s이라는 리모트로 인식됩니다. /로 시작하는 경로를 사용하세요."
+
+#: app/update/update.go
+msgid "This is a portable copy of Rclone UI, which doesn't update itself. Download the new release's portable zip, and replace rcui.exe, winfsp.msi and the bin folder with the ones in it. Your data folder and rclone.conf stay as they are."
+msgstr "스스로 업데이트하지 않는 포터블 Rclone UI입니다. 새 릴리스의 포터블 zip을 다운로드해 rcui.exe, winfsp.msi, bin 폴더를 그 안의 것으로 바꾸세요. 데이터 폴더와 rclone.conf는 그대로 유지됩니다."
+
+#. The value is the name of the notification target that the test goes to.
+#: core/notifications/payloads.go
+msgid "This is a test notification from Rclone UI for \"%s\"."
+msgstr "Rclone UI가 \"%s\"에 보내는 테스트 알림입니다."
+
+#: core/notifications/payloads.go
+msgid "This is a test notification from Rclone UI."
+msgstr "Rclone UI에서 보내는 테스트 알림입니다."
+
+#: core/location/location.go
+msgid "This is not a full path. Use one that starts with /."
+msgstr "전체 경로가 아닙니다. /로 시작하는 경로를 사용하세요."
+
+#: core/location/location.go
+msgid "This is not a full path. Use one that starts with a drive, as in C:\\."
+msgstr "전체 경로가 아닙니다. C:\\처럼 드라이브로 시작하는 경로를 사용하세요."
+
+#: core/notifications/validate.go
+msgid "This is not a valid URL"
+msgstr "올바른 URL이 아닙니다"
+
+#: core/files/service.go
+msgid "This is the root. Pick an entry inside it."
+msgstr "루트입니다. 그 안의 항목을 선택하세요."
+
+#: core/mounts/mounts.go
+msgid "This mount is not running any more."
+msgstr "이 마운트는 더 이상 실행 중이 아닙니다."
+
+#: core/vfs/service.go
+msgid "This mount or serve is not running any more."
+msgstr "이 마운트나 서버는 더 이상 실행 중이 아닙니다."
+
+#: core/mounts/prepare.go
+msgid "This mount point is a link. A mount needs a folder, not a link to one."
+msgstr "마운트 위치가 링크입니다. 마운트에는 폴더의 링크가 아니라 폴더가 필요합니다."
+
+#: core/operations/template.go
+msgid "This operation doesn't use this option."
+msgstr "이 작업에서는 이 옵션을 쓰지 않습니다."
+
+#: core/transfers/api.go
+msgid "This operation doesn’t start from a page."
+msgstr "이 작업은 페이지에서 시작할 수 없습니다."
+
+#: core/rclone/errors.go
+msgid "This remote can only change a file's modification time by uploading the file again. (%s)"
+msgstr "이 리모트에서는 파일을 다시 업로드해야만 수정 시간을 바꿀 수 있습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote can't change a file's modification time. (%s)"
+msgstr "이 리모트에서는 파일의 수정 시간을 바꿀 수 없습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote can't delete a folder and everything in it at once. (%s)"
+msgstr "이 리모트에서는 폴더와 그 안의 모든 항목을 한 번에 삭제할 수 없습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote can't list its top folder. Add a folder or a bucket to the path. (%s)"
+msgstr "이 리모트에서는 최상위 폴더의 목록을 볼 수 없습니다. 경로에 폴더나 버킷을 추가하세요. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote can't make a public link to a folder. (%s)"
+msgstr "이 리모트에서는 폴더의 공개 링크를 만들 수 없습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote can't store empty files. (%s)"
+msgstr "이 리모트에는 빈 파일을 저장할 수 없습니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote doesn't support that. (%s)"
+msgstr "이 리모트에서 지원하지 않는 기능입니다. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote has no such command. (%s)"
+msgstr "이 리모트에는 해당 명령이 없습니다. (%s)"
+
+#: core/browse/api.go
+msgid "This scan is no longer available. Scan again to see the disk usage."
+msgstr "이 검사 결과는 더 이상 볼 수 없습니다. 디스크 사용량을 보려면 다시 검사하세요."
+
+#: core/schedules/cron.go
+msgid "This schedule never runs."
+msgstr "이 예약은 실행되는 때가 없습니다."
+
+#: core/schedules/service.go
+msgid "This schedule was deleted."
+msgstr "이 예약은 삭제되었습니다."
+
+#: core/serves/serves.go
+msgid "This serve is not running any more."
+msgstr "이 서버는 더 이상 실행 중이 아닙니다."
+
+#: core/templates/service.go
+msgid "This template has no paths to run for this operation: apply it in its form."
+msgstr "이 템플릿에는 이 작업에 쓸 경로가 없습니다. 해당 양식에서 적용하세요."
+
+#: core/templates/service.go
+msgid "This template no longer exists."
+msgstr "이 템플릿은 더 이상 없습니다."
+
+#. rclone's own words follow in brackets, in English.
+#: core/rclone/errors.go
+msgid "This took too long, so it was stopped. (%s)"
+msgstr "시간이 너무 오래 걸려 중지했습니다. (%s)"
+
+#. Why a transfer can't be retried. The value is the reason.
+#: core/transfers/retry.go
+msgid "This transfer can't run: %v"
+msgstr "이 전송을 실행할 수 없습니다: %v"
+
+#: core/transfers/service.go
+msgid "This transfer is not running"
+msgstr "이 전송은 실행 중이 아닙니다"
+
+#: core/watchers/service.go
+msgid "This watcher no longer exists."
+msgstr "이 감시는 더 이상 없습니다."
+
+#. %s is a remote's type, such as "drive" or "s3".
+#: app/launcher/engine/providers/dropped.go
+msgid "To the %s remote. Press Tab to open subfolders."
+msgstr "%s 리모트로 보냅니다. Tab을 누르면 하위 폴더가 열립니다."
+
+#. A transfer whose operation has no name.
+#: app/launcher/engine/providers/running.go
+msgid "Transfer"
+msgstr "전송"
+
+#. A transfer whose operation has no name. %s is its paths.
+#: app/launcher/engine/providers/running.go
+msgid "Transfer %s"
+msgstr "%s 전송"
+
+#. A notification event, and the title of its notification.
+#: core/notifications/catalog.go
+msgid "Transfer completed"
+msgstr "전송 완료"
+
+#. A notification event, and the title of its notification.
+#: core/notifications/catalog.go
+#: core/transfers/service.go
+msgid "Transfer failed"
+msgstr "전송 실패"
+
+#: core/transfers/service.go
+msgid "Transfer finished"
+msgstr "전송 완료"
+
+#. A notification event, and the title of its notification.
+#: core/notifications/catalog.go
+msgid "Transfer started"
+msgstr "전송 시작됨"
+
+#. A group of notification events, in the Notifications window.
+#: core/notifications/catalog.go
+msgid "Transfers"
+msgstr "전송"
+
+#: app/core.go
+msgid "Try Again"
+msgstr "다시 시도"
+
+#: core/browse/api.go
+msgid "Two folders are needed."
+msgstr "폴더 두 개가 필요합니다."
+
+#: app/menus/menus.go
+msgid "Undo"
+msgstr "실행 취소"
+
+#. The value is the keychain's error.
+#: core/config/service.go
+msgid "Unlocked, but the password couldn't be saved to the keychain: %s"
+msgstr "잠금을 해제했지만 비밀번호를 키체인에 저장할 수 없습니다: %s"
+
+#. The action that stops a mount.
+#: app/launcher/engine/providers/running.go
+#: app/trayrunning.go
+msgid "Unmount"
+msgstr "마운트 해제"
+
+#. %s is the folder or drive that a remote is mounted at.
+#: app/launcher/engine/providers/running.go
+msgid "Unmount %s"
+msgstr "%s 마운트 해제"
+
+#. %s is the folder or drive that a remote is mounted at.
+#: app/launcher/engine/providers/running.go
+msgid "Unmount %s?"
+msgstr "%s 마운트를 해제할까요?"
+
+#: app/launcher/engine/providers/running.go
+#: app/trayrunning.go
+msgid "Unmount All"
+msgstr "모두 마운트 해제"
+
+#: app/launcher/engine/providers/running.go
+msgid "Unmount all %d mounts?"
+msgid_plural "Unmount all %d mounts?"
+msgstr[0] "마운트 %d개를 모두 해제할까요?"
+
+#: app/launcher/engine/providers/running.go
+msgid "Unmounted %s."
+msgstr "%s 마운트를 해제했습니다."
+
+#: app/launcher/engine/providers/running.go
+msgid "Unmounting %s…"
+msgstr "%s 마운트를 해제하는 중…"
+
+#: app/launcher/engine/providers/running.go
+msgid "Unmounting everything…"
+msgstr "모든 마운트를 해제하는 중…"
+
+#. The button that installs an update.
+#. The title of the dialog that asks before an update stops what is running.
+#: app/updateflow.go
+msgid "Update"
+msgstr "업데이트"
+
+#: app/updateflow.go
+msgid "Update Available"
+msgstr "업데이트 있음"
+
+#. The second button is "OK", which closes the dialog.
+#: app/updateflow.go
+msgid "Update Failed"
+msgstr "업데이트 실패"
+
+#: app/updateflow.go
+msgid "Update Refused"
+msgstr "업데이트 거부됨"
+
+#: app/updateflow.go
+msgid "Update Required"
+msgstr "업데이트 필요"
+
+#: app/updateflow.go
+msgid "Update and Restart"
+msgstr "업데이트 후 다시 시작"
+
+#. A notification event, and the title of its notification.
+#. The values are the new version and the version that runs now.
+#: core/notifications/catalog.go
+#: core/notifications/payloads.go
+msgid "Update available"
+msgstr "업데이트 있음"
+
+#: app/updateflow.go
+msgid "Updates are not available in this build."
+msgstr "이 빌드에서는 업데이트를 사용할 수 없습니다."
+
+#: core/schedules/cron.go
+msgid "Use 5 fields, or @hourly, @daily, @weekly or @monthly."
+msgstr "필드 5개 또는 @hourly, @daily, @weekly, @monthly를 사용하세요."
+
+#: core/settings/bwlimit.go
+msgid "Use a speed such as 10M (10 MiB/s), or an upload and a download speed such as 10M:2M."
+msgstr "10M(10 MiB/s) 같은 속도나 10M:2M처럼 업로드와 다운로드 속도를 입력하세요."
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Use rclone from your phone."
+msgstr "휴대폰에서 rclone을 사용합니다."
+
+#. A notification event, and the title of its notification.
+#. A watcher's failure: its name, and the error.
+#: core/notifications/catalog.go
+#: core/notifications/payloads.go
+msgid "Watcher failed"
+msgstr "감시 실패"
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Watchers"
+msgstr "감시"
+
+#. A notification target's error. The value is the HTTP status.
+#: core/notifications/webhooks.go
+msgid "Webhook responded with status %d"
+msgstr "웹훅 응답 상태: %d"
+
+#. A notification target's error. The values are the HTTP status and the reason that the webhook's server gave.
+#: core/notifications/webhooks.go
+msgid "Webhook responded with status %d: %s"
+msgstr "웹훅 응답 상태: %d: %s"
+
+#. The placeholder of the launcher's search box while files are dropped on it.
+#: app/launcher/launcher.go
+msgid "Where to? Type a remote or a folder"
+msgstr "어디로 보낼까요? 리모트나 폴더를 입력하세요"
+
+#: app/quit.go
+msgid "While Rclone UI is closed, your %d schedule won't run. It starts again when you open it."
+msgid_plural "While Rclone UI is closed, your %d schedules won't run. They start again when you open it."
+msgstr[0] "Rclone UI를 닫아 둔 동안에는 예약 %d개가 실행되지 않습니다. 다시 열면 시작됩니다."
+
+#: app/quit.go
+msgid "While Rclone UI is closed, your %d watcher won't run. It starts again when you open it."
+msgid_plural "While Rclone UI is closed, your %d watchers won't run. They start again when you open it."
+msgstr[0] "Rclone UI를 닫아 둔 동안에는 감시 %d개가 실행되지 않습니다. 다시 열면 시작됩니다."
+
+#. The quit dialog's last line, when watchers and schedules won't run: "your watcher and 2 schedules", "your 2 watchers and 1 schedule".
+#: app/quit.go
+msgid "While Rclone UI is closed, your %s and %s won't run. They start again when you open it."
+msgstr "Rclone UI를 닫아 둔 동안에는 %s, %s 항목이 실행되지 않습니다. 다시 열면 시작됩니다."
+
+#: app/quit.go
+msgid "While Rclone UI is closed, your schedule won't run. It starts again when you open it."
+msgstr "Rclone UI를 닫아 둔 동안에는 예약이 실행되지 않습니다. 다시 열면 시작됩니다."
+
+#: app/quit.go
+msgid "While Rclone UI is closed, your watcher won't run. It starts again when you open it."
+msgstr "Rclone UI를 닫아 둔 동안에는 감시가 실행되지 않습니다. 다시 열면 시작됩니다."
+
+#: core/mounts/support.go
+msgid "WinFsp is not installed."
+msgstr "WinFsp가 설치되어 있지 않습니다."
+
+#: core/mounts/support_windows.go
+msgid "WinFsp wasn't installed."
+msgstr "WinFsp가 설치되지 않았습니다."
+
+#. The Window menu of the menu bar.
+#: app/menus/menus.go
+msgid "Window"
+msgstr "윈도우"
+
+#. %s is the new version, such as 4.0.2.
+#: app/updateflow.go
+msgid "You are running an outdated version of Rclone UI. Please update to the latest version (%s)."
+msgstr "오래된 버전의 Rclone UI를 사용하고 있습니다. 최신 버전(%s)으로 업데이트하세요."
+
+#: app/app.go
+msgid "You are running the flatpak version of Rclone UI, which is sandboxed."
+msgstr "샌드박스에서 실행되는 Flatpak 버전 Rclone UI를 사용하고 있습니다."
+
+#: app/trayopen.go
+msgid "You can also open the Launcher using the shortcut %s."
+msgstr "%s 단축키로도 실행기를 열 수 있습니다."
+
+#: core/rclone/errors.go
+msgid "You don't have permission to do that. (%s)"
+msgstr "이 작업을 할 권한이 없습니다. (%s)"
+
+#: app/settings.go
+msgid "You have a proxy set, but it failed to connect. Do you want to continue anyway?"
+msgstr "설정된 프록시에 연결하지 못했습니다. 그래도 계속할까요?"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Your running and past transfers."
+msgstr "실행 중이거나 지난 전송입니다."
+
+#. The Window menu's item that resizes the window to fit its content, as macOS names it.
+#: app/menus/menus.go
+msgid "Zoom"
+msgstr "확대/축소"
+
+#. A prompt's button. The underscore marks the letter that Alt presses it with: keep one.
+#: app/interaction/prompt_linux.go
+msgid "_Cancel"
+msgstr "취소(_C)"
+
+#. A prompt's button. The underscore marks the letter that Alt presses it with: keep one.
+#: app/interaction/prompt_linux.go
+msgid "_OK"
+msgstr "확인(_O)"
+
+#. %s is the path of another rclone program.
+#: app/pathlink/linker.go
+msgid "`rclone` in a terminal now runs Rclone UI's rclone, not the one at %s."
+msgstr "이제 터미널의 `rclone`은 %s에 있는 것이 아니라 Rclone UI의 rclone을 실행합니다."
+
+#: core/favorites/service.go
+msgid "a favourite needs a path"
+msgstr "즐겨찾기에는 경로가 필요합니다"
+
+#: core/launcher/service.go
+msgid "a launcher result needs a key"
+msgstr "실행기 결과에는 키가 필요합니다"
+
+#. Part of a list of what is running, as in "Stop a transfer and 3 mounts?".
+#: core/services.go
+msgid "a mount"
+msgid_plural "%d mounts"
+msgstr[0] "마운트 %d개"
+
+#: core/browse/api.go
+msgid "a root"
+msgstr "루트임"
+
+#. Part of a list of what is running, as in "Stop 2 transfers and a serve?".
+#: core/services.go
+msgid "a serve"
+msgid_plural "%d serves"
+msgstr[0] "서버 %d개"
+
+#. Part of a list of what is running, as in "Stop 2 transfers and a mount?".
+#: core/services.go
+msgid "a transfer"
+msgid_plural "%d transfers"
+msgstr[0] "전송 %d개"
+
+#. Words that, typed in the launcher, list everything that is running, separated by commas. The launcher types the first one itself, so it must be one word.
+#: app/launcher/engine/providers/running.go
+msgid "active, running"
+msgstr "활성, 실행 중, active, running"
+
+#. Why a transfer failed. The values are how many files failed at least, and the first one's error.
+#: core/transfers/failure.go
+msgid "at least %d file failed. The first error: %s"
+msgid_plural "at least %d files failed. The first error: %s"
+msgstr[0] "파일이 최소 %d개 실패했습니다. 첫 번째 오류: %s"
+
+#. Words that, typed in the launcher, list every remote to mount when Rclone UI starts, separated by commas.
+#: app/launcher/engine/providers/remotes.go
+msgid "auto, automount, startup"
+msgstr "자동, 자동 마운트, 시작, auto, automount, startup"
+
+#. Search words for the launcher's Automounts row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "automounts, automount, auto mount, mount at login, startup"
+msgstr "자동 마운트, 로그인 시 마운트, 시작, automounts, automount, auto mount, startup"
+
+#. A merge is a bisync option. The values are rclone's critical error and its abort, in English.
+#: core/operations/bisyncerr.go
+msgid "bisync needs a merge: %s: %w"
+msgstr "양방향 동기화를 하려면 폴더를 다시 합쳐야 합니다: %s: %w"
+
+#. A resync is a bisync option. The values are rclone's critical error and its abort, in English.
+#: core/operations/bisyncerr.go
+msgid "bisync needs a resync: %s: %w"
+msgstr "양방향 동기화를 하려면 재동기화가 필요합니다: %s: %w"
+
+#. A resync is a bisync option. The value is rclone's error, in English.
+#: core/operations/bisyncerr.go
+msgid "bisync needs a resync: %w"
+msgstr "양방향 동기화를 하려면 재동기화가 필요합니다: %w"
+
+#: core/notifications/payloads.go
+msgid "bisync of %s to %s"
+msgstr "%s ↔ %s 양방향 동기화"
+
+#. Search words for the launcher's Bisync row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "bisync, two-way"
+msgstr "양방향 동기화, 양방향, bisync, two-way"
+
+#. Words that, typed in the launcher, list every remote to browse, separated by commas. The first one is the command itself.
+#: app/launcher/engine/providers/remotes.go
+msgid "browse, explore, open, view, files"
+msgstr "찾아보기, 탐색, 열기, 보기, 파일, browse, explore, open, view, files"
+
+#. Search words for the launcher's row that browses a typed path, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/paths.go
+msgid "browse, open, view, files"
+msgstr "찾아보기, 열기, 보기, 파일, browse, open, view, files"
+
+#. A transfer in a notification: the remote whose trash was cleaned up.
+#: core/notifications/payloads.go
+msgid "cleanup of %s"
+msgstr "%s 정리"
+
+#. Search words for the launcher's Cleanup rows, separated by commas. Add any word that people would type to find them.
+#: app/launcher/engine/providers/operations.go
+msgid "cleanup, clean, trash"
+msgstr "정리, 휴지통, 비우기, cleanup, clean, trash"
+
+#. Search words for the launcher's Commander row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "commander, explorer, navigator, navigate, browse, files"
+msgstr "파일 관리자, 탐색기, 탐색, 찾아보기, 파일, commander, explorer, browse, files"
+
+#: core/operations/options.go
+msgid "compare_dest and copy_dest can’t be used together"
+msgstr "compare_dest와 copy_dest는 함께 쓸 수 없습니다"
+
+#: core/notifications/payloads.go
+msgid "copy of %s"
+msgstr "%s 복사"
+
+#: core/notifications/payloads.go
+msgid "copy of %s to %s"
+msgstr "%s → %s 복사"
+
+#. Search words for the launcher's Copy row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "copy, cp"
+msgstr "복사, copy, cp"
+
+#: app/update/download.go
+msgid "could not create the download folder: %w"
+msgstr "다운로드 폴더를 만들 수 없습니다: %w"
+
+#: app/update/feed.go
+msgid "could not reach GitHub's list of releases: %w"
+msgstr "GitHub 릴리스 목록에 연결할 수 없습니다: %w"
+
+#: app/update/feed.go
+msgid "could not reach the update feed: %w"
+msgstr "업데이트 피드에 연결할 수 없습니다: %w"
+
+#: app/update/install_linux.go
+msgid "could not replace %s: %w"
+msgstr "%s을(를) 교체할 수 없습니다: %w"
+
+#: app/update/install_windows.go
+msgid "could not start the installer: %w"
+msgstr "설치 프로그램을 시작할 수 없습니다: %w"
+
+#: app/update/install_linux.go
+msgid "could not write next to %s: %w"
+msgstr "%s 옆에 쓸 수 없습니다: %w"
+
+#. A transfer in a notification: what was deleted.
+#: core/notifications/payloads.go
+msgid "delete of %s"
+msgstr "%s 삭제"
+
+#. Search words for the launcher's Delete row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "delete, remove, rm"
+msgstr "삭제, 제거, 지우기, delete, remove, rm"
+
+#: app/update/download.go
+msgid "download failed: %w"
+msgstr "다운로드하지 못했습니다: %w"
+
+#: app/update/download.go
+msgid "download failed: got %d of %d bytes"
+msgstr "다운로드하지 못했습니다: %[2]d바이트 중 %[1]d바이트만 받았습니다"
+
+#: app/update/download.go
+msgid "download failed: the server answered %s"
+msgstr "다운로드하지 못했습니다: 서버 응답 %s"
+
+#: core/notifications/payloads.go
+msgid "download of %s to %s"
+msgstr "%s → %s 다운로드"
+
+#. Search words for the launcher's Download row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "download, url, copyurl, copyto"
+msgstr "다운로드, 내려받기, download, url, copyurl, copyto"
+
+#. Words that, typed in the launcher, list every remote to edit, separated by commas.
+#: app/launcher/engine/providers/remotes.go
+msgid "edit, change, update"
+msgstr "편집, 변경, 수정, edit, change, update"
+
+#. Search words for the launcher's row that edits a remote, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/remotes.go
+msgid "edit, change, update, remote, settings"
+msgstr "편집, 변경, 수정, 리모트, 설정, edit, change, update, remote, settings"
+
+#: app/launcher/shortcut.go
+msgid "empty shortcut"
+msgstr "단축키가 비어 있습니다"
+
+#. The first value is 1 or 2, for rclone's Path1 or Path2. Then rclone's critical error and its abort, in English.
+#: core/operations/bisyncerr.go
+msgid "every file was deleted on Path%s since the last sync: %s: %w"
+msgstr "마지막 동기화 이후 Path%s의 모든 파일이 삭제되었습니다: %s: %w"
+
+#. How the process of a mount or a serve ended, when it ended without an error.
+#: core/children/process.go
+msgid "exited with status 0"
+msgstr "상태 0으로 종료되었습니다"
+
+#. Search words for the launcher's rows of failed transfers, separated by commas. Add any word that people would type to find them.
+#: app/launcher/engine/providers/running.go
+msgid "failed, error, history, transfers"
+msgstr "실패, 오류, 기록, 전송, failed, error, history, transfers"
+
+#. Search words for the launcher's GitHub row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "github, issue, bug, feature"
+msgstr "깃허브, 이슈, 버그, 기능, github, issue, bug, feature"
+
+#. Search words for the launcher's Guides row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "guides, help, how to, learn, tutorial, docs, getting started"
+msgstr "가이드, 도움말, 방법, 배우기, 문서, guides, help, how to, docs"
+
+#. Search words for the launcher's History row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "history, transfers, jobs, tasks"
+msgstr "기록, 전송, 작업, history, transfers, jobs, tasks"
+
+#: core/operations/options.go
+msgid "interactive can’t be used here: Rclone UI has no terminal to ask in"
+msgstr "interactive는 여기서 쓸 수 없습니다. Rclone UI에는 질문을 표시할 터미널이 없습니다"
+
+#: core/remotes/session.go
+msgid "internal error: %v"
+msgstr "내부 오류: %v"
+
+#. Follows an option's name, as in "exclude: is not a list".
+#: core/rclone/options.go
+msgid "is not a list"
+msgstr "목록이 아닙니다"
+
+#. Why a mount failed to start. The value is how long the app waited, as in "30s".
+#: core/mounts/mounts.go
+msgid "it was not mounted within %s"
+msgstr "%s 안에 마운트되지 않았습니다"
+
+#. Why a mount or a serve could not start: the app's own check failed.
+#: core/children/unit.go
+msgid "its check before the start panicked"
+msgstr "시작 전 확인 중 심각한 오류가 발생했습니다"
+
+#. Why a mount or a serve could not start: the app's own check failed.
+#: core/children/unit.go
+msgid "its readiness check panicked"
+msgstr "준비 상태 확인 중 심각한 오류가 발생했습니다"
+
+#: app/launcher/engine/providers/progress.go
+msgid "just now"
+msgstr "방금"
+
+#: app/launcher/engine/providers/progress.go
+msgid "less than a minute left"
+msgstr "1분 이내 남음"
+
+#. A line of the config file, the remote's name on it, and why that name can't be used.
+#: core/config/text.go
+msgid "line %d: [%s]: %s"
+msgstr "%d번째 줄: [%s]: %s"
+
+#. "[section]" is the syntax of a config file, as in [gdrive].
+#: core/config/text.go
+msgid "line %d: a key before the first [section]"
+msgstr "%d번째 줄: 첫 [section] 앞에 키가 있습니다"
+
+#: core/config/text.go
+msgid "line %d: a section needs a name"
+msgstr "%d번째 줄: 섹션에 이름이 필요합니다"
+
+#. "[section]" and "key = value" are the syntax of a config file.
+#: core/config/text.go
+msgid "line %d: expected [section] or key = value"
+msgstr "%d번째 줄: [section] 또는 key = value가 필요합니다"
+
+#: core/config/text.go
+msgid "line %d: it holds a NUL character, which a config can't hold"
+msgstr "%d번째 줄: 설정 파일에 쓸 수 없는 NUL 문자가 있습니다"
+
+#: app/pathlink/link_darwin.go
+msgid "macOS runs this Rclone UI from a temporary copy: move it to Applications and open it from there first."
+msgstr "macOS가 이 Rclone UI를 임시 복사본에서 실행하고 있습니다. 먼저 응용 프로그램 폴더로 옮긴 뒤 거기서 여세요."
+
+#: app/update/installtype_darwin.go
+msgid "macOS runs this Rclone UI from a temporary copy: move it to Applications and open it from there to update it."
+msgstr "macOS가 이 Rclone UI를 임시 복사본에서 실행하고 있습니다. 업데이트하려면 응용 프로그램 폴더로 옮긴 뒤 거기서 여세요."
+
+#: core/browse/api.go
+#: core/media/api.go
+#: core/media/read.go
+msgid "missing"
+msgstr "없음"
+
+#. Search words for the launcher's Mount row, separated by commas. Add any word that people would type to find it.
+#. What uses a VFS cache, shown in lower case before its name: "mount · /Volumes/gdrive".
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/running.go
+msgid "mount"
+msgstr "마운트, mount"
+
+#. Search words for the launcher's row that adds an automount of a remote, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/remotes.go
+msgid "mount, auto, automount, startup"
+msgstr "마운트, 자동, 자동 마운트, 시작, mount, auto, automount, startup"
+
+#. Search words for the launcher's rows of running mounts, separated by commas. Add any word that people would type to find them.
+#: app/launcher/engine/providers/running.go
+msgid "mount, mounted, unmount, stop, open"
+msgstr "마운트, 마운트 해제, 중지, 열기, mount, mounted, unmount, stop, open"
+
+#: core/notifications/payloads.go
+msgid "move of %s"
+msgstr "%s 이동"
+
+#: core/notifications/payloads.go
+msgid "move of %s to %s"
+msgstr "%s → %s 이동"
+
+#. Search words for the launcher's Move row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "move, mv"
+msgstr "이동, 옮기기, move, mv"
+
+#: core/settings/service.go
+msgid "must be \"stable\" or \"beta\""
+msgstr "\"stable\" 또는 \"beta\"여야 합니다"
+
+#: core/settings/proxytest.go
+#: core/settings/service.go
+msgid "must be an http://, https:// or socks5:// URL with a host"
+msgstr "호스트가 있는 http://, https:// 또는 socks5:// URL이어야 합니다"
+
+#. Search words for the launcher's New Remote row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/remotes.go
+msgid "new, remote, create, add"
+msgstr "새로 만들기, 리모트, 추가, new, remote, create, add"
+
+#: core/rclone/configstore.go
+msgid "no characters in password"
+msgstr "비밀번호가 비어 있습니다"
+
+#: app/launcher/shortcut.go
+msgid "no key"
+msgstr "키가 없습니다"
+
+#: app/update/feed.go
+msgid "no stable or beta release of Rclone UI yet"
+msgstr "아직 Rclone UI의 안정 또는 베타 릴리스가 없습니다"
+
+#: app/update/feed.go
+msgid "no stable release of Rclone UI yet"
+msgstr "아직 Rclone UI의 안정 릴리스가 없습니다"
+
+#: app/update/update.go
+msgid "no such release"
+msgstr "해당 릴리스가 없습니다"
+
+#: app/update/update.go
+msgid "not an Rclone UI version, like 4.0.2"
+msgstr "4.0.2 같은 Rclone UI 버전이 아닙니다"
+
+#. Why rclone's last save of the config file failed.
+#: core/config/service.go
+msgid "not saved: %s"
+msgstr "저장하지 못했습니다: %s"
+
+#. Search words for the launcher's Notifications row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "notifications, alerts, webhooks, email"
+msgstr "알림, 웹훅, 이메일, notifications, alerts, webhooks, email"
+
+#. Stands for the folder that lost its files, when bisync didn't say which, as in "Many files were deleted in one of the folders".
+#: core/schedules/scheduler.go
+msgid "one of the folders"
+msgstr "두 폴더 중 하나"
+
+#: core/operations/options.go
+msgid "partial_suffix can be at most 16 characters"
+msgstr "partial_suffix는 최대 16자입니다"
+
+#: core/rclone/configstore.go
+msgid "password contains invalid utf8 characters"
+msgstr "비밀번호에 잘못된 UTF-8 문자가 있습니다"
+
+#. A transfer in a notification: the folder that was purged (deleted with all it holds).
+#: core/notifications/payloads.go
+msgid "purge of %s"
+msgstr "%s 완전 삭제"
+
+#. Search words for the launcher's Purge row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "purge, empty"
+msgstr "완전 삭제, 비우기, purge, empty"
+
+#. Search words for the launcher's Quit row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "quit, exit, close"
+msgstr "종료, 끝내기, 닫기, quit, exit, close"
+
+#. Search words for the launcher's Remote Control row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "remote control, mobile, phone, tunnel, qr"
+msgstr "원격 제어, 모바일, 휴대폰, 터널, remote control, mobile, phone, tunnel, qr"
+
+#. Search words for the launcher's Show Remotes row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/remotes.go
+msgid "remotes, list, show, config"
+msgstr "리모트, 목록, 보기, 설정, remotes, list, show, config"
+
+#. The address that was requested through the proxy, then the error, in English.
+#: core/settings/proxytest.go
+msgid "request to %s failed: %s"
+msgstr "%s 요청에 실패했습니다: %s"
+
+#. Search words for the launcher's Schedules row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "schedules, schedule, cron, every day, nightly, backup, timer"
+msgstr "예약, 일정, 매일, 백업, 타이머, schedules, schedule, cron, backup, timer"
+
+#. What uses a VFS cache, shown in lower case before its name: "serve · http 127.0.0.1:8080".
+#: app/launcher/engine/providers/running.go
+msgid "serve"
+msgstr "서버"
+
+#. Search words for the launcher's Serve row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "serve, http, webdav, sftp, ftp, restic, dlna, nfs, s3"
+msgstr "서버, 제공, 공유, serve, http, webdav, sftp, ftp, restic, dlna, nfs, s3"
+
+#. Search words for the launcher's rows of running serves, separated by commas. Add any word that people would type to find them.
+#: app/launcher/engine/providers/running.go
+msgid "serve, serving, stop, address"
+msgstr "서버, 제공, 중지, 주소, serve, serving, stop, address"
+
+#. Search words for the launcher's Settings row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "settings, preferences, proxy, about"
+msgstr "설정, 환경설정, 프록시, 정보, settings, preferences, proxy, about"
+
+#. %[1]q is a keyboard shortcut, and %[2]q the part of it that should be a modifier key (Ctrl, Alt, Shift…).
+#: app/launcher/shortcut.go
+msgid "shortcut %[1]q: %[2]q is not a modifier"
+msgstr "단축키 %[1]q: %[2]q은(는) 보조 키가 아닙니다"
+
+#: app/launcher/shortcut.go
+msgid "shortcut %q has no modifier"
+msgstr "단축키 %q에 보조 키가 없습니다"
+
+#: app/launcher/launcher.go
+msgid "something went wrong"
+msgstr "문제가 발생했습니다"
+
+#. Search words for the launcher's Stop Everything row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/running.go
+msgid "stop, everything, all, emergency, panic, kill"
+msgstr "중지, 모두, 전체, 긴급, stop, everything, all, emergency, panic, kill"
+
+#. Search words for the launcher's Stop All Serves row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/running.go
+msgid "stop, serves, all"
+msgstr "중지, 서버, 모두, stop, serves, all"
+
+#: core/notifications/payloads.go
+msgid "sync of %s"
+msgstr "%s 동기화"
+
+#: core/notifications/payloads.go
+msgid "sync of %s to %s"
+msgstr "%s → %s 동기화"
+
+#. Search words for the launcher's Sync row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "sync, synchronise, synchronize"
+msgstr "동기화, sync, synchronise, synchronize"
+
+#. Follows an option's name, as in "transfers: takes a text, a number or a switch".
+#: core/rclone/options.go
+msgid "takes a text, a number or a switch"
+msgstr "텍스트, 숫자 또는 스위치여야 합니다"
+
+#. Follows an option's name, as in "transfers: takes one value, not a list".
+#: core/rclone/options.go
+msgid "takes one value, not a list"
+msgstr "목록이 아니라 값 하나여야 합니다"
+
+#. Search words for the launcher's Templates row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "templates, examples, presets"
+msgstr "템플릿, 예제, 프리셋, templates, examples, presets"
+
+#: core/remotes/session.go
+msgid "that remote session is over"
+msgstr "이 리모트 세션은 끝났습니다"
+
+#: app/update/install_darwin.go
+msgid "the administrator prompt failed: %s"
+msgstr "관리자 권한 요청에 실패했습니다: %s"
+
+#: app/update/install_darwin.go
+#: app/update/install_linux.go
+#: app/update/install_windows.go
+msgid "the administrator prompt was cancelled"
+msgstr "관리자 권한 요청이 취소되었습니다"
+
+#. Why the remote tunnel did not start.
+#: core/transfers/service.go
+#: core/tunnel/service.go
+msgid "the app is shutting down"
+msgstr "앱을 종료하는 중입니다"
+
+#. The config file's path, then its state: needs_password or error.
+#: core/rclone/configstore.go
+msgid "the config file %s changed outside the app and can't be read (%s)"
+msgstr "설정 파일 %s이(가) 앱 밖에서 바뀌어 읽을 수 없습니다 (%s)"
+
+#. The config file's path, then its state: needs_password or error.
+#: core/rclone/configstore.go
+msgid "the config file %s is not loaded (%s)"
+msgstr "설정 파일 %s을(를) 불러오지 않았습니다 (%s)"
+
+#: core/rclone/configstore.go
+msgid "the config file is not encrypted"
+msgstr "설정 파일이 암호화되어 있지 않습니다"
+
+#: core/config/service.go
+msgid "the config is encrypted: enter its password"
+msgstr "설정 파일이 암호화되어 있습니다. 비밀번호를 입력하세요"
+
+#: core/config/service.go
+msgid "the config was saved with an old password while the password changed (a sign-in refreshing), so its password is unchanged: try again"
+msgstr "비밀번호를 바꾸는 동안 로그인이 갱신되어 설정 파일이 이전 비밀번호로 저장되었습니다. 비밀번호는 바뀌지 않았으니 다시 시도하세요"
+
+#. The value is the error of the file's write, often the system's, in English.
+#: core/config/service.go
+msgid "the config wasn't saved, and its password is unchanged: %s"
+msgstr "설정 파일을 저장하지 못했으며 비밀번호는 바뀌지 않았습니다: %s"
+
+#. Why the remote tunnel did not start. The value is the keychain's error.
+#: core/tunnel/service.go
+msgid "the config's password: %w"
+msgstr "설정 파일 비밀번호: %w"
+
+#: app/launcher/engine/providers/completion.go
+#: app/trayrunning.go
+msgid "the core is not ready"
+msgstr "코어가 준비되지 않았습니다"
+
+#. %s is a keyboard shortcut, in the desktop's syntax.
+#: app/launcher/shortcut_linux.go
+msgid "the desktop didn't bind %s: %w"
+msgstr "데스크톱이 %s 단축키를 등록하지 못했습니다: %w"
+
+#: app/launcher/shortcut_linux.go
+msgid "the desktop's portal has no global shortcuts: %w"
+msgstr "데스크톱 포털이 전역 단축키를 지원하지 않습니다: %w"
+
+#: app/update/download.go
+msgid "the download isn't a %s artifact"
+msgstr "다운로드한 파일이 %s 파일이 아닙니다"
+
+#: app/update/feed.go
+msgid "the feed of Rclone UI %s describes %s"
+msgstr "Rclone UI %s의 피드가 %s을(를) 설명하고 있습니다"
+
+#: app/update/update.go
+msgid "the release has no download for this platform"
+msgstr "이 릴리스에는 이 플랫폼용 다운로드가 없습니다"
+
+#. Part of a list of what is running, as in "Stop a mount and the remote tunnel?".
+#: core/services.go
+msgid "the remote tunnel"
+msgstr "원격 터널"
+
+#: app/update/download.go
+msgid "the server sent nothing for a minute"
+msgstr "서버가 1분 동안 아무것도 보내지 않았습니다"
+
+#. Stands for the address of rclone's sign-in listener, in "Another app is using the port rclone signs in on (…)".
+#: core/remotes/api.go
+msgid "the sign-in port"
+msgstr "로그인 포트"
+
+#. Why a mount, a serve or the tunnel went down: the app's own supervisor failed.
+#: core/children/unit.go
+msgid "the supervisor panicked: %v"
+msgstr "감독 프로세스에서 심각한 오류가 발생했습니다: %v"
+
+#. Why the remote tunnel did not start.
+#: core/tunnel/service.go
+msgid "the tunnel had no address in time"
+msgstr "터널이 제시간에 주소를 받지 못했습니다"
+
+#: app/update/untar.go
+msgid "the update archive is damaged: %w"
+msgstr "업데이트 압축 파일이 손상되었습니다: %w"
+
+#: app/update/untar.go
+msgid "the update archive is too large"
+msgstr "업데이트 압축 파일이 너무 큽니다"
+
+#: app/update/feed.go
+msgid "the update feed answered %s (%s)"
+msgstr "업데이트 피드 응답: %s (%s)"
+
+#: app/update/feed.go
+msgid "the update feed didn't answer within 30 seconds"
+msgstr "업데이트 피드가 30초 안에 응답하지 않았습니다"
+
+#: app/update/feed.go
+msgid "the update feed isn't valid (%s): %w"
+msgstr "업데이트 피드가 올바르지 않습니다 (%s): %w"
+
+#: app/update/feed.go
+msgid "the update feed names no valid version (%s): %q"
+msgstr "업데이트 피드에 올바른 버전이 없습니다 (%s): %q"
+
+#: app/update/untar.go
+msgid "the update isn't a .tar.gz: %w"
+msgstr "업데이트가 .tar.gz 파일이 아닙니다: %w"
+
+#: app/update/untar.go
+msgid "the update isn't an app bundle: %w"
+msgstr "업데이트가 앱 번들이 아닙니다: %w"
+
+#: app/update/update.go
+msgid "this copy of Rclone UI can't update itself"
+msgstr "이 Rclone UI는 스스로 업데이트할 수 없습니다"
+
+#. Path1 and Path2 are rclone's names for the two folders of a bisync. "force" is the bisync option of that name.
+#: core/operations/bisyncerr.go
+msgid "too many deletes on Path1: bisync stopped before deleting the same files on Path2. Run it with force to delete them there too"
+msgstr "Path1에서 삭제된 파일이 너무 많아 Path2의 같은 파일을 삭제하기 전에 양방향 동기화를 멈췄습니다. 거기서도 삭제하려면 force를 켜고 실행하세요"
+
+#. Path1 and Path2 are rclone's names for the two folders of a bisync. "force" is the bisync option of that name.
+#: core/operations/bisyncerr.go
+msgid "too many deletes on Path2: bisync stopped before deleting the same files on Path1. Run it with force to delete them there too"
+msgstr "Path2에서 삭제된 파일이 너무 많아 Path1의 같은 파일을 삭제하기 전에 양방향 동기화를 멈췄습니다. 거기서도 삭제하려면 force를 켜고 실행하세요"
+
+#. "force" is the bisync option of that name.
+#: core/operations/bisyncerr.go
+msgid "too many deletes: bisync stopped before deleting the same files on the other side. Run it with force to delete them there too"
+msgstr "삭제된 파일이 너무 많아 다른 쪽의 같은 파일을 삭제하기 전에 양방향 동기화를 멈췄습니다. 거기서도 삭제하려면 force를 켜고 실행하세요"
+
+#. Search words for the launcher's rows of the running transfers, separated by commas. Add any word that people would type to find them.
+#: app/launcher/engine/providers/running.go
+msgid "transfers, history, jobs, stop, cancel"
+msgstr "전송, 기록, 작업, 중지, 취소, transfers, history, jobs, stop, cancel"
+
+#: app/update/update.go
+msgid "unknown feed format"
+msgstr "알 수 없는 피드 형식입니다"
+
+#. Search words for the launcher's Unmount All row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/running.go
+msgid "unmount, stop, mounts, all"
+msgstr "마운트 해제, 중지, 마운트, 모두, unmount, stop, mounts, all"
+
+#. Search words for the launcher's VFS cache rows, separated by commas. VFS is rclone's virtual file system. Add any word that people would type to find them.
+#: app/launcher/engine/providers/running.go
+msgid "vfs, cache, forget"
+msgstr "캐시, 비우기, vfs, cache, forget"
+
+#. The one watcher in "your watcher and 2 schedules".
+#: app/quit.go
+msgid "watcher"
+msgstr "감시"
+
+#. Search words for the launcher's Watchers row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "watchers, watch, keep in sync, dropbox, folders"
+msgstr "감시, 폴더 동기화, 자동 동기화, 폴더, watchers, watch, dropbox, folders"
+
+#. Search words for the launcher's Run row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "wizard, run, operation, start, new"
+msgstr "마법사, 실행, 작업, 시작, 새로 만들기, wizard, run, operation, start, new"
+
+#: core/operations/args.go
+msgid "‘%s’ and ‘%s’ are the same option"
+msgstr "‘%s’ 및 ‘%s’은(는) 같은 옵션입니다"
+
+#. An option's name, then a remote's name.
+#: core/operations/connstr.go
+msgid "‘%s’ cannot be an option of %s"
+msgstr "‘%s’은(는) %s의 옵션이 될 수 없습니다"
+
+#: core/notifications/validate.go
+msgid "‘%s’ is not an email address."
+msgstr "‘%s’은(는) 이메일 주소가 아닙니다."
+
+#: core/operations/connstr.go
+msgid "‘%s’ is not an option of %s (a %s remote)"
+msgstr "‘%s’은(는) %s(%s 리모트)의 옵션이 아닙니다"
+
+#: core/operations/options.go
+msgid "‘%s’ is not an rclone filter option"
+msgstr "‘%s’은(는) rclone 필터 옵션이 아닙니다"
+
+#: core/operations/options.go
+msgid "‘%s’ is not an rclone option"
+msgstr "‘%s’은(는) rclone 옵션이 아닙니다"
+
+#. An option's name, then the name of one of rclone's blocks of options, such as main or filter.
+#: core/operations/sdk.go
+msgid "‘%s’ is not one of rclone's %s options"
+msgstr "‘%s’은(는) rclone의 %s 옵션이 아닙니다"
+
+#. An option's name, then the name of the group of options in the form, such as vfs.
+#: core/operations/flags.go
+#: core/operations/sdk.go
+msgid "‘%s’ is not one of the %s options"
+msgstr "‘%s’은(는) %s 옵션이 아닙니다"
+
+#: core/core.go
+msgid "‘%s’ isn't in rclone's config folder anymore."
+msgstr "‘%s’이(가) 더 이상 rclone 설정 폴더에 없습니다."
+
+#: core/operations/connstr.go
+msgid "‘%s’ would change rclone’s options for everything the app runs; override.%s changes them for %s alone"
+msgstr "‘%s’은(는) 앱이 실행하는 모든 작업의 rclone 옵션을 바꿉니다. override.%s을(를) 쓰면 %s에만 적용됩니다"
+
+#. The end of a list that is cut short.
+#: app/quit.go
+msgid "…and %d more"
+msgid_plural "…and %d more"
+msgstr[0] "…외 %d개"
+
+#. The Edit menu's item that copies the selection to the clipboard.
+#: app/menus/menus.go
+msgctxt "menu bar"
+msgid "Copy"
+msgstr "복사"
+
+#: app/menus/menus.go
+msgctxt "menu bar"
+msgid "Edit"
+msgstr "편집"

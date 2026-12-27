@@ -17,6 +17,7 @@ var plurals = map[string]string{
 	"ca":    "nplurals=2; plural=(n != 1);",
 	"en":    "nplurals=2; plural=(n != 1);",
 	"es":    "nplurals=2; plural=(n != 1);",
+	"ko":    "nplurals=1; plural=0;",
 	"zh-CN": "nplurals=1; plural=0;",
 }
 
