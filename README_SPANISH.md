@@ -105,4 +105,7 @@ Lo conseguimos con un conjunto de funciones bien elegido, en lugar de intentar h
   <a href="https://github.com/rclone/rclone-ui/blob/main/README_PIRATE.md">
     <img alt="Pirate" src="https://img.shields.io/badge/PIRATE-gray?style=for-the-badge" />
   </a>
+  <a href="https://github.com/rclone/rclone-ui/blob/main/README_ARABIC.md">
+    <img alt="Arabic" src="https://img.shields.io/badge/ARABIC-gray?style=for-the-badge" />
+  </a>
 </p>
