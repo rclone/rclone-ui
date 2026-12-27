@@ -76,12 +76,12 @@ export enum DockIcon {
     $zero = "",
 
     /**
-     * DockIconNever keeps the app in the menu bar only. It is the default.
+     * DockIconNever keeps the app in the menu bar only.
      */
     DockIconNever = "never",
 
     /**
-     * DockIconWindows shows the icon while a window is open.
+     * DockIconWindows shows the icon while a window is open. It is the default.
      */
     DockIconWindows = "windows",
     DockIconAlways = "always",

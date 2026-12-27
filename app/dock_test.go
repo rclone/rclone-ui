@@ -177,3 +177,14 @@ func TestDockIconSettlesAfterChangesAtOnce(t *testing.T) {
 		}
 	})
 }
+
+func TestDockSettingBeforeTheSettingsLoad(t *testing.T) {
+	u := testUI()
+	if got := u.dockSetting(); got != settings.DockIconNever {
+		t.Errorf("before: %q", got)
+	}
+	u.applied.cur, u.applied.loaded = settings.Defaults(), true
+	if got := u.dockSetting(); got != settings.DockIconWindows {
+		t.Errorf("after: %q", got)
+	}
+}

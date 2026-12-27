@@ -75,9 +75,9 @@ type General struct {
 type DockIcon string
 
 const (
-	// DockIconNever keeps the app in the menu bar only. It is the default.
+	// DockIconNever keeps the app in the menu bar only.
 	DockIconNever DockIcon = "never"
-	// DockIconWindows shows the icon while a window is open.
+	// DockIconWindows shows the icon while a window is open. It is the default.
 	DockIconWindows DockIcon = "windows"
 	DockIconAlways  DockIcon = "always"
 )

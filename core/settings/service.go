@@ -61,7 +61,7 @@ func defaultChannel(v string) string {
 // Defaults returns the settings used before anything is saved.
 func Defaults() Settings {
 	return Settings{
-		General:    General{DockIcon: DockIconNever},
+		General:    General{DockIcon: DockIconWindows},
 		Appearance: Appearance{TrayIcon: TrayIconDefault},
 		Proxy:      Proxy{IgnoredHosts: []string{}},
 		Updates:    Updates{Channel: defaultChannel(version.App)},
@@ -116,23 +116,26 @@ func load(ctx context.Context, tx *sql.Tx) (Settings, error) {
 	return out, nil
 }
 
-// Version 4.0.0 saved showInDock, a bool, where later versions save dockIcon. A dockIcon that this
-// version doesn't know reads as the default, so that it can't make Update refuse other changes.
+// Version 4.0.0 saved showInDock, a bool, where later versions save dockIcon. Its users keep what
+// they had: always, or never, which was the default. A dockIcon that this version doesn't know
+// reads as the default, so that it can't make Update refuse other changes.
 func loadDockIcon(doc []byte, g *General) error {
 	var saved struct {
 		General struct {
 			DockIcon   *DockIcon `json:"dockIcon"`
-			ShowInDock bool      `json:"showInDock"`
+			ShowInDock *bool     `json:"showInDock"`
 		} `json:"general"`
 	}
 	if err := json.Unmarshal(doc, &saved); err != nil {
 		return err
 	}
-	switch {
-	case saved.General.DockIcon == nil && saved.General.ShowInDock:
+	switch old := saved.General.ShowInDock; {
+	case saved.General.DockIcon == nil && old != nil && *old:
 		g.DockIcon = DockIconAlways
-	case !g.DockIcon.valid():
+	case saved.General.DockIcon == nil && old != nil:
 		g.DockIcon = DockIconNever
+	case !g.DockIcon.valid():
+		g.DockIcon = Defaults().General.DockIcon
 	}
 	return nil
 }

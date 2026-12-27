@@ -31,6 +31,17 @@ func (u *ui) settings() settings.Settings {
 	return u.applied.cur
 }
 
+// dockSetting is DockIconNever until the settings are read, not the default, so that the icon
+// doesn't flash for a user who hides it.
+func (u *ui) dockSetting() settings.DockIcon {
+	u.applied.mu.Lock()
+	defer u.applied.mu.Unlock()
+	if !u.applied.loaded {
+		return settings.DockIconNever
+	}
+	return u.applied.cur.General.DockIcon
+}
+
 func (u *ui) loadSettings(ctx context.Context) {
 	u.applied.load.Lock()
 	defer u.applied.load.Unlock()

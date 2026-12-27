@@ -87,21 +87,29 @@ func TestPatchKeepsNilFields(t *testing.T) {
 	}
 }
 
+func TestNewUsersGetTheDockIconWithWindows(t *testing.T) {
+	st, err := New(testdb.Open(t), bus.New()).Get(context.Background())
+	if err != nil || st.General.DockIcon != DockIconWindows {
+		t.Errorf("nothing saved: got %q, %v", st.General.DockIcon, err)
+	}
+}
+
 func TestSavedDockIcon(t *testing.T) {
 	ctx := context.Background()
 	for _, c := range []struct {
 		doc  string
 		want DockIcon
 	}{
-		{`{}`, DockIconNever},
-		{`{"general":{"hideStartup":true}}`, DockIconNever},
+		{`{}`, DockIconWindows},
+		{`{"general":{"hideStartup":true}}`, DockIconWindows},
 		{`{"general":{"showInDock":false}}`, DockIconNever},
 		{`{"general":{"showInDock":true}}`, DockIconAlways},
 		{`{"general":{"dockIcon":"windows"}}`, DockIconWindows},
 		{`{"general":{"dockIcon":"never","showInDock":true}}`, DockIconNever},
 		{`{"general":{"dockIcon":"windows","showInDock":true}}`, DockIconWindows},
-		{`{"general":{"dockIcon":"sometimes"}}`, DockIconNever},
-		{`{"general":{"dockIcon":""}}`, DockIconNever},
+		{`{"general":{"dockIcon":"sometimes"}}`, DockIconWindows},
+		{`{"general":{"dockIcon":"sometimes","showInDock":false}}`, DockIconWindows},
+		{`{"general":{"dockIcon":""}}`, DockIconWindows},
 	} {
 		d := testdb.Open(t)
 		s := New(d, bus.New())

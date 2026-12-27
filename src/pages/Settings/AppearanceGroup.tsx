@@ -57,7 +57,7 @@ export default function AppearanceGroup() {
               ? TrayIcon.TrayIconColor
               : TrayIcon.TrayIconSystem
 
-    const dockIcon = settings?.general.dockIcon ?? DockIcon.DockIconNever
+    const dockIcon = settings?.general.dockIcon ?? DockIcon.DockIconWindows
 
     return (
         <SettingsGroup id="appearance" {...SECTIONS.appearance}>
