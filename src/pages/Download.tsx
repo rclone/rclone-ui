@@ -307,7 +307,7 @@ export default function Download() {
                                 style={{ background: `rgb(${TONE_RGB[tone]} / 0.35)` }}
                             />
                         </div>
-                        <div className="flex-1 h-px ml-1 bg-divider" />
+                        <div className="flex-1 h-px ms-1 bg-divider" />
                     </div>
                     <RouteRow stop="to" tone={tone}>
                         <PathField

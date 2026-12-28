@@ -57,7 +57,7 @@ export default function Guides() {
             <div className={cn('flex w-screen h-screen', platform() === 'macos' && 'pt-7')}>
                 <nav
                     aria-label={t`Guides`}
-                    className="flex flex-col gap-3 py-4 pl-3 pr-2 border-r w-60 shrink-0 border-divider"
+                    className="flex flex-col gap-3 py-4 ps-3 pe-2 border-e w-60 shrink-0 border-divider"
                 >
                     <Input
                         size="sm"
@@ -72,7 +72,7 @@ export default function Guides() {
                         autoCorrect="off"
                         spellCheck="false"
                     />
-                    <ScrollShadow className="flex flex-col flex-1 min-h-0 gap-4 pr-1 overflow-y-auto">
+                    <ScrollShadow className="flex flex-col flex-1 min-h-0 gap-4 pe-1 overflow-y-auto">
                         {!query && (
                             <SidebarItem
                                 title={t`All guides`}
@@ -144,7 +144,7 @@ function SidebarItem({
             aria-current={selected ? 'page' : undefined}
             onClick={onPress}
             className={cn(
-                'flex items-center gap-2.5 px-1.5 py-1.5 text-left rounded-lg text-small outline-none',
+                'flex items-center gap-2.5 px-1.5 py-1.5 text-start rounded-lg text-small outline-none',
                 'transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary',
                 selected
                     ? 'bg-primary text-primary-foreground font-medium'
@@ -215,7 +215,7 @@ function GuideCard({ guide, onPress }: { guide: Guide; onPress: () => void }) {
             onClick={onPress}
             className={cn(
                 SURFACE,
-                'flex items-start gap-3.5 p-4 text-left outline-none',
+                'flex items-start gap-3.5 p-4 text-start outline-none',
                 'transition-[translate,scale,box-shadow] duration-150 ease-out',
                 'hover:-translate-y-0.5 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-primary',
                 SURFACE_HOVER
@@ -319,7 +319,7 @@ function Steps({
                     {index < steps.length - 1 && (
                         <span
                             aria-hidden={true}
-                            className="absolute left-3 top-[30px] bottom-0.5 w-px -translate-x-1/2 bg-default-200"
+                            className="absolute start-3 top-[30px] bottom-0.5 w-px -translate-x-1/2 rtl:translate-x-1/2 bg-default-200"
                         />
                     )}
                     <span
@@ -352,7 +352,7 @@ function OpenButton({ action, primary }: { action: Action; primary?: boolean }) 
             size="sm"
             color="primary"
             variant={primary ? 'solid' : 'flat'}
-            endContent={<ArrowRightSmallIcon className="size-4" />}
+            endContent={<ArrowRightSmallIcon className="size-4 rtl:-scale-x-100" />}
             onPress={() => openWindow(action.route)}
         >
             {action.label}

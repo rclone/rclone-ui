@@ -70,12 +70,12 @@ export default function AutomountRow({
                         )
                     }
                     onPress={actions.onMountNow}
-                    className="self-start h-6 gap-1.5 px-2 mt-1 ml-4 font-medium text-tiny min-w-0 rounded-md"
+                    className="self-start h-6 gap-1.5 px-2 mt-1 ms-4 font-medium text-tiny min-w-0 rounded-md"
                 >
                     <Trans>Mount now</Trans>
                 </Button>
             ) : (
-                <span className="pl-4 text-xs leading-snug text-default-500">
+                <span className="ps-4 text-xs leading-snug text-default-500">
                     {a.remoteMissing
                         ? t`Not in your remotes`
                         : a.enabled
@@ -87,7 +87,7 @@ export default function AutomountRow({
     )
 
     return (
-        <div className="flex items-center gap-3.5 py-3.5 pl-4 pr-3 group/row">
+        <div className="flex items-center gap-3.5 py-3.5 ps-4 pe-3 group/row">
             <IconTile
                 icon={LOOK.icon}
                 tone={LOOK.tone}
@@ -98,7 +98,7 @@ export default function AutomountRow({
                 )}
             />
             <div className="flex flex-col flex-1 min-w-0 gap-0.5">
-                <span className="leading-snug truncate text-[15px]" title={source}>
+                <span className="leading-snug truncate text-[15px] ltr-text" title={source}>
                     <span className={cn('font-semibold', !a.enabled && 'text-default-500')}>
                         {a.remote}
                     </span>
@@ -107,7 +107,7 @@ export default function AutomountRow({
                     </span>
                 </span>
                 <span
-                    className="flex items-center min-w-0 gap-1 font-mono text-xs text-default-500"
+                    className="flex items-center min-w-0 gap-1 font-mono text-xs text-default-500 rtl:justify-end"
                     title={a.mountPoint}
                 >
                     <ArrowRightSmallIcon className="size-3.5 shrink-0 text-default-400" />

@@ -151,7 +151,7 @@ export default function MobileRemoteControl() {
                 </>
             }
         >
-            <div className="flex flex-col gap-8 pt-2 min-[720px]:pr-[316px]">
+            <div className="flex flex-col gap-8 pt-2 min-[720px]:pe-[316px]">
                 {statusQuery.isError && (
                     <Problem
                         title={t`Couldn’t read the tunnel’s status`}
@@ -308,7 +308,7 @@ function Step({
                 <span
                     aria-hidden={true}
                     className={cn(
-                        'absolute left-4 top-10 bottom-2 w-0.5 -translate-x-1/2 rounded-full',
+                        'absolute start-4 top-10 bottom-2 w-0.5 -translate-x-1/2 rtl:translate-x-1/2 rounded-full',
                         state === 'done' ? 'bg-success/45' : 'bg-default-200'
                     )}
                 />
@@ -490,7 +490,7 @@ function Connection({
                 </div>
             </div>
             {rows.map(([field, label, copyLabel, value]) => (
-                <div key={field} className="flex items-center gap-3 py-1.5 pl-4 pr-2 min-h-11">
+                <div key={field} className="flex items-center gap-3 py-1.5 ps-4 pe-2 min-h-11">
                     <span className="w-20 shrink-0 text-small text-default-500">{label}</span>
                     <span
                         className="flex-1 min-w-0 font-mono truncate select-all text-small"
@@ -582,7 +582,7 @@ function Terminal({
                 aria-expanded={open}
                 aria-controls={id}
                 onClick={() => setOpen((o) => !o)}
-                className="flex items-center w-full gap-3 px-4 py-3 text-left outline-none rounded-2xl focus-visible:ring-2 focus-visible:ring-primary"
+                className="flex items-center w-full gap-3 px-4 py-3 text-start outline-none rounded-2xl focus-visible:ring-2 focus-visible:ring-primary"
             >
                 <IconTile icon={TerminalSquareIcon} tone="graphite" />
                 <span className="flex flex-col flex-1 min-w-0">
@@ -616,7 +616,7 @@ function Terminal({
                         className="overflow-hidden"
                     >
                         <div className="flex flex-col gap-2.5 px-4 pb-4">
-                            <div className="flex items-start gap-2 py-1.5 pl-3 pr-1.5 rounded-xl bg-default-100 dark:bg-black/30">
+                            <div className="flex items-start gap-2 py-1.5 ps-3 pe-1.5 rounded-xl bg-default-100 dark:bg-black/30">
                                 <code className="flex-1 min-w-0 py-1.5 font-mono text-small wrap-break-word">
                                     {command}
                                 </code>
@@ -681,7 +681,7 @@ function StoreButton({ store, onPress }: { store: 'apple' | 'google'; onPress: (
             type="button"
             onClick={onPress}
             className={cn(
-                'flex items-center gap-2.5 h-12 pl-3 pr-4 rounded-xl text-left text-white bg-black outline-none',
+                'flex items-center gap-2.5 h-12 ps-3 pe-4 rounded-xl text-start text-white bg-black outline-none',
                 'shadow-[0_0_0_1px_rgb(0_0_0/0.9),0_2px_6px_-2px_rgb(0_0_0/0.4)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.18)]',
                 'transition-[translate,scale,box-shadow] duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.96]',
                 'motion-reduce:transition-none motion-reduce:hover:translate-y-0',
@@ -751,7 +751,7 @@ function Phone() {
         <div
             aria-hidden={true}
             className="fixed bottom-0 hidden pointer-events-none select-none min-[720px]:block w-[288px]"
-            style={{ right: 'calc((100vw - min(100vw - 48px, 768px)) / 2)' }}
+            style={{ insetInlineEnd: 'calc((100vw - min(100vw - 48px, 768px)) / 2)' }}
         >
             <div
                 className="absolute -inset-x-16 -top-12 -bottom-24 blur-3xl opacity-70 dark:opacity-60"

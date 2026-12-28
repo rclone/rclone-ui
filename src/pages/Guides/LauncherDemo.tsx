@@ -138,7 +138,7 @@ export function LauncherDemo() {
                 aria-label={t`Open the launcher`}
                 onClick={() => launcher.show()}
                 className={cn(
-                    'block w-full overflow-hidden text-left outline-none rounded-2xl bg-content1',
+                    'block w-full overflow-hidden text-start outline-none rounded-2xl bg-content1',
                     'shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_2px_4px_rgb(0_0_0/0.04),0_12px_32px_-8px_rgb(0_0_0/0.18)]',
                     'dark:shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_12px_32px_-8px_rgb(0_0_0/0.7)]',
                     'transition-shadow duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary',
@@ -150,7 +150,7 @@ export function LauncherDemo() {
                     <SearchIcon className="size-5 shrink-0 text-default-400" />
                     <span className="flex items-center flex-1 min-w-0 text-lg">
                         <span className="truncate">{text}</span>
-                        <span className="ml-px h-6 w-0.5 shrink-0 rounded-full bg-primary animate-caret motion-reduce:animate-none" />
+                        <span className="ms-px h-6 w-0.5 shrink-0 rounded-full bg-primary animate-caret motion-reduce:animate-none" />
                     </span>
                     <Keys caps={shortcut} />
                 </span>

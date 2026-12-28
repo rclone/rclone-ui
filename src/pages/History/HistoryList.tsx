@@ -488,7 +488,7 @@ function RowsSkeleton({ rows = 4 }: { rows?: number }) {
     return (
         <Panel className="flex flex-col divide-y divide-divider" aria-busy={true}>
             {Array.from({ length: rows }, (_, i) => (
-                <div key={i} className="flex items-center gap-3.5 py-3.5 pl-4 pr-3">
+                <div key={i} className="flex items-center gap-3.5 py-3.5 ps-4 pe-3">
                     <Skeleton className="rounded-lg size-7" />
                     <div className="flex flex-col flex-1 gap-2">
                         <Skeleton className="w-64 h-3.5 rounded-md" />

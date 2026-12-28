@@ -49,7 +49,7 @@ export function BackBar({ label, onBack }: { label: string; onBack: () => void }
             <Button
                 size="sm"
                 variant="light"
-                startContent={<AngleLeftSmallIcon className="size-4" />}
+                startContent={<AngleLeftSmallIcon className="size-4 rtl:-scale-x-100" />}
                 onPress={onBack}
                 className="text-default-600"
                 data-focus-visible="false"
@@ -351,7 +351,7 @@ function Figures({
                 {figures.map((figure) => (
                     <div
                         key={figure.label}
-                        className="flex flex-col gap-1 px-4 py-3.5 border-divider not-first:border-l"
+                        className="flex flex-col gap-1 px-4 py-3.5 border-divider not-first:border-s"
                     >
                         <dt className="text-xs font-medium text-default-500">{figure.label}</dt>
                         <dd
@@ -737,7 +737,7 @@ function Details({
                                           ? 'primary'
                                           : 'danger'
                                 }
-                                endContent={<ArrowUpRightSquareIcon className="w-3 h-3 mr-1" />}
+                                endContent={<ArrowUpRightSquareIcon className="w-3 h-3 me-1" />}
                                 onClick={() => onSelect(retry.id)}
                             >
                                 <RetriedAs seq={retry.seq} />
@@ -801,7 +801,7 @@ function Details({
                                 const name = item.name
                                 return (
                                     <FileRow key={item.name || itemIndex} name={item.name}>
-                                        <span className="w-24 text-xs text-right tabular-nums shrink-0 whitespace-nowrap text-default-500">
+                                        <span className="w-24 text-xs text-end tabular-nums shrink-0 whitespace-nowrap text-default-500">
                                             {speed}/s
                                         </span>
                                         <Tooltip
@@ -1024,7 +1024,7 @@ function Section({
                         aria-expanded={isOpen}
                         aria-controls={panel}
                         onClick={onToggle}
-                        className="flex items-center w-full gap-2 text-left outline-none rounded-small focus-visible:ring-2 focus-visible:ring-primary"
+                        className="flex items-center w-full gap-2 text-start outline-none rounded-small focus-visible:ring-2 focus-visible:ring-primary"
                     >
                         <span className={cn(danger && 'text-danger-600 dark:text-danger-500')}>
                             {title}
@@ -1035,7 +1035,7 @@ function Section({
                         <AngleDownSmallIcon
                             className={cn(
                                 'size-4 text-default-500 transition-transform duration-150 ease-out motion-reduce:transition-none',
-                                !isOpen && '-rotate-90'
+                                !isOpen && '-rotate-90 rtl:rotate-90'
                             )}
                         />
                     </button>

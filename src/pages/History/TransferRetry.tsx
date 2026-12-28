@@ -274,7 +274,10 @@ function FailedFiles({
 function PathLabel({ path }: { path: string }) {
     const cut = path.lastIndexOf('/') + 1
     return (
-        <span className="flex flex-row w-full min-w-0 overflow-hidden" title={path}>
+        <span
+            className="flex flex-row w-full min-w-0 overflow-hidden ltr-text rtl:justify-end"
+            title={path}
+        >
             {cut > 0 && (
                 <span className="min-w-0 truncate text-default-500">{path.slice(0, cut)}</span>
             )}

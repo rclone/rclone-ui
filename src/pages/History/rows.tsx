@@ -125,13 +125,13 @@ function Paths({ row }: { row: Row }) {
     const { from, to, arrow, full } = pathsOf(row)
     if (!to) {
         return (
-            <span className="truncate text-default-500" title={full}>
+            <span className="truncate text-default-500 ltr-text" title={full}>
                 {from}
             </span>
         )
     }
     return (
-        <span className="truncate text-default-500" title={full}>
+        <span className="truncate text-default-500 ltr-text" title={full}>
             <span aria-hidden={true}>
                 {from}
                 <span className="mx-1.5 text-default-400">{arrow}</span>
@@ -200,7 +200,7 @@ export const RunningCard = memo(function RunningCard({
             className={cn(
                 SURFACE,
                 SURFACE_HOVER,
-                'flex flex-col w-full gap-3 p-4 text-left outline-none',
+                'flex flex-col w-full gap-3 p-4 text-start outline-none',
                 'transition-[translate,scale,box-shadow] duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.99]',
                 'motion-reduce:transition-none motion-reduce:hover:translate-y-0',
                 'focus-visible:ring-2 focus-visible:ring-primary'
@@ -236,7 +236,7 @@ export const RunningCard = memo(function RunningCard({
                         </span>
                     )}
                 </span>
-                <AngleRightSmallIcon className="size-5 shrink-0 text-default-400" />
+                <AngleRightSmallIcon className="size-5 shrink-0 text-default-400 rtl:-scale-x-100" />
             </span>
             <ToneProgress
                 tone={look.tone}
@@ -262,7 +262,7 @@ export const EndedRow = memo(function EndedRow({
     const at = row.endedAt ?? row.createdAt
     const seq = row.seq
     return (
-        <div className="relative flex items-center gap-3.5 py-3 pl-4 pr-3 group/row transition-colors duration-150 ease-out hover:bg-default-100/50 has-[[data-row]:focus-visible]:bg-default-100/50">
+        <div className="relative flex items-center gap-3.5 py-3 ps-4 pe-3 group/row transition-colors duration-150 ease-out hover:bg-default-100/50 has-[[data-row]:focus-visible]:bg-default-100/50">
             <IconTile icon={look.icon} tone={look.tone} size="md" />
             <span className="flex flex-col flex-1 min-w-0 gap-0.5">
                 <span className="flex items-baseline min-w-0 gap-2 text-sm">
@@ -270,7 +270,7 @@ export const EndedRow = memo(function EndedRow({
                         type="button"
                         data-row={true}
                         onClick={() => onSelect(row.id)}
-                        className="font-semibold text-left outline-none shrink-0 after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary"
+                        className="font-semibold text-start outline-none shrink-0 after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary"
                     >
                         {operationLabel(row.operation)}
                         <span className="sr-only"> #{row.seq}</span>
@@ -322,11 +322,11 @@ export const EndedRow = memo(function EndedRow({
             <time
                 dateTime={new Date(at).toISOString()}
                 title={formatDate(at)}
-                className="min-w-12 text-xs text-right whitespace-nowrap text-default-500 tabular-nums shrink-0"
+                className="min-w-12 text-xs text-end whitespace-nowrap text-default-500 tabular-nums shrink-0"
             >
                 {clockOf(at)}
             </time>
-            <AngleRightSmallIcon className="size-5 shrink-0 text-default-400" />
+            <AngleRightSmallIcon className="size-5 shrink-0 text-default-400 rtl:-scale-x-100" />
         </div>
     )
 })
