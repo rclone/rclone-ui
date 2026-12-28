@@ -49,6 +49,15 @@ func Language() string {
 	return English
 }
 
+// rtl lists the languages that are written from right to left, as lib/i18n.ts does.
+var rtl = []string{"ar", "fa", "he", "ur"}
+
+// RTL reports whether the app's language is written from right to left.
+func RTL() bool {
+	base, _, _ := strings.Cut(Language(), "-")
+	return slices.Contains(rtl, base)
+}
+
 // SetLanguage sets the language that text is translated into. setting is the language setting:
 // one of Languages, Pseudo, or "" for the system's language. A language that the app doesn't have
 // gives English. It returns the language that applies now.
