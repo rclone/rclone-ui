@@ -13,7 +13,7 @@ import React, {
 } from 'react'
 import ReactDOM from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router'
-import { languageOf, locale, switchLanguage } from '../lib/i18n'
+import { isRtl, languageOf, locale, switchLanguage } from '../lib/i18n'
 import { useCoreEvents, useShellEvents } from '../lib/live'
 import { usePref, usePrefsLoaded } from '../lib/prefs'
 import { useSettings } from '../lib/settings'
@@ -142,7 +142,7 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
                         <RouterProvider router={router} />
                     </ThemeProvider>
                     <DialogHost />
-                    <ToastProvider placement="bottom-right" />
+                    <ToastProvider placement={isRtl() ? 'bottom-left' : 'bottom-right'} />
                 </HeroUIProvider>
             </I18nProvider>
         </QueryClientProvider>
