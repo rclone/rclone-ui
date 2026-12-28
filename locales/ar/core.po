@@ -1,0 +1,4430 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: core/mounts/automounts.go
+msgid "\"%s\" on %s is a file, not a folder."
+msgstr "«%s» في %s ملف وليس مجلدًا."
+
+#. The values are a folder and the remote it was looked for on, as in "gdrive:".
+#: core/mounts/automounts.go
+msgid "\"%s\" was not found on %s."
+msgstr "تعذّر العثور على «%s» في %s."
+
+#. The time a transfer has left, in hours (%[1]d) and minutes (%[2]d).
+#: app/launcher/engine/providers/progress.go
+msgid "%[1]d h %[2]d min left"
+msgstr "متبقٍ %[1]d س %[2]d د"
+
+#. How many transfers run, and how many wait for their turn.
+#: app/launcher/engine/providers/running.go
+msgid "%[1]d running, %[2]d queued"
+msgstr "قيد التشغيل: %[1]d، في قائمة الانتظار: %[2]d"
+
+#. A running transfer in a list: its operation's name ("Sync"), its sources, and where they go.
+#: core/services.go
+msgid "%[1]s %[2]s → %[3]s"
+msgstr "%[1]s %[2]s → %[3]s"
+
+#. A failed transfer. %[1]s is its operation, such as "Sync", and %[2]s its paths.
+#. The launcher's status when an action failed. %[1]s is the action's name, such as "Unmount", and %[2]s the error.
+#: app/launcher/engine/providers/running.go
+#: app/launcher/env.go
+msgid "%[1]s failed: %[2]s"
+msgstr "فشل %[1]s: %[2]s"
+
+#: app/launcher/engine/providers/running.go
+msgid "%d Transfer"
+msgid_plural "%d Transfers"
+msgstr[0] "لا عمليات"
+msgstr[1] "عملية واحدة"
+msgstr[2] "عمليتان"
+msgstr[3] "%d عمليات"
+msgstr[4] "%d عمليةً"
+msgstr[5] "%d عملية"
+
+#. The grey count at the right of a launcher's row: how many of its items are running.
+#: app/launcher/engine/providers/common.go
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "قيد التشغيل: %d"
+msgstr[1] "قيد التشغيل: %d"
+msgstr[2] "قيد التشغيل: %d"
+msgstr[3] "قيد التشغيل: %d"
+msgstr[4] "قيد التشغيل: %d"
+msgstr[5] "قيد التشغيل: %d"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be cleaned up from %s"
+msgid_plural "%d files couldn't be cleaned up from %s"
+msgstr[0] "لم يتعذّر تنظيف أي ملف من %[2]s"
+msgstr[1] "تعذّر تنظيف ملف واحد من %[2]s"
+msgstr[2] "تعذّر تنظيف ملفين من %[2]s"
+msgstr[3] "تعذّر تنظيف %d ملفات من %s"
+msgstr[4] "تعذّر تنظيف %d ملفًا من %s"
+msgstr[5] "تعذّر تنظيف %d ملف من %s"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be copied from %s"
+msgid_plural "%d files couldn't be copied from %s"
+msgstr[0] "لم يتعذّر نسخ أي ملف من %[2]s"
+msgstr[1] "تعذّر نسخ ملف واحد من %[2]s"
+msgstr[2] "تعذّر نسخ ملفين من %[2]s"
+msgstr[3] "تعذّر نسخ %d ملفات من %s"
+msgstr[4] "تعذّر نسخ %d ملفًا من %s"
+msgstr[5] "تعذّر نسخ %d ملف من %s"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be copied to %s"
+msgid_plural "%d files couldn't be copied to %s"
+msgstr[0] "لم يتعذّر نسخ أي ملف إلى %[2]s"
+msgstr[1] "تعذّر نسخ ملف واحد إلى %[2]s"
+msgstr[2] "تعذّر نسخ ملفين إلى %[2]s"
+msgstr[3] "تعذّر نسخ %d ملفات إلى %s"
+msgstr[4] "تعذّر نسخ %d ملفًا إلى %s"
+msgstr[5] "تعذّر نسخ %d ملف إلى %s"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be deleted from %s"
+msgid_plural "%d files couldn't be deleted from %s"
+msgstr[0] "لم يتعذّر حذف أي ملف من %[2]s"
+msgstr[1] "تعذّر حذف ملف واحد من %[2]s"
+msgstr[2] "تعذّر حذف ملفين من %[2]s"
+msgstr[3] "تعذّر حذف %d ملفات من %s"
+msgstr[4] "تعذّر حذف %d ملفًا من %s"
+msgstr[5] "تعذّر حذف %d ملف من %s"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be downloaded to %s"
+msgid_plural "%d files couldn't be downloaded to %s"
+msgstr[0] "لم يتعذّر تنزيل أي ملف إلى %[2]s"
+msgstr[1] "تعذّر تنزيل ملف واحد إلى %[2]s"
+msgstr[2] "تعذّر تنزيل ملفين إلى %[2]s"
+msgstr[3] "تعذّر تنزيل %d ملفات إلى %s"
+msgstr[4] "تعذّر تنزيل %d ملفًا إلى %s"
+msgstr[5] "تعذّر تنزيل %d ملف إلى %s"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be moved to %s"
+msgid_plural "%d files couldn't be moved to %s"
+msgstr[0] "لم يتعذّر نقل أي ملف إلى %[2]s"
+msgstr[1] "تعذّر نقل ملف واحد إلى %[2]s"
+msgstr[2] "تعذّر نقل ملفين إلى %[2]s"
+msgstr[3] "تعذّر نقل %d ملفات إلى %s"
+msgstr[4] "تعذّر نقل %d ملفًا إلى %s"
+msgstr[5] "تعذّر نقل %d ملف إلى %s"
+
+#: core/transfers/service.go
+msgid "%d file couldn't be synced to %s"
+msgid_plural "%d files couldn't be synced to %s"
+msgstr[0] "لم تتعذّر مزامنة أي ملف إلى %[2]s"
+msgstr[1] "تعذّرت مزامنة ملف واحد إلى %[2]s"
+msgstr[2] "تعذّرت مزامنة ملفين إلى %[2]s"
+msgstr[3] "تعذّرت مزامنة %d ملفات إلى %s"
+msgstr[4] "تعذّرت مزامنة %d ملفًا إلى %s"
+msgstr[5] "تعذّرت مزامنة %d ملف إلى %s"
+
+#. Why a transfer failed. The values are how many files failed, and the first one's error.
+#: core/transfers/failure.go
+msgid "%d file failed. The first error: %s"
+msgid_plural "%d files failed. The first error: %s"
+msgstr[0] "لم يفشل أي ملف. أول خطأ: %[2]s"
+msgstr[1] "فشل ملف واحد. أول خطأ: %[2]s"
+msgstr[2] "فشل ملفان. أول خطأ: %[2]s"
+msgstr[3] "فشلت %d ملفات. أول خطأ: %s"
+msgstr[4] "فشل %d ملفًا. أول خطأ: %s"
+msgstr[5] "فشل %d ملف. أول خطأ: %s"
+
+#: core/services.go
+msgid "%d file not uploaded yet"
+msgid_plural "%d files not uploaded yet"
+msgstr[0] "لا توجد ملفات لم تُرفع بعد"
+msgstr[1] "ملف واحد لم يُرفع بعد"
+msgstr[2] "ملفان لم يُرفعا بعد"
+msgstr[3] "%d ملفات لم تُرفع بعد"
+msgstr[4] "%d ملفًا لم يُرفع بعد"
+msgstr[5] "%d ملف لم يُرفع بعد"
+
+#: app/launcher/engine/providers/progress.go
+msgid "%d h ago"
+msgid_plural "%d h ago"
+msgstr[0] "منذ %d س"
+msgstr[1] "منذ %d س"
+msgstr[2] "منذ %d س"
+msgstr[3] "منذ %d س"
+msgstr[4] "منذ %d س"
+msgstr[5] "منذ %d س"
+
+#. The time a transfer has left, in hours.
+#: app/launcher/engine/providers/progress.go
+msgid "%d h left"
+msgid_plural "%d h left"
+msgstr[0] "متبقٍ %d س"
+msgstr[1] "متبقٍ %d س"
+msgstr[2] "متبقٍ %d س"
+msgstr[3] "متبقٍ %d س"
+msgstr[4] "متبقٍ %d س"
+msgstr[5] "متبقٍ %d س"
+
+#. What was dropped on the launcher, inside a longer line such as "Copy 3 items to gdrive:".
+#: app/launcher/engine/providers/dropped.go
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "0 عنصر"
+msgstr[1] "عنصر واحد"
+msgstr[2] "عنصرين"
+msgstr[3] "%d عناصر"
+msgstr[4] "%d عنصرًا"
+msgstr[5] "%d عنصر"
+
+#. The line above the launcher's rows while files are dropped on it. The last value is their names.
+#: app/launcher/launcher.go
+msgid "%d item dropped: %s"
+msgid_plural "%d items dropped: %s"
+msgstr[0] "لم يتم إفلات أي عنصر: %[2]s"
+msgstr[1] "تم إفلات عنصر واحد: %[2]s"
+msgstr[2] "تم إفلات عنصرين: %[2]s"
+msgstr[3] "تم إفلات %d عناصر: %s"
+msgstr[4] "تم إفلات %d عنصرًا: %s"
+msgstr[5] "تم إفلات %d عنصر: %s"
+
+#: app/launcher/engine/providers/progress.go
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "منذ %d د"
+msgstr[1] "منذ %d د"
+msgstr[2] "منذ %d د"
+msgstr[3] "منذ %d د"
+msgstr[4] "منذ %d د"
+msgstr[5] "منذ %d د"
+
+#. The time a transfer has left, in minutes.
+#: app/launcher/engine/providers/progress.go
+msgid "%d min left"
+msgid_plural "%d min left"
+msgstr[0] "متبقٍ %d د"
+msgstr[1] "متبقٍ %d د"
+msgstr[2] "متبقٍ %d د"
+msgstr[3] "متبقٍ %d د"
+msgstr[4] "متبقٍ %d د"
+msgstr[5] "متبقٍ %d د"
+
+#: app/launcher/engine/providers/running.go
+msgid "%d more running."
+msgid_plural "%d more running."
+msgstr[0] "لا شيء آخر قيد التشغيل."
+msgstr[1] "عملية أخرى قيد التشغيل."
+msgstr[2] "عمليتان أخريان قيد التشغيل."
+msgstr[3] "%d عمليات أخرى قيد التشغيل."
+msgstr[4] "%d عمليةً أخرى قيد التشغيل."
+msgstr[5] "%d عملية أخرى قيد التشغيل."
+
+#. A transfer's error when some of its steps failed: how many failed, of how many. The plural form follows the first number. In English, "operations" is plural in both forms.
+#: core/transfers/status.go
+msgid "%d of %d operations failed"
+msgid_plural "%d of %d operations failed"
+msgstr[0] "لم تفشل أي عملية من أصل %[2]d"
+msgstr[1] "فشلت عملية واحدة من أصل %[2]d"
+msgstr[2] "فشلت عمليتان من أصل %[2]d"
+msgstr[3] "فشلت %d عمليات من أصل %d"
+msgstr[4] "فشلت %d عمليةً من أصل %d"
+msgstr[5] "فشلت %d عملية من أصل %d"
+
+#: app/launcher/engine/providers/running.go
+msgid "%d queued"
+msgid_plural "%d queued"
+msgstr[0] "لا شيء في قائمة الانتظار"
+msgstr[1] "واحدة في قائمة الانتظار"
+msgstr[2] "اثنتان في قائمة الانتظار"
+msgstr[3] "في قائمة الانتظار: %d"
+msgstr[4] "في قائمة الانتظار: %d"
+msgstr[5] "في قائمة الانتظار: %d"
+
+#: app/launcher/engine/providers/running.go
+msgid "%d running"
+msgid_plural "%d running"
+msgstr[0] "لا شيء قيد التشغيل"
+msgstr[1] "واحدة قيد التشغيل"
+msgstr[2] "اثنتان قيد التشغيل"
+msgstr[3] "قيد التشغيل: %d"
+msgstr[4] "قيد التشغيل: %d"
+msgstr[5] "قيد التشغيل: %d"
+
+#: app/quit.go
+msgid "%d schedule"
+msgid_plural "%d schedules"
+msgstr[0] "0 مهمة مجدولة"
+msgstr[1] "مهمة مجدولة واحدة"
+msgstr[2] "مهمتان مجدولتان"
+msgstr[3] "%d مهام مجدولة"
+msgstr[4] "%d مهمةً مجدولةً"
+msgstr[5] "%d مهمة مجدولة"
+
+#: app/core.go
+msgid "%d transfer was interrupted."
+msgid_plural "%d transfers were interrupted."
+msgstr[0] "لم تنقطع أي عملية."
+msgstr[1] "انقطعت عملية واحدة."
+msgstr[2] "انقطعت عمليتان."
+msgstr[3] "انقطعت %d عمليات."
+msgstr[4] "انقطعت %d عمليةً."
+msgstr[5] "انقطعت %d عملية."
+
+#: app/quit.go
+msgid "%d watcher"
+msgid_plural "%d watchers"
+msgstr[0] "0 مراقبة"
+msgstr[1] "مراقبة واحدة"
+msgstr[2] "مراقبتان"
+msgstr[3] "%d مراقبات"
+msgstr[4] "%d مراقبةً"
+msgstr[5] "%d مراقبة"
+
+#: core/files/service.go
+#: core/operations/rename.go
+msgid "%q already exists"
+msgstr "الاسم %q موجود بالفعل"
+
+#: core/files/service.go
+msgid "%q and %q differ only in case, which a provider that ignores case treats as one name. Rename them in separate batches."
+msgstr "الاسمان %q و %q يختلفان في حالة الأحرف فقط، وهذا يُعدّ اسمًا واحدًا لدى المزوّد الذي لا يفرّق بين الأحرف الكبيرة والصغيرة. أعد تسميتهما في دفعات منفصلة."
+
+#: core/files/service.go
+msgid "%q and %q would be the same name"
+msgstr "الاسمان %q و %q سيصبحان اسمًا واحدًا"
+
+#: core/settings/service.go
+msgid "%q is not a host"
+msgstr "القيمة %q ليست مضيفًا"
+
+#: app/launcher/shortcut.go
+msgid "%q is not a key"
+msgstr "القيمة %q ليست مفتاحًا"
+
+#. The value is an event's id, such as "job.failed".
+#: core/notifications/validate.go
+msgid "%q is not a notification event."
+msgstr "الحدث %q ليس حدث إشعار."
+
+#: core/settings/service.go
+msgid "%q is not a tray icon"
+msgstr "القيمة %q ليست من أيقونات علبة النظام"
+
+#: core/settings/service.go
+msgid "%q is not one of the app's languages"
+msgstr "القيمة %q ليست من لغات التطبيق"
+
+#. The folder, its temporary name, its new name, rclone's error, then the temporary and the new name again.
+#: core/operations/rename.go
+msgid "%q is now %q: renaming it to %q failed: %w. Retry, or rename %q to %q, to finish."
+msgstr "أصبح المجلد %q باسم %q، وتعذّرت إعادة تسميته إلى %q: %w. أعد المحاولة، أو أعد تسمية %q إلى %q لإكمال العملية."
+
+#. The file's name, the start of its temporary name, its new name, and rclone's error.
+#: core/operations/rename.go
+msgid "%q was moved to a temporary name starting %q and not renamed to %q: %w"
+msgstr "نُقل %q إلى اسم مؤقت يبدأ بـ %q ولم تتم إعادة تسميته إلى %q: %w"
+
+#. The folder, its temporary name, and rclone's error.
+#: core/operations/rename.go
+msgid "%q was partly moved to %q: %w"
+msgstr "نُقل %q جزئيًا إلى %q: %w"
+
+#. A mount or a serve in the tray menu that is still starting, as in "gdrive: → M: (starting)".
+#: app/trayrunning.go
+msgid "%s (starting)"
+msgstr "%s (جارٍ البدء)"
+
+#. Why an automount was not mounted at start. The value is a sentence that says what is wrong with its folder.
+#: core/mounts/boot.go
+msgid "%s Fix its folder in the Automounts window."
+msgstr "%s أصلِح مجلده في نافذة «التركيب التلقائي»."
+
+#. A transfer's sources in a notification: the first two, then how many more there are.
+#. The sources of a transfer. %s is the first one's path.
+#: app/launcher/engine/providers/running.go
+#: core/notifications/payloads.go
+#: core/transfers/service.go
+msgid "%s and %d more"
+msgid_plural "%s and %d more"
+msgstr[0] "%s"
+msgstr[1] "%s وواحد آخر"
+msgstr[2] "%s واثنان آخران"
+msgstr[3] "%s و %d غيرها"
+msgstr[4] "%s و %d غيرها"
+msgstr[5] "%s و %d غيرها"
+
+#. Joins the last item of a list: "2 transfers and a serve".
+#: core/i18n/i18n.go
+msgid "%s and %s"
+msgstr "%s و%s"
+
+#. Two sources, then the path in the destination that both would get.
+#: core/operations/builders.go
+msgid "%s and %s would both go to %s. Copy them separately."
+msgstr "سيصل المصدران %s و %s إلى %s نفسه. انسخ كلًا منهما على حدة."
+
+#. Two sources, then the path in the destination that both would get.
+#: core/operations/builders.go
+msgid "%s and %s would both go to %s. Move them separately."
+msgstr "سيصل المصدران %s و %s إلى %s نفسه. انقل كلًا منهما على حدة."
+
+#. Two sources, then the path in the destination that both would get.
+#: core/operations/builders.go
+msgid "%s and %s would both go to %s. Their names differ only in case, which a provider that ignores case treats as one name. Copy them separately."
+msgstr "سيصل المصدران %s و %s إلى %s نفسه. يختلف اسماهما في حالة الأحرف فقط، وهذا يُعدّ اسمًا واحدًا لدى المزوّد الذي لا يفرّق بينها. انسخ كلًا منهما على حدة."
+
+#. Two sources, then the path in the destination that both would get.
+#: core/operations/builders.go
+msgid "%s and %s would both go to %s. Their names differ only in case, which a provider that ignores case treats as one name. Move them separately."
+msgstr "سيصل المصدران %s و %s إلى %s نفسه. يختلف اسماهما في حالة الأحرف فقط، وهذا يُعدّ اسمًا واحدًا لدى المزوّد الذي لا يفرّق بينها. انقل كلًا منهما على حدة."
+
+#: core/operations/flags.go
+msgid "%s applies to the whole app and can't be set for a single mount or serve"
+msgstr "الخيار %s ينطبق على التطبيق كله، ولا يمكن ضبطه لتركيب واحد أو خادم واحد"
+
+#: core/operations/options.go
+msgid "%s can't be set for one transfer, because rclone sets it once: for the whole app, or when it first opens a remote."
+msgstr "لا يمكن ضبط %s لعملية واحدة، لأن rclone يضبطه مرة واحدة: للتطبيق كله، أو عند فتح المخزن أول مرة."
+
+#: core/operations/flags.go
+msgid "%s cannot be used here: Rclone UI runs and watches the mount itself"
+msgstr "لا يمكن استخدام %s هنا: يشغّل Rclone UI التركيب ويراقبه بنفسه"
+
+#: core/operations/flags.go
+msgid "%s cannot be used here: Rclone UI runs and watches the serve itself"
+msgstr "لا يمكن استخدام %s هنا: يشغّل Rclone UI الخادم ويراقبه بنفسه"
+
+#: app/launcher/engine/providers/running.go
+#: app/trayrunning.go
+msgid "%s copied to clipboard"
+msgstr "تم نسخ %s إلى الحافظة."
+
+#. The name of a duplicated schedule. "copy" means a duplicate here, not the operation.
+#: core/schedules/service.go
+msgid "%s copy"
+msgstr "نسخة من %s"
+
+#. The name of a duplicated schedule, when "{name} copy" is taken. "copy" means a duplicate here, not the operation.
+#: core/schedules/service.go
+msgid "%s copy %d"
+msgstr "نسخة %[2]d من %[1]s"
+
+#. Why a serve failed to start. The values are its address and how long the app waited, as in "30s".
+#: core/serves/serves.go
+msgid "%s did not answer within %s"
+msgstr "لم يردّ %s خلال %s"
+
+#: core/files/service.go
+msgid "%s doesn't exist."
+msgstr "العنصر %s غير موجود."
+
+#. Why a mount or a serve could not start. The first value is its mount point or address, the second how its process ended.
+#: core/children/unit.go
+msgid "%s exited before it was ready: %w"
+msgstr "انتهت عملية %s قبل أن تصبح جاهزة: %w"
+
+#. A failed transfer. %s is its operation, such as "Sync".
+#. The title of the notification for a schedule's failed run. The value is the schedule's name.
+#: app/launcher/engine/providers/running.go
+#: core/schedules/scheduler.go
+msgid "%s failed"
+msgstr "فشل %s"
+
+#: core/browse/listing.go
+msgid "%s is a file, not a folder"
+msgstr "المسار %s ملف وليس مجلدًا"
+
+#: core/operations/builders.go
+msgid "%s is a file; a bisync needs two folders"
+msgstr "المسار %s ملف؛ المزامنة الثنائية تحتاج إلى مجلدين"
+
+#: core/operations/builders.go
+msgid "%s is a file; a sync needs a folder"
+msgstr "المسار %s ملف؛ المزامنة تحتاج إلى مجلد"
+
+#: core/operations/builders.go
+msgid "%s is a file; only folders can be purged"
+msgstr "المسار %s ملف؛ لا يمكن محو إلا المجلدات"
+
+#: core/operations/builders.go
+msgid "%s is a root: everything in it goes straight into %s, so it can’t be combined with other sources."
+msgstr "المسار %s جذر: كل ما فيه يذهب مباشرة إلى %s، لذا لا يمكن جمعه مع مصادر أخرى."
+
+#: core/mounts/mounts.go
+msgid "%s is already a mount of Rclone UI."
+msgstr "يوجد قرص مركّب من Rclone UI في %s بالفعل."
+
+#: core/mounts/mounts.go
+msgid "%s is already mounted on a drive Rclone UI picked. Stop that mount first, or choose a drive letter for this one."
+msgstr "تم تركيب %s بالفعل على قرص اختاره Rclone UI. أوقف هذا التركيب أولًا، أو اختر حرف قرص لهذا التركيب."
+
+#: core/mounts/mounts.go
+msgid "%s is inside %s, a mount of Rclone UI. Choose a folder outside it."
+msgstr "المجلد %s داخل %s، وهو قرص مركّب من Rclone UI. اختر مجلدًا خارجه."
+
+#: core/operations/options.go
+msgid "%s is not one of the options rclone takes here."
+msgstr "الخيار %s ليس من الخيارات التي يقبلها rclone هنا."
+
+#: core/notifications/payloads.go
+msgid "%s is not reachable (network or sign-in problem) — not mounting to avoid an empty folder at %s"
+msgstr "تعذّر الوصول إلى %s (مشكلة في الشبكة أو تسجيل الدخول)، لذا لم يتم التركيب لتجنب مجلد فارغ في %s"
+
+#. Why a mount or a serve could not start. The first value is its mount point or address, the second the reason.
+#: core/children/unit.go
+msgid "%s is not ready: %w"
+msgstr "لم يصبح %s جاهزًا: %w"
+
+#: core/schedules/service.go
+msgid "%s is running already."
+msgstr "المهمة %s قيد التشغيل بالفعل."
+
+#: core/operations/flags.go
+msgid "%s is set by Rclone UI for every mount and serve"
+msgstr "يضبط Rclone UI الخيار %s لكل قرص مركّب وكل خادم"
+
+#: core/operations/builders.go
+msgid "%s is the root of a remote. Choose the folders inside it."
+msgstr "المسار %s هو جذر مخزن. اختر المجلدات الموجودة داخله."
+
+#. An option's name as it was written, then as rclone writes it, such as "dry-run is written dry_run here."
+#: core/operations/options.go
+msgid "%s is written %s here."
+msgstr "يُكتب الخيار %s هنا بالشكل %s."
+
+#. %s is a folder. A login shell is a terminal session that reads the user's profile.
+#: app/pathlink/linker.go
+msgid "%s isn't on your PATH yet: add it, or open a new login shell."
+msgstr "المجلد %s ليس في PATH بعد: أضفه، أو افتح جلسة طرفية جديدة لتسجيل الدخول."
+
+#. The values are an automount's source and its mount point.
+#: core/mounts/boot.go
+msgid "%s mounted at %s, but listing it failed. The folder may appear empty until the connection recovers."
+msgstr "تم تركيب %s في %s، لكن تعذّر عرض محتوياته. قد يظهر المجلد فارغًا حتى يعود الاتصال."
+
+#: core/operations/options.go
+msgid "%s must be at least 1"
+msgstr "يجب ألا تقل قيمة %s عن 1"
+
+#. A transfer in a notification. The first value is the operation, as rclone names it.
+#: core/notifications/payloads.go
+msgid "%s of %s"
+msgstr "عملية %s لـ %s"
+
+#. A transfer in a notification. The first value is the operation, as rclone names it.
+#: core/notifications/payloads.go
+msgid "%s of %s to %s"
+msgstr "عملية %s لـ %s إلى %s"
+
+#. An option's name, a remote's name, then why the option's value can't be read.
+#: core/operations/connstr.go
+msgid "%s of %s: %w"
+msgstr "الخيار %s في %s: %w"
+
+#. A notification target's error. The values are the service (Slack, Discord, Telegram) and the HTTP status.
+#: core/notifications/webhooks.go
+msgid "%s responded with status %d"
+msgstr "ردّت الخدمة %s بالحالة %d"
+
+#. A notification target's error. The values are the service (Slack, Discord, Telegram), the HTTP status and the reason it gave.
+#: core/notifications/webhooks.go
+msgid "%s responded with status %d: %s"
+msgstr "ردّت الخدمة %s بالحالة %d: %s"
+
+#. The address that was requested through the proxy, then the HTTP status, such as "407 Proxy Authentication Required".
+#: core/settings/proxytest.go
+msgid "%s responded with status %s"
+msgstr "ردّ %s بالحالة %s"
+
+#. A transfer in a notification, when only its destination is known. The first value is the operation, as rclone names it (copy, sync).
+#: core/notifications/payloads.go
+msgid "%s to %s"
+msgstr "عملية %s إلى %s"
+
+#. The start of the quit dialog, followed by a list. %s names what is running: "2 transfers, a serve and 3 mounts".
+#: app/quit.go
+msgid "%s will be stopped:"
+msgstr "سيتم إيقاف %s:"
+
+#. A failed transfer's notification: its sources and destination, and the error.
+#. A failed transfer's notification: what ran, and the error it failed with.
+#: core/notifications/payloads.go
+#: core/transfers/service.go
+msgid "%s — %s"
+msgstr "%s — %s"
+
+#. Joins the items of a list, before its last one: "a transfer, 2 mounts".
+#. Joins two items of a list, as in "Mount gdrive: at /mnt, Serve photos: over HTTP".
+#: core/config/service.go
+#: core/i18n/i18n.go
+msgid "%s, %s"
+msgstr "%s، %s"
+
+#: core/mounts/mounts.go
+msgid "%s, a mount of Rclone UI, is inside %s. Stop that mount first, or choose another folder."
+msgstr "المجلد %s، وهو قرص مركّب من Rclone UI، داخل %s. أوقف هذا التركيب أولًا، أو اختر مجلدًا آخر."
+
+#. The first refused item of a batch rename, then how many more were refused.
+#: core/files/service.go
+msgid "%s, and %d more"
+msgid_plural "%s, and %d more"
+msgstr[0] "%s"
+msgstr[1] "%s وواحد آخر"
+msgstr[2] "%s واثنان آخران"
+msgstr[3] "%s و %d غيرها"
+msgstr[4] "%s و %d غيرها"
+msgstr[5] "%s و %d غيرها"
+
+#. A notification about a schedule's run: the schedule's name, and what ran.
+#. A path, then why it can't be renamed to the name given.
+#. A path, then why it can't be used.
+#. A transfer's error: how many of its steps failed, and why.
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/files/service.go
+#: core/notifications/payloads.go
+#: core/operations/describe.go
+#: core/templates/service.go
+#: core/transfers/failure.go
+msgid "%s: %s"
+msgstr "%s: %s"
+
+#. A setting's path, such as proxy.url, then why its value is refused.
+#: core/operations/options.go
+#: core/settings/service.go
+msgid "%s: %w"
+msgstr "%s: %w"
+
+#: app/launcher/shortcut.go
+msgid "%w (and the previous shortcut could not be restored: %v)"
+msgstr "%w (وتعذّرت استعادة الاختصار السابق: %v)"
+
+#: app/update/feed.go
+msgid "%w: the update feed is in format %d, and this Rclone UI reads format %d. Download the latest release from %s"
+msgstr "%w: تنسيق موجز التحديث هو %d، وهذا الإصدار من Rclone UI يقرأ التنسيق %d. نزّل أحدث إصدار من %s"
+
+#. Why a transfer failed. The value is the file's error.
+#: core/transfers/failure.go
+msgid "1 file failed: %s"
+msgstr "فشل ملف واحد: %s"
+
+#: core/templates/service.go
+msgid "A Bisync takes one source. Remove the other sources, or the Bisync tag."
+msgstr "تقبل المزامنة الثنائية مصدرًا واحدًا. أزل المصادر الأخرى أو الوسم «مزامنة ثنائية»."
+
+#: core/templates/service.go
+msgid "A Mount takes one source. Remove the other sources, or the Mount tag."
+msgstr "يقبل التركيب مصدرًا واحدًا. أزل المصادر الأخرى أو الوسم «تركيب»."
+
+#: core/templates/service.go
+msgid "A Serve takes one source. Remove the other sources, or the Serve tag."
+msgstr "يقبل الخادم مصدرًا واحدًا. أزل المصادر الأخرى أو الوسم «خادم»."
+
+#: core/templates/service.go
+msgid "A Sync takes one source. Remove the other sources, or the Sync tag."
+msgstr "تقبل المزامنة مصدرًا واحدًا. أزل المصادر الأخرى أو الوسم «مزامنة»."
+
+#. The flag is one of a storage backend's options, such as --drive-chunk-size.
+#: core/catalog/command.go
+msgid "A backend's option: set it on the remote."
+msgstr "خيار خاص بخدمة التخزين: اضبطه على المخزن."
+
+#: core/operations/template.go
+msgid "A bisync doesn't use this option."
+msgstr "لا تستخدم المزامنة الثنائية هذا الخيار."
+
+#: core/notifications/validate.go
+msgid "A bot token is required"
+msgstr "رمز البوت مطلوب"
+
+#: core/notifications/validate.go
+msgid "A chat ID is required"
+msgstr "معرّف المحادثة مطلوب"
+
+#: core/operations/template.go
+msgid "A copy doesn't use this option."
+msgstr "لا يستخدم النسخ هذا الخيار."
+
+#: core/notifications/catalog.go
+msgid "A copy, move, sync, bisync, delete or purge job was started manually"
+msgstr "بدأت مهمة نسخ أو نقل أو مزامنة أو مزامنة ثنائية أو حذف أو محو يدويًا"
+
+#: core/operations/template.go
+msgid "A delete doesn't use this option."
+msgstr "لا يستخدم الحذف هذا الخيار."
+
+#. --immutable is an rclone option, which forbids changing files that exist.
+#: core/rclone/errors.go
+msgid "A file changed, which --immutable doesn't allow. (%s)"
+msgstr "تغيّر ملف، وهذا لا يسمح به --immutable. (%s)"
+
+#: core/rclone/errors.go
+msgid "A folder with that name already exists at the destination. (%s)"
+msgstr "يوجد مجلد بهذا الاسم في الوجهة. (%s)"
+
+#: core/notifications/catalog.go
+msgid "A job finished successfully, whether you or a schedule started it"
+msgstr "اكتملت مهمة بنجاح، سواء بدأتها بنفسك أو بدأتها مهمة مجدولة"
+
+#: core/notifications/catalog.go
+msgid "A job finished with errors, whether you or a schedule started it"
+msgstr "انتهت مهمة بأخطاء، سواء بدأتها بنفسك أو بدأتها مهمة مجدولة"
+
+#: core/operations/template.go
+msgid "A mount doesn't use this option."
+msgstr "لا يستخدم التركيب هذا الخيار."
+
+#: core/mounts/stopped.go
+msgid "A mount of this source at this place is running and sending these uploads."
+msgstr "يوجد قرص مركّب لهذا المصدر في هذا المكان قيد التشغيل، وهو يرسل عمليات الرفع هذه."
+
+#: core/operations/template.go
+msgid "A move doesn't use this option."
+msgstr "لا يستخدم النقل هذا الخيار."
+
+#: core/rclone/names.go
+msgid "A name can't be a single letter: on Windows that is a drive."
+msgstr "لا يمكن أن يكون الاسم حرفًا واحدًا: في Windows يعني ذلك قرصًا."
+
+#: core/files/service.go
+#: core/operations/builders.go
+msgid "A name cannot contain / or \\"
+msgstr "لا يمكن استخدام / أو \\ في الاسم."
+
+#: core/rclone/names.go
+msgid "A name may contain letters, digits, spaces and _ - . + @, and cannot start with - or a space, or end with one."
+msgstr "يمكن أن يحتوي الاسم على حروف وأرقام ومسافات و _ - . + @، ولا يمكن أن يبدأ بـ - أو بمسافة، أو ينتهي بأحدهما."
+
+#: core/notifications/catalog.go
+msgid "A new version of Rclone UI is available"
+msgstr "يتوفر إصدار جديد من Rclone UI"
+
+#: core/notifications/targets.go
+msgid "A notification's provider cannot change."
+msgstr "لا يمكن تغيير مزوّد الإشعار."
+
+#: core/services.go
+msgid "A paired phone loses its connection"
+msgstr "ينقطع اتصال الهاتف المقترن"
+
+#: core/operations/builders.go
+msgid "A path is missing"
+msgstr "المسار مفقود"
+
+#: core/files/service.go
+msgid "A path is missing."
+msgstr "المسار مفقود."
+
+#: core/prefs/service.go
+msgid "A preference's key is 1 to 128 letters, digits and ._:-"
+msgstr "مفتاح التفضيل يتكون من 1 إلى 128 من الحروف والأرقام والرموز ._:-"
+
+#: core/prefs/service.go
+msgid "A preference's value is JSON."
+msgstr "قيمة التفضيل بصيغة JSON."
+
+#: core/prefs/service.go
+msgid "A preference's value is at most 64 KiB."
+msgstr "قيمة التفضيل ‎64 KiB كحد أقصى."
+
+#: core/operations/template.go
+msgid "A purge doesn't use this option."
+msgstr "لا يستخدم المحو هذا الخيار."
+
+#: core/rclone/names.go
+#: core/remotes/rename.go
+msgid "A remote called %s already exists."
+msgstr "يوجد مخزن باسم %s بالفعل."
+
+#: core/notifications/catalog.go
+msgid "A remote could not be mounted"
+msgstr "تعذّر تركيب مخزن"
+
+#: core/operations/builders.go
+msgid "A remote’s root cannot be deleted here"
+msgstr "لا يمكن حذف جذر المخزن من هنا"
+
+#: core/schedules/service.go
+msgid "A schedule called %s exists already."
+msgstr "توجد مهمة مجدولة باسم %s بالفعل."
+
+#: core/schedules/service.go
+msgid "A schedule can run a copy, move, sync, bisync, delete or purge."
+msgstr "يمكن أن تشغّل المهمة المجدولة نسخًا أو نقلًا أو مزامنة أو مزامنة ثنائية أو حذفًا أو محوًا."
+
+#: core/operations/template.go
+msgid "A serve doesn't use this option."
+msgstr "لا يستخدم الخادم هذا الخيار."
+
+#: core/serves/serves.go
+msgid "A serve of Rclone UI listens on %s already."
+msgstr "يعمل خادم من Rclone UI على %s بالفعل."
+
+#: core/notifications/catalog.go
+msgid "A serve stopped unexpectedly"
+msgstr "توقف خادم بشكل غير متوقع"
+
+#: core/remotes/session.go
+msgid "A session creates, updates or reconnects a remote."
+msgstr "تنشئ الجلسة مخزنًا أو تحدّثه أو تعيد الاتصال به."
+
+#: core/operations/template.go
+msgid "A sync doesn't use this option."
+msgstr "لا تستخدم المزامنة هذا الخيار."
+
+#: core/operations/template.go
+msgid "A template does not run %s: apply it in its form."
+msgstr "لا يشغّل القالب %s: طبّقه من نموذجه."
+
+#: core/templates/service.go
+msgid "A template is not for %q."
+msgstr "القالب غير مخصص لـ %q."
+
+#: core/operations/template.go
+msgid "A template is not for %s."
+msgstr "القالب غير مخصص لـ %s."
+
+#: core/templates/service.go
+msgid "A template's ID is a short token of letters, digits and dashes."
+msgstr "معرّف القالب نص قصير من أحرف وأرقام وشرطات."
+
+#. The value is the address that the test email went to.
+#: core/notifications/smtp.go
+msgid "A test email went to %s."
+msgstr "أُرسل بريد تجريبي إلى %s."
+
+#: core/notifications/catalog.go
+msgid "A test notification, sent from the Notifications window"
+msgstr "إشعار تجريبي مُرسل من نافذة «الإشعارات»"
+
+#: core/transfers/api.go
+msgid "A transfer starts from a page or the Commander."
+msgstr "تبدأ العملية من صفحة أو من نافذة Commander."
+
+#: core/schedules/service.go
+msgid "A watcher already keeps these two folders the same."
+msgstr "توجد مراقبة تُبقي هذين المجلدين متطابقين بالفعل."
+
+#: core/watchers/service.go
+msgid "A watcher called %s exists already."
+msgstr "توجد مراقبة باسم %s بالفعل."
+
+#: core/notifications/catalog.go
+msgid "A watcher could not keep its two folders the same"
+msgstr "تعذّر على مراقبة إبقاء مجلديها متطابقين"
+
+#: core/notifications/validate.go
+msgid "A webhook URL is required"
+msgstr "رابط Webhook مطلوب"
+
+#: core/notifications/validate.go
+msgid "A webhook with this URL is already configured."
+msgstr "يوجد Webhook بهذا الرابط بالفعل."
+
+#. A menu item that shows the app's About panel. %s is the app's name.
+#: app/menus/menus.go
+msgid "About %s"
+msgstr "حول %s"
+
+#: app/app.go
+msgid "Access to GNOME's extensions to place the Launcher"
+msgstr "الوصول إلى إضافات GNOME لوضع المشغّل السريع"
+
+#: app/app.go
+msgid "Access to the session bus, for the tray icon"
+msgstr "الوصول إلى ناقل الجلسة (session bus) لعرض أيقونة علبة النظام"
+
+#: app/app.go
+msgid "Access to your autostart folder, to start when you log in"
+msgstr "الوصول إلى مجلد التشغيل التلقائي للبدء عند تسجيل الدخول"
+
+#. A hint at the launcher's foot, after its key: it lists the row's actions.
+#: app/launcher/launcher.go
+msgid "Actions"
+msgstr "الإجراءات"
+
+#. The header of the list of a row's actions. %s is the row's title.
+#: app/launcher/launcher.go
+msgid "Actions for %s"
+msgstr "إجراءات %s"
+
+#. A group of the launcher's rows: what is running now.
+#: app/launcher/engine/types.go
+msgid "Active"
+msgstr "قيد التشغيل"
+
+#: core/rclone/errors.go
+msgid "Add a bucket or a container to the path, as in remote:bucket. (%s)"
+msgstr "أضف Bucket أو حاوية إلى المسار، مثل remote:bucket. (%s)"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Add a remote to browse its files."
+msgstr "أضف مخزنًا لاستعراض ملفاته."
+
+#: app/launcher/engine/providers/running.go
+#: app/trayrunning.go
+msgid "Address Copied"
+msgstr "تم نسخ العنوان"
+
+#: core/notifications/validate.go
+msgid "An email notification to these addresses is already configured."
+msgstr "يوجد إشعار بريد إلكتروني لهذه العناوين بالفعل."
+
+#. %[1]s is the path of the command, and %[2]s where its broken link points.
+#: app/pathlink/link_unix.go
+msgid "An rclone that isn't Rclone UI's is already at %[1]s (a link to %[2]s, which no longer exists). Rclone UI leaves it as it is: remove it first to use Rclone UI's."
+msgstr "يوجد rclone ليس تابعًا لـ Rclone UI في %[1]s (رابط إلى %[2]s، وهو غير موجود الآن). يتركه Rclone UI كما هو: احذفه أولًا لاستخدام rclone الخاص بـ Rclone UI."
+
+#: app/pathlink/link_unix.go
+msgid "An rclone that isn't Rclone UI's is already at %s. Rclone UI leaves it as it is: remove it first to use Rclone UI's."
+msgstr "يوجد rclone ليس تابعًا لـ Rclone UI في %s. يتركه Rclone UI كما هو: احذفه أولًا لاستخدام rclone الخاص بـ Rclone UI."
+
+#. %s is the path of another rclone program.
+#: app/pathlink/linker.go
+msgid "Another rclone, at %s, comes first on your PATH: `rclone` in a terminal runs that one."
+msgstr "يأتي rclone الموجود في %s أولًا في PATH: الأمر `rclone` في الطرفية يشغّله هو."
+
+#. A group of the launcher's rows: the app's own screens.
+#: app/launcher/engine/types.go
+msgid "App"
+msgstr "التطبيق"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Appearance, language, updates, proxy and more."
+msgstr "المظهر واللغة والتحديثات والخادم الوكيل وغيرها."
+
+#. The flag is one of the app's settings, such as --bwlimit, which applies to every run.
+#: core/catalog/command.go
+msgid "Applies to the whole app, not to a single operation."
+msgstr "ينطبق على التطبيق كله، لا على عملية واحدة."
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be cleaned up from %s"
+msgid_plural "At least %d files couldn't be cleaned up from %s"
+msgstr[0] "لم يتعذّر تنظيف أي ملف من %[2]s"
+msgstr[1] "تعذّر تنظيف ملف واحد على الأقل من %[2]s"
+msgstr[2] "تعذّر تنظيف ملفين على الأقل من %[2]s"
+msgstr[3] "تعذّر تنظيف %d ملفات على الأقل من %s"
+msgstr[4] "تعذّر تنظيف %d ملفًا على الأقل من %s"
+msgstr[5] "تعذّر تنظيف %d ملف على الأقل من %s"
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be copied from %s"
+msgid_plural "At least %d files couldn't be copied from %s"
+msgstr[0] "لم يتعذّر نسخ أي ملف من %[2]s"
+msgstr[1] "تعذّر نسخ ملف واحد على الأقل من %[2]s"
+msgstr[2] "تعذّر نسخ ملفين على الأقل من %[2]s"
+msgstr[3] "تعذّر نسخ %d ملفات على الأقل من %s"
+msgstr[4] "تعذّر نسخ %d ملفًا على الأقل من %s"
+msgstr[5] "تعذّر نسخ %d ملف على الأقل من %s"
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be copied to %s"
+msgid_plural "At least %d files couldn't be copied to %s"
+msgstr[0] "لم يتعذّر نسخ أي ملف إلى %[2]s"
+msgstr[1] "تعذّر نسخ ملف واحد على الأقل إلى %[2]s"
+msgstr[2] "تعذّر نسخ ملفين على الأقل إلى %[2]s"
+msgstr[3] "تعذّر نسخ %d ملفات على الأقل إلى %s"
+msgstr[4] "تعذّر نسخ %d ملفًا على الأقل إلى %s"
+msgstr[5] "تعذّر نسخ %d ملف على الأقل إلى %s"
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be deleted from %s"
+msgid_plural "At least %d files couldn't be deleted from %s"
+msgstr[0] "لم يتعذّر حذف أي ملف من %[2]s"
+msgstr[1] "تعذّر حذف ملف واحد على الأقل من %[2]s"
+msgstr[2] "تعذّر حذف ملفين على الأقل من %[2]s"
+msgstr[3] "تعذّر حذف %d ملفات على الأقل من %s"
+msgstr[4] "تعذّر حذف %d ملفًا على الأقل من %s"
+msgstr[5] "تعذّر حذف %d ملف على الأقل من %s"
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be downloaded to %s"
+msgid_plural "At least %d files couldn't be downloaded to %s"
+msgstr[0] "لم يتعذّر تنزيل أي ملف إلى %[2]s"
+msgstr[1] "تعذّر تنزيل ملف واحد على الأقل إلى %[2]s"
+msgstr[2] "تعذّر تنزيل ملفين على الأقل إلى %[2]s"
+msgstr[3] "تعذّر تنزيل %d ملفات على الأقل إلى %s"
+msgstr[4] "تعذّر تنزيل %d ملفًا على الأقل إلى %s"
+msgstr[5] "تعذّر تنزيل %d ملف على الأقل إلى %s"
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be moved to %s"
+msgid_plural "At least %d files couldn't be moved to %s"
+msgstr[0] "لم يتعذّر نقل أي ملف إلى %[2]s"
+msgstr[1] "تعذّر نقل ملف واحد على الأقل إلى %[2]s"
+msgstr[2] "تعذّر نقل ملفين على الأقل إلى %[2]s"
+msgstr[3] "تعذّر نقل %d ملفات على الأقل إلى %s"
+msgstr[4] "تعذّر نقل %d ملفًا على الأقل إلى %s"
+msgstr[5] "تعذّر نقل %d ملف على الأقل إلى %s"
+
+#: core/transfers/service.go
+msgid "At least %d file couldn't be synced to %s"
+msgid_plural "At least %d files couldn't be synced to %s"
+msgstr[0] "لم تتعذّر مزامنة أي ملف إلى %[2]s"
+msgstr[1] "تعذّرت مزامنة ملف واحد على الأقل إلى %[2]s"
+msgstr[2] "تعذّرت مزامنة ملفين على الأقل إلى %[2]s"
+msgstr[3] "تعذّرت مزامنة %d ملفات على الأقل إلى %s"
+msgstr[4] "تعذّرت مزامنة %d ملفًا على الأقل إلى %s"
+msgstr[5] "تعذّرت مزامنة %d ملف على الأقل إلى %s"
+
+#: core/files/service.go
+msgid "At most %d items can be renamed at once."
+msgstr "الحد الأقصى لإعادة التسمية في المرة الواحدة هو %d عنصر."
+
+#: core/mounts/boot.go
+msgid "Automount failed"
+msgstr "فشل التركيب التلقائي"
+
+#: core/mounts/boot.go
+msgid "Automount may look empty"
+msgstr "قد يبدو التركيب التلقائي فارغًا"
+
+#. The values are an automount's source and its mount point.
+#: core/notifications/payloads.go
+msgid "Automount skipped"
+msgstr "تم تخطي التركيب التلقائي"
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Automounts"
+msgstr "التركيب التلقائي"
+
+#. The launcher's row that goes back from a list to the first one.
+#: app/launcher/engine/providers/common.go
+#: app/launcher/launcher.go
+msgid "Back"
+msgstr "رجوع"
+
+#. An operation's name, as History shows it.
+#: app/launcher/engine/providers/operations.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Bisync"
+msgstr "مزامنة ثنائية"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Bisync %s"
+msgstr "مزامنة ثنائية لـ %s"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Bisync %s ↔ %s"
+msgstr "مزامنة ثنائية %s ↔ %s"
+
+#: app/launcher/engine/providers/paths.go
+msgid "Bisync From"
+msgstr "مزامنة ثنائية من"
+
+#: core/transfers/retry.go
+msgid "Bisync can't run: %v"
+msgstr "تعذّر تشغيل المزامنة الثنائية: %v"
+
+#: core/transfers/service.go
+msgid "Bisync failed"
+msgstr "فشلت المزامنة الثنائية"
+
+#: core/transfers/service.go
+msgid "Bisync finished"
+msgstr "اكتملت المزامنة الثنائية"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Bisync from %s"
+msgstr "مزامنة ثنائية من %s"
+
+#: core/schedules/scheduler.go
+msgid "Bisync needs a merge. Choose Merge again in the schedule's menu."
+msgstr "تحتاج المزامنة الثنائية إلى دمج. اختر «إعادة الدمج» من قائمة المهمة المجدولة."
+
+#: app/launcher/engine/providers/operations.go
+msgid "Bisync to %s"
+msgstr "مزامنة ثنائية إلى %s"
+
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/templates/service.go
+msgid "Bisync: %s"
+msgstr "مزامنة ثنائية: %s"
+
+#: app/menus/menus.go
+msgid "Bring All to Front"
+msgstr "إحضار الكل إلى الأمام"
+
+#. An action that shows a folder's files in the Commander.
+#: app/launcher/engine/providers/common.go
+#: app/launcher/engine/providers/remotes.go
+msgid "Browse"
+msgstr "استعراض"
+
+#. %s is a path that was copied to the clipboard.
+#. %s is a path.
+#: app/launcher/engine/providers/clipboard.go
+#: app/launcher/engine/providers/dropped.go
+#: app/launcher/engine/providers/paths.go
+#: app/launcher/engine/providers/remotes.go
+msgid "Browse %s"
+msgstr "استعراض %s"
+
+#. %s is a remote's name.
+#: app/launcher/engine/providers/paths.go
+msgid "Browse files and folders in %s."
+msgstr "استعراض الملفات والمجلدات في %s."
+
+#: app/launcher/engine/providers/paths.go
+msgid "Browse files and folders on this machine."
+msgstr "استعراض الملفات والمجلدات على هذا الكمبيوتر."
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Browse remotes and this computer side by side."
+msgstr "استعرض المخازن وهذا الكمبيوتر جنبًا إلى جنب."
+
+#: app/interaction/prompt_zenity.go
+#: app/launcher/launcher.go
+#: app/quit.go
+#: app/updateflow.go
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. The value is why the remote's top folder couldn't be listed.
+#: core/remotes/health.go
+msgid "Cannot list: %s"
+msgstr "تعذّر عرض محتويات المجلد: %s"
+
+#. Hints at the launcher's foot, after their keys, while it asks a question: Enter chooses the answer, Esc cancels.
+#: app/launcher/launcher.go
+msgid "Choose"
+msgstr "اختيار"
+
+#: core/notifications/validate.go
+msgid "Choose STARTTLS, SSL / TLS or None for the encryption."
+msgstr "اختر للتشفير: STARTTLS أو SSL / TLS أو «بلا»."
+
+#. Follows the request that an update link made.
+#: app/updateflow.go
+msgid "Choose Update only if you asked for this, for example with the rcui update command."
+msgstr "اختر «تحديث» فقط إذا طلبت ذلك، مثلًا بالأمر rcui update."
+
+#: core/remotes/session.go
+msgid "Choose the remote's type."
+msgstr "اختر نوع المخزن."
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Choose where, in the Copy window."
+msgstr "اختر الوجهة في نافذة «نسخ»."
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Choose where, in the Move window."
+msgstr "اختر الوجهة في نافذة «نقل»."
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Choose where, in the Sync window."
+msgstr "اختر الوجهة في نافذة «مزامنة»."
+
+#. %s is a remote's name.
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/running.go
+msgid "Clean up %s"
+msgstr "تنظيف %s"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Clean up %s? Trash and old file versions will be removed for good."
+msgstr "هل تريد تنظيف %s؟ ستُحذف سلة المهملات وإصدارات الملفات القديمة نهائيًا."
+
+#: app/launcher/engine/providers/operations.go
+msgid "Clean up a remote: empty its trash, or delete old versions of files."
+msgstr "نظّف مخزنًا: أفرغ سلة مهملاته أو احذف الإصدارات القديمة من ملفاته."
+
+#. An operation's name, as History shows it.
+#. The cleanup operation, which empties a remote's trash and removes old file versions.
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/running.go
+#: core/transfers/names.go
+msgid "Cleanup"
+msgstr "تنظيف"
+
+#. Why a cleanup (emptying a remote's trash) can't be retried. The value is the reason.
+#: core/transfers/retry.go
+msgid "Cleanup can't run: %v"
+msgstr "تعذّر تشغيل التنظيف: %v"
+
+#. A notification's title: emptying a remote's trash has failed.
+#: core/transfers/service.go
+msgid "Cleanup failed"
+msgstr "فشل التنظيف"
+
+#. A notification's title: emptying a remote's trash has finished.
+#: core/transfers/service.go
+msgid "Cleanup finished"
+msgstr "اكتمل التنظيف"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Cleanup of %s: started."
+msgstr "بدأ تنظيف المخزن %s."
+
+#. The Window menu's item that closes the window.
+#: app/menus/menus.go
+msgid "Close"
+msgstr "إغلاق"
+
+#. The app's two-pane file manager.
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Commander"
+msgstr "Commander"
+
+#. A hint at the launcher's foot, after the Tab key: it completes the typed path.
+#: app/launcher/launcher.go
+msgid "Complete"
+msgstr "إكمال"
+
+#. %s is a remote's root, such as "gdrive:". Tab puts it in the search box.
+#: app/launcher/engine/providers/remotes.go
+msgid "Complete to %s"
+msgstr "إكمال إلى %s"
+
+#. The title of the prompt for the password that encrypts the rclone config file.
+#: app/configunlock.go
+msgid "Config Password"
+msgstr "كلمة مرور التهيئة"
+
+#. The address that was requested through the proxy, then the start of its answer.
+#: core/settings/proxytest.go
+msgid "Connected via proxy. Endpoint: %s. Snippet: %s"
+msgstr "تم الاتصال عبر الخادم الوكيل. نقطة النهاية: %s. بداية الرد: %s"
+
+#. The button that quits the app, in the dialog that says the proxy failed to connect.
+#: app/settings.go
+msgid "Continue"
+msgstr "متابعة"
+
+#. The title of the notification that something was copied to the clipboard.
+#: app/launcher/engine/providers/common.go
+msgid "Copied"
+msgstr "تم النسخ"
+
+#: app/launcher/engine/providers/clipboard.go
+msgid "Copied: %s"
+msgstr "تم النسخ: %s"
+
+#. An operation's name, as History shows it.
+#. The Copy operation, which copies files from a source to a destination.
+#: app/launcher/engine/providers/dropped.go
+#: app/launcher/engine/providers/operations.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Copy"
+msgstr "نسخ"
+
+#. %[1]s is what was dropped on the launcher (a file's name, or "3 items"), and %[2]s where it goes.
+#: app/launcher/engine/providers/dropped.go
+msgid "Copy %[1]s to %[2]s"
+msgstr "نسخ %[1]s إلى %[2]s"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Copy %s"
+msgstr "نسخ %s"
+
+#. Under a folder, as a place for what was dropped on the launcher. %s is a file's name, or "3 items".
+#: app/launcher/engine/providers/completion.go
+msgid "Copy %s here"
+msgstr "نسخ %s إلى هنا"
+
+#. %s is what was dropped on the launcher: a file's name, or "3 items". The window that opens asks where it goes.
+#: app/launcher/engine/providers/dropped.go
+msgid "Copy %s to…"
+msgstr "نسخ %s إلى…"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Copy %s → %s"
+msgstr "نسخ %s → %s"
+
+#: app/launcher/engine/providers/running.go
+#: app/trayrunning.go
+msgid "Copy Address"
+msgstr "نسخ العنوان"
+
+#. A button that copies the command that grants the Flatpak's permissions, then quits the app.
+#: app/app.go
+msgid "Copy Command & Exit"
+msgstr "نسخ الأمر والخروج"
+
+#. Actions on a path, which open the operation's window with the path as its source.
+#: app/launcher/engine/providers/clipboard.go
+#: app/launcher/engine/providers/paths.go
+msgid "Copy From"
+msgstr "نسخ من"
+
+#. An action that copies the files that were dropped on the launcher into the selected folder.
+#: app/launcher/engine/providers/dropped.go
+msgid "Copy Here"
+msgstr "نسخ إلى هنا"
+
+#: app/launcher/engine/providers/running.go
+msgid "Copy Mount Point"
+msgstr "نسخ نقطة التركيب"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Copy Name"
+msgstr "نسخ الاسم"
+
+#: app/launcher/engine/providers/clipboard.go
+#: app/launcher/engine/providers/completion.go
+#: app/launcher/engine/providers/paths.go
+msgid "Copy Path"
+msgstr "نسخ المسار"
+
+#: app/launcher/engine/providers/running.go
+msgid "Copy Source"
+msgstr "نسخ المصدر"
+
+#: core/transfers/retry.go
+msgid "Copy can't run: %v"
+msgstr "تعذّر تشغيل النسخ: %v"
+
+#: core/transfers/service.go
+msgid "Copy failed"
+msgstr "فشل النسخ"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Copy files from a source to a destination without deleting destination files."
+msgstr "انسخ ملفات من المصدر إلى الوجهة دون حذف ملفات الوجهة."
+
+#: core/transfers/service.go
+msgid "Copy finished"
+msgstr "اكتمل النسخ"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Copy from %s"
+msgstr "نسخ من %s"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Copy to %s"
+msgstr "نسخ إلى %s"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Copy, Sync, Move, Bisync, and other rclone operations."
+msgstr "نسخ ومزامنة ونقل ومزامنة ثنائية وعمليات rclone الأخرى."
+
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/templates/service.go
+msgid "Copy: %s"
+msgstr "نسخ: %s"
+
+#: core/filen/filen.go
+msgid "Could not reach Filen: %v"
+msgstr "تعذّر الوصول إلى Filen: %v"
+
+#: core/rclone/errors.go
+msgid "Couldn't connect to the server. Check the internet connection. (%s)"
+msgstr "تعذّر الاتصال بالخادم. تحقق من اتصال الإنترنت. (%s)"
+
+#. Why a transfer that was running before an update failed. The value is the reason.
+#: core/transfers/service.go
+msgid "Couldn't start again after the update: %v"
+msgstr "تعذّر بدء العملية من جديد بعد التحديث: %v"
+
+#: core/favorites/service.go
+msgid "Couldn’t update the favorite %s: %s is already a favorite."
+msgstr "تعذّر تحديث العنصر المفضل %s: %s موجود في المفضلة بالفعل."
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Create a new remote."
+msgstr "إنشاء مخزن جديد."
+
+#: app/app.go
+msgid "Cross-platform GUI for rclone & S3"
+msgstr "واجهة رسومية متعددة المنصات لـ rclone و S3"
+
+#. The Edit menu's item that cuts the selection.
+#: app/menus/menus.go
+msgid "Cut"
+msgstr "قص"
+
+#. An operation's name, as History shows it.
+#. The Edit menu's item that deletes the selection.
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/paths.go
+#: app/menus/menus.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Delete"
+msgstr "حذف"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Delete %s"
+msgstr "حذف %s"
+
+#. An operation's name, as History shows it.
+#: app/launcher/engine/providers/running.go
+#: core/transfers/names.go
+msgid "Delete Folder"
+msgstr "حذف مجلد"
+
+#: app/launcher/engine/providers/running.go
+msgid "Delete Folder %s"
+msgstr "حذف المجلد %s"
+
+#: core/transfers/retry.go
+msgid "Delete can't run: %v"
+msgstr "تعذّر تشغيل الحذف: %v"
+
+#: core/transfers/service.go
+msgid "Delete failed"
+msgstr "فشل الحذف"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Delete files or folders from a remote or local path."
+msgstr "احذف ملفات أو مجلدات من مخزن أو مسار محلي."
+
+#: core/transfers/service.go
+msgid "Delete finished"
+msgstr "اكتمل الحذف"
+
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/templates/service.go
+msgid "Delete: %s"
+msgstr "حذف: %s"
+
+#: core/operations/mount.go
+msgid "Destination and source are required"
+msgstr "الوجهة والمصدر مطلوبان"
+
+#: app/trayopen.go
+msgid "Did you know?"
+msgstr "هل تعلم؟"
+
+#: app/app.go
+msgid "Disk access to manage your files"
+msgstr "الوصول إلى القرص لإدارة ملفاتك"
+
+#: app/configunlock.go
+msgid "Don't save"
+msgstr "عدم الحفظ"
+
+#. A button in a plain Windows message box, which keeps its width: keep it short.
+#. An operation's name, as History shows it.
+#. The button that opens the release's page, to download the update by hand.
+#: app/launcher/engine/providers/operations.go
+#: app/updateflow.go
+#: app/webview2_windows.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Download"
+msgstr "تنزيل"
+
+#. %[1]s is the file that a link points to, and %[2]s where it goes.
+#: app/launcher/engine/providers/operations.go
+msgid "Download %[1]s to %[2]s"
+msgstr "تنزيل %[1]s إلى %[2]s"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Download %s"
+msgstr "تنزيل %s"
+
+#. An action on a folder, which opens the Download window with the folder as where the file goes.
+#: app/launcher/engine/providers/paths.go
+msgid "Download Here"
+msgstr "تنزيل إلى هنا"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Download a URL directly into a remote or local path."
+msgstr "نزّل رابطًا مباشرة إلى مخزن أو مسار محلي."
+
+#: core/transfers/retry.go
+msgid "Download can't run: %v"
+msgstr "تعذّر تشغيل التنزيل: %v"
+
+#: core/transfers/service.go
+msgid "Download failed"
+msgstr "فشل التنزيل"
+
+#: core/transfers/service.go
+msgid "Download finished"
+msgstr "اكتمل التنزيل"
+
+#: app/launcher/engine/providers/clipboard.go
+msgid "Download the Link You Copied"
+msgstr "تنزيل الرابط المنسوخ"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Download to %s"
+msgstr "تنزيل إلى %s"
+
+#. The line above the launcher's rows while a file is dropped on it. %s is its name.
+#: app/launcher/launcher.go
+msgid "Dropped: %s"
+msgstr "تم إفلات: %s"
+
+#. An option of a transfer: it only shows what would change.
+#: core/schedules/api.go
+msgid "Dry run"
+msgstr "تشغيل تجريبي"
+
+#. An action that opens a remote's settings, to change them.
+#: app/launcher/engine/providers/remotes.go
+msgid "Edit"
+msgstr "تعديل"
+
+#. %s is a remote's name.
+#: app/launcher/engine/providers/remotes.go
+msgid "Edit %s"
+msgstr "تعديل %s"
+
+#: app/launcher/engine/providers/paths.go
+msgid "Edit Remote"
+msgstr "تعديل المخزن"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Edit a remote."
+msgstr "تعديل مخزن."
+
+#: core/notifications/validate.go
+msgid "Enter a port between 1 and 65535."
+msgstr "أدخل منفذًا بين 1 و 65535."
+
+#: core/notifications/validate.go
+msgid "Enter at least one email address."
+msgstr "أدخل عنوان بريد إلكتروني واحدًا على الأقل."
+
+#: core/notifications/validate.go
+msgid "Enter one or more email addresses, separated by commas."
+msgstr "أدخل عنوان بريد إلكتروني واحدًا أو أكثر، مع فاصلة لاتينية (,) بين العناوين."
+
+#: core/notifications/validate.go
+msgid "Enter the chat ID as a number, as in 123456789 or -1001234567890, or @channelname for a public channel."
+msgstr "أدخل معرّف المحادثة رقمًا، مثل 123456789 أو -1001234567890، أو @channelname لقناة عامة."
+
+#: core/notifications/validate.go
+msgid "Enter the from address, as in rclone-ui@example.com."
+msgstr "أدخل عنوان المُرسِل، مثل rclone-ui@example.com."
+
+#: app/configunlock.go
+msgid "Enter the password of your rclone config."
+msgstr "أدخل كلمة مرور تهيئة rclone."
+
+#: core/filen/filen.go
+msgid "Enter your Filen email and password above, then press Generate."
+msgstr "أدخل بريد Filen الإلكتروني وكلمة المرور أعلاه، ثم اضغط «إنشاء»."
+
+#. The title of the dialog that says the proxy failed to connect at start.
+#: app/settings.go
+msgid "Error"
+msgstr "خطأ"
+
+#. A scheduled bisync's error. The value is a folder.
+#: core/schedules/scheduler.go
+msgid "Every file in %s is gone, so the bisync stopped. If the folder is on a drive, check that it is connected. To bring the files back, choose Merge again."
+msgstr "اختفت كل الملفات في %s، لذا توقفت المزامنة الثنائية. إذا كان المجلد على قرص، فتحقق من اتصاله. لاستعادة الملفات اختر «إعادة الدمج»."
+
+#: app/launcher/engine/providers/running.go
+msgid "Every mount is stopped."
+msgstr "تم إيقاف كل الأقراص المركّبة."
+
+#: app/launcher/engine/providers/running.go
+msgid "Every serve is stopped."
+msgstr "تم إيقاف كل الخوادم."
+
+#. The button that quits the app instead of installing a required update.
+#. The title of the dialog that asks before the app quits while it has work running.
+#: app/app.go
+#: app/quit.go
+#: app/settings.go
+#: app/updateflow.go
+msgid "Exit"
+msgstr "خروج"
+
+#. When a transfer failed, and why. %[1]s is how long ago, such as "10 min ago", and %[2]s the error.
+#: app/launcher/engine/providers/running.go
+msgid "Failed %[1]s: %[2]s"
+msgstr "فشلت العملية %[1]s: %[2]s"
+
+#. When a transfer failed. %s is how long ago, such as "10 min ago".
+#: app/launcher/engine/providers/running.go
+msgid "Failed %s."
+msgstr "فشلت العملية %s."
+
+#: core/notifications/payloads.go
+msgid "Failed to mount %s: %s"
+msgstr "تعذّر تركيب %s: %s"
+
+#: core/notifications/payloads.go
+msgid "Failed to serve %s over %s on %s: %s"
+msgstr "تعذّر تشغيل خادم لـ %s عبر %s على %s: %s"
+
+#: core/filen/filen.go
+msgid "Filen answered in a way this version cannot read (%v)."
+msgstr "ردّ Filen بصيغة لا يستطيع هذا الإصدار قراءتها (%v)."
+
+#: core/filen/filen.go
+msgid "Filen did not answer in time."
+msgstr "لم يردّ Filen في الوقت المحدد."
+
+#: core/filen/filen.go
+msgid "Filen did not return an API key."
+msgstr "لم يُرجع Filen مفتاح API."
+
+#: core/filen/filen.go
+msgid "Filen refused the login: %s"
+msgstr "رفض Filen تسجيل الدخول: %s"
+
+#. A group of the launcher's rows: typed paths and their folders.
+#: app/launcher/engine/types.go
+msgid "Files"
+msgstr "الملفات"
+
+#: core/operations/builders.go
+msgid "Filters are only supported when every selected source is a folder"
+msgstr "المرشّحات مدعومة فقط عندما يكون كل مصدر محدد مجلدًا"
+
+#. The title of the dialog that asks for the Flatpak's permissions.
+#: app/app.go
+msgid "Flatpak Permissions Required"
+msgstr "أذونات Flatpak مطلوبة"
+
+#: core/watchers/service.go
+msgid "Folder A and Folder B are the same folder."
+msgstr "المجلد A والمجلد B هما المجلد نفسه."
+
+#: core/watchers/service.go
+msgid "Folder A and Folder B can't be inside each other."
+msgstr "لا يمكن أن يكون المجلد A والمجلد B أحدهما داخل الآخر."
+
+#. An option of a bisync: it runs even when many files were deleted.
+#: core/schedules/api.go
+msgid "Force"
+msgstr "force"
+
+#. The action that clears a VFS cache.
+#: app/launcher/engine/providers/running.go
+msgid "Forget"
+msgstr "مسح"
+
+#: app/launcher/engine/providers/running.go
+msgid "Forget Every VFS Cache"
+msgstr "مسح كل ذاكرات التخزين المؤقت لـ VFS"
+
+#. %s is the remote whose cache it is, such as "gdrive:".
+#: app/launcher/engine/providers/running.go
+msgid "Forget the VFS cache of %s"
+msgstr "مسح ذاكرة التخزين المؤقت لـ VFS الخاصة بـ %s"
+
+#: app/launcher/engine/providers/running.go
+msgid "Forget the local cache for one or all remotes."
+msgstr "امسح ذاكرة التخزين المؤقت المحلية لمخزن واحد أو لكل المخازن."
+
+#: app/launcher/engine/providers/running.go
+msgid "Forgetting every VFS cache…"
+msgstr "جارٍ مسح كل ذاكرات التخزين المؤقت لـ VFS…"
+
+#. %s is the remote whose cache it is, such as "gdrive:".
+#: app/launcher/engine/providers/running.go
+msgid "Forgetting the VFS cache of %s…"
+msgstr "جارٍ مسح ذاكرة التخزين المؤقت لـ VFS الخاصة بـ %s…"
+
+#: app/launcher/engine/providers/running.go
+msgid "Forgot every VFS cache."
+msgstr "تم مسح كل ذاكرات التخزين المؤقت لـ VFS."
+
+#: app/launcher/engine/providers/running.go
+msgid "Forgot the VFS cache of %s."
+msgstr "تم مسح ذاكرة التخزين المؤقت لـ VFS الخاصة بـ %s."
+
+#: app/launcher/engine/providers/clipboard.go
+msgid "From the clipboard."
+msgstr "من الحافظة."
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Get notified on Slack, Discord, Telegram, email or a webhook."
+msgstr "احصل على إشعارات عبر Slack أو Discord أو Telegram أو البريد الإلكتروني أو Webhook."
+
+#: app/update/feed.go
+msgid "GitHub is answering no more requests from this network for now, so the newest beta can't be looked up. Try again in an hour."
+msgstr "لا يرد GitHub على مزيد من الطلبات من هذه الشبكة حاليًا، لذا تعذّر البحث عن أحدث إصدار تجريبي. أعد المحاولة بعد ساعة."
+
+#: app/update/feed.go
+msgid "GitHub's list of releases answered %s (%s)"
+msgstr "ردّت قائمة إصدارات GitHub بـ %s (%s)"
+
+#: app/update/feed.go
+msgid "GitHub's list of releases isn't valid (%s): %w"
+msgstr "قائمة إصدارات GitHub غير صالحة (%s): %w"
+
+#: core/rclone/names.go
+msgid "Give the remote a name."
+msgstr "أدخل اسمًا للمخزن."
+
+#: app/trayopen.go
+msgid "Good to know"
+msgstr "جدير بالمعرفة"
+
+#: app/tray/tray.go
+msgid "Guide"
+msgstr "الأدلة"
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Guides"
+msgstr "الأدلة"
+
+#. A menu item that hides the app's windows. %s is the app's name.
+#: app/menus/menus.go
+msgid "Hide %s"
+msgstr "إخفاء %s"
+
+#: app/menus/menus.go
+msgid "Hide Others"
+msgstr "إخفاء الآخرين"
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "History"
+msgstr "السجل"
+
+#. The tray menu's History item while transfers run: their number, and how far along they are.
+#: app/traystate.go
+msgid "History (%d running · %d%%)"
+msgstr "السجل (%d قيد التشغيل · %d%%)"
+
+#. The tray menu's History item while transfers run, with their number.
+#: app/traystate.go
+msgid "History (%d running)"
+msgstr "السجل (%d قيد التشغيل)"
+
+#: core/operations/builders.go
+msgid "Include rules are not supported with multiple sources"
+msgstr "قواعد التضمين غير مدعومة مع عدة مصادر"
+
+#. The body of the notification that Rclone UI quit unexpectedly: it is running again.
+#: app/core.go
+msgid "It was started again."
+msgstr "أُعيد تشغيله."
+
+#: core/notifications/targets.go
+msgid "Its events can't be read. Choose them again and save it."
+msgstr "تعذّرت قراءة أحداثه. اخترها مرة أخرى ثم احفظ."
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Keep two folders the same, like Dropbox."
+msgstr "أبقِ مجلدين متطابقين، مثل Dropbox."
+
+#: app/launcher/engine/providers/operations.go
+msgid "Keeps two folders the same, in both directions."
+msgstr "إبقاء مجلدين متطابقين في الاتجاهين."
+
+#: app/launcher/view/darwin/view.go
+#: app/launcher/view/windows/view.go
+msgid "Launcher"
+msgstr "المشغّل السريع"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Learn more about what you can do with Rclone UI."
+msgstr "تعرّف على ما يمكنك فعله بـ Rclone UI."
+
+#: app/launcher/launcher.go
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Make destination match source (deletes extra files)."
+msgstr "اجعل الوجهة مطابقة للمصدر (يحذف الملفات الزائدة)."
+
+#. A scheduled bisync's error. The value is a folder.
+#: core/schedules/scheduler.go
+msgid "Many files were deleted in %s, so the bisync stopped. If that was meant, run the Bisync page once with Force. To bring them back, choose Merge again."
+msgstr "حُذف عدد كبير من الملفات في %s، لذا توقفت المزامنة الثنائية. إذا كان ذلك مقصودًا، فشغّل صفحة «مزامنة ثنائية» مرة واحدة مع تفعيل الخيار force. لاستعادة الملفات اختر «إعادة الدمج»."
+
+#. %[1]s is the error from WebView2, and %[2]s the path of the app's log file.
+#: app/webview2_windows.go
+msgid "Microsoft Edge WebView2, which Rclone UI draws its windows with, failed to start, so Rclone UI will quit.\n\n%[1]s\n\nThe log has the details: %[2]s"
+msgstr "تعذّر تشغيل Microsoft Edge WebView2 الذي يعرض Rclone UI نوافذه بواسطته، لذا سيُغلق Rclone UI.\n\n%[1]s\n\nالتفاصيل في ملف السجل: %[2]s"
+
+#: app/menus/menus.go
+msgid "Minimize"
+msgstr "تصغير"
+
+#: app/windows/titles.go
+msgid "Mobile & Remote Control"
+msgstr "الهاتف والتحكم عن بُعد"
+
+#. An operation's name, as History shows it.
+#. The Mount operation, which mounts a remote as a local folder or drive.
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/paths.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Mount"
+msgstr "تركيب"
+
+#. A running mount in a list: its source, and its mount point.
+#: core/services.go
+msgid "Mount %[1]s at %[2]s"
+msgstr "تركيب %[1]s في %[2]s"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Mount %s"
+msgstr "تركيب %s"
+
+#. A running mount that uses the config file, as in "Mount gdrive: at /Volumes/gdrive".
+#: core/services.go
+msgid "Mount %s at %s"
+msgstr "تركيب %s في %s"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Mount a remote each time Rclone UI starts."
+msgstr "ركّب مخزنًا في كل مرة يبدأ فيها Rclone UI."
+
+#: app/launcher/engine/providers/operations.go
+msgid "Mount a remote to the local filesystem with VFS options."
+msgstr "ركّب مخزنًا في نظام الملفات المحلي بخيارات VFS."
+
+#. A notification event, and the title of its notification.
+#. The values are a mount's source and the error.
+#: core/notifications/catalog.go
+#: core/notifications/payloads.go
+msgid "Mount failed"
+msgstr "فشل التركيب"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Mount it each time Rclone UI starts."
+msgstr "ركّبه في كل مرة يبدأ فيها Rclone UI."
+
+#. The state of a mount that is ready.
+#: app/launcher/engine/providers/running.go
+msgid "Mounted"
+msgstr "مركّب"
+
+#. A group of notification events, in the Notifications window.
+#: core/notifications/catalog.go
+msgid "Mounts & serves"
+msgstr "الأقراص المركّبة والخوادم"
+
+#. The tray menu's submenu of running mounts, with their number.
+#: app/trayrunning.go
+msgid "Mounts (%d)"
+msgstr "الأقراص المركّبة (%d)"
+
+#. An operation's name, as History shows it.
+#: app/launcher/engine/providers/dropped.go
+#: app/launcher/engine/providers/operations.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Move"
+msgstr "نقل"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Move %[1]s to %[2]s"
+msgstr "نقل %[1]s إلى %[2]s"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Move %s"
+msgstr "نقل %s"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Move %s to…"
+msgstr "نقل %s إلى…"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Move %s → %s"
+msgstr "نقل %s → %s"
+
+#: app/launcher/engine/providers/paths.go
+msgid "Move From"
+msgstr "نقل من"
+
+#. An action that moves the files that were dropped on the launcher into the selected folder.
+#: app/launcher/engine/providers/dropped.go
+msgid "Move Here"
+msgstr "نقل إلى هنا"
+
+#: core/transfers/retry.go
+msgid "Move can't run: %v"
+msgstr "تعذّر تشغيل النقل: %v"
+
+#: core/transfers/service.go
+msgid "Move failed"
+msgstr "فشل النقل"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Move files from a source to a destination and delete them from the source."
+msgstr "انقل ملفات من المصدر إلى الوجهة واحذفها من المصدر."
+
+#: core/transfers/service.go
+msgid "Move finished"
+msgstr "اكتمل النقل"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Move from %s"
+msgstr "نقل من %s"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Move to %s"
+msgstr "نقل إلى %s"
+
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/templates/service.go
+msgid "Move: %s"
+msgstr "نقل: %s"
+
+#: core/notifications/validate.go
+msgid "Name and at least one address are required."
+msgstr "الاسم وعنوان بريد واحد على الأقل مطلوبان."
+
+#: core/notifications/validate.go
+msgid "Name and webhook URL are required."
+msgstr "الاسم ورابط Webhook مطلوبان."
+
+#: core/files/service.go
+#: core/operations/builders.go
+msgid "Name cannot be empty"
+msgstr "لا يمكن أن يكون الاسم فارغًا"
+
+#: core/media/api.go
+#: core/media/read.go
+msgid "Name the file."
+msgstr "اكتب اسم الملف."
+
+#: core/notifications/validate.go
+msgid "Name, bot token and chat ID are required."
+msgstr "الاسم ورمز البوت ومعرّف المحادثة مطلوبة."
+
+#: app/launcher/engine/providers/remotes.go
+msgid "New Automount"
+msgstr "تركيب تلقائي جديد"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "New Remote"
+msgstr "مخزن جديد"
+
+#. %s is a remote's name. An automount mounts it each time Rclone UI starts.
+#: app/launcher/engine/providers/remotes.go
+msgid "New automount for %s"
+msgstr "تركيب تلقائي جديد لـ %s"
+
+#: app/launcher/engine/providers/running.go
+msgid "No VFS cache in use."
+msgstr "لا توجد ذاكرة تخزين مؤقت لـ VFS قيد الاستخدام."
+
+#. A notification target's error. The value is how long the app waited, as in "15s".
+#: core/notifications/webhooks.go
+msgid "No answer within %s."
+msgstr "لا رد خلال %s."
+
+#: core/mounts/mounts.go
+msgid "No drive letter is free for the mount."
+msgstr "لا يوجد حرف قرص متاح للتركيب."
+
+#: core/rclone/errors.go
+msgid "No folders were deleted, because other files failed to transfer. (%s)"
+msgstr "لم يُحذف أي مجلد، لأن إرسال ملفات أخرى فشل. (%s)"
+
+#. %[1]s is where Rclone UI runs from, and %[2]s the page of its releases.
+#: app/update/update.go
+msgid "No installer put %[1]s there, so it can't update itself. Download the latest release from %[2]s."
+msgstr "لم يُثبَّت Rclone UI في %[1]s عبر برنامج تثبيت، لذا لا يستطيع تحديث نفسه. نزّل أحدث إصدار من %[2]s."
+
+#: app/update/update.go
+msgid "No installer put this copy there, so it can't update itself. Download the latest release from %s."
+msgstr "لم تُثبَّت هذه النسخة عبر برنامج تثبيت، لذا لا تستطيع تحديث نفسها. نزّل أحدث إصدار من %s."
+
+#: core/catalog/command.go
+msgid "No page sets this option."
+msgstr "لا توجد صفحة تضبط هذا الخيار."
+
+#: core/notifications/service.go
+#: core/notifications/validate.go
+msgid "No such provider."
+msgstr "لا يوجد مزوّد بهذا الاسم."
+
+#: core/transfers/service.go
+msgid "No such transfer"
+msgstr "العملية غير موجودة"
+
+#: app/launcher/engine/providers/operations.go
+msgid "None of the remotes here can be cleaned up."
+msgstr "لا يمكن تنظيف أي من المخازن هنا."
+
+#: core/transfers/reads.go
+msgid "Not a state that a transfer ends in"
+msgstr "ليست حالة تنتهي بها العملية"
+
+#: core/remotes/session.go
+msgid "Nothing happened for too long, so the session was stopped."
+msgstr "لم يحدث شيء لفترة طويلة، لذا أُوقفت الجلسة."
+
+#: app/launcher/launcher.go
+msgid "Nothing is running."
+msgstr "لا شيء قيد التشغيل."
+
+#: core/operations/builders.go
+msgid "Nothing to rename"
+msgstr "لا يوجد ما يُعاد تسميته"
+
+#: core/files/service.go
+msgid "Nothing to rename."
+msgstr "لا يوجد ما يُعاد تسميته."
+
+#: core/transfers/service.go
+msgid "Nothing to retry"
+msgstr "لا يوجد ما يمكن إعادة محاولته"
+
+#: core/browse/api.go
+msgid "Nothing to search for."
+msgstr "لا يوجد ما يُبحث عنه."
+
+#: core/rclone/errors.go
+msgid "Nothing was deleted, because other files failed to transfer. (%s)"
+msgstr "لم يُحذف شيء، لأن إرسال ملفات أخرى فشل. (%s)"
+
+#: core/services.go
+msgid "Nothing was running."
+msgstr "لم يكن هناك ما يعمل."
+
+#: core/notifications/targets.go
+msgid "Notification target not found."
+msgstr "لم يتم العثور على وجهة الإشعار."
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#. The default button of a dialog that only informs.
+#: app/interaction/interaction.go
+#: app/interaction/prompt_zenity.go
+#: app/updateflow.go
+msgid "OK"
+msgstr "موافق"
+
+#: core/mounts/support_other.go
+msgid "Only Windows installs WinFsp."
+msgstr "لا يُثبَّت WinFsp إلا في Windows."
+
+#: core/schedules/service.go
+msgid "Only a bisync's folders can be merged."
+msgstr "لا يمكن دمج إلا مجلدات المزامنة الثنائية."
+
+#: core/transfers/api.go
+msgid "Only a copy or a move has landings."
+msgstr "لا تُحسب المسارات النهائية في الوجهة إلا للنسخ والنقل."
+
+#: core/transfers/service.go
+msgid "Only a transfer that has ended can be deleted"
+msgstr "يمكن حذف العملية بعد انتهائها فقط"
+
+#: core/transfers/api.go
+msgid "Only an operation page's form has a command."
+msgstr "لا يتوفر الأمر إلا لنموذج صفحة العملية."
+
+#: core/catalog/command.go
+msgid "Only rclone's command line reads it."
+msgstr "يقرؤه سطر أوامر rclone فقط."
+
+#: core/transfers/service.go
+msgid "Only the failed items of a transfer that has ended can be retried"
+msgstr "لا يمكن إعادة محاولة إلا العناصر الفاشلة في عملية انتهت"
+
+#. An action that opens a mounted folder in the file manager.
+#: app/launcher/engine/providers/running.go
+#: app/tray/tray.go
+#: app/trayrunning.go
+msgid "Open"
+msgstr "فتح"
+
+#. An action that opens a window. %s is the window's name, for a window that has no message of its own.
+#: app/launcher/engine/providers/common.go
+msgid "Open %s"
+msgstr "فتح %s"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Automounts"
+msgstr "فتح التركيب التلقائي"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Bisync"
+msgstr "فتح «مزامنة ثنائية»"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Open Commander"
+msgstr "فتح Commander"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Copy"
+msgstr "فتح «نسخ»"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Delete"
+msgstr "فتح «حذف»"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Download"
+msgstr "فتح «تنزيل»"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Open GitHub"
+msgstr "فتح GitHub"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Guides"
+msgstr "فتح الأدلة"
+
+#: app/launcher/engine/providers/common.go
+#: app/tray/tray.go
+msgid "Open History"
+msgstr "فتح السجل"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Mount"
+msgstr "فتح «تركيب»"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Move"
+msgstr "فتح «نقل»"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Notifications"
+msgstr "فتح الإشعارات"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Purge"
+msgstr "فتح «محو»"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Remote Control"
+msgstr "فتح التحكم عن بُعد"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Open Remotes"
+msgstr "فتح المخازن"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Schedules"
+msgstr "فتح المهام المجدولة"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Serve"
+msgstr "فتح «خادم»"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Settings"
+msgstr "فتح الإعدادات"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Sync"
+msgstr "فتح «مزامنة»"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Templates"
+msgstr "فتح القوالب"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Watchers"
+msgstr "فتح المراقبات"
+
+#: app/launcher/engine/providers/common.go
+msgid "Open Wizard"
+msgstr "فتح المعالج"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Open an issue or star the GitHub repo (we appreciate it)."
+msgstr "افتح بلاغًا أو امنح مستودع GitHub نجمة (نقدّر ذلك)."
+
+#: app/launcher/engine/providers/running.go
+msgid "Open in Browser"
+msgstr "فتح في المتصفح"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Open it in the Commander."
+msgstr "افتحه في نافذة Commander."
+
+#. The description of the launcher's shortcut, which the desktop shows in its keyboard settings.
+#: app/launcher/shortcut_linux.go
+msgid "Open the Rclone UI launcher"
+msgstr "فتح المشغّل السريع في Rclone UI"
+
+#. A group of the launcher's rows: copy, sync, mount, and so on.
+#: app/launcher/engine/types.go
+msgid "Operations"
+msgstr "العمليات"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Over HTTP, WebDAV, SFTP and more."
+msgstr "عبر HTTP و WebDAV و SFTP وغيرها."
+
+#: app/menus/menus.go
+msgid "Paste"
+msgstr "لصق"
+
+#: app/menus/menus.go
+msgid "Paste and Match Style"
+msgstr "لصق مع مطابقة النمط"
+
+#: core/browse/api.go
+msgid "Pick an entry inside the folder."
+msgstr "اختر عنصرًا داخل المجلد."
+
+#: core/mounts/automounts.go
+msgid "Please choose a mount point"
+msgstr "يرجى اختيار نقطة تركيب"
+
+#: core/mounts/automounts.go
+msgid "Please choose a remote"
+msgstr "يرجى اختيار مخزن"
+
+#: core/operations/builders.go
+msgid "Please choose a remote to clean up"
+msgstr "يرجى اختيار مخزن لتنظيفه"
+
+#: core/schedules/cron.go
+msgid "Please choose when the schedule runs."
+msgstr "يرجى اختيار وقت تشغيل المهمة المجدولة."
+
+#: core/operations/builders.go
+msgid "Please enter a URL"
+msgstr "يرجى إدخال رابط"
+
+#: core/operations/builders.go
+msgid "Please enter a filename"
+msgstr "يرجى إدخال اسم الملف"
+
+#: core/schedules/service.go
+msgid "Please enter a name for the schedule"
+msgstr "يرجى إدخال اسم للمهمة المجدولة"
+
+#: core/templates/service.go
+msgid "Please enter a name for the template"
+msgstr "يرجى إدخال اسم للقالب"
+
+#: core/watchers/service.go
+msgid "Please enter a name for the watcher"
+msgstr "يرجى إدخال اسم للمراقبة"
+
+#. Followed by the command. "It" or "them" are the permissions listed above.
+#: app/app.go
+msgid "Please grant it with this command, in your terminal:"
+msgid_plural "Please grant them with this command, in your terminal:"
+msgstr[0] "يرجى منح هذه الأذونات بهذا الأمر في الطرفية:"
+msgstr[1] "يرجى منح هذا الإذن بهذا الأمر في الطرفية:"
+msgstr[2] "يرجى منح هذين الإذنين بهذا الأمر في الطرفية:"
+msgstr[3] "يرجى منح هذه الأذونات بهذا الأمر في الطرفية:"
+msgstr[4] "يرجى منح هذه الأذونات بهذا الأمر في الطرفية:"
+msgstr[5] "يرجى منح هذه الأذونات بهذا الأمر في الطرفية:"
+
+#: core/watchers/service.go
+msgid "Please select Folder A"
+msgstr "يرجى اختيار المجلد A"
+
+#: core/watchers/service.go
+msgid "Please select Folder B"
+msgstr "يرجى اختيار المجلد B"
+
+#: core/operations/builders.go
+msgid "Please select a destination path"
+msgstr "يرجى اختيار مسار الوجهة"
+
+#: core/operations/builders.go
+msgid "Please select a source path"
+msgstr "يرجى اختيار مسار المصدر"
+
+#: core/operations/serve.go
+msgid "Please select both a source and serve type"
+msgstr "يرجى اختيار المصدر ونوع الخادم"
+
+#. %d is a port number. Another program on this computer already listens on it.
+#: core/agents/server.go
+msgid "Port %d is in use by another program. Choose another port."
+msgstr "المنفذ %d مستخدم من برنامج آخر. اختر منفذًا آخر."
+
+#. An operation's name, as History shows it.
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/paths.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Purge"
+msgstr "محو"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Purge %s"
+msgstr "محو %s"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Purge an entire path from a remote, deleting everything."
+msgstr "امحُ مسارًا كاملًا من مخزن، مع حذف كل ما فيه."
+
+#: core/transfers/retry.go
+msgid "Purge can't run: %v"
+msgstr "تعذّر تشغيل المحو: %v"
+
+#: core/transfers/service.go
+msgid "Purge failed"
+msgstr "فشل المحو"
+
+#: core/transfers/service.go
+msgid "Purge finished"
+msgstr "اكتمل المحو"
+
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/templates/service.go
+msgid "Purge: %s"
+msgstr "محو: %s"
+
+#. The state of a transfer that waits for its turn.
+#: app/launcher/engine/providers/running.go
+msgid "Queued"
+msgstr "في قائمة الانتظار"
+
+#. The button that quits the app.
+#: app/core.go
+#: app/launcher/engine/providers/navigation.go
+#: app/quit.go
+#: app/tray/tray.go
+#: app/webview2_windows.go
+msgid "Quit"
+msgstr "إنهاء"
+
+#. A menu item that quits the app. %s is the app's name.
+#: app/menus/menus.go
+msgid "Quit %s"
+msgstr "إنهاء %s"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Quit the application."
+msgstr "إنهاء التطبيق."
+
+#: core/notifications/payloads.go
+msgid "Rclone UI %s is available (this is %s)."
+msgstr "يتوفر الإصدار %s من Rclone UI (إصدارك الحالي %s)."
+
+#: app/webview2_windows.go
+msgid "Rclone UI Can't Show Its Windows"
+msgstr "تعذّر على Rclone UI عرض نوافذه"
+
+#: app/core.go
+msgid "Rclone UI Can't Start"
+msgstr "تعذّر تشغيل Rclone UI"
+
+#: app/webview2_windows.go
+msgid "Rclone UI Needs WebView2"
+msgstr "يحتاج Rclone UI إلى WebView2"
+
+#: app/updateflow.go
+msgid "Rclone UI could not check for the update: %s\n\nPlease try again, or tap \"Download\" to download the update manually."
+msgstr "تعذّر على Rclone UI التحقق من التحديث: %s\n\nيرجى إعادة المحاولة، أو اضغط «تنزيل» لتنزيل التحديث يدويًا."
+
+#: app/updateflow.go
+msgid "Rclone UI could not download the update: %s\n\nPlease try again, or tap \"Download\" to download the update manually."
+msgstr "تعذّر على Rclone UI تنزيل التحديث: %s\n\nيرجى إعادة المحاولة، أو اضغط «تنزيل» لتنزيل التحديث يدويًا."
+
+#: app/updateflow.go
+msgid "Rclone UI could not install the update: %s\n\nPlease try again, or tap \"Download\" to download the update manually."
+msgstr "تعذّر على Rclone UI تثبيت التحديث: %s\n\nيرجى إعادة المحاولة، أو اضغط «تنزيل» لتنزيل التحديث يدويًا."
+
+#: app/core.go
+msgid "Rclone UI could not start again: %v. Start it yourself."
+msgstr "تعذّر تشغيل Rclone UI مرة أخرى: %v. شغّله بنفسك."
+
+#. A notification event, and the title of its notification.
+#: core/notifications/catalog.go
+#: core/notifications/payloads.go
+msgid "Rclone UI crashed"
+msgstr "تعطّل Rclone UI"
+
+#: app/pathlink/link_other.go
+msgid "Rclone UI doesn't add rclone to PATH on this system."
+msgstr "لا يضيف Rclone UI أداة rclone إلى PATH في هذا النظام."
+
+#: app/webview2_windows.go
+msgid "Rclone UI draws its windows with Microsoft Edge WebView2, which isn't installed on this computer.\n\nDownload and install WebView2, then open Rclone UI again."
+msgstr "يعرض Rclone UI نوافذه بواسطة Microsoft Edge WebView2، وهو غير مثبّت على هذا الكمبيوتر.\n\nنزّل WebView2 وثبّته، ثم افتح Rclone UI مرة أخرى."
+
+#: core/mounts/support.go
+msgid "Rclone UI has no WinFsp installer here. Download it from %s."
+msgstr "لا يتضمن Rclone UI مثبّت WinFsp هنا. نزّله من %s."
+
+#: app/updateflow.go
+msgid "Rclone UI is up to date."
+msgstr "إصدار Rclone UI هو الأحدث."
+
+#: app/core.go
+msgid "Rclone UI isn't ready yet. Try again in a moment."
+msgstr "لم يصبح Rclone UI جاهزًا بعد. أعد المحاولة بعد قليل."
+
+#. Followed by a list of the permissions that the Flatpak needs.
+#: app/app.go
+msgid "Rclone UI needs:"
+msgstr "يحتاج Rclone UI إلى:"
+
+#. Followed by a list of the permissions that the Flatpak needs, after an update that needs more.
+#: app/app.go
+msgid "Rclone UI now also needs:"
+msgstr "يحتاج Rclone UI الآن أيضًا إلى:"
+
+#: app/core.go
+msgid "Rclone UI quit unexpectedly"
+msgstr "أُغلق Rclone UI بشكل غير متوقع"
+
+#: core/notifications/payloads.go
+msgid "Rclone UI quit unexpectedly %d time in a row and was started again."
+msgid_plural "Rclone UI quit unexpectedly %d times in a row and was started again."
+msgstr[0] "أُغلق Rclone UI بشكل غير متوقع وأُعيد تشغيله."
+msgstr[1] "أُغلق Rclone UI بشكل غير متوقع مرة واحدة وأُعيد تشغيله."
+msgstr[2] "أُغلق Rclone UI بشكل غير متوقع مرتين متتاليتين وأُعيد تشغيله."
+msgstr[3] "أُغلق Rclone UI بشكل غير متوقع %d مرات متتالية وأُعيد تشغيله."
+msgstr[4] "أُغلق Rclone UI بشكل غير متوقع %d مرة متتالية وأُعيد تشغيله."
+msgstr[5] "أُغلق Rclone UI بشكل غير متوقع %d مرة متتالية وأُعيد تشغيله."
+
+#. The last value is the error that the app's previous run ended with.
+#: core/notifications/payloads.go
+msgid "Rclone UI quit unexpectedly %d time in a row and was started again. %s"
+msgid_plural "Rclone UI quit unexpectedly %d times in a row and was started again. %s"
+msgstr[0] "أُغلق Rclone UI بشكل غير متوقع وأُعيد تشغيله. %[2]s"
+msgstr[1] "أُغلق Rclone UI بشكل غير متوقع مرة واحدة وأُعيد تشغيله. %[2]s"
+msgstr[2] "أُغلق Rclone UI بشكل غير متوقع مرتين متتاليتين وأُعيد تشغيله. %[2]s"
+msgstr[3] "أُغلق Rclone UI بشكل غير متوقع %d مرات متتالية وأُعيد تشغيله. %s"
+msgstr[4] "أُغلق Rclone UI بشكل غير متوقع %d مرة متتالية وأُعيد تشغيله. %s"
+msgstr[5] "أُغلق Rclone UI بشكل غير متوقع %d مرة متتالية وأُعيد تشغيله. %s"
+
+#: core/notifications/payloads.go
+msgid "Rclone UI quit unexpectedly and was started again."
+msgstr "أُغلق Rclone UI بشكل غير متوقع وأُعيد تشغيله."
+
+#. The value is the error that the app's previous run ended with.
+#: core/notifications/payloads.go
+msgid "Rclone UI quit unexpectedly and was started again. %s"
+msgstr "أُغلق Rclone UI بشكل غير متوقع وأُعيد تشغيله. %s"
+
+#: app/update/installtype_darwin.go
+msgid "Rclone UI runs from a read-only volume (its disk image?): copy it to Applications and open it from there to update it."
+msgstr "يعمل Rclone UI من وحدة تخزين للقراءة فقط (ربما صورة قرص؟): انسخه إلى Applications وافتحه من هناك لتحديثه."
+
+#: app/pathlink/link_linux.go
+msgid "Rclone UI runs in a Flatpak sandbox, which a terminal can't run it from. `flatpak run --command=rcui %s <rclone arguments>` runs its rclone."
+msgstr "يعمل Rclone UI داخل بيئة Flatpak المعزولة، ولا يمكن تشغيله من الطرفية. الأمر `flatpak run --command=rcui %s <rclone arguments>` يشغّل أداة rclone الخاصة به."
+
+#. The text of macOS's administrator prompt, which asks for the password.
+#: app/pathlink/link_unix.go
+msgid "Rclone UI wants to add rclone to your PATH."
+msgstr "يريد Rclone UI إضافة rclone إلى PATH."
+
+#. The text of macOS's administrator prompt, which asks for the password.
+#: app/update/install_darwin.go
+msgid "Rclone UI wants to install an update."
+msgstr "يريد Rclone UI تثبيت تحديث."
+
+#. The text of macOS's administrator prompt, which asks for the password.
+#: app/pathlink/link_unix.go
+msgid "Rclone UI wants to remove rclone from your PATH."
+msgstr "يريد Rclone UI إزالة rclone من PATH."
+
+#. The running version, then the older one that a link asked for, such as 4.0.1.
+#: app/updateflow.go
+msgid "Rclone UI was asked to change from version %s to %s, an older version."
+msgstr "طُلب من Rclone UI التغيير من الإصدار %s إلى %s، وهو إصدار أقدم."
+
+#. The running version, which a link asked to install again.
+#: app/updateflow.go
+msgid "Rclone UI was asked to install version %s again."
+msgstr "طُلب من Rclone UI تثبيت الإصدار %s مرة أخرى."
+
+#. The running version, then the newer one that a link asked for, such as 4.0.2.
+#: app/updateflow.go
+msgid "Rclone UI was asked to update from version %s to %s."
+msgstr "طُلب من Rclone UI التحديث من الإصدار %s إلى %s."
+
+#. %q is what an update link asked for, which isn't a version.
+#: app/updateflow.go
+msgid "Rclone UI was asked to update to %q, but that is not an Rclone UI version, like 4.0.2."
+msgstr "طُلب من Rclone UI التحديث إلى %q، لكنه ليس إصدارًا من Rclone UI، مثل 4.0.2."
+
+#: app/update/update.go
+msgid "Rclone UI was installed from Flathub: update it through your software manager (or `flatpak update %s`)."
+msgstr "ثُبّت Rclone UI من Flathub: حدّثه من مدير البرامج (أو بالأمر `flatpak update %s`)."
+
+#: app/update/update.go
+msgid "Rclone UI was installed with Nix. Use Nix to update to the latest version."
+msgstr "ثُبّت Rclone UI عبر Nix. استخدم Nix للتحديث إلى أحدث إصدار."
+
+#. rclone's own reason follows, in English.
+#: core/location/location.go
+msgid "Rclone cannot read this path: %s."
+msgstr "تعذّر على rclone قراءة هذا المسار: %s."
+
+#: core/remotes/health.go
+msgid "Rclone did not answer within %s."
+msgstr "لم يردّ rclone خلال %s."
+
+#: core/remotes/session.go
+msgid "Rclone has no backend called %s."
+msgstr "لا توجد في rclone خدمة تخزين باسم %s."
+
+#: core/catalog/catalog.go
+msgid "Rclone has no such backend: %s"
+msgstr "لا تتوفر في rclone خدمة تخزين باسم %s"
+
+#: core/catalog/command.go
+msgid "Rclone has no such flag."
+msgstr "لا يوجد في rclone خيار بهذا الاسم."
+
+#: app/menus/menus.go
+msgid "Redo"
+msgstr "إعادة"
+
+#. The screen that lets a phone use Rclone UI: the Mobile & Remote Control window, by its short name.
+#: app/launcher/engine/providers/navigation.go
+msgid "Remote Control"
+msgstr "التحكم عن بُعد"
+
+#. A group of the launcher's rows: the configured remotes.
+#: app/launcher/engine/types.go
+#: app/windows/titles.go
+msgid "Remotes"
+msgstr "المخازن"
+
+#. An operation's name, as History shows it.
+#: app/launcher/engine/providers/running.go
+#: core/transfers/names.go
+msgid "Rename"
+msgstr "إعادة تسمية"
+
+#: app/launcher/engine/providers/running.go
+msgid "Rename %s"
+msgstr "إعادة تسمية %s"
+
+#. The title and the button of the dialog that asks before a restart stops what is running.
+#: app/services.go
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+#: app/app.go
+msgid "Restart Rclone UI afterwards."
+msgstr "أعد تشغيل Rclone UI بعد ذلك."
+
+#. An option of a bisync: it merges the two folders again.
+#: core/schedules/api.go
+msgid "Resync"
+msgstr "إعادة المزامنة"
+
+#: app/launcher/engine/providers/common.go
+msgid "Return to the menu."
+msgstr "العودة إلى القائمة."
+
+#. An action that shows a file or folder in the file manager (Finder, Explorer).
+#: app/launcher/engine/providers/paths.go
+msgid "Reveal"
+msgstr "إظهار"
+
+#. Hints at the launcher's foot, after their keys: Enter runs the action, Esc goes back.
+#. The launcher's row that opens the Wizard, which asks what to do and finds the operation for it.
+#. The title of the window that asks what to do and finds the operation for it.
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/launcher.go
+#: app/windows/titles.go
+msgid "Run"
+msgstr "تشغيل"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Run a copy, a sync or another operation at set times."
+msgstr "شغّل عملية نسخ أو مزامنة أو غيرها في أوقات محددة."
+
+#. The state of a transfer that runs.
+#: app/launcher/engine/providers/running.go
+msgid "Running"
+msgstr "قيد التشغيل"
+
+#: core/services.go
+msgid "Runs again when Rclone UI starts."
+msgstr "تعمل مجددًا عند بدء تشغيل التطبيق."
+
+#: core/notifications/smtp.go
+msgid "SMTP is not set up. Save the mail server in the Notifications window first."
+msgstr "لم يتم إعداد SMTP. احفظ خادم البريد في نافذة «الإشعارات» أولًا."
+
+#. An operation's name, as History shows it.
+#. The operation that saves a file that was edited in the app.
+#: app/configunlock.go
+#: app/launcher/engine/providers/running.go
+#: core/transfers/names.go
+msgid "Save"
+msgstr "حفظ"
+
+#: app/launcher/engine/providers/running.go
+msgid "Save %s"
+msgstr "حفظ %s"
+
+#. Asked after the config was unlocked. The buttons are "Save" and "Don't save".
+#: app/configunlock.go
+msgid "Save the password in the system keychain?"
+msgstr "هل تريد حفظ كلمة المرور في سلسلة مفاتيح النظام؟"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Save your settings and apply them quickly."
+msgstr "احفظ إعداداتك وطبّقها بسرعة."
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Schedules"
+msgstr "المهام المجدولة"
+
+#: app/launcher/launcher.go
+msgid "Search actions…"
+msgstr "ابحث في الإجراءات…"
+
+#. The placeholder of the launcher's search box.
+#: app/launcher/launcher.go
+msgid "Search commands, remotes, or paste a URL"
+msgstr "ابحث عن أمر أو مخزن، أو الصق رابطًا"
+
+#: app/menus/menus.go
+msgid "Select All"
+msgstr "تحديد الكل"
+
+#: core/browse/usage.go
+msgid "Select a folder on the remote or disk to scan."
+msgstr "اختر مجلدًا في المخزن أو على القرص لفحصه."
+
+#: core/notifications/validate.go
+msgid "Select at least one event. To keep these addresses without notifications, use the Enabled switch instead."
+msgstr "اختر حدثًا واحدًا على الأقل. إن أردت إبقاء هذه العناوين دون إشعارات، فاستخدم مفتاح «مفعّل» بدلًا من ذلك."
+
+#: core/notifications/validate.go
+msgid "Select at least one event. To keep this webhook without notifications, use the Enabled switch instead."
+msgstr "اختر حدثًا واحدًا على الأقل. إن أردت إبقاء Webhook هذا دون إشعارات، فاستخدم مفتاح «مفعّل» بدلًا من ذلك."
+
+#. An operation's name, as History shows it.
+#. The Serve operation, which serves a remote over HTTP, WebDAV, SFTP and more.
+#: app/launcher/engine/providers/dropped.go
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/paths.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Serve"
+msgstr "خادم"
+
+#. %[1]s is a path, and %[2]s a protocol such as WEBDAV.
+#: app/launcher/engine/providers/operations.go
+msgid "Serve %[1]s over %[2]s"
+msgstr "تشغيل خادم لـ %[1]s عبر %[2]s"
+
+#. A running serve in a list: its source, its protocol (HTTP, WebDAV…) and its address.
+#: core/services.go
+msgid "Serve %[1]s over %[2]s at %[3]s"
+msgstr "تشغيل خادم لـ %[1]s عبر %[2]s على %[3]s"
+
+#. %s is the name of the folder that was dropped on the launcher.
+#: app/launcher/engine/providers/dropped.go
+#: app/launcher/engine/providers/operations.go
+msgid "Serve %s"
+msgstr "تشغيل خادم لـ %s"
+
+#. A running serve that uses the config file, as in "Serve gdrive: over HTTP at 127.0.0.1:8080".
+#: core/services.go
+msgid "Serve %s over %s at %s"
+msgstr "تشغيل خادم لـ %s عبر %s على %s"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Serve a remote over HTTP, WebDAV, SFTP, FTP and Restic."
+msgstr "شغّل خادمًا لمخزن عبر HTTP و WebDAV و SFTP و FTP و Restic."
+
+#. A notification event, and the title of its notification.
+#. The values are what is served, the protocol (webdav, http), the address and the error.
+#: core/notifications/catalog.go
+#: core/notifications/payloads.go
+msgid "Serve failed"
+msgstr "فشل تشغيل الخادم"
+
+#. The tray menu's submenu of running serves, with their number.
+#: app/trayrunning.go
+msgid "Serves (%d)"
+msgstr "الخوادم (%d)"
+
+#: app/menus/menus.go
+msgid "Services"
+msgstr "الخدمات"
+
+#. The state of a serve that is ready.
+#: app/launcher/engine/providers/running.go
+msgid "Serving"
+msgstr "الخادم يعمل"
+
+#: core/operations/serve.go
+msgid "Serving over %s isn't available on this computer"
+msgstr "تشغيل الخادم عبر %s غير متاح على هذا الكمبيوتر"
+
+#: core/operations/mapper.go
+#: core/operations/options.go
+msgid "Set \"metadata\": true to use the metadata mapper"
+msgstr "اضبط \"metadata\": true لاستخدام تحويل الحقول للبيانات الوصفية"
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: app/launcher/engine/providers/running.go
+#: app/menus/menus.go
+msgid "Show All"
+msgstr "إظهار الكل"
+
+#: app/launcher/engine/providers/running.go
+msgid "Show All Running"
+msgstr "إظهار كل ما يعمل"
+
+#: app/launcher/engine/providers/running.go
+msgid "Show Caches"
+msgstr "إظهار ذاكرات التخزين المؤقت"
+
+#: app/core.go
+msgid "Show Data Folder"
+msgstr "إظهار مجلد البيانات"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Show Remotes"
+msgstr "إظهار المخازن"
+
+#: app/launcher/engine/providers/remotes.go
+msgid "Show all configured remotes."
+msgstr "إظهار كل المخازن المُعدّة."
+
+#: app/updateflow.go
+msgid "Skip This Version"
+msgstr "تخطي هذا الإصدار"
+
+#: core/serves/serves.go
+msgid "Something already listens on %s."
+msgstr "يستخدم برنامج آخر العنوان %s بالفعل."
+
+#: core/mounts/mounts.go
+msgid "Something is already mounted at %s."
+msgstr "يوجد شيء مركّب في %s بالفعل."
+
+#: core/operations/describe.go
+msgid "Source does not exist, %s is missing"
+msgstr "المصدر غير موجود: %s مفقود"
+
+#: core/browse/api.go
+msgid "Specify the folder to count."
+msgstr "حدّد المجلد المراد حساب حجمه."
+
+#: core/browse/api.go
+msgid "Specify the folder to list."
+msgstr "حدّد المجلد المراد عرض محتوياته."
+
+#: core/browse/api.go
+msgid "Specify the folder to search."
+msgstr "حدّد المجلد المراد البحث فيه."
+
+#: app/menus/menus.go
+msgid "Speech"
+msgstr "النطق"
+
+#: app/menus/menus.go
+msgid "Start Speaking"
+msgstr "بدء النطق"
+
+#. The state of a mount or a serve that is starting.
+#: app/launcher/engine/providers/running.go
+msgid "Starting"
+msgstr "جارٍ البدء"
+
+#: core/services.go
+msgid "Starts again after an update."
+msgstr "تبدأ مجددًا بعد التحديث."
+
+#. The action that stops a serve.
+#: app/launcher/engine/providers/running.go
+#: app/trayrunning.go
+msgid "Stop"
+msgstr "إيقاف"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stop %d transfer?"
+msgid_plural "Stop %d transfers?"
+msgstr[0] "لا حاجة للإيقاف"
+msgstr[1] "هل تريد إيقاف عملية واحدة؟"
+msgstr[2] "هل تريد إيقاف عمليتين؟"
+msgstr[3] "هل تريد إيقاف %d عمليات؟"
+msgstr[4] "هل تريد إيقاف %d عمليةً؟"
+msgstr[5] "هل تريد إيقاف %d عملية؟"
+
+#. %s is a serve: its protocol and what it serves, such as "HTTP gdrive:".
+#: app/launcher/engine/providers/running.go
+msgid "Stop %s"
+msgstr "إيقاف %s"
+
+#. %s names what is running: "2 transfers, a serve and 3 mounts".
+#: app/launcher/engine/providers/running.go
+msgid "Stop %s."
+msgstr "إيقاف %s."
+
+#. %s is a transfer, such as "Copy gdrive:Photos → /Users/me/Photos".
+#. %s names what is running: "2 transfers, a serve and 3 mounts".
+#: app/launcher/engine/providers/running.go
+msgid "Stop %s?"
+msgstr "هل تريد إيقاف %s؟"
+
+#: app/trayrunning.go
+msgid "Stop All"
+msgstr "إيقاف الكل"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stop All Serves"
+msgstr "إيقاف كل الخوادم"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stop All Transfers"
+msgstr "إيقاف كل العمليات"
+
+#. The launcher's row and action that stop everything that is running.
+#: app/launcher/engine/providers/running.go
+msgid "Stop Everything"
+msgstr "إيقاف كل شيء"
+
+#: app/menus/menus.go
+msgid "Stop Speaking"
+msgstr "إيقاف النطق"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stop Transfer"
+msgstr "إيقاف العملية"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stop all %d serves?"
+msgid_plural "Stop all %d serves?"
+msgstr[0] "هل تريد إيقاف كل الخوادم؟"
+msgstr[1] "هل تريد إيقاف الخادم؟"
+msgstr[2] "هل تريد إيقاف الخادمين؟"
+msgstr[3] "هل تريد إيقاف كل الخوادم (%d)؟"
+msgstr[4] "هل تريد إيقاف كل الخوادم (%d)؟"
+msgstr[5] "هل تريد إيقاف كل الخوادم (%d)؟"
+
+#: app/launcher/view/darwin/view.go
+msgid "Stop everything"
+msgstr "إيقاف كل شيء"
+
+#: app/launcher/view/darwin/view.go
+msgid "Stop everything (⌘.)"
+msgstr "إيقاف كل شيء (⌘.)"
+
+#. %[1]s is what is served, such as "gdrive:", and %[2]s its protocol, such as HTTP.
+#: app/launcher/engine/providers/running.go
+msgid "Stop serving %[1]s over %[2]s?"
+msgstr "هل تريد إيقاف خادم %[1]s عبر %[2]s؟"
+
+#. The value lists the mounts, serves and other things that use the config file.
+#: core/config/service.go
+msgid "Stop these first. They use this config and would undo the change: %s"
+msgstr "أوقف هذه أولًا. فهي تستخدم هذه التهيئة وستُلغي التغيير: %s"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopped %d transfer."
+msgid_plural "Stopped %d transfers."
+msgstr[0] "لم تتوقف أي عملية."
+msgstr[1] "تم إيقاف عملية واحدة."
+msgstr[2] "تم إيقاف عمليتين."
+msgstr[3] "تم إيقاف %d عمليات."
+msgstr[4] "تم إيقاف %d عمليةً."
+msgstr[5] "تم إيقاف %d عملية."
+
+#. %s names what was stopped: "2 transfers, a serve and 3 mounts".
+#: core/services.go
+msgid "Stopped %s."
+msgstr "تم إيقاف %s."
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopped a transfer."
+msgstr "تم إيقاف عملية."
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopped the serve at %s."
+msgstr "تم إيقاف الخادم على %s."
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopping %d transfer…"
+msgid_plural "Stopping %d transfers…"
+msgstr[0] "جارٍ إيقاف العمليات…"
+msgstr[1] "جارٍ إيقاف عملية واحدة…"
+msgstr[2] "جارٍ إيقاف عمليتين…"
+msgstr[3] "جارٍ إيقاف %d عمليات…"
+msgstr[4] "جارٍ إيقاف %d عمليةً…"
+msgstr[5] "جارٍ إيقاف %d عملية…"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopping a transfer…"
+msgstr "جارٍ إيقاف عملية…"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopping every serve…"
+msgstr "جارٍ إيقاف كل الخوادم…"
+
+#: app/launcher/engine/providers/running.go
+msgid "Stopping everything…"
+msgstr "جارٍ إيقاف كل شيء…"
+
+#. %s is the address that a serve listens at, such as 127.0.0.1:8080.
+#: app/launcher/engine/providers/running.go
+msgid "Stopping the serve at %s…"
+msgstr "جارٍ إيقاف الخادم على %s…"
+
+#. A group of the launcher's rows: what the clipboard suggests.
+#: app/launcher/engine/types.go
+msgid "Suggested"
+msgstr "مقترحة"
+
+#. The button that opens the other config file.
+#: app/quit.go
+msgid "Switch"
+msgstr "تبديل"
+
+#. The title of the dialog that asks before the app opens another config file, as in "Switch to work.conf".
+#: app/quit.go
+msgid "Switch to %s"
+msgstr "التبديل إلى %s"
+
+#. An operation's name, as History shows it.
+#: app/launcher/engine/providers/dropped.go
+#: app/launcher/engine/providers/operations.go
+#: app/windows/titles.go
+#: core/transfers/names.go
+msgid "Sync"
+msgstr "مزامنة"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Sync %[1]s to %[2]s"
+msgstr "مزامنة %[1]s إلى %[2]s"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Sync %s"
+msgstr "مزامنة %s"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Sync %s to…"
+msgstr "مزامنة %s إلى…"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Sync %s → %s"
+msgstr "مزامنة %s → %s"
+
+#: app/launcher/engine/providers/paths.go
+msgid "Sync From"
+msgstr "مزامنة من"
+
+#: app/launcher/engine/providers/dropped.go
+msgid "Sync Here"
+msgstr "مزامنة إلى هنا"
+
+#: core/transfers/retry.go
+msgid "Sync can't run: %v"
+msgstr "تعذّر تشغيل المزامنة: %v"
+
+#: core/transfers/service.go
+msgid "Sync failed"
+msgstr "فشلت المزامنة"
+
+#: core/transfers/service.go
+msgid "Sync finished"
+msgstr "اكتملت المزامنة"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Sync from %s"
+msgstr "مزامنة من %s"
+
+#: app/launcher/engine/providers/operations.go
+msgid "Sync to %s"
+msgstr "مزامنة إلى %s"
+
+#. An operation of a template, then why it can't take one of the template's options.
+#: core/templates/service.go
+msgid "Sync: %s"
+msgstr "مزامنة: %s"
+
+#. A group of notification events, in the Notifications window: the app itself.
+#: core/notifications/catalog.go
+msgid "System"
+msgstr "النظام"
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Templates"
+msgstr "القوالب"
+
+#. The title of the notification that "Send Test" sends.
+#: core/notifications/catalog.go
+msgid "Test notification"
+msgstr "إشعار تجريبي"
+
+#: core/notifications/service.go
+msgid "Test notification sent successfully."
+msgstr "تم إرسال الإشعار التجريبي بنجاح."
+
+#: core/config/service.go
+msgid "That command can't be read."
+msgstr "تعذّرت قراءة هذا الأمر."
+
+#. rclone's own words follow in brackets, in English.
+#: core/rclone/errors.go
+msgid "That file doesn't exist. (%s)"
+msgstr "هذا الملف غير موجود. (%s)"
+
+#: core/rclone/errors.go
+msgid "That file or folder doesn't exist. (%s)"
+msgstr "هذا الملف أو المجلد غير موجود. (%s)"
+
+#. rclone's own words follow in brackets, in English.
+#: core/rclone/errors.go
+msgid "That folder doesn't exist. (%s)"
+msgstr "هذا المجلد غير موجود. (%s)"
+
+#: core/rclone/errors.go
+msgid "That folder isn't empty. (%s)"
+msgstr "هذا المجلد ليس فارغًا. (%s)"
+
+#: core/rclone/errors.go
+msgid "That is a file, not a folder. (%s)"
+msgstr "هذا ملف وليس مجلدًا. (%s)"
+
+#: core/rclone/errors.go
+msgid "That is a folder, not a file. (%s)"
+msgstr "هذا مجلد وليس ملفًا. (%s)"
+
+#: core/remotes/rename.go
+msgid "That is the remote's name already."
+msgstr "هذا هو اسم المخزن بالفعل."
+
+#: core/rclone/errors.go
+msgid "That isn't a regular file. (%s)"
+msgstr "هذا ليس ملفًا عاديًا. (%s)"
+
+#: core/rclone/configstore.go
+msgid "That password doesn't open the config."
+msgstr "كلمة المرور هذه لا تفتح التهيئة."
+
+#: core/remotes/service.go
+msgid "That remote doesn’t exist."
+msgstr "هذا المخزن غير موجود."
+
+#: core/rclone/errors.go
+msgid "That remote isn't in the config file. (%s)"
+msgstr "هذا المخزن غير موجود في ملف التهيئة. (%s)"
+
+#: core/filen/filen.go
+msgid "That two-factor code was not accepted. Enter the current one."
+msgstr "لم يُقبل رمز التحقق بخطوتين هذا. أدخل الرمز الحالي."
+
+#: core/config/service.go
+msgid "That's the config file itself. Choose another file."
+msgstr "هذا هو ملف التهيئة نفسه. اختر ملفًا آخر."
+
+#: core/operations/form.go
+msgid "The %s form can’t be read: %v"
+msgstr "تعذّرت قراءة نموذج %s: %v"
+
+#. The name of a group of options (such as vfs), an option's name, and the error from the JSON reader.
+#: core/operations/args.go
+msgid "The %s option %s is not valid JSON: %v"
+msgstr "الخيار %[2]s من خيارات %[1]s ليس JSON صالحًا: %[3]v"
+
+#: core/mounts/support.go
+msgid "The Flatpak can't mount: install Rclone UI's deb, rpm or AppImage to mount remotes."
+msgstr "لا يمكن التركيب من Flatpak: ثبّت حزمة deb أو rpm أو AppImage الخاصة بـ Rclone UI لتركيب المخازن."
+
+#: core/notifications/validate.go
+msgid "The URL must use http:// or https://"
+msgstr "يجب أن يبدأ الرابط بـ http:// أو https://"
+
+#: core/mounts/support_windows.go
+msgid "The WinFsp installer could not start: %v."
+msgstr "تعذّر بدء مثبّت WinFsp: %v."
+
+#: core/mounts/support_windows.go
+msgid "The WinFsp installer failed with code %d."
+msgstr "فشل مثبّت WinFsp، رمز الخطأ %d."
+
+#: app/pathlink/link_darwin.go
+msgid "The administrator prompt failed: %s"
+msgstr "تعذّر الحصول على إذن المسؤول: %s"
+
+#: app/pathlink/link_darwin.go
+msgid "The administrator prompt was cancelled."
+msgstr "تم إلغاء طلب إذن المسؤول."
+
+#: core/agents/server.go
+msgid "The agents' token is missing. Make a new one in Settings."
+msgstr "رمز وصول الوكلاء مفقود. أنشئ رمزًا جديدًا في «الإعدادات»."
+
+#: core/notifications/catalog.go
+msgid "The app quit unexpectedly, and was started again"
+msgstr "أُغلق التطبيق بشكل غير متوقع وأُعيد تشغيله"
+
+#. The value is the other automount's source, as in "gdrive:Photos".
+#: core/mounts/automounts.go
+msgid "The automount of %s:%s already uses this mount point."
+msgstr "التركيب التلقائي لـ %s:%s يستخدم نقطة التركيب هذه بالفعل."
+
+#: core/remotes/session.go
+msgid "The changes were saved, but the rename failed: %w"
+msgstr "تم حفظ التغييرات، لكن تعذّرت إعادة التسمية: %w"
+
+#. The value is pflag's English reason, such as "flag needs an argument: --transfers".
+#: core/catalog/command.go
+msgid "The command line cannot be read: %s."
+msgstr "تعذّرت قراءة سطر الأوامر: %s."
+
+#: core/catalog/command.go
+msgid "The command line cannot be read: a quote is not closed."
+msgstr "تعذّرت قراءة سطر الأوامر: علامة اقتباس غير مغلقة."
+
+#. The value is the reason, often in rclone's words.
+#: core/config/service.go
+msgid "The config file can't be read, so its password can't change: %s"
+msgstr "تعذّرت قراءة ملف التهيئة، لذا لا يمكن تغيير كلمة مروره: %s"
+
+#: core/config/service.go
+msgid "The config file's password was changed outside the app, so your changes were not saved. Unlock the config with its new password, then save again."
+msgstr "تغيّرت كلمة مرور ملف التهيئة خارج التطبيق، لذا لم تُحفظ تغييراتك. افتح قفل التهيئة بكلمة المرور الجديدة، ثم احفظ مرة أخرى."
+
+#: core/rclone/errors.go
+msgid "The connection to the server was lost. (%s)"
+msgstr "انقطع الاتصال بالخادم. (%s)"
+
+#: core/rclone/errors.go
+msgid "The file is too small for this remote's multipart upload. (%s)"
+msgstr "الملف أصغر من الحد المطلوب للرفع متعدد الأجزاء في هذا المخزن. (%s)"
+
+#: app/update/installtype_linux.go
+msgid "The folder %s isn't writable: move the AppImage to a folder you own to update it."
+msgstr "المجلد %s غير قابل للكتابة: انقل AppImage إلى مجلد تملكه لتحديثه."
+
+#. Why the files weren't deleted in the other folder, then the error from listing the folder.
+#: core/watchers/scheduler.go
+msgid "The folder that was empty could not be checked, so nothing was deleted: %w"
+msgstr "تعذّر فحص المجلد الذي كان فارغًا، لذلك لم يُحذف شيء: %w"
+
+#: core/watchers/scheduler.go
+msgid "The folder that was empty has files again, so nothing was deleted. Resync merges the two folders and deletes nothing."
+msgstr "عاد المجلد الذي كان فارغًا يحتوي على ملفات، لذلك لم يُحذف شيء. تدمج «إعادة المزامنة» المجلدين ولا تحذف شيئًا."
+
+#: core/mounts/prepare.go
+msgid "The mount point is not a folder."
+msgstr "نقطة التركيب ليست مجلدًا."
+
+#: core/operations/mount.go
+msgid "The mount point must be a folder on this computer"
+msgstr "يجب أن تكون نقطة التركيب مجلدًا على هذا الكمبيوتر"
+
+#: core/mounts/prepare.go
+msgid "The mount point’s folder couldn’t be made. Try making it yourself first."
+msgstr "تعذّر إنشاء مجلد نقطة التركيب. حاول إنشاءه بنفسك أولًا."
+
+#: core/rclone/errors.go
+msgid "The name is too long for this remote. (%s)"
+msgstr "الاسم أطول من المسموح في هذا المخزن. (%s)"
+
+#. An option's name, the remote's name, and the error from the JSON reader.
+#: core/operations/args.go
+msgid "The option %s of %s is not valid JSON: %v"
+msgstr "الخيار %s في المخزن %s ليس JSON صالحًا: %v"
+
+#. The value is the keychain's error.
+#: core/config/service.go
+msgid "The password was set, but the password couldn't be saved to the keychain: %s"
+msgstr "تم تعيين كلمة المرور، لكن تعذّر حفظها في سلسلة المفاتيح: %s"
+
+#: core/settings/service.go
+msgid "The port is a number from 1024 to 65535."
+msgstr "المنفذ رقم من 1024 إلى 65535."
+
+#: core/remotes/session.go
+msgid "The remote could not be saved: %w"
+msgstr "تعذّر حفظ المخزن: %w"
+
+#: core/services.go
+msgid "The remote tunnel"
+msgstr "نفق التحكم عن بُعد"
+
+#: core/browse/api.go
+msgid "The scan has no folder %s."
+msgstr "لا يتضمن الفحص المجلد %s."
+
+#: core/mounts/prepare.go
+msgid "The selected directory could not be removed. On Windows the mount point must not exist yet: remove it, or choose another one."
+msgstr "تعذّر حذف المجلد المحدد. في Windows يجب ألا تكون نقطة التركيب موجودة مسبقًا: احذفها أو اختر نقطة أخرى."
+
+#: core/mounts/prepare.go
+msgid "The selected directory must be empty to mount a remote."
+msgstr "يجب أن يكون المجلد المحدد فارغًا لتركيب مخزن."
+
+#: core/rclone/errors.go
+msgid "The server can't be reached. Check the internet connection. (%s)"
+msgstr "تعذّر الوصول إلى الخادم. تحقق من اتصال الإنترنت. (%s)"
+
+#: core/rclone/errors.go
+msgid "The server didn't answer in time. Check the internet connection. (%s)"
+msgstr "لم يرد الخادم في الوقت المحدد. تحقق من اتصال الإنترنت. (%s)"
+
+#: core/rclone/errors.go
+msgid "The server refused the connection. (%s)"
+msgstr "رفض الخادم الاتصال. (%s)"
+
+#: core/rclone/errors.go
+msgid "The server sent the whole file instead of the part that was asked for. (%s)"
+msgstr "أرسل الخادم الملف كاملًا بدل الجزء المطلوب. (%s)"
+
+#: core/rclone/errors.go
+msgid "The server's address couldn't be found. Check the internet connection. (%s)"
+msgstr "تعذّر العثور على عنوان الخادم. تحقق من اتصال الإنترنت. (%s)"
+
+#: core/rclone/errors.go
+msgid "The service is limiting requests. Try again later. (%s)"
+msgstr "الخدمة تحدّ من عدد الطلبات. حاول مرة أخرى لاحقًا. (%s)"
+
+#: core/remotes/session.go
+msgid "The session is not waiting for an answer."
+msgstr "الجلسة لا تنتظر إجابة."
+
+#: core/rclone/errors.go
+msgid "The source and the destination overlap, so files can't be synced or moved between them. Exclude the destination with a filter rule. (%s)"
+msgstr "يتداخل المصدر والوجهة، لذا لا يمكن مزامنة الملفات أو نقلها بينهما. استبعد الوجهة بقاعدة مرشّح. (%s)"
+
+#: core/notifications/webhooks.go
+msgid "The target's URL cannot be called."
+msgstr "تعذّر استدعاء رابط الوجهة."
+
+#: core/operations/template.go
+msgid "The template needs one source to run."
+msgstr "يحتاج القالب إلى مصدر واحد ليعمل."
+
+#: core/operations/template.go
+#: core/templates/service.go
+msgid "The value of %s is not valid JSON."
+msgstr "قيمة %s ليست JSON صالحًا."
+
+#: core/mounts/support.go
+msgid "There is no /dev/fuse: a container needs --device /dev/fuse --cap-add SYS_ADMIN."
+msgstr "الملف /dev/fuse غير موجود: تحتاج الحاوية إلى --device /dev/fuse --cap-add SYS_ADMIN."
+
+#: core/mounts/automounts.go
+msgid "There is no remote named %s."
+msgstr "لا يوجد مخزن باسم %s."
+
+#: core/rclone/errors.go
+msgid "There is no space left on the disk. (%s)"
+msgstr "لا توجد مساحة فارغة على القرص. (%s)"
+
+#: core/rclone/errors.go
+msgid "These remotes can't copy the file between them directly. (%s)"
+msgstr "لا يستطيع هذان المخزنان نسخ الملف بينهما مباشرة. (%s)"
+
+#: core/rclone/errors.go
+msgid "These remotes can't move the file between them directly. (%s)"
+msgstr "لا يستطيع هذان المخزنان نقل الملف بينهما مباشرة. (%s)"
+
+#: core/rclone/errors.go
+msgid "These remotes can't move the folder between them directly. (%s)"
+msgstr "لا يستطيع هذان المخزنان نقل المجلد بينهما مباشرة. (%s)"
+
+#: core/mounts/stopped.go
+msgid "These uploads are no longer pending."
+msgstr "لم تعد عمليات الرفع هذه معلّقة."
+
+#. The start of the quit dialog, followed by a list of what is running.
+#: app/quit.go
+msgid "These will be stopped:"
+msgstr "سيتم إيقاف ما يلي:"
+
+#: core/filen/filen.go
+msgid "This Filen account uses two-factor authentication: enter the code from your authenticator app."
+msgstr "يستخدم حساب Filen هذا التحقق بخطوتين: أدخل الرمز من تطبيق المصادقة."
+
+#: core/mounts/automounts.go
+msgid "This automount was deleted."
+msgstr "حُذف هذا التركيب التلقائي."
+
+#: core/notifications/validate.go
+msgid "This bot already sends to this chat."
+msgstr "يرسل هذا البوت إلى هذه المحادثة بالفعل."
+
+#. The value is the reason, a sentence such as "WinFsp is not installed."
+#: core/mounts/mounts.go
+msgid "This computer cannot mount: %s"
+msgstr "لا يستطيع هذا الكمبيوتر التركيب: %s"
+
+#: app/quit.go
+msgid "This config file's schedules don't run while another one is open. They start again when you switch back."
+msgstr "لا تعمل المهام المجدولة في ملف التهيئة هذا أثناء فتح ملف آخر، وتبدأ من جديد عند العودة إليه."
+
+#: app/quit.go
+msgid "This config file's watchers and schedules don't run while another one is open. They start again when you switch back."
+msgstr "لا تعمل المراقبات والمهام المجدولة في ملف التهيئة هذا أثناء فتح ملف آخر، وتبدأ من جديد عند العودة إليه."
+
+#: app/quit.go
+msgid "This config file's watchers don't run while another one is open. They start again when you switch back."
+msgstr "لا تعمل المراقبات في ملف التهيئة هذا أثناء فتح ملف آخر، وتبدأ من جديد عند العودة إليه."
+
+#: app/pathlink/link_windows.go
+msgid "This copy of Rclone UI has no bin\\rclone.exe next to it. The installer and the portable zip bring that rclone command."
+msgstr "لا يوجد bin\\rclone.exe بجوار هذه النسخة من Rclone UI. يوفّر المثبّت وملف zip المحمول أمر rclone هذا."
+
+#: core/notifications/validate.go
+msgid "This doesn't look like a Discord webhook URL. Expected https://discord.com/api/webhooks/…"
+msgstr "لا يبدو هذا رابط Webhook من Discord. المتوقع https://discord.com/api/webhooks/…"
+
+#: core/notifications/validate.go
+msgid "This doesn't look like a Slack webhook URL. Expected https://hooks.slack.com/services/…"
+msgstr "لا يبدو هذا رابط Webhook من Slack. المتوقع https://hooks.slack.com/services/…"
+
+#: core/notifications/validate.go
+msgid "This doesn't look like a bot token. Enter the token that BotFather sent, as in 123456789:AAH…"
+msgstr "لا يبدو هذا رمز بوت. أدخل الرمز الذي أرسله BotFather، مثل 123456789:AAH…"
+
+#. The value is a single letter, such as C, which Windows uses for a drive.
+#: core/location/location.go
+msgid "This host is not Windows, so %[1]s: would be read as a remote called %[1]s. Use a path that starts with /."
+msgstr "هذا النظام ليس Windows، لذا سيُقرأ %[1]s: على أنه مخزن اسمه %[1]s. استخدم مسارًا يبدأ بشرطة مائلة (/)."
+
+#: app/update/update.go
+msgid "This is a portable copy of Rclone UI, which doesn't update itself. Download the new release's portable zip, and replace rcui.exe, winfsp.msi and the bin folder with the ones in it. Your data folder and rclone.conf stay as they are."
+msgstr "هذه نسخة محمولة من Rclone UI، ولا تحدّث نفسها. نزّل ملف zip المحمول للإصدار الجديد، واستبدل rcui.exe و winfsp.msi ومجلد bin بما فيه. يبقى مجلد بياناتك وملف rclone.conf كما هما."
+
+#. The value is the name of the notification target that the test goes to.
+#: core/notifications/payloads.go
+msgid "This is a test notification from Rclone UI for \"%s\"."
+msgstr "هذا إشعار تجريبي من Rclone UI إلى «%s»."
+
+#: core/notifications/payloads.go
+msgid "This is a test notification from Rclone UI."
+msgstr "هذا إشعار تجريبي من Rclone UI."
+
+#: core/location/location.go
+msgid "This is not a full path. Use one that starts with /."
+msgstr "هذا ليس مسارًا كاملًا. استخدم مسارًا يبدأ بشرطة مائلة (/)."
+
+#: core/location/location.go
+msgid "This is not a full path. Use one that starts with a drive, as in C:\\."
+msgstr "هذا ليس مسارًا كاملًا. استخدم مسارًا يبدأ بحرف قرص، كما في C:\\ مثلًا."
+
+#: core/notifications/validate.go
+msgid "This is not a valid URL"
+msgstr "هذا الرابط غير صالح"
+
+#: core/files/service.go
+msgid "This is the root. Pick an entry inside it."
+msgstr "هذا هو الجذر. اختر عنصرًا داخله."
+
+#: core/mounts/mounts.go
+msgid "This mount is not running any more."
+msgstr "لم يعد هذا القرص المركّب يعمل."
+
+#: core/vfs/service.go
+msgid "This mount or serve is not running any more."
+msgstr "لم يعد هذا القرص المركّب أو الخادم يعمل."
+
+#: core/mounts/prepare.go
+msgid "This mount point is a link. A mount needs a folder, not a link to one."
+msgstr "نقطة التركيب هذه رابط. يحتاج التركيب إلى مجلد، لا إلى رابط يشير إليه."
+
+#: core/operations/template.go
+msgid "This operation doesn't use this option."
+msgstr "لا تستخدم هذه العملية هذا الخيار."
+
+#: core/transfers/api.go
+msgid "This operation doesn’t start from a page."
+msgstr "لا تبدأ هذه العملية من صفحة."
+
+#: core/rclone/errors.go
+msgid "This remote can only change a file's modification time by uploading the file again. (%s)"
+msgstr "لا يستطيع هذا المخزن تغيير وقت تعديل الملف إلا بإعادة رفعه. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote can't change a file's modification time. (%s)"
+msgstr "لا يستطيع هذا المخزن تغيير وقت تعديل الملف. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote can't delete a folder and everything in it at once. (%s)"
+msgstr "لا يستطيع هذا المخزن حذف مجلد وكل ما فيه دفعة واحدة. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote can't list its top folder. Add a folder or a bucket to the path. (%s)"
+msgstr "لا يستطيع هذا المخزن عرض محتويات مجلده الأعلى. أضف مجلدًا أو Bucket إلى المسار. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote can't make a public link to a folder. (%s)"
+msgstr "لا يستطيع هذا المخزن إنشاء رابط عام لمجلد. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote can't store empty files. (%s)"
+msgstr "لا يستطيع هذا المخزن تخزين الملفات الفارغة. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote doesn't support that. (%s)"
+msgstr "هذا المخزن لا يدعم ذلك. (%s)"
+
+#: core/rclone/errors.go
+msgid "This remote has no such command. (%s)"
+msgstr "ليس في هذا المخزن أمر بهذا الاسم. (%s)"
+
+#: core/browse/api.go
+msgid "This scan is no longer available. Scan again to see the disk usage."
+msgstr "لم يعد هذا الفحص متاحًا. افحص مرة أخرى لعرض استخدام القرص."
+
+#: core/schedules/cron.go
+msgid "This schedule never runs."
+msgstr "هذه المهمة المجدولة لن تعمل أبدًا."
+
+#: core/schedules/service.go
+msgid "This schedule was deleted."
+msgstr "تم حذف هذه المهمة المجدولة."
+
+#: core/serves/serves.go
+msgid "This serve is not running any more."
+msgstr "لم يعد هذا الخادم يعمل."
+
+#: core/templates/service.go
+msgid "This template has no paths to run for this operation: apply it in its form."
+msgstr "لا توجد في هذا القالب مسارات لتشغيل هذه العملية: طبّقه من نموذجها."
+
+#: core/templates/service.go
+msgid "This template no longer exists."
+msgstr "لم يعد هذا القالب موجودًا."
+
+#. rclone's own words follow in brackets, in English.
+#: core/rclone/errors.go
+msgid "This took too long, so it was stopped. (%s)"
+msgstr "استغرق هذا وقتًا طويلًا، لذا أُوقف. (%s)"
+
+#. Why a transfer can't be retried. The value is the reason.
+#: core/transfers/retry.go
+msgid "This transfer can't run: %v"
+msgstr "تعذّر تشغيل هذه العملية: %v"
+
+#: core/transfers/service.go
+msgid "This transfer is not running"
+msgstr "هذه العملية لا تعمل"
+
+#: core/watchers/service.go
+msgid "This watcher no longer exists."
+msgstr "لم تعد هذه المراقبة موجودة."
+
+#. %s is a remote's type, such as "drive" or "s3".
+#: app/launcher/engine/providers/dropped.go
+msgid "To the %s remote. Press Tab to open subfolders."
+msgstr "إلى المخزن %s. اضغط Tab لفتح المجلدات الفرعية."
+
+#. A transfer whose operation has no name.
+#: app/launcher/engine/providers/running.go
+msgid "Transfer"
+msgstr "عملية"
+
+#. A transfer whose operation has no name. %s is its paths.
+#: app/launcher/engine/providers/running.go
+msgid "Transfer %s"
+msgstr "عملية %s"
+
+#. A notification event, and the title of its notification.
+#: core/notifications/catalog.go
+msgid "Transfer completed"
+msgstr "اكتملت العملية"
+
+#. A notification event, and the title of its notification.
+#: core/notifications/catalog.go
+#: core/transfers/service.go
+msgid "Transfer failed"
+msgstr "فشلت العملية"
+
+#: core/transfers/service.go
+msgid "Transfer finished"
+msgstr "اكتملت العملية"
+
+#. A notification event, and the title of its notification.
+#: core/notifications/catalog.go
+msgid "Transfer started"
+msgstr "بدأت العملية"
+
+#. A group of notification events, in the Notifications window.
+#: core/notifications/catalog.go
+msgid "Transfers"
+msgstr "العمليات"
+
+#: app/core.go
+msgid "Try Again"
+msgstr "إعادة المحاولة"
+
+#: core/browse/api.go
+msgid "Two folders are needed."
+msgstr "يلزم مجلدان."
+
+#: app/menus/menus.go
+msgid "Undo"
+msgstr "تراجع"
+
+#. The value is the keychain's error.
+#: core/config/service.go
+msgid "Unlocked, but the password couldn't be saved to the keychain: %s"
+msgstr "تم فتح القفل، لكن تعذّر حفظ كلمة المرور في سلسلة المفاتيح: %s"
+
+#. The action that stops a mount.
+#: app/launcher/engine/providers/running.go
+#: app/trayrunning.go
+msgid "Unmount"
+msgstr "إلغاء التركيب"
+
+#. %s is the folder or drive that a remote is mounted at.
+#: app/launcher/engine/providers/running.go
+msgid "Unmount %s"
+msgstr "إلغاء تركيب %s"
+
+#. %s is the folder or drive that a remote is mounted at.
+#: app/launcher/engine/providers/running.go
+msgid "Unmount %s?"
+msgstr "هل تريد إلغاء تركيب %s؟"
+
+#: app/launcher/engine/providers/running.go
+#: app/trayrunning.go
+msgid "Unmount All"
+msgstr "إلغاء تركيب الكل"
+
+#: app/launcher/engine/providers/running.go
+msgid "Unmount all %d mounts?"
+msgid_plural "Unmount all %d mounts?"
+msgstr[0] "هل تريد إلغاء تركيب كل الأقراص؟"
+msgstr[1] "هل تريد إلغاء تركيب القرص؟"
+msgstr[2] "هل تريد إلغاء تركيب القرصين؟"
+msgstr[3] "هل تريد إلغاء تركيب كل الأقراص (%d)؟"
+msgstr[4] "هل تريد إلغاء تركيب كل الأقراص (%d)؟"
+msgstr[5] "هل تريد إلغاء تركيب كل الأقراص (%d)؟"
+
+#: app/launcher/engine/providers/running.go
+msgid "Unmounted %s."
+msgstr "تم إلغاء تركيب %s."
+
+#: app/launcher/engine/providers/running.go
+msgid "Unmounting %s…"
+msgstr "جارٍ إلغاء تركيب %s…"
+
+#: app/launcher/engine/providers/running.go
+msgid "Unmounting everything…"
+msgstr "جارٍ إلغاء تركيب كل شيء…"
+
+#. The button that installs an update.
+#. The title of the dialog that asks before an update stops what is running.
+#: app/updateflow.go
+msgid "Update"
+msgstr "تحديث"
+
+#: app/updateflow.go
+msgid "Update Available"
+msgstr "يتوفر تحديث"
+
+#. The second button is "OK", which closes the dialog.
+#: app/updateflow.go
+msgid "Update Failed"
+msgstr "فشل التحديث"
+
+#: app/updateflow.go
+msgid "Update Refused"
+msgstr "تم رفض التحديث"
+
+#: app/updateflow.go
+msgid "Update Required"
+msgstr "التحديث مطلوب"
+
+#: app/updateflow.go
+msgid "Update and Restart"
+msgstr "تحديث وإعادة التشغيل"
+
+#. A notification event, and the title of its notification.
+#. The values are the new version and the version that runs now.
+#: core/notifications/catalog.go
+#: core/notifications/payloads.go
+msgid "Update available"
+msgstr "يتوفر تحديث"
+
+#: app/updateflow.go
+msgid "Updates are not available in this build."
+msgstr "التحديثات غير متاحة في هذا الإصدار."
+
+#: core/schedules/cron.go
+msgid "Use 5 fields, or @hourly, @daily, @weekly or @monthly."
+msgstr "استخدم 5 حقول، أو @hourly أو @daily أو @weekly أو @monthly."
+
+#: core/settings/bwlimit.go
+msgid "Use a speed such as 10M (10 MiB/s), or an upload and a download speed such as 10M:2M."
+msgstr "استخدم سرعة مثل 10M (‎10 MiB/s)، أو سرعتين للرفع والتنزيل مثل 10M:2M."
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Use rclone from your phone."
+msgstr "استخدم rclone من هاتفك."
+
+#. A notification event, and the title of its notification.
+#. A watcher's failure: its name, and the error.
+#: core/notifications/catalog.go
+#: core/notifications/payloads.go
+msgid "Watcher failed"
+msgstr "فشلت المراقبة"
+
+#: app/launcher/engine/providers/navigation.go
+#: app/windows/titles.go
+msgid "Watchers"
+msgstr "المراقبات"
+
+#. A notification target's error. The value is the HTTP status.
+#: core/notifications/webhooks.go
+msgid "Webhook responded with status %d"
+msgstr "ردّ Webhook بالحالة %d"
+
+#. A notification target's error. The values are the HTTP status and the reason that the webhook's server gave.
+#: core/notifications/webhooks.go
+msgid "Webhook responded with status %d: %s"
+msgstr "ردّ Webhook بالحالة %d: %s"
+
+#. The placeholder of the launcher's search box while files are dropped on it.
+#: app/launcher/launcher.go
+msgid "Where to? Type a remote or a folder"
+msgstr "إلى أين؟ اكتب مخزنًا أو مجلدًا"
+
+#: app/quit.go
+msgid "While Rclone UI is closed, your %d schedule won't run. It starts again when you open it."
+msgid_plural "While Rclone UI is closed, your %d schedules won't run. They start again when you open it."
+msgstr[0] "أثناء إغلاق Rclone UI، لن تعمل أي مهمة مجدولة."
+msgstr[1] "أثناء إغلاق Rclone UI، لن تعمل مهمتك المجدولة. ستبدأ من جديد عند فتحه."
+msgstr[2] "أثناء إغلاق Rclone UI، لن تعمل مهمتاك المجدولتان. ستبدآن من جديد عند فتحه."
+msgstr[3] "أثناء إغلاق Rclone UI، لن تعمل مهامك المجدولة (%d). ستبدأ من جديد عند فتحه."
+msgstr[4] "أثناء إغلاق Rclone UI، لن تعمل مهامك المجدولة (%d). ستبدأ من جديد عند فتحه."
+msgstr[5] "أثناء إغلاق Rclone UI، لن تعمل مهامك المجدولة (%d). ستبدأ من جديد عند فتحه."
+
+#: app/quit.go
+msgid "While Rclone UI is closed, your %d watcher won't run. It starts again when you open it."
+msgid_plural "While Rclone UI is closed, your %d watchers won't run. They start again when you open it."
+msgstr[0] "أثناء إغلاق Rclone UI، لن تعمل أي مراقبة."
+msgstr[1] "أثناء إغلاق Rclone UI، لن تعمل مراقبتك. ستبدأ من جديد عند فتحه."
+msgstr[2] "أثناء إغلاق Rclone UI، لن تعمل مراقبتاك. ستبدآن من جديد عند فتحه."
+msgstr[3] "أثناء إغلاق Rclone UI، لن تعمل مراقباتك (%d). ستبدأ من جديد عند فتحه."
+msgstr[4] "أثناء إغلاق Rclone UI، لن تعمل مراقباتك (%d). ستبدأ من جديد عند فتحه."
+msgstr[5] "أثناء إغلاق Rclone UI، لن تعمل مراقباتك (%d). ستبدأ من جديد عند فتحه."
+
+#. The quit dialog's last line, when watchers and schedules won't run: "your watcher and 2 schedules", "your 2 watchers and 1 schedule".
+#: app/quit.go
+msgid "While Rclone UI is closed, your %s and %s won't run. They start again when you open it."
+msgstr "أثناء إغلاق Rclone UI، لن يعمل ما يلي: %s و%s. سيبدأ ذلك من جديد عند فتحه."
+
+#: app/quit.go
+msgid "While Rclone UI is closed, your schedule won't run. It starts again when you open it."
+msgstr "أثناء إغلاق Rclone UI، لن تعمل مهمتك المجدولة. ستبدأ من جديد عند فتحه."
+
+#: app/quit.go
+msgid "While Rclone UI is closed, your watcher won't run. It starts again when you open it."
+msgstr "أثناء إغلاق Rclone UI، لن تعمل مراقبتك. ستبدأ من جديد عند فتحه."
+
+#: core/mounts/support.go
+msgid "WinFsp is not installed."
+msgstr "برنامج WinFsp غير مثبّت."
+
+#: core/mounts/support_windows.go
+msgid "WinFsp wasn't installed."
+msgstr "تعذّر تثبيت WinFsp."
+
+#. The Window menu of the menu bar.
+#: app/menus/menus.go
+msgid "Window"
+msgstr "نافذة"
+
+#. %s is the new version, such as 4.0.2.
+#: app/updateflow.go
+msgid "You are running an outdated version of Rclone UI. Please update to the latest version (%s)."
+msgstr "تستخدم إصدارًا قديمًا من Rclone UI. يرجى التحديث إلى أحدث إصدار (%s)."
+
+#: app/app.go
+msgid "You are running the flatpak version of Rclone UI, which is sandboxed."
+msgstr "هذه نسخة flatpak من Rclone UI، وتعمل في بيئة معزولة."
+
+#: app/trayopen.go
+msgid "You can also open the Launcher using the shortcut %s."
+msgstr "يمكنك أيضًا فتح المشغّل السريع بالاختصار %s."
+
+#: core/rclone/errors.go
+msgid "You don't have permission to do that. (%s)"
+msgstr "ليس لديك إذن للقيام بذلك. (%s)"
+
+#: app/settings.go
+msgid "You have a proxy set, but it failed to connect. Do you want to continue anyway?"
+msgstr "لديك خادم وكيل مُعدّ، لكن تعذّر الاتصال به. هل تريد المتابعة على أي حال؟"
+
+#: app/launcher/engine/providers/navigation.go
+msgid "Your running and past transfers."
+msgstr "عملياتك الجارية والسابقة."
+
+#. The Window menu's item that resizes the window to fit its content, as macOS names it.
+#: app/menus/menus.go
+msgid "Zoom"
+msgstr "تكبير/تصغير"
+
+#. A prompt's button. The underscore marks the letter that Alt presses it with: keep one.
+#: app/interaction/prompt_linux.go
+msgid "_Cancel"
+msgstr "_إلغاء"
+
+#. A prompt's button. The underscore marks the letter that Alt presses it with: keep one.
+#: app/interaction/prompt_linux.go
+msgid "_OK"
+msgstr "_موافق"
+
+#. %s is the path of another rclone program.
+#: app/pathlink/linker.go
+msgid "`rclone` in a terminal now runs Rclone UI's rclone, not the one at %s."
+msgstr "الأمر `rclone` في الطرفية يشغّل الآن rclone الخاص بـ Rclone UI، لا الموجود في %s."
+
+#: core/favorites/service.go
+msgid "a favourite needs a path"
+msgstr "العنصر المفضل يحتاج إلى مسار"
+
+#: core/launcher/service.go
+msgid "a launcher result needs a key"
+msgstr "نتيجة المشغّل السريع تحتاج إلى مفتاح"
+
+#. Part of a list of what is running, as in "Stop a transfer and 3 mounts?".
+#: core/services.go
+msgid "a mount"
+msgid_plural "%d mounts"
+msgstr[0] "لا أقراص مركّبة"
+msgstr[1] "قرص مركّب واحد"
+msgstr[2] "قرصين مركّبين"
+msgstr[3] "%d أقراص مركّبة"
+msgstr[4] "%d قرصًا مركّبًا"
+msgstr[5] "%d قرص مركّب"
+
+#: core/browse/api.go
+msgid "a root"
+msgstr "جذر"
+
+#. Part of a list of what is running, as in "Stop 2 transfers and a serve?".
+#: core/services.go
+msgid "a serve"
+msgid_plural "%d serves"
+msgstr[0] "لا خوادم"
+msgstr[1] "خادم واحد"
+msgstr[2] "خادمين"
+msgstr[3] "%d خوادم"
+msgstr[4] "%d خادمًا"
+msgstr[5] "%d خادم"
+
+#. Part of a list of what is running, as in "Stop 2 transfers and a mount?".
+#: core/services.go
+msgid "a transfer"
+msgid_plural "%d transfers"
+msgstr[0] "لا عمليات"
+msgstr[1] "عملية واحدة"
+msgstr[2] "عمليتين"
+msgstr[3] "%d عمليات"
+msgstr[4] "%d عمليةً"
+msgstr[5] "%d عملية"
+
+#. Words that, typed in the launcher, list everything that is running, separated by commas. The launcher types the first one itself, so it must be one word.
+#: app/launcher/engine/providers/running.go
+msgid "active, running"
+msgstr "نشط, active, running, قيد التشغيل"
+
+#. Why a transfer failed. The values are how many files failed at least, and the first one's error.
+#: core/transfers/failure.go
+msgid "at least %d file failed. The first error: %s"
+msgid_plural "at least %d files failed. The first error: %s"
+msgstr[0] "لم يفشل أي ملف. أول خطأ: %[2]s"
+msgstr[1] "فشل ملف واحد على الأقل. أول خطأ: %[2]s"
+msgstr[2] "فشل ملفان على الأقل. أول خطأ: %[2]s"
+msgstr[3] "فشلت %d ملفات على الأقل. أول خطأ: %s"
+msgstr[4] "فشل %d ملفًا على الأقل. أول خطأ: %s"
+msgstr[5] "فشل %d ملف على الأقل. أول خطأ: %s"
+
+#. Words that, typed in the launcher, list every remote to mount when Rclone UI starts, separated by commas.
+#: app/launcher/engine/providers/remotes.go
+msgid "auto, automount, startup"
+msgstr "auto, automount, startup, تلقائي, تركيب تلقائي, بدء التشغيل"
+
+#. Search words for the launcher's Automounts row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "automounts, automount, auto mount, mount at login, startup"
+msgstr "automounts, automount, auto mount, mount at login, startup, تركيب تلقائي, تركيب, بدء التشغيل"
+
+#. A merge is a bisync option. The values are rclone's critical error and its abort, in English.
+#: core/operations/bisyncerr.go
+msgid "bisync needs a merge: %s: %w"
+msgstr "تحتاج المزامنة الثنائية إلى دمج: %s: %w"
+
+#. A resync is a bisync option. The values are rclone's critical error and its abort, in English.
+#: core/operations/bisyncerr.go
+msgid "bisync needs a resync: %s: %w"
+msgstr "تحتاج المزامنة الثنائية إلى إعادة المزامنة: %s: %w"
+
+#. A resync is a bisync option. The value is rclone's error, in English.
+#: core/operations/bisyncerr.go
+msgid "bisync needs a resync: %w"
+msgstr "تحتاج المزامنة الثنائية إلى إعادة المزامنة: %w"
+
+#: core/notifications/payloads.go
+msgid "bisync of %s to %s"
+msgstr "مزامنة ثنائية بين %s و %s"
+
+#. Search words for the launcher's Bisync row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "bisync, two-way"
+msgstr "bisync, two-way, مزامنة ثنائية, اتجاهين"
+
+#. Words that, typed in the launcher, list every remote to browse, separated by commas. The first one is the command itself.
+#: app/launcher/engine/providers/remotes.go
+msgid "browse, explore, open, view, files"
+msgstr "استعراض, browse, explore, open, view, files, فتح, عرض, ملفات"
+
+#. Search words for the launcher's row that browses a typed path, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/paths.go
+msgid "browse, open, view, files"
+msgstr "browse, open, view, files, استعراض, فتح, عرض, ملفات"
+
+#. A transfer in a notification: the remote whose trash was cleaned up.
+#: core/notifications/payloads.go
+msgid "cleanup of %s"
+msgstr "تنظيف %s"
+
+#. Search words for the launcher's Cleanup rows, separated by commas. Add any word that people would type to find them.
+#: app/launcher/engine/providers/operations.go
+msgid "cleanup, clean, trash"
+msgstr "cleanup, clean, trash, تنظيف, سلة المهملات"
+
+#. Search words for the launcher's Commander row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "commander, explorer, navigator, navigate, browse, files"
+msgstr "commander, explorer, navigator, navigate, browse, files, استعراض, ملفات, مستكشف"
+
+#: core/operations/options.go
+msgid "compare_dest and copy_dest can’t be used together"
+msgstr "لا يمكن استخدام compare_dest و copy_dest معًا"
+
+#: core/notifications/payloads.go
+msgid "copy of %s"
+msgstr "نسخ %s"
+
+#: core/notifications/payloads.go
+msgid "copy of %s to %s"
+msgstr "نسخ %s إلى %s"
+
+#. Search words for the launcher's Copy row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "copy, cp"
+msgstr "copy, cp, نسخ"
+
+#: app/update/download.go
+msgid "could not create the download folder: %w"
+msgstr "تعذّر إنشاء مجلد التنزيل: %w"
+
+#: app/update/feed.go
+msgid "could not reach GitHub's list of releases: %w"
+msgstr "تعذّر الوصول إلى قائمة إصدارات GitHub: %w"
+
+#: app/update/feed.go
+msgid "could not reach the update feed: %w"
+msgstr "تعذّر الوصول إلى موجز التحديث: %w"
+
+#: app/update/install_linux.go
+msgid "could not replace %s: %w"
+msgstr "تعذّر استبدال %s: %w"
+
+#: app/update/install_windows.go
+msgid "could not start the installer: %w"
+msgstr "تعذّر تشغيل المثبّت: %w"
+
+#: app/update/install_linux.go
+msgid "could not write next to %s: %w"
+msgstr "تعذّرت الكتابة بجوار %s: %w"
+
+#. A transfer in a notification: what was deleted.
+#: core/notifications/payloads.go
+msgid "delete of %s"
+msgstr "حذف %s"
+
+#. Search words for the launcher's Delete row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "delete, remove, rm"
+msgstr "delete, remove, rm, حذف, إزالة"
+
+#: app/update/download.go
+msgid "download failed: %w"
+msgstr "فشل التنزيل: %w"
+
+#: app/update/download.go
+msgid "download failed: got %d of %d bytes"
+msgstr "فشل التنزيل: تم استلام %d من %d بايت"
+
+#: app/update/download.go
+msgid "download failed: the server answered %s"
+msgstr "فشل التنزيل: ردّ الخادم بـ %s"
+
+#: core/notifications/payloads.go
+msgid "download of %s to %s"
+msgstr "تنزيل %s إلى %s"
+
+#. Search words for the launcher's Download row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "download, url, copyurl, copyto"
+msgstr "download, url, copyurl, copyto, تنزيل, رابط"
+
+#. Words that, typed in the launcher, list every remote to edit, separated by commas.
+#: app/launcher/engine/providers/remotes.go
+msgid "edit, change, update"
+msgstr "edit, change, update, تعديل, تغيير, تحديث"
+
+#. Search words for the launcher's row that edits a remote, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/remotes.go
+msgid "edit, change, update, remote, settings"
+msgstr "edit, change, update, remote, settings, تعديل, تغيير, تحديث, مخزن, إعدادات"
+
+#: app/launcher/shortcut.go
+msgid "empty shortcut"
+msgstr "اختصار فارغ"
+
+#. The first value is 1 or 2, for rclone's Path1 or Path2. Then rclone's critical error and its abort, in English.
+#: core/operations/bisyncerr.go
+msgid "every file was deleted on Path%s since the last sync: %s: %w"
+msgstr "حُذفت كل الملفات في Path%s منذ آخر مزامنة: %s: %w"
+
+#. How the process of a mount or a serve ended, when it ended without an error.
+#: core/children/process.go
+msgid "exited with status 0"
+msgstr "انتهت بالرمز 0"
+
+#. Search words for the launcher's rows of failed transfers, separated by commas. Add any word that people would type to find them.
+#: app/launcher/engine/providers/running.go
+msgid "failed, error, history, transfers"
+msgstr "failed, error, history, transfers, فشل, خطأ, سجل, عمليات"
+
+#. Search words for the launcher's GitHub row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "github, issue, bug, feature"
+msgstr "github, issue, bug, feature, بلاغ, مشكلة, خطأ, ميزة"
+
+#. Search words for the launcher's Guides row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "guides, help, how to, learn, tutorial, docs, getting started"
+msgstr "guides, help, how to, learn, tutorial, docs, getting started, أدلة, مساعدة, تعلم, شرح, البدء"
+
+#. Search words for the launcher's History row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "history, transfers, jobs, tasks"
+msgstr "history, transfers, jobs, tasks, سجل, عمليات, مهام"
+
+#: core/operations/options.go
+msgid "interactive can’t be used here: Rclone UI has no terminal to ask in"
+msgstr "لا يمكن استخدام interactive هنا: لا توجد في Rclone UI طرفية يسأل فيها"
+
+#: core/remotes/session.go
+msgid "internal error: %v"
+msgstr "خطأ داخلي: %v"
+
+#. Follows an option's name, as in "exclude: is not a list".
+#: core/rclone/options.go
+msgid "is not a list"
+msgstr "ليس قائمة"
+
+#. Why a mount failed to start. The value is how long the app waited, as in "30s".
+#: core/mounts/mounts.go
+msgid "it was not mounted within %s"
+msgstr "لم يكتمل التركيب خلال %s"
+
+#. Why a mount or a serve could not start: the app's own check failed.
+#: core/children/unit.go
+msgid "its check before the start panicked"
+msgstr "تعطّل الفحص الذي يسبق البدء"
+
+#. Why a mount or a serve could not start: the app's own check failed.
+#: core/children/unit.go
+msgid "its readiness check panicked"
+msgstr "تعطّل فحص الجاهزية"
+
+#: app/launcher/engine/providers/progress.go
+msgid "just now"
+msgstr "الآن"
+
+#: app/launcher/engine/providers/progress.go
+msgid "less than a minute left"
+msgstr "متبقٍ أقل من دقيقة"
+
+#. A line of the config file, the remote's name on it, and why that name can't be used.
+#: core/config/text.go
+msgid "line %d: [%s]: %s"
+msgstr "السطر %d: [%s]: %s"
+
+#. "[section]" is the syntax of a config file, as in [gdrive].
+#: core/config/text.go
+msgid "line %d: a key before the first [section]"
+msgstr "السطر %d: مفتاح قبل أول [section]"
+
+#: core/config/text.go
+msgid "line %d: a section needs a name"
+msgstr "السطر %d: القسم يحتاج إلى اسم"
+
+#. "[section]" and "key = value" are the syntax of a config file.
+#: core/config/text.go
+msgid "line %d: expected [section] or key = value"
+msgstr "السطر %d: المتوقع [section] أو key = value"
+
+#: core/config/text.go
+msgid "line %d: it holds a NUL character, which a config can't hold"
+msgstr "السطر %d: يحتوي على المحرف NUL الذي لا تقبله التهيئة"
+
+#: app/pathlink/link_darwin.go
+msgid "macOS runs this Rclone UI from a temporary copy: move it to Applications and open it from there first."
+msgstr "يشغّل macOS نسخة Rclone UI هذه من نسخة مؤقتة: انقلها إلى Applications وافتحها من هناك أولًا."
+
+#: app/update/installtype_darwin.go
+msgid "macOS runs this Rclone UI from a temporary copy: move it to Applications and open it from there to update it."
+msgstr "يشغّل macOS نسخة Rclone UI هذه من نسخة مؤقتة: انقلها إلى Applications وافتحها من هناك لتحديثها."
+
+#: core/browse/api.go
+#: core/media/api.go
+#: core/media/read.go
+msgid "missing"
+msgstr "مفقود"
+
+#. Search words for the launcher's Mount row, separated by commas. Add any word that people would type to find it.
+#. What uses a VFS cache, shown in lower case before its name: "mount · /Volumes/gdrive".
+#: app/launcher/engine/providers/operations.go
+#: app/launcher/engine/providers/running.go
+msgid "mount"
+msgstr "تركيب"
+
+#. Search words for the launcher's row that adds an automount of a remote, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/remotes.go
+msgid "mount, auto, automount, startup"
+msgstr "mount, auto, automount, startup, تركيب, تلقائي, تركيب تلقائي, بدء التشغيل"
+
+#. Search words for the launcher's rows of running mounts, separated by commas. Add any word that people would type to find them.
+#: app/launcher/engine/providers/running.go
+msgid "mount, mounted, unmount, stop, open"
+msgstr "mount, mounted, unmount, stop, open, تركيب, مركّب, إلغاء التركيب, إيقاف, فتح"
+
+#: core/notifications/payloads.go
+msgid "move of %s"
+msgstr "نقل %s"
+
+#: core/notifications/payloads.go
+msgid "move of %s to %s"
+msgstr "نقل %s إلى %s"
+
+#. Search words for the launcher's Move row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "move, mv"
+msgstr "move, mv, نقل"
+
+#: core/settings/service.go
+msgid "must be \"stable\" or \"beta\""
+msgstr "يجب أن تكون القيمة \"stable\" أو \"beta\""
+
+#: core/settings/proxytest.go
+#: core/settings/service.go
+msgid "must be an http://, https:// or socks5:// URL with a host"
+msgstr "يجب أن يكون رابطًا بصيغة http:// أو https:// أو socks5:// ويتضمن مضيفًا"
+
+#. Search words for the launcher's New Remote row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/remotes.go
+msgid "new, remote, create, add"
+msgstr "new, remote, create, add, جديد, مخزن, إنشاء, إضافة"
+
+#: core/rclone/configstore.go
+msgid "no characters in password"
+msgstr "لا توجد محارف في كلمة المرور"
+
+#: app/launcher/shortcut.go
+msgid "no key"
+msgstr "لا يوجد مفتاح"
+
+#: app/update/feed.go
+msgid "no stable or beta release of Rclone UI yet"
+msgstr "لا يوجد بعد إصدار مستقر أو تجريبي من Rclone UI"
+
+#: app/update/feed.go
+msgid "no stable release of Rclone UI yet"
+msgstr "لا يوجد بعد إصدار مستقر من Rclone UI"
+
+#: app/update/update.go
+msgid "no such release"
+msgstr "لا يوجد هذا الإصدار"
+
+#: app/update/update.go
+msgid "not an Rclone UI version, like 4.0.2"
+msgstr "ليس إصدارًا من Rclone UI، مثل 4.0.2"
+
+#. Why rclone's last save of the config file failed.
+#: core/config/service.go
+msgid "not saved: %s"
+msgstr "تعذّر الحفظ: %s"
+
+#. Search words for the launcher's Notifications row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "notifications, alerts, webhooks, email"
+msgstr "notifications, alerts, webhooks, email, إشعارات, تنبيهات, بريد"
+
+#. Stands for the folder that lost its files, when bisync didn't say which, as in "Many files were deleted in one of the folders".
+#: core/schedules/scheduler.go
+msgid "one of the folders"
+msgstr "أحد المجلدين"
+
+#: core/operations/options.go
+msgid "partial_suffix can be at most 16 characters"
+msgstr "يجب ألا يزيد partial_suffix عن 16 محرفًا"
+
+#: core/rclone/configstore.go
+msgid "password contains invalid utf8 characters"
+msgstr "تحتوي كلمة المرور على محارف utf8 غير صالحة"
+
+#. A transfer in a notification: the folder that was purged (deleted with all it holds).
+#: core/notifications/payloads.go
+msgid "purge of %s"
+msgstr "محو %s"
+
+#. Search words for the launcher's Purge row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "purge, empty"
+msgstr "purge, empty, محو, إفراغ"
+
+#. Search words for the launcher's Quit row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "quit, exit, close"
+msgstr "quit, exit, close, إنهاء, خروج, إغلاق"
+
+#. Search words for the launcher's Remote Control row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "remote control, mobile, phone, tunnel, qr"
+msgstr "remote control, mobile, phone, tunnel, qr, تحكم عن بعد, هاتف, نفق"
+
+#. Search words for the launcher's Show Remotes row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/remotes.go
+msgid "remotes, list, show, config"
+msgstr "remotes, list, show, config, مخازن, قائمة, إظهار, تهيئة"
+
+#. The address that was requested through the proxy, then the error, in English.
+#: core/settings/proxytest.go
+msgid "request to %s failed: %s"
+msgstr "فشل الطلب إلى %s: %s"
+
+#. Search words for the launcher's Schedules row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "schedules, schedule, cron, every day, nightly, backup, timer"
+msgstr "schedules, schedule, cron, every day, nightly, backup, timer, جدولة, مهام مجدولة, يوميا, نسخ احتياطي, مؤقت"
+
+#. What uses a VFS cache, shown in lower case before its name: "serve · http 127.0.0.1:8080".
+#: app/launcher/engine/providers/running.go
+msgid "serve"
+msgstr "خادم"
+
+#. Search words for the launcher's Serve row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "serve, http, webdav, sftp, ftp, restic, dlna, nfs, s3"
+msgstr "serve, http, webdav, sftp, ftp, restic, dlna, nfs, s3, خادم, تشغيل خادم"
+
+#. Search words for the launcher's rows of running serves, separated by commas. Add any word that people would type to find them.
+#: app/launcher/engine/providers/running.go
+msgid "serve, serving, stop, address"
+msgstr "serve, serving, stop, address, خادم, إيقاف, عنوان"
+
+#. Search words for the launcher's Settings row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "settings, preferences, proxy, about"
+msgstr "settings, preferences, proxy, about, إعدادات, تفضيلات, وكيل, حول"
+
+#. %[1]q is a keyboard shortcut, and %[2]q the part of it that should be a modifier key (Ctrl, Alt, Shift…).
+#: app/launcher/shortcut.go
+msgid "shortcut %[1]q: %[2]q is not a modifier"
+msgstr "الاختصار %[1]q: %[2]q ليس مفتاح تعديل"
+
+#: app/launcher/shortcut.go
+msgid "shortcut %q has no modifier"
+msgstr "الاختصار %q بلا مفتاح تعديل"
+
+#: app/launcher/launcher.go
+msgid "something went wrong"
+msgstr "حدث خطأ ما"
+
+#. Search words for the launcher's Stop Everything row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/running.go
+msgid "stop, everything, all, emergency, panic, kill"
+msgstr "stop, everything, all, emergency, panic, kill, إيقاف, كل شيء, الكل, طوارئ"
+
+#. Search words for the launcher's Stop All Serves row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/running.go
+msgid "stop, serves, all"
+msgstr "stop, serves, all, إيقاف, خوادم, الكل"
+
+#: core/notifications/payloads.go
+msgid "sync of %s"
+msgstr "مزامنة %s"
+
+#: core/notifications/payloads.go
+msgid "sync of %s to %s"
+msgstr "مزامنة %s إلى %s"
+
+#. Search words for the launcher's Sync row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "sync, synchronise, synchronize"
+msgstr "sync, synchronise, synchronize, مزامنة"
+
+#. Follows an option's name, as in "transfers: takes a text, a number or a switch".
+#: core/rclone/options.go
+msgid "takes a text, a number or a switch"
+msgstr "يقبل نصًا أو رقمًا أو مفتاح تبديل"
+
+#. Follows an option's name, as in "transfers: takes one value, not a list".
+#: core/rclone/options.go
+msgid "takes one value, not a list"
+msgstr "يقبل قيمة واحدة، لا قائمة"
+
+#. Search words for the launcher's Templates row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "templates, examples, presets"
+msgstr "templates, examples, presets, قوالب, أمثلة"
+
+#: core/remotes/session.go
+msgid "that remote session is over"
+msgstr "انتهت جلسة المخزن هذه"
+
+#: app/update/install_darwin.go
+msgid "the administrator prompt failed: %s"
+msgstr "تعذّر الحصول على إذن المسؤول: %s"
+
+#: app/update/install_darwin.go
+#: app/update/install_linux.go
+#: app/update/install_windows.go
+msgid "the administrator prompt was cancelled"
+msgstr "تم إلغاء طلب إذن المسؤول"
+
+#. Why the remote tunnel did not start.
+#: core/transfers/service.go
+#: core/tunnel/service.go
+msgid "the app is shutting down"
+msgstr "التطبيق قيد الإغلاق"
+
+#. The config file's path, then its state: needs_password or error.
+#: core/rclone/configstore.go
+msgid "the config file %s changed outside the app and can't be read (%s)"
+msgstr "تغيّر ملف التهيئة %s خارج التطبيق وتعذّرت قراءته (%s)"
+
+#. The config file's path, then its state: needs_password or error.
+#: core/rclone/configstore.go
+msgid "the config file %s is not loaded (%s)"
+msgstr "ملف التهيئة %s غير محمّل (%s)"
+
+#: core/rclone/configstore.go
+msgid "the config file is not encrypted"
+msgstr "ملف التهيئة غير مشفّر"
+
+#: core/config/service.go
+msgid "the config is encrypted: enter its password"
+msgstr "التهيئة مشفّرة: أدخل كلمة مرورها"
+
+#: core/config/service.go
+msgid "the config was saved with an old password while the password changed (a sign-in refreshing), so its password is unchanged: try again"
+msgstr "حُفظت التهيئة بكلمة مرور قديمة أثناء تغيّر كلمة المرور (تجديد تسجيل الدخول)، لذا لم تتغيّر كلمة مرورها: حاول مرة أخرى"
+
+#. The value is the error of the file's write, often the system's, in English.
+#: core/config/service.go
+msgid "the config wasn't saved, and its password is unchanged: %s"
+msgstr "لم تُحفظ التهيئة، ولم تتغيّر كلمة مرورها: %s"
+
+#. Why the remote tunnel did not start. The value is the keychain's error.
+#: core/tunnel/service.go
+msgid "the config's password: %w"
+msgstr "كلمة مرور ملف التهيئة: %w"
+
+#: app/launcher/engine/providers/completion.go
+#: app/trayrunning.go
+msgid "the core is not ready"
+msgstr "نواة التطبيق غير جاهزة"
+
+#. %s is a keyboard shortcut, in the desktop's syntax.
+#: app/launcher/shortcut_linux.go
+msgid "the desktop didn't bind %s: %w"
+msgstr "تعذّر على سطح المكتب ربط %s: %w"
+
+#: app/launcher/shortcut_linux.go
+msgid "the desktop's portal has no global shortcuts: %w"
+msgstr "بوابة سطح المكتب لا تدعم الاختصارات العامة: %w"
+
+#: app/update/download.go
+msgid "the download isn't a %s artifact"
+msgstr "التنزيل ليس ملف %s"
+
+#: app/update/feed.go
+msgid "the feed of Rclone UI %s describes %s"
+msgstr "موجز Rclone UI %s يصف %s"
+
+#: app/update/update.go
+msgid "the release has no download for this platform"
+msgstr "لا يتوفر تنزيل من هذا الإصدار لهذه المنصة"
+
+#. Part of a list of what is running, as in "Stop a mount and the remote tunnel?".
+#: core/services.go
+msgid "the remote tunnel"
+msgstr "نفق التحكم عن بُعد"
+
+#: app/update/download.go
+msgid "the server sent nothing for a minute"
+msgstr "لم يرسل الخادم شيئًا لمدة دقيقة"
+
+#. Stands for the address of rclone's sign-in listener, in "Another app is using the port rclone signs in on (…)".
+#: core/remotes/api.go
+msgid "the sign-in port"
+msgstr "منفذ تسجيل الدخول"
+
+#. Why a mount, a serve or the tunnel went down: the app's own supervisor failed.
+#: core/children/unit.go
+msgid "the supervisor panicked: %v"
+msgstr "تعطّل المشرف الداخلي: %v"
+
+#. Why the remote tunnel did not start.
+#: core/tunnel/service.go
+msgid "the tunnel had no address in time"
+msgstr "لم يتوفر للنفق عنوان في الوقت المناسب"
+
+#: app/update/untar.go
+msgid "the update archive is damaged: %w"
+msgstr "أرشيف التحديث تالف: %w"
+
+#: app/update/untar.go
+msgid "the update archive is too large"
+msgstr "أرشيف التحديث كبير جدًا"
+
+#: app/update/feed.go
+msgid "the update feed answered %s (%s)"
+msgstr "ردّ موجز التحديث بـ %s (%s)"
+
+#: app/update/feed.go
+msgid "the update feed didn't answer within 30 seconds"
+msgstr "لم يرد موجز التحديث خلال 30 ثانية"
+
+#: app/update/feed.go
+msgid "the update feed isn't valid (%s): %w"
+msgstr "موجز التحديث غير صالح (%s): %w"
+
+#: app/update/feed.go
+msgid "the update feed names no valid version (%s): %q"
+msgstr "لا يحمل موجز التحديث رقم إصدار صالحًا (%s): %q"
+
+#: app/update/untar.go
+msgid "the update isn't a .tar.gz: %w"
+msgstr "التحديث ليس ملف .tar.gz: %w"
+
+#: app/update/untar.go
+msgid "the update isn't an app bundle: %w"
+msgstr "التحديث ليس حزمة تطبيق: %w"
+
+#: app/update/update.go
+msgid "this copy of Rclone UI can't update itself"
+msgstr "لا يمكن لهذه النسخة من Rclone UI تحديث نفسها"
+
+#. Path1 and Path2 are rclone's names for the two folders of a bisync. "force" is the bisync option of that name.
+#: core/operations/bisyncerr.go
+msgid "too many deletes on Path1: bisync stopped before deleting the same files on Path2. Run it with force to delete them there too"
+msgstr "عدد عمليات الحذف في Path1 كبير جدًا: توقفت المزامنة الثنائية قبل حذف الملفات نفسها في Path2. شغّلها مع force لحذفها هناك أيضًا"
+
+#. Path1 and Path2 are rclone's names for the two folders of a bisync. "force" is the bisync option of that name.
+#: core/operations/bisyncerr.go
+msgid "too many deletes on Path2: bisync stopped before deleting the same files on Path1. Run it with force to delete them there too"
+msgstr "عدد عمليات الحذف في Path2 كبير جدًا: توقفت المزامنة الثنائية قبل حذف الملفات نفسها في Path1. شغّلها مع force لحذفها هناك أيضًا"
+
+#. "force" is the bisync option of that name.
+#: core/operations/bisyncerr.go
+msgid "too many deletes: bisync stopped before deleting the same files on the other side. Run it with force to delete them there too"
+msgstr "عدد عمليات الحذف كبير جدًا: توقفت المزامنة الثنائية قبل حذف الملفات نفسها في الطرف الآخر. شغّلها مع force لحذفها هناك أيضًا"
+
+#. Search words for the launcher's rows of the running transfers, separated by commas. Add any word that people would type to find them.
+#: app/launcher/engine/providers/running.go
+msgid "transfers, history, jobs, stop, cancel"
+msgstr "transfers, history, jobs, stop, cancel, عمليات, سجل, مهام, إيقاف, إلغاء"
+
+#: app/update/update.go
+msgid "unknown feed format"
+msgstr "تنسيق موجز غير معروف"
+
+#. Search words for the launcher's Unmount All row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/running.go
+msgid "unmount, stop, mounts, all"
+msgstr "unmount, stop, mounts, all, إلغاء التركيب, إيقاف, أقراص, الكل"
+
+#. Search words for the launcher's VFS cache rows, separated by commas. VFS is rclone's virtual file system. Add any word that people would type to find them.
+#: app/launcher/engine/providers/running.go
+msgid "vfs, cache, forget"
+msgstr "vfs, cache, forget, ذاكرة مؤقتة, مسح"
+
+#. The one watcher in "your watcher and 2 schedules".
+#: app/quit.go
+msgid "watcher"
+msgstr "مراقبة واحدة"
+
+#. Search words for the launcher's Watchers row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/navigation.go
+msgid "watchers, watch, keep in sync, dropbox, folders"
+msgstr "watchers, watch, keep in sync, dropbox, folders, مراقبة, مراقبات, مجلدات"
+
+#. Search words for the launcher's Run row, separated by commas. Add any word that people would type to find it.
+#: app/launcher/engine/providers/operations.go
+msgid "wizard, run, operation, start, new"
+msgstr "wizard, run, operation, start, new, معالج, تشغيل, عملية, بدء, جديد"
+
+#: core/operations/args.go
+msgid "‘%s’ and ‘%s’ are the same option"
+msgstr "«%s» و «%s» هما الخيار نفسه"
+
+#. An option's name, then a remote's name.
+#: core/operations/connstr.go
+msgid "‘%s’ cannot be an option of %s"
+msgstr "لا يمكن أن يكون «%s» خيارًا لـ %s"
+
+#: core/notifications/validate.go
+msgid "‘%s’ is not an email address."
+msgstr "«%s» ليس عنوان بريد إلكتروني."
+
+#: core/operations/connstr.go
+msgid "‘%s’ is not an option of %s (a %s remote)"
+msgstr "«%s» ليس خيارًا لـ %s (مخزن من نوع %s)"
+
+#: core/operations/options.go
+msgid "‘%s’ is not an rclone filter option"
+msgstr "«%s» ليس من خيارات المرشّحات في rclone"
+
+#: core/operations/options.go
+msgid "‘%s’ is not an rclone option"
+msgstr "«%s» ليس خيارًا في rclone"
+
+#. An option's name, then the name of one of rclone's blocks of options, such as main or filter.
+#: core/operations/sdk.go
+msgid "‘%s’ is not one of rclone's %s options"
+msgstr "«%s» ليس من خيارات rclone في المجموعة %s"
+
+#. An option's name, then the name of the group of options in the form, such as vfs.
+#: core/operations/flags.go
+#: core/operations/sdk.go
+msgid "‘%s’ is not one of the %s options"
+msgstr "«%s» ليس من خيارات %s"
+
+#: core/core.go
+msgid "‘%s’ isn't in rclone's config folder anymore."
+msgstr "لم يعد «%s» في مجلد تهيئة rclone."
+
+#: core/operations/connstr.go
+msgid "‘%s’ would change rclone’s options for everything the app runs; override.%s changes them for %s alone"
+msgstr "«%s» سيغيّر خيارات rclone لكل ما يشغّله التطبيق؛ أما override.%s فيغيّرها لـ %s وحده"
+
+#. The end of a list that is cut short.
+#: app/quit.go
+msgid "…and %d more"
+msgid_plural "…and %d more"
+msgstr[0] "…"
+msgstr[1] "…وواحد آخر"
+msgstr[2] "…واثنان آخران"
+msgstr[3] "…و %d غيرها"
+msgstr[4] "…و %d غيرها"
+msgstr[5] "…و %d غيرها"
+
+#. The Edit menu's item that copies the selection to the clipboard.
+#: app/menus/menus.go
+msgctxt "menu bar"
+msgid "Copy"
+msgstr "نسخ"
+
+#: app/menus/menus.go
+msgctxt "menu bar"
+msgid "Edit"
+msgstr "تعديل"
