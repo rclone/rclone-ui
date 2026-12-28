@@ -503,7 +503,9 @@ function Questions({ scope }: { scope: string }) {
                         <Button
                             size="lg"
                             variant="flat"
-                            startContent={<ArrowLeftSmallIcon className="size-5" />}
+                            startContent={
+                                <ArrowLeftSmallIcon className="size-5 rtl:-scale-x-100" />
+                            }
                             onPress={() => dispatch({ type: 'back' })}
                             className="font-medium text-default-700"
                             data-focus-visible="false"
@@ -532,7 +534,7 @@ function Questions({ scope }: { scope: string }) {
                             onPress={plan.open}
                             endContent={
                                 plan.opening ? undefined : (
-                                    <ArrowRightSmallIcon className="size-5" />
+                                    <ArrowRightSmallIcon className="size-5 rtl:-scale-x-100" />
                                 )
                             }
                             className={cn('gap-2 px-5 font-semibold', toneButton(look.tone))}
@@ -546,7 +548,7 @@ function Questions({ scope }: { scope: string }) {
                             color="primary"
                             isDisabled={!canContinue}
                             onPress={() => dispatch({ type: 'next' })}
-                            endContent={<ArrowRightSmallIcon className="size-5" />}
+                            endContent={<ArrowRightSmallIcon className="size-5 rtl:-scale-x-100" />}
                             className={cn(
                                 'gap-2 px-5 font-semibold min-w-32',
                                 toneButton(look.tone)
@@ -586,7 +588,7 @@ function Progress({
                 <span
                     key={at}
                     className={cn(
-                        'h-1.5 flex-1 rounded-full transition-colors duration-300',
+                        'h-1.5 flex-1 rounded-full transition-colors duration-300 rtl:-scale-x-100',
                         at <= index
                             ? `bg-linear-to-r ${TONE_GRADIENT[tone]}`
                             : 'bg-default-200/80 dark:bg-default-100'
@@ -747,7 +749,7 @@ function Plan({
             <Panel>
                 <dl className="flex flex-col divide-y divide-divider">
                     {rows.map((row) => (
-                        <div key={row.key} className="flex items-center gap-4 py-2.5 pl-4 pr-2.5">
+                        <div key={row.key} className="flex items-center gap-4 py-2.5 ps-4 pe-2.5">
                             <dt className="w-40 text-small shrink-0 text-default-500 text-pretty">
                                 {row.label}
                             </dt>

@@ -70,7 +70,7 @@ export default function ScheduleRow({
     ]
 
     return (
-        <div className="flex flex-col gap-2.5 py-3.5 pl-4 pr-3 group/row">
+        <div className="flex flex-col gap-2.5 py-3.5 ps-4 pe-3 group/row">
             <div className="flex items-center gap-3.5">
                 <IconTile
                     icon={look.icon}
@@ -194,7 +194,7 @@ export default function ScheduleRow({
                 </div>
             </div>
             {(notes.error || notes.skipped) && (
-                <div className="flex flex-col gap-1.5 ml-[3.125rem]">
+                <div className="flex flex-col gap-1.5 ms-[3.125rem]">
                     {notes.error && (
                         <Tooltip
                             content={<span className="whitespace-pre-wrap">{notes.error}</span>}

@@ -182,7 +182,7 @@ export default function Notifications() {
             {catalogQuery.isError && (
                 <div
                     role="alert"
-                    className="flex items-center gap-3 py-3 pl-4 pr-3 rounded-2xl bg-danger/10 text-danger-600 dark:text-danger-500"
+                    className="flex items-center gap-3 py-3 ps-4 pe-3 rounded-2xl bg-danger/10 text-danger-600 dark:text-danger-500"
                 >
                     <ExclamationTriangleIcon className="size-5 shrink-0" />
                     <p className="flex-1 leading-snug text-small text-pretty">
@@ -255,7 +255,7 @@ function onCount(on: number, total: number): string {
 const CARD = cn(
     SURFACE,
     SURFACE_HOVER,
-    'outline-none text-left',
+    'outline-none text-start',
     'transition-[translate,scale,box-shadow] duration-150 ease-out',
     'hover:-translate-y-0.5 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-primary',
     'motion-reduce:transition-none motion-reduce:hover:translate-y-0'
@@ -275,7 +275,7 @@ function ProviderButton({
             onClick={onPress}
             data-provider={provider}
             aria-label={meta.addLabel}
-            className={cn(CARD, 'flex items-center gap-2.5 py-2.5 pl-2.5 pr-3')}
+            className={cn(CARD, 'flex items-center gap-2.5 py-2.5 ps-2.5 pe-3')}
         >
             <ProviderTile provider={provider} size="md" />
             <span className="flex-1 min-w-0 font-medium truncate text-small">{meta.label}</span>
@@ -393,7 +393,7 @@ function TargetsSkeleton() {
             </div>
             <Panel className="flex flex-col divide-y divide-divider">
                 {Array.from({ length: 3 }, (_, i) => (
-                    <div key={i} className="flex items-center gap-3.5 py-4 pl-4 pr-3">
+                    <div key={i} className="flex items-center gap-3.5 py-4 ps-4 pe-3">
                         <Skeleton className="size-9 rounded-[10px]" />
                         <div className="flex flex-col flex-1 gap-2">
                             <Skeleton className="w-40 h-4 rounded-md" />

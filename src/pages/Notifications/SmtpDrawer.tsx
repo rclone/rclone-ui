@@ -317,7 +317,7 @@ export default function SmtpDrawer({ isOpen, onClose }: { isOpen: boolean; onClo
                                             : t`Save a server first, then send a message through it`
                                     }
                                 >
-                                    <div className="flex flex-row items-start gap-2 pr-4">
+                                    <div className="flex flex-row items-start gap-2 pe-4">
                                         <Input
                                             label={t`Send a test to`}
                                             labelPlacement="outside-left"
@@ -327,7 +327,7 @@ export default function SmtpDrawer({ isOpen, onClose }: { isOpen: boolean; onClo
                                             onValueChange={setTestTo}
                                             classNames={{
                                                 ...rowField('wide'),
-                                                base: 'flex-row items-start flex-1 min-w-0 gap-x-6 py-2.5 pl-4',
+                                                base: 'flex-row items-start flex-1 min-w-0 gap-x-6 py-2.5 ps-4',
                                             }}
                                             autoCapitalize="off"
                                             autoComplete="off"

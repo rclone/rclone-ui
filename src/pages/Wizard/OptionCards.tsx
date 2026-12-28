@@ -32,7 +32,7 @@ export default function OptionCards<K extends string>({
                         style={{ '--pick': TONE_RGB[tone] } as React.CSSProperties}
                         className={cn(
                             SURFACE,
-                            'relative flex items-start gap-3.5 p-4 text-left outline-none',
+                            'relative flex items-start gap-3.5 p-4 text-start outline-none',
                             'transition-[translate,scale,box-shadow] duration-150 ease-out',
                             'hover:-translate-y-0.5 active:scale-[0.97] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100',
                             'focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background',
@@ -42,7 +42,7 @@ export default function OptionCards<K extends string>({
                         )}
                     >
                         {choice.icon && <IconTile icon={choice.icon} tone={tone} size="lg" />}
-                        <span className="flex flex-col flex-1 min-w-0 gap-0.5 pr-5">
+                        <span className="flex flex-col flex-1 min-w-0 gap-0.5 pe-5">
                             <span className="font-semibold leading-snug">{choice.title}</span>
                             <span className="leading-snug text-small text-default-500 text-pretty">
                                 {choice.description}
@@ -51,7 +51,7 @@ export default function OptionCards<K extends string>({
                         <span
                             aria-hidden={true}
                             className={cn(
-                                'absolute grid rounded-full top-3 right-3 size-5 place-items-center',
+                                'absolute grid rounded-full top-3 end-3 size-5 place-items-center',
                                 picked
                                     ? `bg-linear-to-b text-white ${TONE_GRADIENT[tone]}`
                                     : 'ring-1 ring-inset ring-default-300 dark:ring-default-200'

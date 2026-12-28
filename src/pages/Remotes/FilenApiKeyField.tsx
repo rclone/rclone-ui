@@ -59,7 +59,7 @@ export default function FilenApiKeyField({
             labelPlacement="outside"
             placeholder={helpTitle}
             type={option.password && !isRevealed ? 'password' : 'text'}
-            classNames={{ 'inputWrapper': 'pr-0' }}
+            classNames={{ 'inputWrapper': 'pe-0' }}
             value={config?.[option.name] ?? option.defaultText ?? ''}
             onValueChange={(value) => {
                 setConfig((prev: Record<string, any>) => ({
@@ -85,7 +85,7 @@ export default function FilenApiKeyField({
                     )}
                     <Button
                         size="sm"
-                        className="h-full gap-1 rounded-l-none"
+                        className="h-full gap-1 rounded-s-none"
                         color="primary"
                         isLoading={isGenerating}
                         isDisabled={isDisabled || !canGenerate}

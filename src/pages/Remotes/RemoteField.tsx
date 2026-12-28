@@ -257,7 +257,7 @@ export default function RemoteField({
     const endContent = requiresOwnCredentials ? (
         <Button
             size="sm"
-            className="h-full gap-1 rounded-l-none"
+            className="h-full gap-1 rounded-s-none"
             color="warning"
             endContent={<ArrowUpRightSquareIcon className="mb-0.5 size-4 shrink-0" />}
             onPress={() => {
@@ -304,7 +304,7 @@ export default function RemoteField({
                 requiresOwnCredentials
                     ? {
                           description: 'text-warning',
-                          'inputWrapper': 'pr-0',
+                          'inputWrapper': 'pe-0',
                       }
                     : undefined
             }

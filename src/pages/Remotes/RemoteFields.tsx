@@ -111,7 +111,7 @@ export default function RemoteFields({
                         <AngleDownSmallIcon
                             className={cn(
                                 'size-4 transition-transform duration-150 motion-reduce:transition-none',
-                                !showMore && '-rotate-90'
+                                !showMore && '-rotate-90 rtl:rotate-90'
                             )}
                         />
                         <span>

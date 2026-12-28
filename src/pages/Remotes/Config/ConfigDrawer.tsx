@@ -226,7 +226,7 @@ function EditForm({
                             </p>
                         )}
                         <p className="text-xs leading-relaxed text-default-500 text-pretty">
-                            <InfoCircleIcon className="inline-block mr-1.5 align-middle size-4" />
+                            <InfoCircleIcon className="inline-block me-1.5 align-middle size-4" />
                             <Trans>
                                 Multiple config files are supported, but currently in beta. To add
                                 one, create an empty <span className="font-mono">.conf</span> file
