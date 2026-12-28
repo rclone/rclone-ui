@@ -138,7 +138,7 @@ function RowName({ label, title }: { label: string; title?: string }) {
             {cut && (
                 <span
                     aria-hidden={true}
-                    className="absolute -start-1.5 -top-0.5 z-20 px-1.5 py-0.5 rounded-md text-[13px] leading-5 whitespace-nowrap pointer-events-none bg-foreground text-background shadow-md"
+                    className="absolute -left-1.5 rtl:left-auto rtl:-right-1.5 -top-0.5 z-20 px-1.5 py-0.5 rounded-md text-[13px] leading-5 whitespace-nowrap pointer-events-none bg-foreground text-background shadow-md"
                     dir={nameDir()}
                 >
                     {label}

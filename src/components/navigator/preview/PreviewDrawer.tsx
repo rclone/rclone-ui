@@ -442,7 +442,10 @@ export default function PreviewDrawer({
                                 <dt className="text-default-500">
                                     {t({ message: 'Location', comment: 'Label: where a file is.' })}
                                 </dt>
-                                <dd className="text-end truncate ltr-text" title={item.fullPath}>
+                                <dd
+                                    className="text-end truncate ltr-text rtl:text-left!"
+                                    title={item.fullPath}
+                                >
                                     {item.remote === 'UI_LOCAL_FS'
                                         ? t({
                                               message: 'Local',

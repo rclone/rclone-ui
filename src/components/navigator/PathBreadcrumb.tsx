@@ -327,7 +327,7 @@ export default function PathBreadcrumb({
                 <span
                     aria-hidden={true}
                     style={{ maxWidth: fullPathRoom }}
-                    className="absolute start-0 z-20 px-2 py-1 font-mono text-[13px] rounded-lg w-max wrap-anywhere pointer-events-none top-full bg-foreground text-background shadow-md"
+                    className="absolute left-0 rtl:left-auto rtl:right-0 z-20 px-2 py-1 font-mono text-[13px] rounded-lg w-max wrap-anywhere pointer-events-none top-full bg-foreground text-background shadow-md"
                 >
                     {pathInput}
                 </span>

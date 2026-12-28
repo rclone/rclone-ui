@@ -219,6 +219,12 @@ body {
     text-align: right;
 }
 
+/* Arabic letters in the monospaced face's placeholder are stretched: the placeholder uses the
+   page's face. */
+[dir="rtl"] .font-mono::placeholder {
+    font-family: var(--font-sans);
+}
+
 /* What is typed in a field decides the field's direction. */
 [dir="rtl"] :is(input, textarea):not(.font-mono, :placeholder-shown) {
     unicode-bidi: plaintext;

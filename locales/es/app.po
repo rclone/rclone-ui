@@ -619,11 +619,6 @@ msgstr "{size} (máx.: {max})"
 msgid "{size} free"
 msgstr "{size} libres"
 
-#. A transfer speed: "1.5 MB/s".
-#: src/pages/Commander/TransfersBar.tsx
-msgid "{size}/s"
-msgstr "{size}/s"
-
 #: src/pages/Notifications/index.tsx
 msgid "{total, plural, one {It is on.} other {All # are on.}}"
 msgstr "{total, plural, one {Está activado.} other {Los # están activados.}}"

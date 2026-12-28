@@ -1,5 +1,6 @@
-import { expect, test } from 'vitest'
-import { buildReadablePath, formatBytes, getRemoteName, timeAgo } from './format'
+import { i18n } from '@lingui/core'
+import { afterEach, expect, test } from 'vitest'
+import { buildReadablePath, formatBytes, formatSpeed, getRemoteName, timeAgo } from './format'
 import { POSIX, WINDOWS } from './paths'
 
 test('a path names its remote, and only its remote', () => {
@@ -64,4 +65,25 @@ test('sizes go up to petabytes, so a whole disk or remote reads well', () => {
     expect(formatBytes(1536)).toBe('1.5 KB')
     expect(formatBytes(3 * 1024 ** 4)).toBe('3 TB')
     expect(formatBytes(2.25 * 1024 ** 5)).toBe('2.25 PB')
+})
+
+afterEach(() => i18n.loadAndActivate({ locale: 'en', messages: {} }))
+
+test('a size is a left-to-right isolate on a right-to-left page', () => {
+    i18n.loadAndActivate({ locale: 'ar', messages: {} })
+    expect(formatBytes(909 * 1024 ** 3)).toBe('\u2066909 GB\u2069')
+    expect(formatBytes(0)).toBe('\u20660 B\u2069')
+    expect(formatBytes(Number.NaN)).toBe('\u20660 B\u2069')
+})
+
+test('a speed keeps its /s inside the isolate', () => {
+    i18n.loadAndActivate({ locale: 'ar', messages: {} })
+    expect(formatSpeed(1536)).toBe('\u20661.5 KB/s\u2069')
+    i18n.loadAndActivate({ locale: 'en', messages: {} })
+    expect(formatSpeed(1536)).toBe('1.5 KB/s')
+})
+
+test('a size has no mark on a left-to-right page', () => {
+    expect(formatBytes(909 * 1024 ** 3)).toBe('909 GB')
+    expect(formatBytes(Number.NaN)).toBe('0 B')
 })

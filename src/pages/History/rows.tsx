@@ -16,7 +16,8 @@ import {
 } from '@zappicon/react'
 import { memo } from 'react'
 import type * as Core from '../../../lib/core/types'
-import { formatBytes, formatDate, formatNumber } from '../../../lib/format'
+import { formatDate, formatNumber, formatSpeed } from '../../../lib/format'
+import { isolate } from '../../../lib/i18n'
 import { percent } from '../../../lib/transfers/rows'
 import { IconTile } from '../../components/look/IconTile'
 import { SURFACE, SURFACE_HOVER } from '../../components/look/Panel'
@@ -164,7 +165,7 @@ function Origin({ row }: { row: Row }) {
                     <span className="shrink-0">{origin.label}</span>
                     {name && (
                         <span className="truncate" title={name}>
-                            · {name}
+                            · {isolate(name)}
                         </span>
                     )}
                 </>
@@ -216,7 +217,9 @@ export const RunningCard = memo(function RunningCard({
                         <Paths row={row} />
                     </span>
                     <span className="flex items-center min-w-0 text-xs gap-x-2 text-default-500">
-                        <span className="font-medium tabular-nums shrink-0">#{row.seq}</span>
+                        <span className="font-medium tabular-nums shrink-0 ltr-text">
+                            #{row.seq}
+                        </span>
                         <Origin row={row} />
                         {row.isDryRun && <DryRun />}
                         {row.status && <span className="truncate tabular-nums">{row.status}</span>}
@@ -232,7 +235,7 @@ export const RunningCard = memo(function RunningCard({
                     </span>
                     {!queued && row.speed > 0 && (
                         <span className="text-xs tabular-nums text-default-500">
-                            {formatBytes(row.speed)}/s
+                            {formatSpeed(row.speed)}
                         </span>
                     )}
                 </span>
@@ -278,7 +281,7 @@ export const EndedRow = memo(function EndedRow({
                     <Paths row={row} />
                 </span>
                 <span className="flex items-center min-w-0 text-xs gap-x-2 text-default-500">
-                    <span className="font-medium tabular-nums shrink-0">#{row.seq}</span>
+                    <span className="font-medium tabular-nums shrink-0 ltr-text">#{row.seq}</span>
                     <Origin row={row} />
                     {row.isDryRun && <DryRun />}
                     {row.status && (

@@ -14,7 +14,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { Bus, Transfers } from '../../../lib/core/types'
 import { coreError, formatErrorMessage } from '../../../lib/errors'
-import { formatBytes, formatDate, formatNumber } from '../../../lib/format'
+import { formatBytes, formatDate, formatNumber, formatSpeed } from '../../../lib/format'
 import { message } from '../../../lib/shell'
 import {
     stopTransfer,
@@ -288,7 +288,7 @@ function Figures({
         })
         figures.push({
             label: t({ message: 'Speed', comment: 'Above how fast a transfer moves: "4 MB/s".' }),
-            value: `${formatBytes(live?.speed ?? 0)}/s`,
+            value: formatSpeed(live?.speed ?? 0),
         })
         const all = live?.totalFiles ? formatNumber(live.totalFiles) : ''
         figures.push({
@@ -465,7 +465,7 @@ function Hero({
             <div className="flex flex-col flex-1 gap-1.5 min-w-60">
                 <h1 className="text-2xl font-semibold leading-tight tracking-tight font-rounded">
                     {operationLabel(transfer.operation)}{' '}
-                    <span className="font-medium tabular-nums text-default-400">
+                    <span className="font-medium tabular-nums text-default-400 ltr-text">
                         #{transfer.seq}
                     </span>
                 </h1>
@@ -797,12 +797,12 @@ function Details({
                             {transferring.map((item, itemIndex) => {
                                 const size = formatBytes(item.size)
                                 const bytes = formatBytes(item.bytes ?? 0)
-                                const speed = formatBytes(item.speed ?? 0)
+                                const speed = formatSpeed(item.speed ?? 0)
                                 const name = item.name
                                 return (
                                     <FileRow key={item.name || itemIndex} name={item.name}>
                                         <span className="w-24 text-xs text-end tabular-nums shrink-0 whitespace-nowrap text-default-500">
-                                            {speed}/s
+                                            {speed}
                                         </span>
                                         <Tooltip
                                             content={t`Transferred ${bytes} of ${size}`}

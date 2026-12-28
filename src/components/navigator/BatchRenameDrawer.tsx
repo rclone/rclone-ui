@@ -176,6 +176,10 @@ function endedText(state: string): string {
 
 type Ended = { transferId: string; state: string; rows: PlanRow[] }
 
+// HeroUI gives a small radio's label a physical left margin (ml-1): on a right-to-left page it lands
+// on the far side and the label touches its circle.
+const RADIO_GAP = { labelWrapper: 'rtl:ml-0 rtl:ms-1' }
+
 export default function BatchRenameDrawer({
     isOpen,
     onClose,
@@ -461,27 +465,27 @@ export default function BatchRenameDrawer({
                             onValueChange={(v) => patch({ caseMode: v as CaseMode })}
                             size="sm"
                         >
-                            <Radio value="none">
+                            <Radio classNames={RADIO_GAP} value="none">
                                 {t({
                                     message: 'Original',
                                     comment: 'Letter case option: names keep the case they have.',
                                 })}
                             </Radio>
-                            <Radio value="lower">
+                            <Radio classNames={RADIO_GAP} value="lower">
                                 {t({
                                     message: 'lower',
                                     comment:
                                         'Letter case option: lower case, written in lower case.',
                                 })}
                             </Radio>
-                            <Radio value="upper">
+                            <Radio classNames={RADIO_GAP} value="upper">
                                 {t({
                                     message: 'UPPER',
                                     comment:
                                         'Letter case option: upper case, written in upper case.',
                                 })}
                             </Radio>
-                            <Radio value="title">
+                            <Radio classNames={RADIO_GAP} value="title">
                                 {t({
                                     message: 'Title',
                                     comment:

@@ -14,7 +14,7 @@ import {
 } from '@zappicon/react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { type ComponentType, type ReactNode, useCallback, useEffect, useState } from 'react'
-import { formatBytes, formatNumber } from '../../../lib/format'
+import { formatBytes, formatNumber, formatSpeed } from '../../../lib/format'
 import { usePref, usePrefsLoaded } from '../../../lib/prefs'
 import { ask } from '../../../lib/shell'
 import { openHistory, useLiveNumbers, useTracked } from '../../../lib/transfers'
@@ -86,8 +86,7 @@ function timeLeft(seconds: number): string {
 }
 
 function speedWords(bytesPerSecond: number): string {
-    const size = formatBytes(bytesPerSecond)
-    return t({ message: `${size}/s`, comment: 'A transfer speed: "1.5 MB/s".' })
+    return formatSpeed(bytesPerSecond)
 }
 
 function partWords(bytes: number, total: number): string {

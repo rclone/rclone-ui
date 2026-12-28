@@ -34,8 +34,16 @@ export function language(): string {
 }
 
 /** Whether the window's language is written from right to left. */
-export function isRtl(): boolean {
-    return RTL.has(language().split('-')[0])
+export function isRtl(lang = language()): boolean {
+    return RTL.has(lang.split('-')[0])
+}
+
+/**
+ * A name or a value that keeps its own order inside a right-to-left sentence or list: in an
+ * isolate (U+2068 … U+2069). A left-to-right page gets the text unchanged.
+ */
+export function isolate(text: string): string {
+    return isRtl() ? `\u2068${text}\u2069` : text
 }
 
 /**
@@ -51,15 +59,16 @@ export function nameDir(): 'auto' | undefined {
  * language, which no browser knows. Arabic asks for Western digits, as the app's sizes, ports
  * and options have.
  */
-export function locale(): string {
-    const lang = language()
+export function locale(lang = language()): string {
     if (lang === PSEUDO) return ENGLISH
-    return lang === 'ar' ? 'ar-u-nu-latn' : lang
+    return lang.split('-')[0] === 'ar' ? `${lang}-u-nu-latn` : lang
 }
 
 /**
  * Puts each plain value of the messages in an isolate (U+2068 … U+2069), so that a path or a
  * name inside a right-to-left sentence keeps its own order: "/a/b" would else show as "a/b/".
+ * A message with a value and no letter of its own ("{a}، {b}") starts with U+200F (right-to-left
+ * mark), as an isolate takes its direction from a letter and would else leave it left to right.
  */
 export function isolateValues(messages: Messages): Messages {
     return Object.fromEntries(
@@ -67,23 +76,38 @@ export function isolateValues(messages: Messages): Messages {
     ) as Messages
 }
 
-function isolated(message: unknown): unknown {
+const LETTER = /\p{L}/u
+const TAG = /<\/?\d+>/g
+
+/** Whether a message has a plain value and no letter: tags and values give none, a plural does. */
+function needsMark(message: unknown[]): boolean {
+    const hasValue = message.some((t) => Array.isArray(t) && t[1] === undefined)
+    const hasLetter = message.some((t) =>
+        Array.isArray(t) ? t[1] !== undefined : LETTER.test(String(t).replace(TAG, ''))
+    )
+    return hasValue && !hasLetter
+}
+
+function isolated(message: unknown, top = true): unknown {
     if (!Array.isArray(message)) return message
-    return message.flatMap((token: unknown) => {
-        if (!Array.isArray(token)) return [token]
-        const [name, type, forms] = token
-        if (type === undefined) return ['\u2068', token, '\u2069']
-        if (typeof forms !== 'object' || forms === null) return [token]
-        return [
-            [
-                name,
-                type,
-                Object.fromEntries(
-                    Object.entries(forms).map(([form, text]) => [form, isolated(text)])
-                ),
-            ],
-        ]
-    })
+    const mark: unknown[] = top && needsMark(message) ? ['\u200F'] : []
+    return mark.concat(
+        message.flatMap((token: unknown) => {
+            if (!Array.isArray(token)) return [token]
+            const [name, type, forms] = token
+            if (type === undefined) return ['\u2068', token, '\u2069']
+            if (typeof forms !== 'object' || forms === null) return [token]
+            return [
+                [
+                    name,
+                    type,
+                    Object.fromEntries(
+                        Object.entries(forms).map(([form, text]) => [form, isolated(text, false)])
+                    ),
+                ],
+            ]
+        })
+    )
 }
 
 /**
@@ -95,10 +119,15 @@ export async function activateLanguage(lang: string): Promise<void> {
     const path = (l: string) => `../locales/${l}/app.po`
     const load = catalogs[path(lang)] ?? catalogs[path(ENGLISH)]
     const { messages } = await load()
-    i18n.loadAndActivate({ locale: lang, messages })
-    if (isRtl()) {
-        i18n.loadAndActivate({ locale: lang, locales: locale(), messages: isolateValues(messages) })
+    if (isRtl(lang)) {
+        i18n.loadAndActivate({
+            locale: lang,
+            locales: locale(lang),
+            messages: isolateValues(messages),
+        })
         document.documentElement.dir = 'rtl'
+    } else {
+        i18n.loadAndActivate({ locale: lang, messages })
     }
     document.documentElement.lang = lang === PSEUDO ? ENGLISH : lang
 }

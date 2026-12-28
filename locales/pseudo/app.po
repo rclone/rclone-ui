@@ -615,11 +615,6 @@ msgstr ""
 msgid "{size} free"
 msgstr ""
 
-#. A transfer speed: "1.5 MB/s".
-#: src/pages/Commander/TransfersBar.tsx
-msgid "{size}/s"
-msgstr ""
-
 #: src/pages/Notifications/index.tsx
 msgid "{total, plural, one {It is on.} other {All # are on.}}"
 msgstr ""
