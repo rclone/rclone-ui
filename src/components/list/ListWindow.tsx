@@ -190,7 +190,7 @@ export function RowStatus({
                 <StatusDot kind={kind} />
                 <span className="truncate">{label}</span>
             </span>
-            {detail && <span className={cn('pl-4', ROW_LINE_2)}>{detail}</span>}
+            {detail && <span className={cn('ps-4', ROW_LINE_2)}>{detail}</span>}
         </>
     )
     return (
@@ -201,7 +201,7 @@ export function RowStatus({
                         id={id}
                         type="button"
                         onClick={onOpen}
-                        className="flex flex-col min-w-0 max-w-full gap-0.5 px-2 py-1 -mx-2 -my-1 text-left rounded-lg outline-none transition-colors duration-150 ease-out hover:bg-default-100 focus-visible:ring-2 focus-visible:ring-primary"
+                        className="flex flex-col min-w-0 max-w-full gap-0.5 px-2 py-1 -mx-2 -my-1 text-start rounded-lg outline-none transition-colors duration-150 ease-out hover:bg-default-100 focus-visible:ring-2 focus-visible:ring-primary"
                     >
                         {body}
                     </button>
@@ -278,7 +278,7 @@ export function ListSkeleton({ rows = 3 }: { rows?: number }) {
             </div>
             <Panel className="flex flex-col divide-y divide-divider">
                 {Array.from({ length: rows }, (_, i) => (
-                    <div key={i} className="flex items-center gap-3.5 py-4 pl-4 pr-3">
+                    <div key={i} className="flex items-center gap-3.5 py-4 ps-4 pe-3">
                         <Skeleton className="size-9 rounded-[10px]" />
                         <div className="flex flex-col flex-1 gap-2">
                             <Skeleton className="w-48 h-4 rounded-md" />
@@ -351,7 +351,7 @@ export function NoMatch({
 
 export function Steps({ steps, tone }: { steps: readonly string[]; tone: Tone }) {
     return (
-        <ol className="grid gap-3 text-left sm:grid-cols-3">
+        <ol className="grid gap-3 text-start sm:grid-cols-3">
             {steps.map((step, i) => (
                 <li
                     key={step}

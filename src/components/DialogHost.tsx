@@ -198,7 +198,7 @@ function MessageDialog({
                             {extra && (
                                 <Button
                                     variant="light"
-                                    className="mr-auto"
+                                    className="me-auto"
                                     onPress={() => finish(extra)}
                                 >
                                     {extra}

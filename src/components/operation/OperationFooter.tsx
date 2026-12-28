@@ -32,7 +32,7 @@ export function BarText({
     status?: 'active' | 'success'
 }) {
     return (
-        <div className="flex items-center flex-1 min-w-0 gap-2.5 pl-2">
+        <div className="flex items-center flex-1 min-w-0 gap-2.5 ps-2">
             {status && <StatusDot kind={status} />}
             <div className="flex flex-col min-w-0">
                 {problem ? (

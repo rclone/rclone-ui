@@ -155,7 +155,7 @@ export function RoutePanel({
             {note && NoteIcon && (
                 <div
                     className={cn(
-                        'flex items-start gap-0 py-2.5 pr-3 mt-3 -mx-3 -mb-3 border-t rounded-b-2xl border-divider text-small',
+                        'flex items-start gap-0 py-2.5 pe-3 mt-3 -mx-3 -mb-3 border-t rounded-b-2xl border-divider text-small',
                         note.kind === 'danger' && 'bg-danger-50/60 dark:bg-danger-50/30',
                         note.kind === 'warning' && 'bg-warning-50/60 dark:bg-warning-50/20'
                     )}
@@ -210,7 +210,7 @@ export function RouteLink({
                     style={{ background: `rgb(${TONE_RGB[tone]} / 0.35)` }}
                 />
             </div>
-            <div className={cn('flex-1 h-px ml-3 bg-divider', buttons ? 'mr-2' : 'mr-3')} />
+            <div className={cn('flex-1 h-px ms-3 bg-divider', buttons ? 'me-2' : 'me-3')} />
             {buttons && (
                 <div className="relative z-10 flex justify-center w-12 shrink-0">
                     {onSwap && (
@@ -454,7 +454,7 @@ export function PathField({
     const memory = usePickerMemory(remember, allowedKeys)
 
     return (
-        <div className={cn('flex', bare ? 'gap-1 pr-0' : 'gap-2')}>
+        <div className={cn('flex', bare ? 'gap-1 pe-0' : 'gap-2')}>
             <div className="flex-1 min-w-0">
                 <Input
                     size="lg"
@@ -578,21 +578,21 @@ export function MultiPathField({
                                             className="relative flex flex-row items-center gap-2 line-clamp-1 group/pathItem"
                                             key={path}
                                         >
-                                            <p className="w-4 text-right transition-opacity duration-100 opacity-100 group-hover/pathItem:opacity-0 tabular-nums">
+                                            <p className="w-4 text-end transition-opacity duration-100 opacity-100 group-hover/pathItem:opacity-0 tabular-nums">
                                                 {pathIndex + 1}.{' '}
                                             </p>{' '}
                                             <Button
                                                 size="sm"
                                                 color="danger"
                                                 aria-label={t`Remove ${path}`}
-                                                className="absolute top-0 left-0 items-center justify-center min-w-0 transition-opacity duration-100 rounded-full opacity-0 -p-2 group-hover/pathItem:opacity-100 size-5"
+                                                className="absolute top-0 start-0 items-center justify-center min-w-0 transition-opacity duration-100 rounded-full opacity-0 -p-2 group-hover/pathItem:opacity-100 size-5"
                                                 onPress={() =>
                                                     setPaths(paths.filter((p) => p !== path))
                                                 }
                                             >
                                                 <XmarkIcon className="size-4" />
                                             </Button>{' '}
-                                            {path}
+                                            <span className="ltr-text">{path}</span>
                                         </div>
                                     ))}
                                 </ScrollShadow>
@@ -634,7 +634,7 @@ export function MultiPathField({
                                     </Button>
                                 </div>
                             ) : (
-                                <div className="flex flex-row items-center h-16 gap-0.5 p-2.5 pl-4 justify-between overflow-y-auto bg-default-100 rounded-medium">
+                                <div className="flex flex-row items-center h-16 gap-0.5 p-2.5 ps-4 justify-between overflow-y-auto bg-default-100 rounded-medium">
                                     <p className="text-large">
                                         {severalWords(paths)
                                             .map((part) => part.text)
