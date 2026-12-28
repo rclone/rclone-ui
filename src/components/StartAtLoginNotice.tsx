@@ -35,7 +35,7 @@ export default function StartAtLoginNotice({ what }: { what: keyof typeof TEXT }
             <div
                 className={cn(
                     SURFACE,
-                    'flex flex-wrap items-center gap-x-3.5 gap-y-3 py-3 pl-3.5 pr-3'
+                    'flex flex-wrap items-center gap-x-3.5 gap-y-3 py-3 ps-3.5 pe-3'
                 )}
             >
                 <IconTile icon={PowerIcon} tone="green" size="md" />

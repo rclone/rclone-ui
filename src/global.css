@@ -27,10 +27,10 @@
     /* ToneProgress's stripe for work of unknown length. */
     @keyframes tone-progress {
         0% {
-            left: -35%;
+            inset-inline-start: -35%;
         }
         100% {
-            left: 100%;
+            inset-inline-start: 100%;
         }
     }
 
@@ -178,10 +178,18 @@ html {
 /* A window's tone (--tone, as RGB channels) washing down from its top left, behind its content.
    main.tsx sets it from the window's look (WINDOWS in src/routes.ts). */
 .tone-wash {
-    background-image: radial-gradient(70% 320px at 20% 0%, rgb(var(--tone) / 0.13), transparent);
+    background-image: radial-gradient(
+        70% 320px at var(--wash-x, 20%) 0%,
+        rgb(var(--tone) / 0.13),
+        transparent
+    );
 }
 .dark .tone-wash {
-    background-image: radial-gradient(70% 320px at 20% 0%, rgb(var(--tone) / 0.2), transparent);
+    background-image: radial-gradient(
+        70% 320px at var(--wash-x, 20%) 0%,
+        rgb(var(--tone) / 0.2),
+        transparent
+    );
 }
 
 body {
@@ -194,3 +202,35 @@ body {
 		-ms-user-select: none;
 		user-select: none;
 } */
+
+/* A right-to-left page. Paths, code, logs and addresses keep reading from left to right: anything
+   in the monospaced font, and any element with ltr-text. A field turns only once it holds text, so
+   its placeholder follows the page. */
+[dir="rtl"] {
+    --wash-x: 80%;
+}
+
+[dir="rtl"] :is(.ltr-text, .font-mono, pre, code, kbd):not(:placeholder-shown) {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+[dir="rtl"] :is(.ltr-text, :is(p, span, div, label).font-mono) {
+    text-align: right;
+}
+
+/* Arabic letters in the monospaced face's placeholder are stretched: the placeholder uses the
+   page's face. */
+[dir="rtl"] .font-mono::placeholder {
+    font-family: var(--font-sans);
+}
+
+/* What is typed in a field decides the field's direction. */
+[dir="rtl"] :is(input, textarea):not(.font-mono, :placeholder-shown) {
+    unicode-bidi: plaintext;
+}
+
+/* Space between letters breaks the joins of Arabic letters. */
+[dir="rtl"] * {
+    letter-spacing: 0 !important;
+}

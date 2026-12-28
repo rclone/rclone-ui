@@ -98,7 +98,7 @@ export default function IntroDialog({ onClose }: { onClose: () => void }) {
                             Step {number} of {count}
                         </Trans>
                     </span>
-                    <span aria-hidden={true} className="flex gap-1.5 mr-auto">
+                    <span aria-hidden={true} className="flex gap-1.5 me-auto">
                         {steps.map((s, i) => (
                             <span
                                 key={s.title}

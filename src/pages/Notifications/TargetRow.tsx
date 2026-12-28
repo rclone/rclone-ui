@@ -170,7 +170,7 @@ export default function TargetRow({
         !off && mailMissing && target.provider === NotificationProvider.NotificationProviderEmail
 
     return (
-        <div className="flex flex-col gap-2.5 py-3 pl-3 pr-3 transition-colors duration-150 ease-out group/row hover:bg-default-100/50 dark:hover:bg-white/[0.025]">
+        <div className="flex flex-col gap-2.5 py-3 ps-3 pe-3 transition-colors duration-150 ease-out group/row hover:bg-default-100/50 dark:hover:bg-white/[0.025]">
             <div className="flex items-center gap-2">
                 <button
                     type="button"
@@ -178,7 +178,7 @@ export default function TargetRow({
                     aria-label={t`Edit ${name}`}
                     aria-describedby={statusId}
                     data-provider={target.provider}
-                    className="flex items-center flex-1 min-w-0 gap-3.5 p-1 text-left outline-none rounded-xl focus-visible:ring-2 focus-visible:ring-primary"
+                    className="flex items-center flex-1 min-w-0 gap-3.5 p-1 text-start outline-none rounded-xl focus-visible:ring-2 focus-visible:ring-primary"
                 >
                     <ProviderTile
                         provider={target.provider}
@@ -352,7 +352,7 @@ function RowNote({ tone, children }: { tone: 'warning' | 'danger'; children: Rea
     return (
         <div
             className={cn(
-                'flex items-center gap-2 min-h-9 py-1 pl-3 pr-1.5 ml-[3.375rem] rounded-xl text-small',
+                'flex items-center gap-2 min-h-9 py-1 ps-3 pe-1.5 ms-[3.375rem] rounded-xl text-small',
                 tone === 'danger'
                     ? 'bg-danger/10 text-danger-600 dark:text-danger-500'
                     : 'bg-warning/10 text-warning-700 dark:text-warning-500'

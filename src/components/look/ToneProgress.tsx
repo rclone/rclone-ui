@@ -28,7 +28,7 @@ export function ToneProgress({
         >
             <div
                 className={cn(
-                    'absolute inset-y-0 left-0 rounded-full bg-linear-to-r',
+                    'absolute inset-y-0 start-0 rounded-full bg-linear-to-r rtl:bg-linear-to-l',
                     TONE_GRADIENT[tone],
                     known
                         ? 'transition-[width] duration-500 ease-out'

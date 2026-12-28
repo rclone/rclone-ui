@@ -42,8 +42,11 @@ function select(box: HTMLInputElement, text: string, all: boolean) {
     else box.setSelectionRange(text.length, text.length)
 }
 
+/** Arabic letters join, and a span around each letter can break the joins. */
+const ARABIC = /\p{Script=Arabic}/u
+
 function Title({ text, bold }: { text: string; bold: number[] | null }) {
-    if (!bold?.length) return <>{text}</>
+    if (!bold?.length || ARABIC.test(text)) return <>{text}</>
     const on = new Set(bold)
     return (
         <>
@@ -222,7 +225,13 @@ export default function Launcher() {
                 autoCorrect="off"
                 autoCapitalize="off"
                 className="absolute bg-transparent outline-none text-[20px] placeholder:text-default-400"
-                style={{ left: 18, top: g.fieldTop, width: g.fieldW, height: 30, ...NO_DRAG }}
+                style={{
+                    insetInlineStart: 18,
+                    top: g.fieldTop,
+                    width: g.fieldW,
+                    height: 30,
+                    ...NO_DRAG,
+                }}
                 onChange={(e) => {
                     edits.current += 1
                     setText(e.target.value)
@@ -250,7 +259,7 @@ export default function Launcher() {
                 <div
                     className="absolute truncate text-xs text-default-500"
                     style={{
-                        left: 18,
+                        insetInlineStart: 18,
                         top: g.queryH,
                         width: g.width - 36,
                         height: g.headerH,
@@ -279,7 +288,7 @@ export default function Launcher() {
                                 <div
                                     className="absolute truncate text-[11px] font-semibold text-default-500"
                                     style={{
-                                        left: 18,
+                                        insetInlineStart: 18,
                                         top: top - g.groupH + 5,
                                         width: g.width - 36,
                                         lineHeight: '16px',
@@ -298,7 +307,7 @@ export default function Launcher() {
                                             : 'bg-primary text-primary-foreground')
                                 )}
                                 style={{
-                                    left: g.padding,
+                                    insetInlineStart: g.padding,
                                     top,
                                     width: g.width - 2 * g.padding,
                                     height: g.rowH - 4,
@@ -311,7 +320,7 @@ export default function Launcher() {
                                 <Glyph
                                     svg={init.icons[row.icon]}
                                     className={cn(
-                                        'ml-3.5 shrink-0',
+                                        'ms-3.5 shrink-0',
                                         !selected && row.danger && 'text-danger'
                                     )}
                                     size={g.iconSize}
@@ -329,7 +338,7 @@ export default function Launcher() {
                                 {row.tail && (
                                     <span
                                         className={cn(
-                                            'max-w-[180px] truncate text-right text-xs',
+                                            'max-w-[180px] truncate text-end text-xs',
                                             dim
                                         )}
                                     >
@@ -337,10 +346,7 @@ export default function Launcher() {
                                     </span>
                                 )}
                                 <span
-                                    className={cn(
-                                        'w-[50px] mr-3.5 shrink-0 text-right text-xs',
-                                        dim
-                                    )}
+                                    className={cn('w-[50px] me-3.5 shrink-0 text-end text-xs', dim)}
                                 >
                                     {row.hint}
                                 </span>
@@ -353,7 +359,7 @@ export default function Launcher() {
             <div
                 className="absolute overflow-hidden"
                 style={{
-                    left: 18,
+                    insetInlineStart: 18,
                     top: layout.footerTop - g.slide,
                     width: g.footerW,
                     height: 18 + 2 * g.slide,
@@ -410,7 +416,7 @@ export default function Launcher() {
                         : 'bg-default-100 text-default-500 hover:bg-default-200'
                 )}
                 style={{
-                    left: g.stopLeft,
+                    insetInlineStart: g.stopLeft,
                     top: layout.stopTop,
                     width: g.stopSize,
                     height: g.stopSize,

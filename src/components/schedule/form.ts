@@ -1,7 +1,7 @@
 import { plural, t } from '@lingui/core/macro'
 import type { Operations } from '../../../lib/core/types'
 import { getRemoteName } from '../../../lib/format'
-import { locale } from '../../../lib/i18n'
+import { isolate, locale } from '../../../lib/i18n'
 import { endsOf, groupsOf, type OperationName } from '../../../lib/operations'
 import { baseName } from '../../../lib/paths'
 import { hasFilters } from '../operation/confirmations'
@@ -114,7 +114,9 @@ export function operationLine(form: Operations.Form): string | null {
 }
 
 function listed(names: readonly string[]): string {
-    return new Intl.ListFormat(locale(), { style: 'long', type: 'conjunction' }).format(names)
+    return new Intl.ListFormat(locale(), { style: 'long', type: 'conjunction' }).format(
+        names.map(isolate)
+    )
 }
 
 export function singleRunLine(names: readonly string[] | undefined): string | null {

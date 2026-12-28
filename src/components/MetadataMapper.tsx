@@ -371,7 +371,7 @@ export default function MetadataMapper({
                                     />
                                     <div className="flex items-center justify-center h-8 w-3 shrink-0 text-foreground-400">
                                         {row.kind === 'map' ? (
-                                            <ArrowRightSmallIcon className="size-4" />
+                                            <ArrowRightSmallIcon className="size-4 rtl:-scale-x-100" />
                                         ) : row.kind === 'set' ? (
                                             <span>=</span>
                                         ) : null}

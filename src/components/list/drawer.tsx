@@ -25,7 +25,7 @@ export function SheetHeader({
                 aria-hidden={true}
                 className="absolute pointer-events-none -inset-x-6 -top-24 h-64 opacity-70 dark:opacity-100"
                 style={{
-                    background: `radial-gradient(60% 100% at 15% 0%, rgb(${TONE_RGB[look.tone]} / 0.18), transparent 75%)`,
+                    background: `radial-gradient(60% 100% at var(--wash-x, 15%) 0%, rgb(${TONE_RGB[look.tone]} / 0.18), transparent 75%)`,
                 }}
             />
             <IconTile icon={look.icon} tone={look.tone} size="xl" className="relative" />

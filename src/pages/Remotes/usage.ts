@@ -1,13 +1,13 @@
 import { t } from '@lingui/core/macro'
-import { compareText, formatNumber } from '../../../lib/format'
-import { locale } from '../../../lib/i18n'
+import { compareText, formatNumber, withUnit } from '../../../lib/format'
+import { isolate, locale } from '../../../lib/i18n'
 import type { HealthResult } from '../../../lib/remotes'
 import type { Tone } from '../../components/look/tones'
 
 const UNITS = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']
 
 export function formatSize(bytes: number): string {
-    if (!Number.isFinite(bytes) || bytes < 0) return '0 B'
+    if (!Number.isFinite(bytes) || bytes < 0) return withUnit('0', 'B')
     let value = bytes
     let unit = 0
     while (value >= 1024 && unit < UNITS.length - 1) {
@@ -16,7 +16,7 @@ export function formatSize(bytes: number): string {
     }
     const digits = unit === 0 || value >= 100 ? 0 : 1
     const number = formatNumber(value, { maximumFractionDigits: digits, useGrouping: false })
-    return `${number} ${UNITS[unit]}`
+    return withUnit(number, UNITS[unit])
 }
 
 export function spaceFree(size: string): string {
@@ -24,7 +24,9 @@ export function spaceFree(size: string): string {
 }
 
 export function listed(items: string[]): string {
-    return new Intl.ListFormat(locale(), { style: 'narrow', type: 'conjunction' }).format(items)
+    return new Intl.ListFormat(locale(), { style: 'narrow', type: 'conjunction' }).format(
+        items.map(isolate)
+    )
 }
 
 export interface Usage {

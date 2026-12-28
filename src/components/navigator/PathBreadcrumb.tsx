@@ -28,6 +28,7 @@ import {
     useState,
 } from 'react'
 import { flushSync } from 'react-dom'
+import { isRtl, nameDir } from '../../../lib/i18n'
 import {
     configNameOf,
     currentHost,
@@ -82,7 +83,7 @@ function Chevron() {
     return (
         <AngleRightSmallIcon
             aria-hidden={true}
-            className="size-3.5 shrink-0 text-default-300 dark:text-default-400"
+            className="size-3.5 shrink-0 text-default-300 dark:text-default-400 rtl:-scale-x-100"
         />
     )
 }
@@ -153,15 +154,19 @@ export default function PathBreadcrumb({
         const cut = [...(trail.current?.querySelectorAll('[data-crumb] .truncate') ?? [])].some(
             (el) => el.scrollWidth > el.clientWidth
         )
-        let right = window.innerWidth
+        let edge = isRtl() ? 0 : window.innerWidth
         for (let el = crumbs.current?.parentElement; el; el = el.parentElement) {
             if (getComputedStyle(el).overflowX !== 'visible') {
-                right = Math.min(right, el.getBoundingClientRect().right)
+                const box = el.getBoundingClientRect()
+                edge = isRtl() ? Math.max(edge, box.left) : Math.min(edge, box.right)
                 break
             }
         }
-        const left = crumbs.current?.getBoundingClientRect().left ?? 0
-        setFullPathRoom(peek && !isInputMode && (fold > 0 || cut) ? right - left - 8 : null)
+        const box = crumbs.current?.getBoundingClientRect()
+        const start = (isRtl() ? box?.right : box?.left) ?? 0
+        setFullPathRoom(
+            peek && !isInputMode && (fold > 0 || cut) ? Math.abs(edge - start) - 8 : null
+        )
     }, [peek, isInputMode, fold])
 
     const handleSegmentClick = useCallback(
@@ -305,7 +310,9 @@ export default function PathBreadcrumb({
                     onClick={() => handleSegmentClick(index)}
                     aria-current={isLast ? 'location' : undefined}
                 >
-                    <span className="truncate">{segment}</span>
+                    <span className="truncate" dir={nameDir()}>
+                        {segment}
+                    </span>
                 </button>
             </span>
         )
@@ -320,7 +327,7 @@ export default function PathBreadcrumb({
                 <span
                     aria-hidden={true}
                     style={{ maxWidth: fullPathRoom }}
-                    className="absolute left-0 z-20 px-2 py-1 font-mono text-[13px] rounded-lg w-max wrap-anywhere pointer-events-none top-full bg-foreground text-background shadow-md"
+                    className="absolute left-0 rtl:left-auto rtl:right-0 z-20 px-2 py-1 font-mono text-[13px] rounded-lg w-max wrap-anywhere pointer-events-none top-full bg-foreground text-background shadow-md"
                 >
                     {pathInput}
                 </span>
@@ -375,7 +382,9 @@ export default function PathBreadcrumb({
                                                     <FolderIcon
                                                         variant="filled"
                                                         className="size-4 text-sky-500"
-                                                        style={{ marginLeft: Math.min(key, 6) * 8 }}
+                                                        style={{
+                                                            marginInlineStart: Math.min(key, 6) * 8,
+                                                        }}
                                                     />
                                                 }
                                             >

@@ -270,6 +270,30 @@ func TestProgressLine(t *testing.T) {
 	}
 }
 
+func TestSizeInRightToLeft(t *testing.T) {
+	for _, c := range []struct {
+		n    int64
+		want string
+	}{{900, "900 B"}, {1536, "1.5 KB"}, {909 << 30, "909 GB"}} {
+		if got := Size(c.n); got != c.want {
+			t.Errorf("English %d: %q, want %q", c.n, got, c.want)
+		}
+	}
+	i18n.SetLanguage("ar")
+	t.Cleanup(func() { i18n.SetLanguage(i18n.English) })
+	for _, c := range []struct {
+		n    int64
+		want string
+	}{{900, "\u2066900 B\u2069"}, {1536, "\u20661.5 KB\u2069"}, {909 << 30, "\u2066909 GB\u2069"}} {
+		if got := Size(c.n); got != c.want {
+			t.Errorf("Arabic %d: %q, want %q", c.n, got, c.want)
+		}
+	}
+	if got := ProgressLine(corestate.Sum{Pct: -1, Speed: 3 << 30}); got != "\u20663 GB/s\u2069" {
+		t.Errorf("Arabic speed: %q", got)
+	}
+}
+
 func TestOpensMarksTheWindows(t *testing.T) {
 	d := data()
 	seen := 0

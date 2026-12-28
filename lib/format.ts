@@ -1,6 +1,6 @@
 import { plural, t } from '@lingui/core/macro'
 import { useEffect, useState } from 'react'
-import { locale } from './i18n'
+import { isRtl, locale } from './i18n'
 import { baseName, currentHost, type Host, parsePath, readablePath } from './paths'
 
 /**
@@ -47,7 +47,22 @@ export function foldCase(text: string): string {
     return text.toLocaleLowerCase(locale())
 }
 
-export function formatBytes(bytes: number, { maximumFractionDigits = 2 } = {}) {
+/**
+ * A number followed by a Latin unit ("909 GB"). On a right-to-left page it is an isolate that reads
+ * from left to right, or the space after the digits takes the line's direction and shows "GB 909",
+ * and the text that follows it mixes in ("9 B · 4 files" shows as "4 · 9 B files").
+ */
+export function withUnit(number: string, unit: string): string {
+    return ltr(`${number} ${unit}`)
+}
+
+/** A text that reads from left to right inside a right-to-left line; unchanged in a left-to-right one. */
+function ltr(text: string): string {
+    // U+2066 (LRI) … U+2069 (PDI): a left-to-right isolate.
+    return isRtl() ? `\u2066${text}\u2069` : text
+}
+
+function sizeText(bytes: number, maximumFractionDigits: number): string {
     if (!Number.isFinite(bytes)) return '0 B'
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'] as const
     let value = bytes
@@ -59,6 +74,15 @@ export function formatBytes(bytes: number, { maximumFractionDigits = 2 } = {}) {
     const digits = unit === 0 ? 0 : maximumFractionDigits
     const number = formatNumber(value, { maximumFractionDigits: digits, useGrouping: false })
     return `${number} ${units[unit]}`
+}
+
+export function formatBytes(bytes: number, { maximumFractionDigits = 2 } = {}) {
+    return ltr(sizeText(bytes, maximumFractionDigits))
+}
+
+/** A transfer speed, "1.5 MB/s", in one isolate so that "/s" stays after the unit. */
+export function formatSpeed(bytesPerSecond: number): string {
+    return ltr(`${sizeText(bytesPerSecond, 2)}/s`)
 }
 
 export function formatExactBytes(bytes: number): string {

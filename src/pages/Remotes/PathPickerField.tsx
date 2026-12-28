@@ -64,14 +64,14 @@ export default function PathPickerField({
                 labelPlacement="outside"
                 placeholder={helpTitle}
                 type="text"
-                classNames={{ 'inputWrapper': 'pr-0' }}
+                classNames={{ 'inputWrapper': 'pe-0' }}
                 value={value}
                 onValueChange={set}
                 endContent={
                     <Button
                         isIconOnly={true}
                         size="sm"
-                        className="h-full rounded-l-none"
+                        className="h-full rounded-s-none"
                         aria-label={BROWSE_LABEL[picks]}
                         title={BROWSE_LABEL[picks]}
                         isDisabled={isDisabled}

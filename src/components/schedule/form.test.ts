@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { i18n } from '@lingui/core'
+import { afterEach, describe, expect, it } from 'vitest'
 import type { Operations } from '../../../lib/core/types'
 import { type ArgsOf, formOf } from '../../../lib/operations'
 import {
@@ -117,5 +118,17 @@ describe('singleRunLine', () => {
         expect(singleRunLine(['Dry run', 'Resync', 'Force'])).toBe(
             'Dry run, Resync, and Force are for a single run, so the schedule leaves them off.'
         )
+    })
+})
+
+describe('singleRunLine on a right-to-left page', () => {
+    afterEach(() => i18n.loadAndActivate({ locale: 'en', messages: {} }))
+
+    it('isolates each name, one or several', () => {
+        i18n.loadAndActivate({ locale: 'ar', messages: {} })
+        expect(singleRunLine(['Dry run'])).toContain('\u2068Dry run\u2069')
+        const two = singleRunLine(['Resync', 'Force'])
+        expect(two).toContain('\u2068Resync\u2069')
+        expect(two).toContain('\u2068Force\u2069')
     })
 })

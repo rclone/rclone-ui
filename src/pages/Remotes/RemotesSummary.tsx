@@ -75,7 +75,10 @@ export function RemotesSummary({
                         parts.map((p) => (
                             <span
                                 key={p.remote}
-                                className={cn('h-full bg-linear-to-r', TONE_GRADIENT[p.tone])}
+                                className={cn(
+                                    'h-full bg-linear-to-r rtl:bg-linear-to-l',
+                                    TONE_GRADIENT[p.tone]
+                                )}
                                 style={{ width: `${(p.used / capacity) * 100}%`, minWidth: 3 }}
                             />
                         ))}
@@ -217,11 +220,11 @@ function Count({
             onClick={onPress}
             className={cn(
                 row,
-                'text-left outline-none transition-colors duration-150 hover:bg-default-100 focus-visible:ring-2 focus-visible:ring-primary'
+                'text-start outline-none transition-colors duration-150 hover:bg-default-100 focus-visible:ring-2 focus-visible:ring-primary'
             )}
         >
             {content}
-            <AngleRightSmallIcon className="size-4 ms-auto text-default-400" />
+            <AngleRightSmallIcon className="size-4 ms-auto text-default-400 rtl:-scale-x-100" />
         </button>
     )
 }

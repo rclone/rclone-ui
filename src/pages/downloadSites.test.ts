@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { i18n } from '@lingui/core'
+import { afterEach, describe, expect, it } from 'vitest'
 import { missOf, sitesDescription } from './downloadSites'
 
 describe('missOf', () => {
@@ -47,5 +48,24 @@ describe('sitesDescription', () => {
 
     it('says a file without sites', () => {
         expect(sitesDescription([])).toBe('A link to a file.')
+    })
+})
+
+describe('sitesDescription on a right-to-left page', () => {
+    afterEach(() => i18n.loadAndActivate({ locale: 'en', messages: {} }))
+
+    it('isolates each site name, one or several', () => {
+        i18n.loadAndActivate({ locale: 'ar', messages: {} })
+        expect(sitesDescription(['YouTube'])).toContain('\u2068YouTube\u2069')
+        const many = sitesDescription([
+            'Instagram',
+            'TikTok',
+            'Facebook',
+            'X',
+            'YouTube',
+            'Spotify',
+        ])
+        expect(many).toContain('\u2068Instagram\u2069')
+        expect(many).toContain('\u2068X\u2069')
     })
 })

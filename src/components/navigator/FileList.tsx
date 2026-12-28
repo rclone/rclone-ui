@@ -27,6 +27,7 @@ import {
     useState,
 } from 'react'
 import { formatBytes, formatNumber } from '../../../lib/format'
+import { nameDir } from '../../../lib/i18n'
 import { IconTile } from '../look/IconTile'
 import { TIP } from '../look/tip'
 import type { Tone } from '../look/tones'
@@ -130,14 +131,15 @@ function RowName({ label, title }: { label: string; title?: string }) {
     return (
         <span ref={wrapper} className="relative flex min-w-0">
             <HintAnchor>
-                <span className="truncate text-[13px] leading-5" title={title}>
+                <span className="truncate text-[13px] leading-5" dir={nameDir()} title={title}>
                     {label}
                 </span>
             </HintAnchor>
             {cut && (
                 <span
                     aria-hidden={true}
-                    className="absolute -left-1.5 -top-0.5 z-20 px-1.5 py-0.5 rounded-md text-[13px] leading-5 whitespace-nowrap pointer-events-none bg-foreground text-background shadow-md"
+                    className="absolute -left-1.5 rtl:left-auto rtl:-right-1.5 -top-0.5 z-20 px-1.5 py-0.5 rounded-md text-[13px] leading-5 whitespace-nowrap pointer-events-none bg-foreground text-background shadow-md"
+                    dir={nameDir()}
                 >
                     {label}
                 </span>
@@ -544,7 +546,7 @@ export default function FileList({
                                     />
                                 </div>
 
-                                <div className="flex items-center h-full min-w-0 gap-2.5 pl-2.5 pr-2">
+                                <div className="flex items-center h-full min-w-0 gap-2.5 ps-2.5 pe-2">
                                     <FileIcon entry={entry} size="md" />
                                     <RowName
                                         label={label}
@@ -565,7 +567,7 @@ export default function FileList({
 
                                 <div
                                     className={cn(
-                                        'pr-3 text-xs text-right truncate tabular-nums text-default-500',
+                                        'pe-3 text-xs text-end truncate tabular-nums text-default-500',
                                         hasActions && UNDER_ACTIONS
                                     )}
                                 >
@@ -588,7 +590,7 @@ export default function FileList({
                                 {hasActions && (
                                     <div
                                         className={cn(
-                                            'absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-px p-0.5 rounded-[10px]',
+                                            'absolute end-0 top-1/2 -translate-y-1/2 flex items-center gap-px p-0.5 rounded-[10px]',
                                             'bg-content1 shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_2px_8px_-2px_rgb(0_0_0/0.16)] dark:bg-zinc-800 dark:shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_2px_8px_-2px_rgb(0_0_0/0.6)]',
                                             'opacity-0 pointer-events-none transition-opacity duration-100',
                                             'group-hover:opacity-100 group-hover:pointer-events-auto group-has-focus-visible:opacity-100 group-has-focus-visible:pointer-events-auto'
@@ -742,14 +744,14 @@ function SkeletonRows() {
                     style={{ height: ROW_HEIGHT - 2, animationDelay: `${index * 60}ms` }}
                 >
                     <span className="justify-self-end rounded-[4px] size-4 bg-default-200/80 dark:bg-default-100" />
-                    <span className="flex items-center gap-2.5 pl-2.5">
+                    <span className="flex items-center gap-2.5 ps-2.5">
                         <span className="rounded-md size-5 shrink-0 bg-default-200/80 dark:bg-default-100" />
                         <span
                             className="h-2.5 rounded-full bg-default-200/80 dark:bg-default-100"
                             style={{ width: `${width}%` }}
                         />
                     </span>
-                    <span className="justify-self-end w-10 h-2 mr-3 rounded-full bg-default-200/60 dark:bg-default-100/70" />
+                    <span className="justify-self-end w-10 h-2 me-3 rounded-full bg-default-200/60 dark:bg-default-100/70" />
                     <span className="w-16 h-2 rounded-full bg-default-200/60 dark:bg-default-100/70 @max-lg:hidden" />
                     <span />
                 </div>

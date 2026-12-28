@@ -30,6 +30,7 @@ import {
 } from 'react'
 import { reportError } from '../../../lib/errors'
 import { formatBytes } from '../../../lib/format'
+import { isRtl } from '../../../lib/i18n'
 import { baseName, configNameOf } from '../../../lib/paths'
 import { hasFeature, useFsInfo, useRemoteHealth } from '../../../lib/remotes'
 import { macosMajor } from '../../../lib/shell'
@@ -79,33 +80,41 @@ const measuredWidth = (cell: HTMLDivElement | null) =>
 const FIXED_REM = 2.25 + 6 + 8.5 + 0.75
 
 function useNameColumnResize() {
+    const grow = isRtl() ? -1 : 1
     const [nameWidth, setNameWidth] = useState<number | null>(null)
     const nameCellRef = useRef<HTMLDivElement>(null)
 
-    const onPointerDown = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
-        if (event.button !== 0) return
-        event.preventDefault()
-        const startX = event.clientX
-        const startWidth = measuredWidth(nameCellRef.current)
-        event.currentTarget.setPointerCapture?.(event.pointerId)
-        const move = (e: PointerEvent) =>
-            setNameWidth(clampNameWidth(startWidth + e.clientX - startX))
-        const stop = () => {
-            window.removeEventListener('pointermove', move)
-            window.removeEventListener('pointerup', stop)
-            window.removeEventListener('pointercancel', stop)
-        }
-        window.addEventListener('pointermove', move)
-        window.addEventListener('pointerup', stop)
-        window.addEventListener('pointercancel', stop)
-    }, [])
+    const onPointerDown = useCallback(
+        (event: ReactPointerEvent<HTMLDivElement>) => {
+            if (event.button !== 0) return
+            event.preventDefault()
+            const startX = event.clientX
+            const startWidth = measuredWidth(nameCellRef.current)
+            event.currentTarget.setPointerCapture?.(event.pointerId)
+            const move = (e: PointerEvent) =>
+                setNameWidth(clampNameWidth(startWidth + (e.clientX - startX) * grow))
+            const stop = () => {
+                window.removeEventListener('pointermove', move)
+                window.removeEventListener('pointerup', stop)
+                window.removeEventListener('pointercancel', stop)
+            }
+            window.addEventListener('pointermove', move)
+            window.addEventListener('pointerup', stop)
+            window.addEventListener('pointercancel', stop)
+        },
+        [grow]
+    )
 
-    const onKeyDown = useCallback((event: ReactKeyboardEvent<HTMLDivElement>) => {
-        const step = event.key === 'ArrowRight' ? 16 : event.key === 'ArrowLeft' ? -16 : 0
-        if (step === 0) return
-        event.preventDefault()
-        setNameWidth(clampNameWidth(measuredWidth(nameCellRef.current) + step))
-    }, [])
+    const onKeyDown = useCallback(
+        (event: ReactKeyboardEvent<HTMLDivElement>) => {
+            const step =
+                (event.key === 'ArrowRight' ? 16 : event.key === 'ArrowLeft' ? -16 : 0) * grow
+            if (step === 0) return
+            event.preventDefault()
+            setNameWidth(clampNameWidth(measuredWidth(nameCellRef.current) + step))
+        },
+        [grow]
+    )
 
     const reset = useCallback(() => setNameWidth(null), [])
 
@@ -127,12 +136,12 @@ const COLUMNS = [
     {
         column: 'name',
         label: t({ message: 'Name', comment: 'The name of a file.' }),
-        className: 'pl-2.5',
+        className: 'ps-2.5',
     },
     {
         column: 'size',
         label: t({ message: 'Size', comment: 'The size of a file.' }),
-        className: 'justify-end pr-3',
+        className: 'justify-end pe-3',
     },
     { column: 'modTime', label: t`Last Modified`, className: '@max-lg:hidden' },
 ] as const
@@ -273,7 +282,7 @@ const FilePanel = forwardRef<
                             size="sm"
                             radius="full"
                             startContent={<FolderPlusIcon className="size-4" />}
-                            className="gap-1 pl-2.5 pr-3 font-semibold tracking-wide min-w-fit text-[11px]"
+                            className="gap-1 ps-2.5 pe-3 font-semibold tracking-wide min-w-fit text-[11px]"
                             onPress={createFolder}
                         >
                             {t({
@@ -510,6 +519,7 @@ const FilePanel = forwardRef<
 
     return (
         <div
+            dir="ltr"
             className={cn('relative flex flex-row w-full h-full gap-2 p-2', className)}
             onDrop={handleDrop}
             onDragOver={handleDragOver}
@@ -518,6 +528,7 @@ const FilePanel = forwardRef<
             {sidebarPosition === 'left' && sidebar}
 
             <section
+                dir={isRtl() ? 'rtl' : 'ltr'}
                 aria-label={sidebarPosition === 'left' ? t`Left panel` : t`Right panel`}
                 data-focused={isFocused !== false}
                 style={
@@ -625,7 +636,7 @@ const FilePanel = forwardRef<
                                         <button
                                             type="button"
                                             className={cn(
-                                                'flex items-center w-full h-full gap-1 text-xs font-medium text-left outline-hidden',
+                                                'flex items-center w-full h-full gap-1 text-xs font-medium text-start outline-hidden',
                                                 'transition-colors duration-100 hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary rounded-md',
                                                 isSorted ? 'text-foreground' : 'text-default-500',
                                                 cell
@@ -671,7 +682,7 @@ const FilePanel = forwardRef<
                                                 tabIndex={0}
                                                 data-column-resize="name"
                                                 className={cn(
-                                                    'absolute inset-y-0 z-10 w-2 -right-1 cursor-col-resize touch-none rounded-full outline-hidden',
+                                                    'absolute inset-y-0 z-10 w-2 -end-1 cursor-col-resize touch-none rounded-full outline-hidden',
                                                     'after:absolute after:inset-y-2 after:left-1/2 after:w-px after:bg-divider',
                                                     'hover:after:inset-y-1 hover:after:w-0.5 hover:after:bg-primary active:after:bg-primary focus-visible:after:bg-primary focus-visible:after:w-0.5'
                                                 )}
@@ -856,7 +867,7 @@ function PanelStatusBar({
                 </output>
             )}
             {(onMount || onDiskUsage || freeText !== null) && (
-                <span className="flex items-center gap-1 ml-auto -mr-1.5 shrink-0">
+                <span className="flex items-center gap-1 ms-auto -me-1.5 shrink-0">
                     {onMount && (
                         <StatusButton
                             label={t`Mount`}
@@ -963,7 +974,7 @@ function DropHint({ state, folder }: { state: 'accept' | 'refuse'; folder: strin
                 accept ? 'ring-primary bg-primary/5' : 'ring-danger/60 bg-danger/5'
             )}
         >
-            <div className="flex items-center gap-2.5 py-2 pl-2 pr-4 rounded-full shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_12px_32px_-8px_rgb(0_0_0/0.35)] bg-content1 dark:bg-zinc-800 dark:shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_12px_32px_-8px_rgb(0_0_0/0.7)]">
+            <div className="flex items-center gap-2.5 py-2 ps-2 pe-4 rounded-full shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_12px_32px_-8px_rgb(0_0_0/0.35)] bg-content1 dark:bg-zinc-800 dark:shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_12px_32px_-8px_rgb(0_0_0/0.7)]">
                 <IconTile
                     icon={accept ? FolderArrowDownIcon : XmarkCircleIcon}
                     tone={accept ? 'blue' : 'red'}

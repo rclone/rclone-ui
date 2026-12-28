@@ -14,7 +14,7 @@ import {
 } from '@zappicon/react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { type ComponentType, type ReactNode, useCallback, useEffect, useState } from 'react'
-import { formatBytes, formatNumber } from '../../../lib/format'
+import { formatBytes, formatNumber, formatSpeed } from '../../../lib/format'
 import { usePref, usePrefsLoaded } from '../../../lib/prefs'
 import { ask } from '../../../lib/shell'
 import { openHistory, useLiveNumbers, useTracked } from '../../../lib/transfers'
@@ -86,8 +86,7 @@ function timeLeft(seconds: number): string {
 }
 
 function speedWords(bytesPerSecond: number): string {
-    const size = formatBytes(bytesPerSecond)
-    return t({ message: `${size}/s`, comment: 'A transfer speed: "1.5 MB/s".' })
+    return formatSpeed(bytesPerSecond)
 }
 
 function partWords(bytes: number, total: number): string {
@@ -235,7 +234,7 @@ export default function TransfersBar({
             className={cn('mx-2 mb-2 overflow-hidden shrink-0', SURFACE)}
         >
             <div
-                className="flex items-center h-12 gap-2 pl-2 pr-2 cursor-pointer select-none no-window-drag"
+                className="flex items-center h-12 gap-2 ps-2 pe-2 cursor-pointer select-none no-window-drag"
                 onClick={toggleExpanded}
             >
                 <div className="flex items-center gap-0.5 shrink-0">
@@ -545,7 +544,7 @@ function TransferItem({
                             label={t`Transfer progress`}
                             className="flex-1 h-1"
                         />
-                        <span className="w-20 text-xs text-right whitespace-nowrap shrink-0 text-default-400 tabular-nums">
+                        <span className="w-20 text-xs text-end whitespace-nowrap shrink-0 text-default-400 tabular-nums">
                             {(item.speed || 0) > 0 ? speedWords(item.speed || 0) : ''}
                         </span>
                     </div>

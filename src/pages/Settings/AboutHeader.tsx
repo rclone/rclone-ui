@@ -82,7 +82,7 @@ export default function AboutHeader() {
                 >
                     <div className="absolute inset-0 bg-[radial-gradient(80%_140%_at_0%_0%,rgb(56_132_220/0.2),transparent_60%),radial-gradient(60%_120%_at_100%_0%,rgb(99_102_241/0.12),transparent_70%)] dark:bg-[radial-gradient(80%_140%_at_0%_0%,rgb(56_132_220/0.28),transparent_60%),radial-gradient(60%_120%_at_100%_0%,rgb(99_102_241/0.18),transparent_70%)]" />
                     <div
-                        className="absolute -right-10 -top-14 size-64 rotate-12 bg-[#1c4a87]/[0.06] dark:bg-white/[0.035]"
+                        className="absolute -end-10 -top-14 size-64 rotate-12 bg-[#1c4a87]/[0.06] dark:bg-white/[0.035]"
                         style={LOGO_MASK}
                     />
                 </div>

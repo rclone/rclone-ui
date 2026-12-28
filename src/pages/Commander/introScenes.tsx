@@ -330,9 +330,12 @@ function Bar({ pointer }: { pointer?: ReactNode }) {
 }
 
 function Stage({ id, children }: { id: string; children: ReactNode }) {
+    // The scenes show the Commander, whose left panel is on the left in every language.
     return (
         <LayoutGroup id={id}>
-            <div className="relative h-full">{children}</div>
+            <div dir="ltr" className="relative h-full">
+                {children}
+            </div>
         </LayoutGroup>
     )
 }

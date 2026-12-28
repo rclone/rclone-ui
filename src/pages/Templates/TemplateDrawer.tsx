@@ -423,7 +423,7 @@ export default function TemplateDrawer({
                                                                 </Trans>
                                                             </Button>
                                                         ) : (
-                                                            <p className="flex items-center gap-1.5 pr-1 text-sm font-medium text-success-600 dark:text-success shrink-0">
+                                                            <p className="flex items-center gap-1.5 pe-1 text-sm font-medium text-success-600 dark:text-success shrink-0">
                                                                 <CheckIcon className="size-4" />
                                                                 {plural(importedCount, {
                                                                     one: '# flag imported',
@@ -467,7 +467,7 @@ export default function TemplateDrawer({
                                                 isClearable={true}
                                                 onClear={() => setName('')}
                                             />
-                                            <div className="h-px my-1 ml-3 bg-divider" />
+                                            <div className="h-px my-1 ms-3 bg-divider" />
                                             <Select
                                                 isMultiline={false}
                                                 items={TAGS}
@@ -593,7 +593,7 @@ export default function TemplateDrawer({
                                 {editing && (
                                     <Button
                                         variant="flat"
-                                        className="mr-auto"
+                                        className="me-auto"
                                         startContent={<FileSimplePlusIcon className="size-4" />}
                                         isLoading={duplicateMutation.isPending}
                                         onPress={duplicate}
@@ -606,7 +606,7 @@ export default function TemplateDrawer({
                                 )}
                                 <Button
                                     variant="light"
-                                    className="ml-auto"
+                                    className="ms-auto"
                                     onPress={() => {
                                         close()
                                     }}

@@ -360,7 +360,7 @@ export default function Templates() {
                     />
                     <Button
                         variant={selecting ? 'flat' : 'light'}
-                        className="ml-auto min-w-24"
+                        className="ms-auto min-w-24"
                         startContent={
                             selecting ? undefined : <CheckCircleIcon className="size-4" />
                         }
@@ -505,7 +505,7 @@ function SelectionBar({
                         className="absolute inset-0 -z-10 bg-linear-to-t from-background from-40% to-transparent dark:from-[#121212]"
                     />
                     <div className="flex items-center w-full max-w-xl gap-2 p-2 mx-auto pointer-events-auto rounded-[22px] bg-white/[0.92] backdrop-blur-xl backdrop-saturate-150 shadow-[0_0_0_1px_rgb(0_0_0/0.07),0_10px_30px_-8px_rgb(0_0_0/0.22)] dark:bg-[#232326]/[0.92] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.09),0_10px_30px_-8px_rgb(0_0_0/0.9)]">
-                        <span className="pl-3 pr-1 text-sm font-medium tabular-nums whitespace-nowrap">
+                        <span className="ps-3 pe-1 text-sm font-medium tabular-nums whitespace-nowrap">
                             {count === 0
                                 ? t`Pick templates`
                                 : plural(count, { one: '# selected', other: '# selected' })}
@@ -830,7 +830,7 @@ function TemplateCard({
                     type="button"
                     data-card={true}
                     onClick={selecting ? onToggle : onOpen}
-                    className="font-semibold leading-snug text-left truncate outline-none cursor-pointer text-[15px] after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-primary"
+                    className="font-semibold leading-snug text-start truncate outline-none cursor-pointer text-[15px] after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-primary"
                 >
                     {template.name}
                 </button>
@@ -961,7 +961,7 @@ function RunButtons({ template, tags }: { template: Template; tags: Tag[] }) {
                     variant="flat"
                     isDisabled={pending}
                     startContent={play(tags[0])}
-                    endContent={<AngleDownSmallIcon className="-mr-1 size-4 text-default-500" />}
+                    endContent={<AngleDownSmallIcon className="-me-1 size-4 text-default-500" />}
                     aria-label={t`Run ${name}`}
                     className="font-medium"
                 >

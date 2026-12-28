@@ -16,7 +16,7 @@ func ProgressLine(p corestate.Sum) string {
 		parts = append(parts, fmt.Sprintf("%d%%", p.Pct))
 	}
 	if p.Speed >= 1 {
-		parts = append(parts, Size(int64(p.Speed))+"/s")
+		parts = append(parts, Speed(int64(p.Speed)))
 	}
 	if p.Left > 0 {
 		parts = append(parts, left(p.Left))
@@ -24,7 +24,27 @@ func ProgressLine(p corestate.Sum) string {
 	return strings.Join(parts, " · ")
 }
 
+// Size writes a number of bytes as "909 GB". In a right-to-left language it is an isolate that
+// reads from left to right, or the space after the digits takes the line's direction and shows
+// "GB 909", and the text next to it mixes in.
 func Size(n int64) string {
+	return ltr(sizeText(n))
+}
+
+// Speed writes a transfer speed as "1.5 MB/s", in one isolate so that "/s" stays after the unit.
+func Speed(n int64) string {
+	return ltr(sizeText(n) + "/s")
+}
+
+func ltr(text string) string {
+	if i18n.RTL() {
+		// U+2066 (LRI) ... U+2069 (PDI): a left-to-right isolate.
+		return "\u2066" + text + "\u2069"
+	}
+	return text
+}
+
+func sizeText(n int64) string {
 	const unit = 1024
 	if n < unit {
 		return fmt.Sprintf("%d B", n)

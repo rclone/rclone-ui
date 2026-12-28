@@ -2,7 +2,7 @@ import { plural, t } from '@lingui/core/macro'
 import { useQuery } from '@tanstack/react-query'
 import { links as api } from '../../lib/core/api'
 import { coreKey } from '../../lib/core/query'
-import { locale } from '../../lib/i18n'
+import { isolate, locale } from '../../lib/i18n'
 
 export function useLinkSites() {
     return useQuery({
@@ -31,7 +31,9 @@ export function missOf(link: {
 const NAMED = 4
 
 function listOf(names: readonly string[]): string {
-    return new Intl.ListFormat(locale(), { style: 'long', type: 'conjunction' }).format(names)
+    return new Intl.ListFormat(locale(), { style: 'long', type: 'conjunction' }).format(
+        names.map(isolate)
+    )
 }
 
 export function sitesDescription(names: readonly string[]): string {

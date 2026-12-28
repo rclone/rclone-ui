@@ -1,8 +1,11 @@
-import { describe, expect, it } from 'vitest'
+import { i18n } from '@lingui/core'
+import { afterEach, describe, expect, it } from 'vitest'
 import type { HealthResult } from '../../../lib/remotes'
-import { formatSize, summarize } from './usage'
+import { formatSize, listed, summarize } from './usage'
 
 const GB = 1024 ** 3
+
+afterEach(() => i18n.loadAndActivate({ locale: 'en', messages: {} }))
 
 function ok(used: number, free: number, total: number): HealthResult {
     return { state: 'ok', about: { used, free, total } } as unknown as HealthResult
@@ -48,5 +51,24 @@ describe('summarize', () => {
         expect(s.tones.docs).toBe(s.tones.backup)
         expect(s.tones.photos).toBe(s.tones.backup)
         expect(s.tones.cloud).not.toBe(s.tones.backup)
+    })
+})
+
+describe('formatSize and listed on a right-to-left page', () => {
+    it('keeps the number before its unit', () => {
+        i18n.loadAndActivate({ locale: 'ar', messages: {} })
+        expect(formatSize(909 * GB)).toBe('\u2066909 GB\u2069')
+        expect(formatSize(0)).toBe('\u20660 B\u2069')
+    })
+
+    it('isolates each name in a list, even a single one', () => {
+        expect(listed(['Dropbox'])).toBe('Dropbox')
+        expect(listed(['Dropbox', 'Box'])).toBe('Dropbox, Box')
+        i18n.loadAndActivate({ locale: 'ar', messages: {} })
+        expect(listed(['Dropbox'])).toBe('\u2068Dropbox\u2069')
+        const two = listed(['Dropbox', 'Box'])
+        expect(two).toContain('\u2068Dropbox\u2069')
+        expect(two).toContain('\u2068Box\u2069')
+        expect(two.startsWith('\u2068Dropbox\u2069')).toBe(true)
     })
 })

@@ -11,6 +11,7 @@ import {
 import { useCallback, useMemo, useRef } from 'react'
 import type { Browse } from '../../../lib/core/types'
 import { formatBytes, formatNumber } from '../../../lib/format'
+import { nameDir } from '../../../lib/i18n'
 import { useReconnectOffer } from '../../../lib/reconnect'
 import ContentDrawer, { DrawerShellHeader } from '../ContentDrawer'
 import { IconTile } from '../look/IconTile'
@@ -82,7 +83,7 @@ function CompareCell({ entry, last }: { entry?: CompareEntry; last: boolean }) {
     return (
         <div className={cn('flex items-center h-11 gap-2.5 px-3 bg-content1', edge)}>
             <FileIcon entry={entry} size="md" />
-            <span className="flex-1 text-[13px] truncate" title={entry.fullPath}>
+            <span className="flex-1 text-[13px] truncate" dir={nameDir()} title={entry.fullPath}>
                 {entry.name}
             </span>
             <span className="text-xs text-default-400 shrink-0 tabular-nums">
@@ -103,6 +104,7 @@ function ComparePairRow({
 }) {
     return (
         <div
+            dir="ltr"
             className={cn(
                 'grid grid-cols-2 overflow-hidden border-x gap-px border-divider bg-divider',
                 first && 'border-t rounded-t-xl',
@@ -245,7 +247,7 @@ function CompareView({
                     comment: 'Title of the drawer that compares two folders.',
                 })}
                 description={
-                    <span className="flex items-center min-w-0 gap-1.5">
+                    <span dir="ltr" className="flex items-center min-w-0 gap-1.5 rtl:justify-end">
                         <span className="truncate" title={locationLabel(left)}>
                             {locationLabel(left)}
                         </span>

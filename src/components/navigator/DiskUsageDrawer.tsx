@@ -212,7 +212,7 @@ function Crumbs({
                 <span key={c.rel} className="flex items-center min-w-0 gap-0.5">
                     <AngleRightSmallIcon
                         aria-hidden={true}
-                        className="size-3.5 shrink-0 text-default-300"
+                        className="size-3.5 shrink-0 text-default-300 rtl:-scale-x-100"
                     />
                     <button
                         type="button"
@@ -243,7 +243,7 @@ function ColumnTitle({
 }) {
     const className = cn(
         'text-[11px] font-medium uppercase tracking-wide text-default-400',
-        align === 'right' && 'text-right'
+        align === 'right' && 'text-end'
     )
     if (!sort) return <span className={className}>{label}</span>
     return (
@@ -336,10 +336,10 @@ function UsageRowView({
             <span className="h-1.5 overflow-hidden rounded-full bg-default-200/60">
                 <span
                     className={cn(
-                        'block h-full origin-left rounded-full transition-transform ease-out motion-reduce:transition-none',
+                        'block h-full origin-left rtl:origin-right rounded-full transition-transform ease-out motion-reduce:transition-none',
                         item.isDir
-                            ? 'bg-linear-to-r from-violet-500 to-fuchsia-500'
-                            : 'bg-linear-to-r from-sky-500 to-cyan-400'
+                            ? 'bg-linear-to-r rtl:bg-linear-to-l from-violet-500 to-fuchsia-500'
+                            : 'bg-linear-to-r rtl:bg-linear-to-l from-sky-500 to-cyan-400'
                     )}
                     style={{
                         transform: `scaleX(${barLength(item.bytes, largest)})`,
@@ -347,13 +347,13 @@ function UsageRowView({
                     }}
                 />
             </span>
-            <span className="font-medium text-right tabular-nums">
+            <span className="font-medium text-end tabular-nums">
                 <SizeCell item={item} />
             </span>
-            <span className="text-right tabular-nums text-default-500">
+            <span className="text-end tabular-nums text-default-500">
                 <Counting value={shareOf(item.bytes, total)} format={shareText} />
             </span>
-            <span className="text-right tabular-nums text-default-500">
+            <span className="text-end tabular-nums text-default-500">
                 {item.isDir || item.rest ? <Counting value={item.files} format={countText} /> : ''}
             </span>
             <span

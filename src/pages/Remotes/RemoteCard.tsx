@@ -85,7 +85,7 @@ export function RemoteCard({
         <div
             data-remote={remote}
             className={cn(
-                'group relative flex items-center gap-3.5 pl-3.5 pr-2.5',
+                'group relative flex items-center gap-3.5 ps-3.5 pe-2.5',
                 SURFACE,
                 SURFACE_HOVER,
                 'transition-[translate,scale,box-shadow] duration-150 ease-out hover:-translate-y-0.5',
@@ -99,7 +99,7 @@ export function RemoteCard({
                     type="button"
                     data-press={true}
                     onClick={onEdit}
-                    className="text-left outline-none text-[15px] font-semibold leading-tight truncate after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-primary"
+                    className="text-start outline-none text-[15px] font-semibold leading-tight truncate after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-primary"
                 >
                     {remote}
                 </button>

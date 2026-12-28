@@ -42,7 +42,7 @@ export default class ErrorBoundary extends Component<
                 }
                 className="min-h-screen"
             >
-                <details className="text-left group">
+                <details className="text-start group">
                     <summary className="text-center cursor-default select-none text-small text-default-500 hover:text-foreground">
                         <Trans>Details</Trans>
                     </summary>

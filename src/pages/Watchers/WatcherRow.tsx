@@ -59,7 +59,7 @@ export default function WatcherRow({
     const pathB = w.pathB
 
     return (
-        <div className="flex flex-col gap-2.5 py-3.5 pl-4 pr-3 group/row">
+        <div className="flex flex-col gap-2.5 py-3.5 ps-4 pe-3 group/row">
             <div className="flex items-center gap-3.5">
                 <IconTile
                     icon={LOOK.icon}
@@ -81,7 +81,10 @@ export default function WatcherRow({
                         {w.name}
                     </span>
                     <span
-                        className={cn('flex items-center gap-1.5 font-mono', ROW_LINE_2)}
+                        className={cn(
+                            'flex items-center gap-1.5 font-mono rtl:justify-end',
+                            ROW_LINE_2
+                        )}
                         title={`${pathA} ↔ ${pathB}`}
                     >
                         <span aria-hidden={true} className="contents">
@@ -256,7 +259,7 @@ function Trouble({ watcher: w, actions }: { watcher: Watchers.Watcher; actions: 
     if (!w.paused && w.lastResult === 'failed' && w.lastError) {
         return (
             <Tooltip content={w.lastError} color="foreground" className="max-w-md" delay={300}>
-                <p className="flex items-center gap-2 px-3 py-2 ml-[3.125rem] rounded-xl bg-warning/10 text-small text-warning-700 dark:text-warning-500">
+                <p className="flex items-center gap-2 px-3 py-2 ms-[3.125rem] rounded-xl bg-warning/10 text-small text-warning-700 dark:text-warning-500">
                     <ExclamationTriangleIcon className="size-4 shrink-0" />
                     <span className="truncate">{firstLine(w.lastError)}</span>
                 </p>
@@ -282,7 +285,7 @@ function FolderPath({ path }: { path: string }) {
 
 function Callout({ children }: { children: ReactNode }) {
     return (
-        <div className="flex gap-2.5 p-3 ml-[3.125rem] rounded-xl bg-danger/10 text-small">
+        <div className="flex gap-2.5 p-3 ms-[3.125rem] rounded-xl bg-danger/10 text-small">
             <ExclamationTriangleIcon className="size-4 mt-px shrink-0 text-danger-600 dark:text-danger-400" />
             <div className="flex flex-col flex-1 min-w-0 gap-2.5">{children}</div>
         </div>

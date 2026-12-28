@@ -292,3 +292,13 @@ msgstr "%[2]w: no se pudo renombrar %[1]s"
 		t.Errorf("a reordered error: %q", got)
 	}
 }
+
+func TestRTL(t *testing.T) {
+	t.Cleanup(func() { SetLanguage(English) })
+	for lang, want := range map[string]bool{"ar": true, "fa": true, "he": true, "ur": true, "ar-EG": true, "en": false, "es": false, "zh-CN": false, Pseudo: false} {
+		current.Store(&lang)
+		if got := RTL(); got != want {
+			t.Errorf("%s: %v, want %v", lang, got, want)
+		}
+	}
+}
