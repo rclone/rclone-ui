@@ -178,6 +178,7 @@ export const RowView = memo(function RowView({
                 {reference?.values.some((v) => v) && (
                     <p
                         lang={reference.tag}
+                        dir="auto"
                         className="mt-2.5 whitespace-pre-wrap border-line border-l-2 pl-2.5 text-[13.5px] text-graphite leading-relaxed"
                     >
                         <span className="mr-1.5 font-mono text-[10.5px] text-faint uppercase tracking-wider">
