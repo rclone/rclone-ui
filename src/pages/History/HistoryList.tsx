@@ -234,7 +234,7 @@ export default function HistoryList({
         <div className="flex flex-col flex-1 min-h-0">
             <div className="flex flex-col gap-4 px-6 pt-5 pb-4 shrink-0">
                 {header}
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex items-center gap-3">
                     <Input
                         aria-label={t`Search transfers`}
                         placeholder={t`Search by number, path or error`}
@@ -243,7 +243,8 @@ export default function HistoryList({
                         isClearable={true}
                         onClear={() => setSearch('')}
                         startContent={<SearchIcon className="size-4 shrink-0 text-default-400" />}
-                        className="flex-1 min-w-56 max-w-sm"
+                        className="flex-1 min-w-0 max-w-sm"
+                        classNames={{ input: 'text-ellipsis' }}
                         autoCapitalize="off"
                         autoComplete="off"
                         autoCorrect="off"
@@ -258,7 +259,8 @@ export default function HistoryList({
                         radius="full"
                         selectedKey={status}
                         onSelectionChange={(key) => isStatus(key) && setStatus(key)}
-                        classNames={{ tab: 'h-8 px-3' }}
+                        className="shrink-0"
+                        classNames={{ tab: 'h-8 px-2.5 md:px-3' }}
                     >
                         {STATUSES.map((s) => (
                             <Tab
