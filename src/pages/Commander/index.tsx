@@ -450,7 +450,7 @@ function Panels({ scope }: { scope: string }) {
 
     return (
         <div className="flex flex-col w-screen h-screen overflow-hidden">
-            <Group orientation="horizontal" className="flex-1 min-h-0">
+            <Group orientation="horizontal" dir="ltr" className="flex-1 min-h-0">
                 <Panel defaultSize={50} minSize={25}>
                     {panel('left')}
                 </Panel>

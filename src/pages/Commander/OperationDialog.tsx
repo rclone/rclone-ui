@@ -192,7 +192,7 @@ export default function OperationDialog({
                             </div>
                         </div>
                         <span className="grid rounded-full size-7 place-items-center bg-content1 shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_1px_2px_rgb(0_0_0/0.08)] dark:bg-default-200">
-                            <ArrowRightSmallIcon className="size-4 text-primary" />
+                            <ArrowRightSmallIcon className="size-4 text-primary rtl:-scale-x-100" />
                         </span>
                         <div className="flex items-center min-w-0 gap-2.5 px-2 py-1.5">
                             {destinationInfo?.isRemote ? (
