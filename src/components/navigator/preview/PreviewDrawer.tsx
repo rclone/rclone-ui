@@ -17,6 +17,7 @@ import {
 } from 'react'
 import { formatErrorMessage, reportError } from '../../../../lib/errors'
 import { formatBytes, formatDate, formatExactBytes } from '../../../../lib/format'
+import { isRtl } from '../../../../lib/i18n'
 import { openUrl, platform } from '../../../../lib/shell'
 import ContentDrawer, { DrawerShellHeader } from '../../ContentDrawer'
 import { TIP } from '../../look/tip'
@@ -311,7 +312,7 @@ export default function PreviewDrawer({
     return (
         <ContentDrawer
             isOpen={!!item}
-            placement="right"
+            placement={isRtl() ? 'left' : 'right'}
             size="md"
             onClose={handleClose}
             hideCloseButton={true}
@@ -407,7 +408,7 @@ export default function PreviewDrawer({
                                 <dt className="text-default-500">
                                     {t({ message: 'Type', comment: 'Label: the type of a file.' })}
                                 </dt>
-                                <dd className="text-right [overflow-wrap:anywhere]">
+                                <dd className="text-end [overflow-wrap:anywhere]">
                                     {mimeType ?? typeName}
                                 </dd>
                                 {item.size !== undefined && (
@@ -418,7 +419,7 @@ export default function PreviewDrawer({
                                                 comment: 'The size of a file.',
                                             })}
                                         </dt>
-                                        <dd className="text-right tabular-nums">
+                                        <dd className="text-end tabular-nums">
                                             {formatExactBytes(item.size)}
                                         </dd>
                                     </>
@@ -431,7 +432,7 @@ export default function PreviewDrawer({
                                                 comment: 'Label: when a file was last changed.',
                                             })}
                                         </dt>
-                                        <dd className="text-right tabular-nums">
+                                        <dd className="text-end tabular-nums">
                                             {Number.isNaN(Date.parse(item.modTime))
                                                 ? item.modTime
                                                 : formatDate(item.modTime)}
@@ -441,7 +442,7 @@ export default function PreviewDrawer({
                                 <dt className="text-default-500">
                                     {t({ message: 'Location', comment: 'Label: where a file is.' })}
                                 </dt>
-                                <dd className="text-right truncate" title={item.fullPath}>
+                                <dd className="text-end truncate ltr-text" title={item.fullPath}>
                                     {item.remote === 'UI_LOCAL_FS'
                                         ? t({
                                               message: 'Local',

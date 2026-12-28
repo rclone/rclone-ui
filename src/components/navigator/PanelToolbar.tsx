@@ -63,7 +63,7 @@ export function BackButton({
                     isDisabled={isDisabled}
                     className="text-default-600 shrink-0"
                 >
-                    <ArrowLeftSmallIcon className="size-5" />
+                    <ArrowLeftSmallIcon className="size-5 rtl:-scale-x-100" />
                 </Button>
             ) : (
                 <Button
@@ -72,8 +72,8 @@ export function BackButton({
                     radius="full"
                     onPress={onBack}
                     isDisabled={isDisabled}
-                    startContent={<ArrowLeftSmallIcon className="size-4" />}
-                    className="gap-1 pl-2.5 pr-3 font-semibold tracking-wide min-w-fit text-[11px]"
+                    startContent={<ArrowLeftSmallIcon className="size-4 rtl:-scale-x-100" />}
+                    className="gap-1 ps-2.5 pe-3 font-semibold tracking-wide min-w-fit text-[11px]"
                 >
                     {t({
                         message: 'BACK',
@@ -158,10 +158,10 @@ export function SearchField({
                 className={cn(
                     'absolute z-30 flex items-center invisible gap-1.5 opacity-0 pointer-events-none',
                     'transition-opacity duration-150 group-focus-within/search:visible group-focus-within/search:opacity-100 group-focus-within/search:pointer-events-auto',
-                    header ? 'right-0 top-full mt-2' : '-left-2 bottom-full mb-3'
+                    header ? 'end-0 top-full mt-2' : '-start-2 bottom-full mb-3'
                 )}
             >
-                <div className="flex items-center h-8 pl-3 pr-3.5 rounded-full bg-content1 shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_8px_24px_-6px_rgb(0_0_0/0.25)] dark:bg-zinc-800 dark:shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_8px_24px_-6px_rgb(0_0_0/0.6)]">
+                <div className="flex items-center h-8 ps-3 pe-3.5 rounded-full bg-content1 shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_8px_24px_-6px_rgb(0_0_0/0.25)] dark:bg-zinc-800 dark:shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_8px_24px_-6px_rgb(0_0_0/0.6)]">
                     <Checkbox
                         size="sm"
                         isSelected={searchInSubfolders}
@@ -280,7 +280,7 @@ export default function PanelToolbar({
           ]
 
     return (
-        <div className="absolute left-0 right-0 z-20 flex justify-center w-full gap-3 pointer-events-none bottom-4">
+        <div className="absolute start-0 end-0 z-20 flex justify-center w-full gap-3 pointer-events-none bottom-4">
             <AnimatePresence>
                 {visible &&
                     groups.map((group, index) => (

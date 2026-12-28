@@ -9,6 +9,7 @@ import {
 import { type ReactNode, useEffect, useId, useMemo, useState } from 'react'
 import { formatErrorMessage } from '../../../lib/errors'
 import { formatNumber } from '../../../lib/format'
+import { nameDir } from '../../../lib/i18n'
 import { baseName } from '../../../lib/paths'
 import { openHistory, useRetryable } from '../../../lib/transfers'
 import ContentDrawer from '../ContentDrawer'
@@ -323,7 +324,7 @@ export default function BatchRenameDrawer({
             }
         >
             <div className="grid h-full min-h-0 md:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
-                <ScrollShadow className="flex flex-col gap-5 px-5 py-5 overflow-y-auto md:border-r border-divider">
+                <ScrollShadow className="flex flex-col gap-5 px-5 py-5 overflow-y-auto md:border-e border-divider">
                     <RuleGroup title={t`Find and replace`}>
                         <div className="grid grid-cols-2 gap-3">
                             <Input
@@ -556,11 +557,12 @@ export default function BatchRenameDrawer({
                                         <FileIcon entry={row.entry} size="sm" />
                                         <span
                                             className={cn(
-                                                'text-[13px] truncate',
+                                                'text-[13px] truncate rtl:text-right',
                                                 changes || error
                                                     ? 'text-default-500'
                                                     : 'text-foreground'
                                             )}
+                                            dir={nameDir()}
                                             title={row.oldName}
                                         >
                                             {row.oldName}
@@ -568,7 +570,7 @@ export default function BatchRenameDrawer({
                                     </div>
                                     <ArrowRightSmallIcon
                                         className={cn(
-                                            'size-4 shrink-0',
+                                            'size-4 shrink-0 rtl:-scale-x-100',
                                             error
                                                 ? 'text-danger'
                                                 : changes
@@ -579,13 +581,14 @@ export default function BatchRenameDrawer({
                                     <div className="flex flex-col min-w-0">
                                         <span
                                             className={cn(
-                                                'truncate text-[13px]',
+                                                'truncate text-[13px] rtl:text-right',
                                                 error
                                                     ? 'text-danger'
                                                     : changes
                                                       ? 'font-medium text-foreground'
                                                       : 'text-default-400'
                                             )}
+                                            dir={nameDir()}
                                             title={newName}
                                         >
                                             {newName || '—'}

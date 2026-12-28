@@ -13,6 +13,7 @@ import { Trans } from '@lingui/react/macro'
 import { Cursor as CursorIcon, Xmark as XmarkIcon } from '@zappicon/react'
 import { useCallback, useRef, useState } from 'react'
 import { formatNumber } from '../../lib/format'
+import { isRtl } from '../../lib/i18n'
 import { baseName } from '../../lib/paths'
 import { platform } from '../../lib/shell'
 import ContentDrawer from './ContentDrawer'
@@ -238,7 +239,7 @@ export default function PathSelector({
                     <DrawerBody className="flex flex-row w-full gap-0 p-0">
                         <FilePanel
                             ref={panelRef}
-                            sidebarPosition="left"
+                            sidebarPosition={isRtl() ? 'right' : 'left'}
                             initialRemote={initialRemote}
                             initialPath={initialPath}
                             selectionMode="checkbox"
