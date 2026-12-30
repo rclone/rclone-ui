@@ -1,6 +1,7 @@
 package main
 
 import (
+	"net/http"
 	"slices"
 	"testing"
 
@@ -95,5 +96,22 @@ func TestWithConfig(t *testing.T) {
 		if got := withConfig([]string{"ls", "a:"}, conf, set); !slices.Equal(got, []string{"ls", "a:"}) {
 			t.Errorf("with RCLONE_CONFIG=%q: %q", value, got)
 		}
+	}
+}
+
+func TestProxyFromEnvironmentAfterPackageInit(t *testing.T) {
+	const want = "http://127.0.0.1:9"
+	t.Setenv("HTTP_PROXY", want)
+	t.Setenv("HTTPS_PROXY", want)
+	req, err := http.NewRequest(http.MethodGet, "https://example.com/", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := http.ProxyFromEnvironment(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got == nil || got.String() != want {
+		t.Fatalf("http.ProxyFromEnvironment(https://example.com/) = %v, want %s (cached before main)", got, want)
 	}
 }

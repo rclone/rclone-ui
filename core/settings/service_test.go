@@ -5,6 +5,8 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"os"
+	"path/filepath"
 	"reflect"
 	"sync"
 	"testing"
@@ -218,5 +220,27 @@ func TestDefaultChannel(t *testing.T) {
 		if got := defaultChannel(v); got != want {
 			t.Errorf("defaultChannel(%q) = %q, want %q", v, got, want)
 		}
+	}
+}
+
+func TestReadProxy(t *testing.T) {
+	ctx := context.Background()
+	missing := filepath.Join(t.TempDir(), "missing.db")
+	if got := ReadProxy(ctx, missing); got.URL != "" || len(got.IgnoredHosts) != 0 {
+		t.Fatalf("missing db returned %+v, want empty", got)
+	}
+	if _, err := os.Stat(missing); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("ReadProxy created missing file: %v", err)
+	}
+
+	d := testdb.Open(t)
+	s := New(d, bus.New())
+	want := Proxy{URL: "socks5://127.0.0.1:10911", IgnoredHosts: []string{"localhost", "internal.local"}}
+	if _, _, err := s.Update(ctx, Patch{Proxy: &want}); err != nil {
+		t.Fatal(err)
+	}
+	got := ReadProxy(ctx, d.Path)
+	if got.URL != want.URL || !reflect.DeepEqual(got.IgnoredHosts, want.IgnoredHosts) {
+		t.Fatalf("ReadProxy = %+v, want %+v", got, want)
 	}
 }

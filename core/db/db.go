@@ -50,6 +50,26 @@ func Open(ctx context.Context, path string) (*DB, error) {
 	return open(ctx, path, options{schema: s})
 }
 
+// OpenReadOnly opens an existing SQLite database in read-only mode without creating it or
+// running migrations. It returns os.ErrNotExist when the file does not exist.
+func OpenReadOnly(path string) (*sql.DB, error) {
+	path, err := filepath.Abs(path)
+	if err != nil {
+		return nil, err
+	}
+	if _, err := os.Stat(path); err != nil {
+		return nil, err
+	}
+	dsn := fileURI(path) + "?mode=ro&_pragma=busy_timeout(2000)&_pragma=query_only(1)"
+	pool, err := sql.Open("sqlite", dsn)
+	if err != nil {
+		return nil, err
+	}
+	pool.SetMaxOpenConns(1)
+	pool.SetMaxIdleConns(1)
+	return pool, nil
+}
+
 func open(ctx context.Context, path string, o options) (*DB, error) {
 	path, err := filepath.Abs(path)
 	if err != nil {
