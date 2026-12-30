@@ -42,6 +42,8 @@ import (
 	"github.com/rclone/rclone-ui/core/datadir"
 	"github.com/rclone/rclone-ui/core/i18n"
 	"github.com/rclone/rclone-ui/core/logs"
+	"github.com/rclone/rclone-ui/core/rclone"
+	"github.com/rclone/rclone-ui/core/settings"
 	"github.com/rclone/rclone-ui/core/telemetry"
 	"github.com/rclone/rclone-ui/core/version"
 )
@@ -188,6 +190,11 @@ func (u *ui) setup() error {
 			return err
 		}
 		u.dataDir = defaultDir
+	}
+	// Apply the saved proxy before Wails or any subsystem can trigger Go's
+	// http.ProxyFromEnvironment, which caches proxy env vars once per process.
+	if p := settings.ReadProxy(context.Background(), filepath.Join(u.dataDir, datadir.AppDB)); p.URL != "" {
+		rclone.SetProxyEnv(rclone.Proxy{URL: p.URL, IgnoredHosts: p.IgnoredHosts})
 	}
 	sharedDir := defaultDir
 	if _, portable := datadir.Portable(); portable {

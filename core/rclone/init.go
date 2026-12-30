@@ -53,7 +53,7 @@ func Init(ctx context.Context, o InitOptions) (*Store, error) {
 
 	// This must happen before any HTTP request, because Go reads these variables only once
 	// per process.
-	setProxyEnv(o.Proxy)
+	SetProxyEnv(o.Proxy)
 	// net/http finishes setting up http.DefaultTransport (its TLS and HTTP/2 fields) on first
 	// use. rclone copies that transport's fields without a lock for every new Fs client
 	// (fshttp.NewTransportCustom). Finishing the setup here, before any Fs exists, prevents a race
@@ -139,7 +139,8 @@ func proxyEnv(p Proxy) map[string]string {
 	return env
 }
 
-func setProxyEnv(p Proxy) {
+// SetProxyEnv exports the configured proxy into process environment variables.
+func SetProxyEnv(p Proxy) {
 	for k, v := range proxyEnv(p) {
 		_ = os.Setenv(k, v)
 	}

@@ -104,3 +104,17 @@ func TestInitSetsUpTheDefaultTransport(t *testing.T) {
 	http.DefaultTransport.(*http.Transport).CloseIdleConnections()
 	wg.Wait()
 }
+
+func TestInitProxyFromEnvironment(t *testing.T) {
+	req, err := http.NewRequest(http.MethodGet, "https://example.com/", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := http.ProxyFromEnvironment(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got == nil || got.String() != testProxy.URL {
+		t.Fatalf("http.ProxyFromEnvironment(https://example.com/) = %v, want %s", got, testProxy.URL)
+	}
+}

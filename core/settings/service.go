@@ -193,3 +193,22 @@ func validate(st Settings) error {
 	}
 	return nil
 }
+
+// ReadProxy reads the saved proxy settings directly from dbPath in read-only mode.
+// It returns an empty Proxy when the database does not exist yet or cannot be read.
+func ReadProxy(ctx context.Context, dbPath string) Proxy {
+	pool, err := db.OpenReadOnly(dbPath)
+	if err != nil {
+		return Proxy{}
+	}
+	defer func() { _ = pool.Close() }()
+	var doc string
+	if err := pool.QueryRowContext(ctx, `SELECT doc FROM settings WHERE id = 1`).Scan(&doc); err != nil {
+		return Proxy{}
+	}
+	var out Settings
+	if err := json.Unmarshal([]byte(doc), &out); err != nil {
+		return Proxy{}
+	}
+	return out.Proxy
+}
