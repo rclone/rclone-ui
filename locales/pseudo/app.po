@@ -4892,6 +4892,10 @@ msgstr ""
 msgid "Network"
 msgstr ""
 
+#: lib/configs.ts
+msgid "Never ask for this config"
+msgstr ""
+
 #: src/pages/Schedules/status.ts
 msgid "Never ran"
 msgstr ""

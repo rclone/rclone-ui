@@ -57,6 +57,13 @@ export function SetPasswordCommand(command: string): $CancellablePromise<$models
     });
 }
 
+/**
+ * SkipPasswordSavePrompt remembers the choice for the app's current config file.
+ */
+export function SkipPasswordSavePrompt(): $CancellablePromise<void> {
+    return $Call.ByID(1615811624);
+}
+
 export function Unlock(password: string, remember: boolean): $CancellablePromise<$models.ConfigFile> {
     return $Call.ByID(1326761237, password, remember).then(($result: any) => {
         return $$createType2($result);

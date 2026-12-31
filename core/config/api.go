@@ -20,6 +20,11 @@ func (a *API) Unlock(ctx context.Context, password string, remember bool) (Confi
 	return late.CallValue(ctx, a.s, func(s *Service) (*ConfigFile, error) { return shown(s.Unlock(ctx, password, remember)) })
 }
 
+// SkipPasswordSavePrompt remembers the choice for the app's current config file.
+func (a *API) SkipPasswordSavePrompt(ctx context.Context) error {
+	return a.s.Do(ctx, func(s *Service) error { return s.SkipPasswordSavePrompt(ctx) })
+}
+
 func (a *API) SetPassword(ctx context.Context, password string, remember bool) (ConfigFile, error) {
 	return late.CallValue(ctx, a.s, func(s *Service) (*ConfigFile, error) { return shown(s.SetPassword(ctx, password, remember)) })
 }

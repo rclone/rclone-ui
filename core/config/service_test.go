@@ -104,6 +104,41 @@ func writeConfig(t *testing.T, text, password string) string {
 	return path
 }
 
+func TestSkipPasswordSavePromptIsPerConfig(t *testing.T) {
+	ctx := context.Background()
+	const password = "test-config-password"
+	path := writeConfig(t, "[mem]\ntype = memory\n", password)
+	otherPath := writeConfig(t, "[mem]\ntype = memory\n", password)
+	secrets := memSecrets{}
+	s := newService(t, path, secrets)
+	start(t, s)
+	unlocked, err := s.Unlock(ctx, password, false)
+	if err != nil || unlocked.SkipPasswordSavePrompt {
+		t.Fatalf("first unlock should offer to save: %+v %v", unlocked, err)
+	}
+	if err := s.SkipPasswordSavePrompt(ctx); err != nil {
+		t.Fatal(err)
+	}
+
+	reopened := New(Options{DB: s.db, Bus: s.bus, Path: path, Secrets: secrets})
+	start(t, reopened)
+	locked, err := reopened.Get(ctx)
+	if err != nil || locked.Status != StatusNeedsPassword || !locked.SkipPasswordSavePrompt || locked.PasswordSaved {
+		t.Fatalf("the preference should survive reopening without unlocking or saving: %+v %v", locked, err)
+	}
+	unlocked, err = reopened.Unlock(ctx, password, false)
+	if err != nil || unlocked.Status != StatusOK || !unlocked.SkipPasswordSavePrompt || len(secrets) != 0 {
+		t.Fatalf("manual unlock should skip the save prompt and leave the keychain empty: %+v %v", unlocked, err)
+	}
+
+	other := New(Options{DB: s.db, Bus: s.bus, Path: otherPath, Secrets: secrets})
+	start(t, other)
+	unlocked, err = other.Unlock(ctx, password, false)
+	if err != nil || unlocked.SkipPasswordSavePrompt {
+		t.Fatalf("a different config should still offer to save: %+v %v", unlocked, err)
+	}
+}
+
 func TestUnlockAndText(t *testing.T) {
 	ctx := context.Background()
 	path := writeConfig(t, "[aa]\ntype = memory\n", "s3cret")

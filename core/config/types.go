@@ -18,9 +18,10 @@ type ConfigFile struct { //nolint:revive // config.ConfigFile reads as the pages
 	Encrypted bool   `json:"encrypted"`
 	Status    Status `json:"status"`
 	// Message says what's wrong, when Status is an error.
-	Message         string `json:"message"`
-	PasswordSaved   bool   `json:"passwordSaved"`
-	PasswordCommand string `json:"passwordCommand"`
+	Message                string `json:"message"`
+	SkipPasswordSavePrompt bool   `json:"skipPasswordSavePrompt"`
+	PasswordSaved          bool   `json:"passwordSaved"`
+	PasswordCommand        string `json:"passwordCommand"`
 	// SaveError is why rclone's last save of it failed, or why its password couldn't be saved
 	// to the keychain.
 	SaveError string `json:"saveError"`

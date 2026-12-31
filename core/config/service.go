@@ -2,6 +2,7 @@ package config
 
 import (
 	"context"
+	"crypto/sha256"
 	"database/sql"
 	"errors"
 	"fmt"
@@ -155,6 +156,15 @@ func runPasswordCommand(ctx context.Context, command string) (string, error) {
 	return pw, nil
 }
 
+func passwordSavePromptKey(path string) string {
+	return fmt.Sprintf("config.skipPasswordSavePrompt.%x", sha256.Sum256([]byte(filepath.Clean(path))))
+}
+
+func (s *Service) SkipPasswordSavePrompt(ctx context.Context) error {
+	key := passwordSavePromptKey(s.Path())
+	return s.db.Write(ctx, func(tx *sql.Tx) error { return db.SetMeta(ctx, tx, key, "true") })
+}
+
 func (s *Service) Get(ctx context.Context) (*ConfigFile, error) {
 	command, err := s.passwordCommand(ctx)
 	if err != nil {
@@ -172,6 +182,12 @@ func (s *Service) Get(ctx context.Context) (*ConfigFile, error) {
 	// the user each time. The result isn't cached, because the account can be changed in
 	// Keychain Access at any time.
 	if c.Encrypted {
+		key := passwordSavePromptKey(path)
+		value, _, err := s.db.GetMeta(ctx, key)
+		if err != nil {
+			return nil, err
+		}
+		c.SkipPasswordSavePrompt = value == "true"
 		if v, err := s.secrets.Get(keychain.ConfigAccount(path)); err == nil && v != "" {
 			c.PasswordSaved = true
 		}

@@ -1148,6 +1148,10 @@ msgstr "复制：%s"
 msgid "Could not reach Filen: %v"
 msgstr "无法连接 Filen：%v"
 
+#: app/configunlock.go
+msgid "Could not save the prompt preference."
+msgstr "无法保存此提示的偏好设置。"
+
 #: core/rclone/errors.go
 msgid "Couldn't connect to the server. Check the internet connection. (%s)"
 msgstr "无法连接到服务器。请检查网络连接。（%s）"
@@ -1720,6 +1724,10 @@ msgstr "请指定文件。"
 #: core/notifications/validate.go
 msgid "Name, bot token and chat ID are required."
 msgstr "请填写名称、机器人令牌和聊天 ID。"
+
+#: app/configunlock.go
+msgid "Never ask for this config"
+msgstr "不再询问此配置"
 
 #: app/launcher/engine/providers/remotes.go
 msgid "New Automount"
@@ -2369,7 +2377,6 @@ msgstr "保存"
 msgid "Save %s"
 msgstr "保存 %s"
 
-#. Asked after the config was unlocked. The buttons are "Save" and "Don't save".
 #: app/configunlock.go
 msgid "Save the password in the system keychain?"
 msgstr "要将密码保存到系统钥匙串吗？"

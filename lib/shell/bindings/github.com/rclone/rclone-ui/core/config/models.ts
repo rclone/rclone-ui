@@ -18,6 +18,7 @@ export class ConfigFile {
      * Message says what's wrong, when Status is an error.
      */
     "message": string;
+    "skipPasswordSavePrompt": boolean;
     "passwordSaved": boolean;
     "passwordCommand": string;
 
@@ -40,6 +41,9 @@ export class ConfigFile {
         }
         if (!("message" in $$source)) {
             this["message"] = "";
+        }
+        if (!("skipPasswordSavePrompt" in $$source)) {
+            this["skipPasswordSavePrompt"] = false;
         }
         if (!("passwordSaved" in $$source)) {
             this["passwordSaved"] = false;
