@@ -1181,6 +1181,10 @@ msgstr "Copiar: %s"
 msgid "Could not reach Filen: %v"
 msgstr "No se pudo conectar con Filen: %v"
 
+#: app/configunlock.go
+msgid "Could not save the prompt preference."
+msgstr "No se pudo guardar la preferencia del aviso."
+
 #: core/rclone/errors.go
 msgid "Couldn't connect to the server. Check the internet connection. (%s)"
 msgstr "No se pudo conectar con el servidor. Comprueba la conexión a internet. (%s)"
@@ -1753,6 +1757,10 @@ msgstr "Indica el archivo."
 #: core/notifications/validate.go
 msgid "Name, bot token and chat ID are required."
 msgstr "Escribe un nombre, el token del bot y el ID del chat."
+
+#: app/configunlock.go
+msgid "Never ask for this config"
+msgstr "No volver a preguntar para esta configuración"
 
 #: app/launcher/engine/providers/remotes.go
 msgid "New Automount"
@@ -2405,7 +2413,6 @@ msgstr "Guardar"
 msgid "Save %s"
 msgstr "Guardar %s"
 
-#. Asked after the config was unlocked. The buttons are "Save" and "Don't save".
 #: app/configunlock.go
 msgid "Save the password in the system keychain?"
 msgstr "¿Guardar la contraseña en el llavero del sistema?"

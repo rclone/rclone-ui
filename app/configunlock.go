@@ -32,15 +32,30 @@ func (u *ui) unlockConfig(ctx context.Context) {
 		if err != nil || !ok || password == "" {
 			return
 		}
-		if _, err := api.Unlock(ctx, password, false); err != nil {
+		unlocked, err := api.Unlock(ctx, password, false)
+		if err != nil {
 			message = rclone.ErrorOf(err).Localized().Message
 			continue
 		}
-		// i18n: Asked after the config was unlocked. The buttons are "Save" and "Don't save".
-		save := i18n.T("Save the password in the system keychain?")
-		if interaction.Ask(interaction.Question, title, save, i18n.T("Save"), i18n.T("Don't save")) {
+		if unlocked.SkipPasswordSavePrompt {
+			return
+		}
+		switch interaction.Show(interaction.Dialog{
+			Kind:    interaction.Question,
+			Title:   title,
+			Message: i18n.T("Save the password in the system keychain?"),
+			OK:      i18n.T("Save"),
+			Cancel:  i18n.T("Don't save"),
+			Extra:   i18n.T("Never ask for this config"),
+		}) {
+		case interaction.AnswerOK:
 			if _, err := api.Unlock(ctx, password, true); err != nil {
 				u.log.Warn("could not save the config password", "error", err)
+			}
+		case interaction.AnswerExtra:
+			if err := api.SkipPasswordSavePrompt(ctx); err != nil {
+				interaction.Message(interaction.Warning, title, i18n.T("Could not save the prompt preference."))
+				u.log.Warn("could not save the config prompt preference", "error", err)
 			}
 		}
 		return

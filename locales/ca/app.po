@@ -4896,6 +4896,10 @@ msgstr "xarxa"
 msgid "Network"
 msgstr "Xarxa"
 
+#: lib/configs.ts
+msgid "Never ask for this config"
+msgstr "No ho tornis a preguntar per a aquesta configuració"
+
 #: src/pages/Schedules/status.ts
 msgid "Never ran"
 msgstr "No s'ha executat mai"

@@ -1181,6 +1181,10 @@ msgstr "Còpia: %s"
 msgid "Could not reach Filen: %v"
 msgstr "No s'ha pogut connectar amb Filen: %v"
 
+#: app/configunlock.go
+msgid "Could not save the prompt preference."
+msgstr "No s’ha pogut desar la preferència del diàleg."
+
 #: core/rclone/errors.go
 msgid "Couldn't connect to the server. Check the internet connection. (%s)"
 msgstr "No s'ha pogut connectar amb el servidor. Comprova la connexió a Internet. (%s)"
@@ -1753,6 +1757,10 @@ msgstr "Indica el fitxer."
 #: core/notifications/validate.go
 msgid "Name, bot token and chat ID are required."
 msgstr "Cal indicar un nom, el testimoni del bot i l'identificador del xat."
+
+#: app/configunlock.go
+msgid "Never ask for this config"
+msgstr "No ho tornis a preguntar per a aquesta configuració"
 
 #: app/launcher/engine/providers/remotes.go
 msgid "New Automount"
@@ -2405,7 +2413,6 @@ msgstr "Desa"
 msgid "Save %s"
 msgstr "Desa %s"
 
-#. Asked after the config was unlocked. The buttons are "Save" and "Don't save".
 #: app/configunlock.go
 msgid "Save the password in the system keychain?"
 msgstr "Vols desar la contrasenya al clauer del sistema?"

@@ -1181,6 +1181,10 @@ msgstr ""
 msgid "Could not reach Filen: %v"
 msgstr ""
 
+#: app/configunlock.go
+msgid "Could not save the prompt preference."
+msgstr ""
+
 #: core/rclone/errors.go
 msgid "Couldn't connect to the server. Check the internet connection. (%s)"
 msgstr ""
@@ -1752,6 +1756,10 @@ msgstr ""
 
 #: core/notifications/validate.go
 msgid "Name, bot token and chat ID are required."
+msgstr ""
+
+#: app/configunlock.go
+msgid "Never ask for this config"
 msgstr ""
 
 #: app/launcher/engine/providers/remotes.go
@@ -2405,7 +2413,6 @@ msgstr ""
 msgid "Save %s"
 msgstr ""
 
-#. Asked after the config was unlocked. The buttons are "Save" and "Don't save".
 #: app/configunlock.go
 msgid "Save the password in the system keychain?"
 msgstr ""

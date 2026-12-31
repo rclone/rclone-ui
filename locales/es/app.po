@@ -4896,6 +4896,10 @@ msgstr "red"
 msgid "Network"
 msgstr "Red"
 
+#: lib/configs.ts
+msgid "Never ask for this config"
+msgstr "No volver a preguntar para esta configuración"
+
 #: src/pages/Schedules/status.ts
 msgid "Never ran"
 msgstr "Sin ejecutar"

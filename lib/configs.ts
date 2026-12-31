@@ -51,13 +51,22 @@ export async function unlockConfig(): Promise<boolean> {
             confirm: false,
         })
         if (!password) return false
+        let unlocked: ConfigFile
         try {
-            await api.Unlock(password, false)
+            unlocked = await api.Unlock(password, false)
         } catch (error) {
             refusal = formatErrorMessage(error)
             continue
         }
-        if (await askToRemember()) await api.Unlock(password, true)
+        if (unlocked.skipPasswordSavePrompt) return true
+        const save = t`Save`
+        const skip = t`Never ask for this config`
+        const choice = await message(t`Save the password in the system keychain?`, {
+            title: t`Config Password`,
+            buttons: { ok: save, cancel: t`Don't save`, extra: skip },
+        })
+        if (choice === save) await api.Unlock(password, true)
+        if (choice === skip) await api.SkipPasswordSavePrompt()
         return true
     }
 }
